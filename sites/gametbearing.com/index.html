@@ -52,7 +52,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 d.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0d0d0f":"#f5f5f7"})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2728%27 height=%2728%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273.5%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E"/>
 <link rel="preload" href="assets/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="assets/site.css?v=3"/>
+<link rel="stylesheet" href="assets/site.css?v=5"/>
 </head>
 <body>
 <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
@@ -133,7 +133,7 @@ d.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-co
     <p id="dataNoteText">Complete engineering dimensions &amp; indicative budgeting list prices across 1,156 GAMET super-precision tapered roller bearings.</p>
     <details class="legend"><summary>Bearing types &amp; precision grade guide (Standard / Q / QK)</summary><dl>
       <div><dt><span class="status status-verified">Plain / Type C</span></dt><dd>Single-row plain or flanged outer cup bearings for rear spindle positions and through-bored housings.</dd></div>
-      <div><dt><span class="status status-verified">Type G / Type H</span></dt><dd>Double-row flanged (G) or plain (H) bearings for maximum front spindle nose radial &amp; axial stiffness.</dd></div>
+      <div><dt><span class="status status-verified">Type G / Type H</span></dt><dd>Double-row plain (G) or flanged (H) outer cup bearings for maximum front spindle nose radial &amp; axial stiffness.</dd></div>
       <div><dt><span class="status status-verified">Type P (Preload)</span></dt><dd>Constant coil-spring preloaded bearings maintaining preload across wide thermal speed ranges.</dd></div>
       <div><dt><b>GE / HE Spacer</b></dt><dd>Matched assemblies supplied with precision factory-ground preload spacers.</dd></div>
       <div><dt><b>Q / QK Precision</b></dt><dd>Ultra-precision radial run-out grades: <b>Q Spec</b> = +25% list · <b>QK Spec</b> = +50% list.</dd></div>
@@ -217,15 +217,15 @@ d.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-co
 var done=false;
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function data(){
-  return get("data/parts/index.json").then(function(ix){
-    return Promise.all(ix.parts.map(function(f){return get("data/parts/"+f)})).then(function(parts){
+  return get("data/parts/index.json?v=5").then(function(ix){
+    return Promise.all(ix.parts.map(function(f){return get("data/parts/"+f+"?v=5")})).then(function(parts){
       ix.products=[].concat.apply([],parts);delete ix.parts;return ix})})}
 function add(tag,attrs){var e=document.createElement(tag);for(var k in attrs)e[k]=attrs[k];document.head.appendChild(e);return e}
 function start(){
   if(done)return;done=true;
   window.gametData=data().catch(function(){return null});
-  ["app","core","art","icons","motion","animations"].forEach(function(m){add("link",{rel:"modulepreload",href:"assets/js/"+m+".mjs?v=3"})});
-  var app=function(){if(!app.done){app.done=true;add("script",{type:"module",src:"assets/js/app.mjs?v=3"})}};
+  ["app","core","art","icons","motion","animations"].forEach(function(m){add("link",{rel:"modulepreload",href:"assets/js/"+m+".mjs?v=5"})});
+  var app=function(){if(!app.done){app.done=true;add("script",{type:"module",src:"assets/js/app.mjs?v=5"})}};
   add("script",{src:"assets/js/vendor/gsap.min.js",async:false,onerror:app});
   add("script",{src:"assets/js/vendor/ScrollTrigger.min.js",async:false,onload:app,onerror:app});
 }

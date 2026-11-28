@@ -33,23 +33,8 @@ const ART = {
     </g>
   </svg>`,
 
-  // Type G — Double Row Flanged: opposed twin tapered roller rows + locating flange
+  // Type G — Double Row Plain: opposed twin rows in heavy plain outer ring
   type_g: `<svg viewBox="0 0 180 120" ${s} aria-hidden="true">
-    <g transform="translate(16 12)">
-      <rect class="a-drawer" style="--i:0" x="10" y="4" width="16" height="40" rx="3" fill="#2563eb"/>
-      <rect x="26" y="10" width="112" height="16" rx="3" fill="#334155"/>
-      <g class="a-buzz">
-        <polygon points="34,32 72,38 68,54 32,50" fill="#2563eb"/>
-        <polygon points="130,32 92,38 96,54 132,50" fill="#3b82f6"/>
-        <rect x="76" y="34" width="12" height="20" rx="2" fill="#93c5fd"/>
-      </g>
-      <rect x="24" y="60" width="116" height="26" rx="4" fill="#1e293b"/>
-      <path d="M32 73H132" stroke="#60a5fa" stroke-width="2.5"/>
-    </g>
-  </svg>`,
-
-  // Type H — Double Row Plain: opposed twin rows in heavy plain outer ring
-  type_h: `<svg viewBox="0 0 180 120" ${s} aria-hidden="true">
     <g transform="translate(18 14)">
       <rect x="16" y="8" width="112" height="18" rx="4" fill="#1e293b"/>
       <path d="M24 14H120" stroke="#64748b" stroke-width="3"/>
@@ -61,6 +46,21 @@ const ART = {
       </g>
       <rect x="16" y="60" width="112" height="24" rx="4" fill="#334155"/>
       <path class="a-line" d="M8 44H136" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 4"/>
+    </g>
+  </svg>`,
+
+  // Type H — Double Row Flanged: opposed twin tapered roller rows + locating flange
+  type_h: `<svg viewBox="0 0 180 120" ${s} aria-hidden="true">
+    <g transform="translate(16 12)">
+      <rect class="a-drawer" style="--i:0" x="10" y="4" width="16" height="40" rx="3" fill="#2563eb"/>
+      <rect x="26" y="10" width="112" height="16" rx="3" fill="#334155"/>
+      <g class="a-buzz">
+        <polygon points="34,32 72,38 68,54 32,50" fill="#2563eb"/>
+        <polygon points="130,32 92,38 96,54 132,50" fill="#3b82f6"/>
+        <rect x="76" y="34" width="12" height="20" rx="2" fill="#93c5fd"/>
+      </g>
+      <rect x="24" y="60" width="116" height="26" rx="4" fill="#1e293b"/>
+      <path d="M32 73H132" stroke="#60a5fa" stroke-width="2.5"/>
     </g>
   </svg>`,
 

@@ -33,8 +33,8 @@ export function numericPrice(priceObj, curr = "GBP") {
 const CARD_PRIORITY = {
   "Plain — Single Row": ["bore_d", "outer_D", "width_T", "weight_kg"],
   "Type C — Flanged Cup": ["bore_d", "outer_D", "width_T", "flange_F"],
-  "Type G — Double Row Flanged": ["bore_d", "outer_D", "width_T", "flange_F"],
-  "Type H — Double Row Plain": ["bore_d", "outer_D", "width_T", "weight_kg"],
+  "Type G — Double Row Plain": ["bore_d", "outer_D", "width_T", "weight_kg"],
+  "Type H — Double Row Flanged": ["bore_d", "outer_D", "width_T", "flange_F"],
   "Type P — Spring Preloaded": ["bore_d", "outer_D", "width_T", "max_rpm"],
 };
 
@@ -43,8 +43,8 @@ export const STATUS_ORDER = ["verified", "unverified", "needs_review"];
 export const GROUPS = [
   { name: "Plain — Single Row", art: "plain", categories: ["Plain — Single Row"], range: "Single-row plain outer cup for rear spindle positions & axial float" },
   { name: "Type C — Flanged Cup", art: "type_c", categories: ["Type C — Flanged Cup"], range: "Single-row flanged outer cup for precision through-bored housings" },
-  { name: "Type G — Double Row Flanged", art: "type_g", categories: ["Type G — Double Row Flanged"], range: "Double-row flanged outer cup for high-rigidity front spindle noses" },
-  { name: "Type H — Double Row Plain", art: "type_h", categories: ["Type H — Double Row Plain"], range: "Double-row plain outer cup for heavy radial & axial spindle loads" },
+  { name: "Type G — Double Row Plain", art: "type_g", categories: ["Type G — Double Row Plain"], range: "Double-row plain outer cup for heavy radial & axial spindle loads" },
+  { name: "Type H — Double Row Flanged", art: "type_h", categories: ["Type H — Double Row Flanged"], range: "Double-row flanged outer cup for high-rigidity through-bored spindle noses" },
   { name: "Type P — Spring Preloaded", art: "type_p", categories: ["Type P — Spring Preloaded"], range: "Integral coil-spring preloaded bearing for high-speed CNC spindles" },
 ];
 
