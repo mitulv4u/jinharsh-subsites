@@ -171,6 +171,15 @@ function scrollToEl(el, block = "start") {
   el?.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block });
 }
 
+function scrollToResults() {
+  const bar = $("#resultsBar") || $("#productGrid");
+  if (!bar) return;
+  const head = $(".top");
+  const headH = head ? head.getBoundingClientRect().height : 96;
+  const top = window.scrollY + bar.getBoundingClientRect().top - headH - 6;
+  window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion.matches ? "auto" : "smooth" });
+}
+
 // ---------------------------------------------------------------- effects budget
 // Decorative effects (hero motion, blur, hover zoom) are switched off on devices that ask for less
 // data, report very little memory or CPU, or measurably cannot keep up; all functions stay the same.
@@ -290,6 +299,12 @@ async function init(data) {
   renderDataNote();
   await nextTask();
   setView(state.view, false);
+  const urlQ = new URLSearchParams(location.search).get("q");
+  if (urlQ && urlQ.trim()) {
+    state.filters.query = urlQ.trim();
+    if ($("#navSearch")) $("#navSearch").value = state.filters.query;
+    if ($("#mainSearch")) $("#mainSearch").value = state.filters.query;
+  }
   renderFilters();
   await nextTask();
   renderProducts({ initial: true });
@@ -299,6 +314,7 @@ async function init(data) {
   if ("requestIdleCallback" in window) requestIdleCallback(() => probeFrames(), { timeout: 2000 });
   else setTimeout(() => probeFrames(), 500);
   warmSearchIndex();
+  if ((urlQ && urlQ.trim()) || location.hash === "#products") setTimeout(() => scrollToResults(), 80);
   openFromHash();
 }
 
@@ -1630,24 +1646,68 @@ function openDatasheetPdf(id) {
 function wire() {
   // The intro (when the page head decided one may play) starts at once, not after the data.
   anim.initSound();
-  let typing;
-  const onType = (e) => { clearTimeout(typing); const v = e.target.value; typing = setTimeout(() => setQuery(v, { typing: true }), 120); };
-  $("#navSearch").addEventListener("input", onType);
-  $("#mainSearch").addEventListener("input", onType);
-  $("#navSearchForm").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(typing); setQuery($("#navSearch").value.trim(), { scroll: true }); $("#navSearch").blur(); });
-  $("#heroSearch").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(typing); setQuery($("#mainSearch").value.trim(), { scroll: true }); $("#mainSearch").blur(); });
+  let typing, scrollTimer;
+  const ensureResultsVisible = (fromHero = false) => {
+    const bar = $("#resultsBar") || $("#productGrid");
+    if (!bar) return;
+    const headH = $(".top")?.getBoundingClientRect().height || 96;
+    const top = bar.getBoundingClientRect().top;
+    if (top > headH + 50 || top < headH - 90) {
+      if (fromHero && document.activeElement === $("#mainSearch") && $("#navSearch")?.offsetParent) {
+        const val = $("#navSearch").value;
+        $("#navSearch").focus({ preventScroll: true });
+        try { $("#navSearch").setSelectionRange(val.length, val.length); } catch {}
+      }
+      scrollToResults();
+    }
+  };
+  const onNavType = (e) => {
+    clearTimeout(typing); clearTimeout(scrollTimer);
+    const v = e.target.value;
+    typing = setTimeout(() => {
+      setQuery(v, { typing: true });
+      if (v.trim().length >= 1) ensureResultsVisible(false);
+    }, 120);
+  };
+  const onHeroType = (e) => {
+    clearTimeout(typing); clearTimeout(scrollTimer);
+    const v = e.target.value;
+    typing = setTimeout(() => setQuery(v, { typing: true }), 120);
+    if (v.trim().length >= 2) {
+      scrollTimer = setTimeout(() => ensureResultsVisible(true), 380);
+    }
+  };
+  $("#navSearch").addEventListener("input", onNavType);
+  $("#mainSearch").addEventListener("input", onHeroType);
+  $("#navSearchForm").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(typing); clearTimeout(scrollTimer); setQuery($("#navSearch").value.trim(), { scroll: false }); $("#navSearch").blur(); scrollToResults(); });
+  $("#heroSearch").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(typing); clearTimeout(scrollTimer); setQuery($("#mainSearch").value.trim(), { scroll: false }); $("#mainSearch").blur(); scrollToResults(); });
   $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; refresh(); });
-  let dimTimer;
+  let dimTimer, dimScrollTimer;
   const onDim = () => {
-    clearTimeout(dimTimer);
+    clearTimeout(dimTimer); clearTimeout(dimScrollTimer);
     dimTimer = setTimeout(() => {
       state.filters.boreMm = $("#boreInput")?.value.trim() || "";
       state.filters.outerMm = $("#outerInput")?.value.trim() || "";
       refresh({ typing: true });
     }, 120);
+    if (($("#boreInput")?.value.trim() || $("#outerInput")?.value.trim())) {
+      dimScrollTimer = setTimeout(() => {
+        const dimBar = $(".dim-bar");
+        const headH = $(".top")?.getBoundingClientRect().height || 96;
+        if (dimBar) {
+          const r = dimBar.getBoundingClientRect();
+          if (r.top < headH || r.top > headH + 80) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + r.top - headH - 6), behavior: reducedMotion.matches ? "auto" : "smooth" });
+          }
+        }
+      }, 320);
+    }
   };
   $("#boreInput")?.addEventListener("input", onDim);
   $("#outerInput")?.addEventListener("input", onDim);
+  for (const dimEl of [$("#boreInput"), $("#outerInput")]) {
+    dimEl?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); dimEl.blur(); scrollToResults(); } });
+  }
   const syncCurrPills = () => {
     $$("[data-curr]").forEach((b) => {
       const on = b.dataset.curr === state.currency;
@@ -1669,7 +1729,7 @@ function wire() {
   $("#gridView").addEventListener("click", () => setView("grid"));
   $("#tableView").addEventListener("click", () => setView("table"));
   $("#clearFilters").addEventListener("click", resetFilters);
-  $("#browseAll").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); scrollToEl($("#products")); });
+  $("#browseAll").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); scrollToResults(); });
 
   const showCategories = (cats, toggle) => {
     const f = state.filters;
@@ -1677,7 +1737,7 @@ function wire() {
     f.categories = toggle && same ? new Set() : new Set(cats);
     renderCategories(); renderFilters(); refresh(); // the cards cascade in (renderProducts)
     anim.playToolDropSound(0.95);
-    scrollToEl($("#products"));
+    scrollToResults();
   };
   // A GAMET category: its products, or a note that it has none on the site yet.
   const openGroup = (name, toggle) => {
@@ -1890,7 +1950,7 @@ function wire() {
   $("#filtersToggle").addEventListener("click", () => setFiltersOpen(!filtersEl.classList.contains("open")));
   $("#filtersClose").addEventListener("click", () => setFiltersOpen(false));
   $("#sheetScrim").addEventListener("click", () => setFiltersOpen(false));
-  $("#filtersDone").addEventListener("click", () => { setFiltersOpen(false, { restoreFocus: false }); scrollToEl($("#products")); $("#resultCount").focus?.({ preventScroll: true }); });
+  $("#filtersDone").addEventListener("click", () => { setFiltersOpen(false, { restoreFocus: false }); scrollToResults(); $("#resultCount").focus?.({ preventScroll: true }); });
   sheetQuery.addEventListener?.("change", () => { if (filtersEl.classList.contains("open")) setFiltersOpen(false, { restoreFocus: false }); });
 
   // modal content actions (delegated)

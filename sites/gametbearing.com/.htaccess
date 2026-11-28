@@ -1,7 +1,8 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^catalog\.html$ /#products [L,R=301,NE]
-    RewriteRule ^(types|nomenclature|installation|oem|genuine)\.html$ /#categories [L,R=301,NE]
+    RewriteRule ^oem\.html$ /oem-spindle-bearings.html [L,R=301,NE]
+    RewriteRule ^(types|nomenclature|installation|genuine)\.html$ /#categories [L,R=301,NE]
     RewriteRule ^contact\.html$ /#about [L,R=301,NE]
 </IfModule>
 
