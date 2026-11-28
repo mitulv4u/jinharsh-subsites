@@ -1,10 +1,10 @@
 // GAMET catalogue website: DOM layer. Data comes from data/catalogue.json (built from output_v2 by
 // build_site_data.py); all catalogue logic lives in core.mjs. Quotations are prepared locally only.
-import * as core from "./core.mjs";
-import { art } from "./art.mjs";
-import { icon } from "./icons.mjs";
-import * as fx from "./motion.mjs";
-import * as anim from "./animations.mjs";
+import * as core from "./core.mjs?v=5";
+import { art } from "./art.mjs?v=5";
+import { icon } from "./icons.mjs?v=5";
+import * as fx from "./motion.mjs?v=5";
+import * as anim from "./animations.mjs?v=5";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -899,29 +899,77 @@ const RELATION_NOTE = {
 // nothing waits), not two full-size copies; the specification rows fade up in place instead of
 // flying as cloned rows with large shadows. Skipped for reduced motion, on low-end devices, in Table
 // view, for cards off screen, and while the dialog is open (Previous/Next, Save, Compare).
-const UNBOX = { lift: 320, rise: 160, out: 420, fly: 340, specs: 520, step: 30, spec: 260, max: 6 };
-const BOXCLOSE = { fly: 0, flyDur: 300, modal: 40, modalDur: 260, back: 120, backDur: 280,
-  boxIn: 0, boxInDur: 140, sink: 300, sinkDur: 200, flaps: 420, flapsDur: 240, land: 520, landDur: 240, out: 700, outDur: 160 };
+const UNBOX = { lift: 380, rise: 220, out: 540, fly: 360, specs: 620, step: 30, spec: 260, max: 6 };
+const BOXCLOSE = { fly: 0, flyDur: 310, modal: 40, modalDur: 270, back: 130, backDur: 290,
+  boxIn: 0, boxInDur: 150, sink: 310, sinkDur: 220, flaps: 440, flapsDur: 250, land: 560, landDur: 250, out: 760, outDur: 170 };
 const EASE_OUT = "cubic-bezier(.2,.8,.2,1)";
+
+function cartonFrontHtml(p) {
+  const code = p?.cat_nr || "GAMET SPINDLE";
+  const rawDim = String(p?.dimensions_mm || "").trim();
+  const spec = rawDim ? (rawDim.endsWith("mm") ? rawDim : `${rawDim} mm`) : "SUB-MICRON TRB";
+  return `<div class="ub-seal"><span>GENUINE UK PRECISION</span><span>VCI SEALED</span></div>
+    <div class="ub-logos">
+      <svg class="ub-brand-svg" viewBox="0 0 320 132" role="img" aria-hidden="true">
+        <!-- Official HB Bearings Badge (Est. 1972) -->
+        <path d="M8 59 C12 26,35 7,66 7 L79 7 L64 59 Z" fill="#1b3d79"/>
+        <text x="45" y="33" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">Est.</text>
+        <text x="42" y="46" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">1972</text>
+        <path d="M85 7 L312 7 L303 40 C300 51,290 59,274 59 L70 59 Z" fill="#1b3d79"/>
+        <text x="90" y="49" fill="none" stroke="#fff" stroke-width="4.2" stroke-linejoin="round" font-family="Arial Black,Impact,Arial,sans-serif" font-style="italic" font-weight="900" font-size="40" letter-spacing="-1">HB</text>
+        <text x="90" y="49" fill="#1b3d79" font-family="Arial Black,Impact,Arial,sans-serif" font-style="italic" font-weight="900" font-size="40" letter-spacing="-1">HB</text>
+        <text x="90" y="49" fill="#fff" font-family="Arial Black,Impact,Arial,sans-serif" font-style="italic" font-weight="900" font-size="35" dx="2" dy="-1.5" letter-spacing="-0.5">HB</text>
+        <text x="166" y="34" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="800" font-size="20.5" letter-spacing="1.2">BEARINGS</text>
+        <rect x="163" y="41" width="143" height="3.2" fill="#fff"/>
+        <rect x="161" y="47.5" width="141" height="3.2" fill="#fff"/>
+        <rect x="159" y="54" width="134" height="3" fill="#fff"/>
+        <!-- Official Gamet Bearings Badge (Est. 1956) -->
+        <path d="M8 125 C12 92,35 73,66 73 L79 73 L64 125 Z" fill="#0071b9"/>
+        <text x="45" y="99" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">Est.</text>
+        <text x="42" y="112" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">1956</text>
+        <path d="M85 73 L312 73 L303 106 C300 117,290 125,274 125 L70 125 Z" fill="#0071b9"/>
+        <text x="89" y="98" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24.5" letter-spacing="0.2">Gamet</text>
+        <text x="87" y="119.5" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24.5" letter-spacing="0.1">Bearings</text>
+        <rect x="256" y="106" width="49" height="3.2" fill="#fff"/>
+        <rect x="254" y="112.5" width="48" height="3.2" fill="#fff"/>
+        <rect x="252" y="119" width="41" height="3" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="ub-label">
+      <div class="ub-part"><b>${esc(code)}</b><small>${esc(spec)}</small></div>
+      <svg class="ub-bars" viewBox="0 0 46 18" aria-hidden="true"><g fill="#0f172a"><rect x="0" width="2.2" height="18"/><rect x="4" width="1.1" height="18"/><rect x="7" width="3" height="18"/><rect x="12" width="1.2" height="18"/><rect x="15" width="2.2" height="18"/><rect x="19" width="1.1" height="18"/><rect x="22" width="3.2" height="18"/><rect x="27" width="1.2" height="18"/><rect x="30" width="2.2" height="18"/><rect x="34" width="1.1" height="18"/><rect x="37" width="3" height="18"/><rect x="42" width="1.4" height="18"/><rect x="44.8" width="1.2" height="18"/></g></svg>
+    </div>`;
+}
 
 function unboxThenShow(card, id) {
   const tile = card.querySelector(".product-image");
-  const r = tile?.getBoundingClientRect();
+  let r = tile?.getBoundingClientRect();
+  // If the user clicked on the product specs/details while the card's image tile was scrolled slightly
+  // under the sticky header, anchor the unboxing carton cleanly inside the visible portion of the card.
+  if (tile && r && (r.bottom < 48 || r.top > innerHeight - 36)) {
+    const cr = card.getBoundingClientRect();
+    const headH = $(".top")?.getBoundingClientRect().height || 86;
+    if (cr.bottom > headH + 60 && cr.top < innerHeight - 40) {
+      const h = Math.min(186, Math.max(132, Math.round(cr.height * 0.4)));
+      const top = Math.max(headH + 10, Math.min(innerHeight - h - 16, cr.top + 16));
+      r = { left: cr.left + 14, right: cr.right - 14, width: Math.max(140, cr.width - 28), top, bottom: top + h, height: h };
+    }
+  }
   const still = !tile || !r || !tile.animate || reducedMotion.matches || root.classList.contains("lite")
     || backdrop.classList.contains("open") || r.bottom < 0 || r.top > innerHeight;
   showDetails(id);
   if (still || state.detailId !== id) return;
-  try { playUnbox(tile, r); } catch { stopUnbox(); }
+  try { playUnbox(tile, r, state.byId.get(id)); } catch { stopUnbox(); }
 }
 
 /** The carton over a card's picture tile (rect `r`), with two copies of the details picture `stage`:
  *  one inside the box and one that flies between the box and the details. Everything is measured
  *  here, once; nothing is animated yet. The copies are the details picture itself, so the hand-overs
  *  between them, and to the real picture, cannot be seen. */
-function buildCarton(r, stage, small = "") {
+function buildCarton(r, stage, small = "", product = null) {
   const sr = stage.getBoundingClientRect();
   // A carton's proportions, centred on the picture tile (wide tiles would make a flat slab).
-  const h = r.height, w = Math.min(r.width, Math.round(h * 1.25)), d = Math.round(Math.min(w, h) * 0.55);
+  const h = r.height, w = Math.min(r.width, Math.round(h * 1.28)), d = Math.round(Math.min(w, h) * 0.56);
   const left = r.left + (r.width - w) / 2;
   const mouth = { x: left + w / 2, y: r.top + h * 0.25 }; // where things go in and come out of the box
   const layer = document.createElement("div");
@@ -929,14 +977,14 @@ function buildCarton(r, stage, small = "") {
   layer.setAttribute("aria-hidden", "true");
   layer.innerHTML = `<div class="ub-stage" style="left:${left}px;top:${r.top}px;width:${w}px;height:${h}px;--d:${d}px;--h:${h}px">
       <div class="ub-box"><div class="ub-face ub-back"></div><div class="ub-face ub-left"></div><div class="ub-face ub-right"></div>
-      <div class="ub-glow"></div><div class="ub-face ub-front"></div>
-      <div class="ub-flap ub-flap-f"></div><div class="ub-flap ub-flap-b"></div></div></div>`;
+      <div class="ub-glow"></div><div class="ub-face ub-front">${cartonFrontHtml(product)}</div>
+      <div class="ub-flap ub-flap-f"><span>HB · GAMET</span></div><div class="ub-flap ub-flap-b"></div></div></div>`;
   const boxStage = layer.firstElementChild, box = boxStage.firstElementChild;
   const copy = (cls) => {
     const el = stage.cloneNode(true);
     el.classList.add(cls);
     el.classList.remove("zooming");
-    $$(".fx-loupe, .fx-out", el).forEach((x) => x.remove());
+    $$(".fx-loupe, .fx-out, .img-tag", el).forEach((x) => x.remove());
     el.style.width = `${sr.width}px`;
     el.style.height = `${sr.height}px`;
     $$("img", el).forEach((img) => {
@@ -962,7 +1010,7 @@ function buildCarton(r, stage, small = "") {
     layer, boxStage, box, item, fly, sr, d, h, mouth,
     flapF: $(".ub-flap-f", box), flapB: $(".ub-flap-b", box), glow: $(".ub-glow", box),
     boxStart: "translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg) scale(.94)",
-    boxEnd: `translateY(${h * 0.12}px) translateZ(10px) rotateX(24deg) rotateY(-18deg) scale(.86)`,
+    boxEnd: `translateY(${h * 0.12}px) translateZ(10px) rotateX(24deg) rotateY(-18deg) scale(.88)`,
     itemStart: `translateZ(${-d / 2}px) translateY(${h * 0.2}px) ${turn} scale(${k * 0.85})`,
     itemEnd: `translateZ(${d * 0.3}px) translateY(${-(h * 0.5 + sr.height * k * 0.6)}px) ${turn} scale(${k})`,
   };
@@ -992,7 +1040,7 @@ function playWhenDecoded(anims, layer, isCurrent) {
     .then(() => { if (isCurrent()) anims.forEach((a) => a.play()); });
 }
 
-function playUnbox(tile, r) {
+function playUnbox(tile, r, product = null) {
   const stage = $(".pd-stage", modal);
   if (!stage) return;
   // This replaces the dialog's own entrance (pop or sheet, fade-ins). A cancelled CSS animation stays
@@ -1001,7 +1049,7 @@ function playUnbox(tile, r) {
   modal.classList.add("unboxing");
   const T = UNBOX;
   const mr = modal.getBoundingClientRect();
-  const c = buildCarton(r, stage, tile.querySelector("img")?.currentSrc || "");
+  const c = buildCarton(r, stage, tile.querySelector("img")?.currentSrc || "", product);
   const { layer, boxStage, box, item, fly, d, mouth } = c;
   const u = { layer, tile, anims: [], tileAnim: null };
   state.unbox = u;
@@ -1011,16 +1059,16 @@ function playUnbox(tile, r) {
     u.anims.push(a);
     return a;
   };
-  u.tileAnim = tile.animate({ opacity: [1, 0] }, { duration: 120, fill: "forwards" });
+  u.tileAnim = tile.animate({ opacity: [1, 0] }, { duration: 130, fill: "forwards" });
   // 1. The carton lifts and tilts, the flaps open, light comes from inside. Opacity is only ever
   //    animated on the carton's holder: on the carton itself it would flatten the 3D faces.
   run(boxStage, { opacity: [0, 1] }, { duration: 120 });
   run(box, { transform: [c.boxStart, c.boxEnd] }, { duration: T.lift, easing: EASE_OUT, fill: "both" });
   run(c.flapF, { transform: ["rotateX(-90deg)", "rotateX(-300deg)"] },
-    { delay: 60, duration: 300, easing: "cubic-bezier(.3,.7,.2,1.1)", fill: "both" });
+    { delay: 75, duration: 330, easing: "cubic-bezier(.3,.7,.2,1.1)", fill: "both" });
   run(c.flapB, { transform: [`translateZ(${-d}px) rotateX(90deg)`, `translateZ(${-d}px) rotateX(212deg)`] },
-    { delay: 100, duration: 300, easing: "cubic-bezier(.3,.7,.2,1.1)", fill: "both" });
-  run(c.glow, { opacity: [0, 1] }, { delay: 120, duration: 220, fill: "both" });
+    { delay: 115, duration: 330, easing: "cubic-bezier(.3,.7,.2,1.1)", fill: "both" });
+  run(c.glow, { opacity: [0, 1] }, { delay: 140, duration: 240, fill: "both" });
   // 2. The product rises out of the box...
   run(item, [{ opacity: 0, transform: c.itemStart }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: c.itemEnd }],
     { delay: T.rise, duration: T.out - T.rise, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" });
@@ -1033,7 +1081,7 @@ function playUnbox(tile, r) {
   run(fly, { opacity: [0, 0] }, { delay: land, duration: 1, fill: "forwards" });
   run(stage, { opacity: [0, 0] }, { duration: land });
   run(boxStage, { opacity: [1, 0], transform: ["translateY(0px) scale(1)", "translateY(16px) scale(.94)"] },
-    { delay: T.out + 20, duration: 200, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+    { delay: T.out + 30, duration: 230, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
 
   // 4. The key specifications fade up into their rows, one after another (the rows themselves: cheap).
   visibleCells(mr, T.max).forEach((cell, i) => {
@@ -1060,18 +1108,18 @@ function boxCloseTarget() {
   const r = tile.getBoundingClientRect(), sr = stage.getBoundingClientRect(), mr = modal.getBoundingClientRect();
   if (!r.width || r.bottom < 40 || r.top > innerHeight - 40) return null;
   if (sr.bottom < mr.top + 60 || sr.top > mr.bottom - 60) return null; // the picture is scrolled out of view
-  return { tile, r, stage };
+  return { tile, r, stage, product: state.byId.get(state.detailId) };
 }
 
 /** Closing the details, backwards: the picture flies down into the carton, the details shrink toward
- *  it, the flaps close and the carton settles back onto the card (about 0.85 s).
+ *  it, the flaps close and the carton settles back onto the card (about 0.9 s).
  *  `hide` runs at the end. Returns a function that stops it and leaves the dialog as it was. */
-function playBoxClose({ tile, r, stage }, hide) {
+function playBoxClose({ tile, r, stage, product }, hide) {
   const T = BOXCLOSE;
   cancelEntrance();
   modal.classList.add("unboxing");
   const mr = modal.getBoundingClientRect();
-  const c = buildCarton(r, stage, tile.querySelector("img")?.currentSrc || "");
+  const c = buildCarton(r, stage, tile.querySelector("img")?.currentSrc || "", product);
   const { layer, boxStage, box, item, fly, d, mouth } = c;
   const anims = [];
   const run = (el, frames, opts) => {
@@ -1882,7 +1930,13 @@ function wire() {
       return;
     }
     if (e.target.closest("[data-pdf]")) { openDatasheetPdf(id); return; }
-    if (e.target.closest("[data-detail]")) unboxThenShow(host, id);
+    if (e.target.closest("[data-detail]")) { unboxThenShow(host, id); return; }
+    // Clicking anywhere else on the product card / details (description, cone/cup, Bore/OD specs,
+    // price badge, or table row cells) also unboxes and opens the product details — unless clicking
+    // inside the bottom action strip, compare checkbox, links, or after drag-selecting text.
+    if (!e.target.closest(".product-actions, .actions, label, input, a, button") && !window.getSelection?.()?.toString().trim()) {
+      unboxThenShow(host, id);
+    }
   });
   grid.addEventListener("change", (e) => {
     const c = e.target.closest("[data-compare]");

@@ -473,22 +473,33 @@ body.has-dock main{padding-bottom:110px}
 .menu-row[aria-pressed=true] .switch{background:var(--btn)}.menu-row[aria-pressed=true] .switch:after{transform:translateX(16px)}
 @media(max-width:720px){.nav .theme-btn{display:none}}
 
-/* unboxing (app.mjs playUnbox): the carton's faces are drawn here; every movement is a Web Animation
-   (transform and opacity only). The flying product and specs are copies that reuse the details styles. */
+/* unboxing (app.mjs playUnbox): authentic HB Bearings + Gamet Bearings co-branded precision carton;
+   every movement is a Web Animation (transform and opacity only). */
+.product,.ptable tbody tr{cursor:pointer}
+.product-actions,.ptable td.actions{cursor:default}
+@media(hover:hover){.product:hover .title-btn,.ptable tbody tr:hover .title-btn{color:var(--orange2)}}
 .unbox{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
 .ub-stage{position:absolute;perspective:1000px;perspective-origin:50% -30%}
 .ub-box{position:absolute;inset:0;transform-style:preserve-3d}
 .ub-face,.ub-flap,.ub-glow{position:absolute}
-.ub-front{inset:0;border-radius:10px;overflow:hidden;background:linear-gradient(165deg,#36383d,#1c1d20 72%);box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -24px 36px #0007;display:flex;align-items:center;justify-content:center;gap:9px;color:#fff;font-weight:850;letter-spacing:-.04em;font-size:clamp(15px,calc(var(--h) * .14),28px)}
-.ub-front:before{content:"";position:absolute;left:0;right:0;top:0;height:13%;background:linear-gradient(#3b82f6,#1d4ed8)}
-.ub-back{inset:0;border-radius:10px;transform:translateZ(calc(var(--d) * -1));background:#111214}
-.ub-left,.ub-right{top:0;width:var(--d);height:100%;transform-origin:left center;transform:rotateY(90deg);background:linear-gradient(90deg,#2a2c30,#18191c)}
-.ub-left{left:0}.ub-right{left:100%}
-.ub-flap{left:0;top:0;width:100%;height:calc(var(--d) / 2);transform-origin:top center;background:linear-gradient(#3b82f6,#1d4ed8);box-shadow:inset 0 0 0 1px #0002}
+.ub-front{inset:0;border-radius:10px;overflow:hidden;transform:translateZ(.6px);background:linear-gradient(180deg,#ffffff,#eef4fc);box-shadow:0 18px 38px #09152c42,inset 0 0 0 1.5px #1b3d7940;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#0f172a}
+.ub-seal{padding:4px 9px;background:linear-gradient(90deg,#122b58,#1b3d79 54%,#0071b9);border-bottom:1.5px solid #93c5fd80;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#f0f7ff;font-size:clamp(6.5px,calc(var(--h) * .045),8.8px);font-weight:800;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.ub-logos{display:grid;place-items:center;padding:5px 9px;min-height:0;background:radial-gradient(125% 95% at 50% 25%,#ffffff 0,#f2f7fd 70%,#e3eefb 100%)}
+.ub-brand-svg{width:94%;max-height:100%;height:auto;display:block}
+.ub-label{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:4.5px 9px;background:linear-gradient(90deg,#0f2347,#1b3d79);border-top:2px solid #0071b9;color:#fff;min-width:0}
+.ub-part{display:grid;min-width:0;line-height:1.15;text-align:left}
+.ub-part b{font-size:clamp(8.5px,calc(var(--h) * .062),11.5px);font-weight:800;letter-spacing:.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub-part small{font-size:clamp(6.5px,calc(var(--h) * .045),8.8px);font-weight:650;color:#93c5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ub-bars{width:clamp(26px,calc(var(--h) * .21),42px);height:auto;flex:none;background:#f8fafc;padding:2px 3px;border-radius:3px;box-shadow:0 1px 2px #0004}
+.ub-back{inset:0;border-radius:10px;transform:translateZ(calc(var(--d) * -1));background:linear-gradient(180deg,#0f2347,#1b3d79)}
+.ub-left,.ub-right{top:0;width:var(--d);height:100%;transform-origin:left center;transform:rotateY(90deg);background:linear-gradient(180deg,#122b58 0 13%,#d6e4f7 13% 78%,#0f2347 78% 100%);box-shadow:inset 0 0 0 1px #1b3d7950,inset 18px 0 28px #07122645}
+.ub-left{display:none}.ub-right{left:100%;border-radius:0 6px 6px 0}
+.ub-flap{left:0;top:0;width:100%;height:calc(var(--d) / 2);transform-origin:top center;background:linear-gradient(180deg,#0071b9,#1b3d79);box-shadow:inset 0 0 0 1px #ffffff38,inset 0 -2px 0 #7dd3fc66;display:flex;align-items:center;justify-content:center;color:#e0f2fe;font-size:clamp(7px,calc(var(--h) * .048),9.5px);font-weight:850;letter-spacing:.16em}
 .ub-flap-f{transform:rotateX(-90deg)}
 .ub-flap-b{transform:translateZ(calc(var(--d) * -1)) rotateX(90deg)}
-.ub-glow{left:6%;right:6%;top:0;height:var(--d);transform-origin:top center;transform:rotateX(-90deg);background:radial-gradient(closest-side,#dbeafe,#2563eb70 55%,transparent);opacity:0}
+.ub-glow{left:5%;right:5%;top:0;height:var(--d);transform-origin:top center;transform:rotateX(-90deg);background:radial-gradient(closest-side,#ffffff,#7dd3fc9e 48%,#0071b940 78%,transparent);opacity:0}
 .unbox .ub-item,.unbox .ub-fly{position:absolute;margin:0;aspect-ratio:auto}
+.unbox .ub-item{border-radius:26px;background:radial-gradient(120% 95% at 50% 30%,#fff 0,#f4f7fc 65%,#e6eef9 100%);box-shadow:0 14px 32px #09152c36,inset 0 0 0 2px #0071b928}
 .unbox .ub-fly{transform-origin:0 0}
 .unbox .pd-stage img{animation:none}
 .modal.unboxing .modal-head{-webkit-backdrop-filter:none;backdrop-filter:none}
