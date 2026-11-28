@@ -12,7 +12,7 @@
 | `viva.rexnord.co.in` | Rexnord VIVA Couplings | Riya / Gayatri | `Backlog` | `rexnord-viva` |
 | `catalog.jinharsh.com` | JinHarsh Master Product Catalog (14 Divisions) | Mitul | `Live` (SSL Active) | `jinharsh-catalog` |
 | `hb-gamet.com` | GAMET / HB Super Precision Spindle Bearings | Mitul / Adesh | `Live` (SSL Active) | `hb-gamet` |
-| `gametbearing.com` | GAMET Super Precision Tapered Roller & Spindle Bearings | Mitul / Adesh | `Ready for Upload` (Git & Server Ready) | `gamet-bearing` |
+| `gametbearing.com` | GAMET Super Precision Tapered Roller | `gametbearing.com` | GAMET Super Precision Tapered Roller & Spindle Bearings | Mitul / Adesh | `Ready for Upload` (Git & Server Ready) | `gamet-bearing` | Spindle Bearings | Mitul / Adesh | `Live` (Pending GoDaddy DNS -> 159.89.94.209) | `gamet-bearing` |
 
 ### Status Legend
 - `Backlog` — Decided in weekly meeting, waiting for domain/build
