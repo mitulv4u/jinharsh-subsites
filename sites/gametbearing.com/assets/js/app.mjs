@@ -1649,7 +1649,7 @@ function wire() {
   $("#boreInput")?.addEventListener("input", onDim);
   $("#outerInput")?.addEventListener("input", onDim);
   const syncCurrPills = () => {
-    $("[data-curr]").forEach((b) => {
+    $$("[data-curr]").forEach((b) => {
       const on = b.dataset.curr === state.currency;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", String(on));
