@@ -1,10 +1,10 @@
 // GAMET catalogue website: DOM layer. Data comes from data/catalogue.json (built from output_v2 by
 // build_site_data.py); all catalogue logic lives in core.mjs. Quotations are prepared locally only.
-import * as core from "./core.mjs?v=5";
-import { art } from "./art.mjs?v=5";
-import { icon } from "./icons.mjs?v=5";
-import * as fx from "./motion.mjs?v=5";
-import * as anim from "./animations.mjs?v=5";
+import * as core from "./core.mjs?v=6";
+import { art } from "./art.mjs?v=6";
+import { icon } from "./icons.mjs?v=6";
+import * as fx from "./motion.mjs?v=6";
+import * as anim from "./animations.mjs?v=6";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -905,39 +905,31 @@ const BOXCLOSE = { fly: 0, flyDur: 310, modal: 40, modalDur: 270, back: 130, bac
 const EASE_OUT = "cubic-bezier(.2,.8,.2,1)";
 
 function cartonFrontHtml(p) {
-  const code = p?.cat_nr || "GAMET SPINDLE";
-  const rawDim = String(p?.dimensions_mm || "").trim();
-  const spec = rawDim ? (rawDim.endsWith("mm") ? rawDim : `${rawDim} mm`) : "SUB-MICRON TRB";
-  return `<div class="ub-seal"><span>GENUINE UK PRECISION</span><span>VCI SEALED</span></div>
-    <div class="ub-logos">
-      <svg class="ub-brand-svg" viewBox="0 0 320 132" role="img" aria-hidden="true">
-        <!-- Official HB Bearings Badge (Est. 1972) -->
-        <path d="M8 59 C12 26,35 7,66 7 L79 7 L64 59 Z" fill="#1b3d79"/>
-        <text x="45" y="33" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">Est.</text>
-        <text x="42" y="46" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">1972</text>
-        <path d="M85 7 L312 7 L303 40 C300 51,290 59,274 59 L70 59 Z" fill="#1b3d79"/>
-        <text x="90" y="49" fill="none" stroke="#fff" stroke-width="4.2" stroke-linejoin="round" font-family="Arial Black,Impact,Arial,sans-serif" font-style="italic" font-weight="900" font-size="40" letter-spacing="-1">HB</text>
-        <text x="90" y="49" fill="#1b3d79" font-family="Arial Black,Impact,Arial,sans-serif" font-style="italic" font-weight="900" font-size="40" letter-spacing="-1">HB</text>
-        <text x="90" y="49" fill="#fff" font-family="Arial Black,Impact,Arial,sans-serif" font-style="italic" font-weight="900" font-size="35" dx="2" dy="-1.5" letter-spacing="-0.5">HB</text>
-        <text x="166" y="34" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="800" font-size="20.5" letter-spacing="1.2">BEARINGS</text>
-        <rect x="163" y="41" width="143" height="3.2" fill="#fff"/>
-        <rect x="161" y="47.5" width="141" height="3.2" fill="#fff"/>
-        <rect x="159" y="54" width="134" height="3" fill="#fff"/>
-        <!-- Official Gamet Bearings Badge (Est. 1956) -->
-        <path d="M8 125 C12 92,35 73,66 73 L79 73 L64 125 Z" fill="#0071b9"/>
-        <text x="45" y="99" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">Est.</text>
-        <text x="42" y="112" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-style="italic" font-weight="700" font-size="10.5">1956</text>
-        <path d="M85 73 L312 73 L303 106 C300 117,290 125,274 125 L70 125 Z" fill="#0071b9"/>
-        <text x="89" y="98" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24.5" letter-spacing="0.2">Gamet</text>
-        <text x="87" y="119.5" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24.5" letter-spacing="0.1">Bearings</text>
-        <rect x="256" y="106" width="49" height="3.2" fill="#fff"/>
-        <rect x="254" y="112.5" width="48" height="3.2" fill="#fff"/>
-        <rect x="252" y="119" width="41" height="3" fill="#fff"/>
-      </svg>
-    </div>
-    <div class="ub-label">
-      <div class="ub-part"><b>${esc(code)}</b><small>${esc(spec)}</small></div>
-      <svg class="ub-bars" viewBox="0 0 46 18" aria-hidden="true"><g fill="#0f172a"><rect x="0" width="2.2" height="18"/><rect x="4" width="1.1" height="18"/><rect x="7" width="3" height="18"/><rect x="12" width="1.2" height="18"/><rect x="15" width="2.2" height="18"/><rect x="19" width="1.1" height="18"/><rect x="22" width="3.2" height="18"/><rect x="27" width="1.2" height="18"/><rect x="30" width="2.2" height="18"/><rect x="34" width="1.1" height="18"/><rect x="37" width="3" height="18"/><rect x="42" width="1.4" height="18"/><rect x="44.8" width="1.2" height="18"/></g></svg>
+  const code = p?.cat_nr || "140085/140140HE0";
+  let h = 21661;
+  for (let i = 0; i < code.length; i++) h = ((h * 33) ^ code.charCodeAt(i)) >>> 0;
+  const batch = `A${20100 + (h % 8800)}`;
+  const row = (y, dx) => `<g transform="translate(${dx} ${y})">
+      <path d="M4 19 C6 8,14 3,25 3 L30 3 L24 19 Z" fill="none" stroke="#ffffffd8" stroke-width="1.2"/>
+      <path d="M33 3 L78 3 L75 14 C73.5 17.5,70 19,65 19 L26.5 19 Z" fill="none" stroke="#ffffffd8" stroke-width="1.2"/>
+      <text x="43" y="15" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-style="italic" font-weight="900" font-size="11">HB</text>
+      <line x1="57" y1="11.5" x2="73" y2="11.5" stroke="#fff" stroke-width="1.2"/><line x1="56" y1="15" x2="72" y2="15" stroke="#fff" stroke-width="1.2"/>
+      <text x="120" y="14" text-anchor="middle" fill="#e0e7ff" font-family="Arial,sans-serif" font-weight="800" font-size="7.4" letter-spacing=".7">MADE IN THE UK</text>
+      <path d="M164 19 C166 8,174 3,185 3 L190 3 L184 19 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/>
+      <path d="M193 3 L236 3 L233 14 C231.5 17.5,228 19,223 19 L186.5 19 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/>
+      <text x="213" y="14.5" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="8.6">Gamet</text>
+      <text x="278" y="14" text-anchor="middle" fill="#e0e7ff" font-family="Arial,sans-serif" font-weight="800" font-size="7.4" letter-spacing=".7">MADE IN THE UK</text>
+    </g>`;
+  return `<svg class="ub-wrap-svg" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="320" height="220" fill="#1d237a"/>
+      <g transform="rotate(-4 160 110)">
+        ${row(6, -12)}${row(40, -92)}${row(74, -28)}${row(108, -108)}${row(142, -16)}${row(176, -96)}${row(204, -36)}
+      </g>
+      <line x1="0" y1="132" x2="320" y2="132" stroke="#090d38" stroke-width="2.2" opacity=".6"/>
+    </svg>
+    <div class="ub-uk-sticker">
+      <b>${esc(code)}</b>
+      <span>${batch}</span>
     </div>`;
 }
 
