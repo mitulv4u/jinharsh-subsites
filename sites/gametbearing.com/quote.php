@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const QUOTE_TO   = 'gamet@jinharsh.com, crm@jinharsh.com';
+const QUOTE_TO   = 'crm@jinharsh.com, gamet@jinharsh.com, sales@gametbearing.com';
 const QUOTE_FROM = 'GAMET Bearing RFQ <noreply@gametbearing.com>';
 const SITE       = 'https://gametbearing.com/';
 const ORIGINS    = [
@@ -173,9 +173,11 @@ foreach ($details as $k => $v) {
     $dl .= '<tr><td style="padding:3px 14px 3px 0;color:#64748b;white-space:nowrap">' . h($k) . '</td><td style="padding:3px 0">' . $value . '</td></tr>';
 }
 $html = '<div style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:14px;line-height:1.45">'
-      . '<div style="font-size:20px;font-weight:bold">GAMET Bearing RFQ ' . h($ref) . '</div>'
-      . '<div style="color:#64748b;font-size:12px">Received ' . h($received) . ' · via gametbearing.com</div>'
-      . '<div style="height:3px;background:#2563eb;margin:12px 0 16px"></div>'
+      . '<div style="background:#0b1329;color:#ffffff;padding:12px 16px;border-radius:10px;border-left:5px solid #2563eb;margin-bottom:14px">'
+      . '<span style="display:inline-block;background:#2563eb;color:#ffffff;font-size:11px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:6px">gametbearing.com</span>'
+      . '<div style="font-size:20px;font-weight:bold;color:#ffffff">GAMET Bearing RFQ ' . h($ref) . '</div>'
+      . '<div style="color:#bfdbfe;font-size:12px">Received ' . h($received) . ' · Forwarded to Common Inbox via gametbearing.com</div>'
+      . '</div>'
       . '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:16px">' . $dl . '</table>'
       . '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">'
       . '<thead><tr><th style="' . $head . '">#</th><th style="' . $head . '">Bearing &amp; Specs</th><th style="' . $head . '">Cone / Cup</th><th style="' . $head . ';text-align:right">Qty</th></tr></thead>'
