@@ -1,10 +1,10 @@
 // GAMET catalogue website: DOM layer. Data comes from data/catalogue.json (built from output_v2 by
 // build_site_data.py); all catalogue logic lives in core.mjs. Quotations are prepared locally only.
-import * as core from "./core.mjs?v=6";
-import { art } from "./art.mjs?v=6";
-import { icon } from "./icons.mjs?v=6";
-import * as fx from "./motion.mjs?v=6";
-import * as anim from "./animations.mjs?v=6";
+import * as core from "./core.mjs?v=10";
+import { art } from "./art.mjs?v=10";
+import { icon } from "./icons.mjs?v=10";
+import * as fx from "./motion.mjs?v=10";
+import * as anim from "./animations.mjs?v=10";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

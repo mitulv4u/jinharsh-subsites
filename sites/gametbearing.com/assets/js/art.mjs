@@ -4,19 +4,17 @@
 const s = 'stroke-linecap="round" stroke-linejoin="round"';
 
 const ART = {
-  // Plain — Single Row: outer cup + tapered rollers & hollow cage
+  // Plain — Single Row: plain outer cup + single tapered hollow roller & one-piece cage
   plain: `<svg viewBox="0 0 180 120" ${s} aria-hidden="true">
     <g transform="translate(22 14)">
-      <rect x="18" y="8" width="100" height="18" rx="4" fill="#334155"/>
-      <path d="M22 26L114 34V42H22Z" fill="#94a3b8"/>
+      <rect x="20" y="8" width="96" height="18" rx="4" fill="#334155"/>
+      <path d="M24 26L112 32V38H24Z" fill="#94a3b8"/>
       <g class="a-buzz">
-        <polygon points="34,34 62,38 58,56 30,54" fill="#2563eb"/>
-        <polygon points="74,38 102,42 98,58 70,56" fill="#3b82f6"/>
-        <circle cx="46" cy="46" r="4" fill="#eff6ff"/>
-        <circle cx="86" cy="48" r="4" fill="#eff6ff"/>
+        <polygon points="36,33 100,39 96,57 32,53" fill="#2563eb"/>
+        <circle cx="66" cy="45" r="4.5" fill="#eff6ff"/>
       </g>
-      <path d="M18 62H118V84Q118 88 114 88H22Q18 88 18 84Z" fill="#1e293b"/>
-      <path class="a-line" d="M10 48H126" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <path d="M20 62H116V84Q116 88 112 88H24Q20 88 20 84Z" fill="#1e293b"/>
+      <path class="a-line" d="M10 46H126" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="5 4"/>
     </g>
   </svg>`,
 
