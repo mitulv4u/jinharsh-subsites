@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai"/>
+<title>Rexnord Omega® Catalogue Viewer — Metric 4000GB (20 pp) &amp; Imperial 4000 (18 pp)</title>
+<meta name="description" content="Browse every page of the official Rexnord Omega® 4000GB Metric Catalogue (20 pages) and 4000 Imperial Catalogue (18 pages) or download the PDFs and Installation Manual 80152."/>
+<link rel="canonical" href="https://omega.rexnord.co.in/catalogues.html"/>
+<script>(function(){var d=document.documentElement,t=null;try{t=JSON.parse(localStorage.getItem("omega.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="assets/product-page.css?v=1"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DYKEW5CW9E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DYKEW5CW9E");</script>
+<style>
+  .cat-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0}
+  .cat-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .cat-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+  .cat-pg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .cat-pg img{width:100%;height:auto;border-radius:8px;background:#fff;cursor:zoom-in}
+  .cat-pg span{font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+  .cat-zoom{position:fixed;inset:0;background:rgba(8,12,24,.86);z-index:999;display:none;place-items:center;padding:20px;cursor:zoom-out}
+  .cat-zoom.open{display:grid}
+  .cat-zoom img{max-width:95vw;max-height:92vh;border-radius:10px;background:#fff;box-shadow:0 24px 60px #0009}
+</style>
+</head>
+<body>
+<div class="pp-notice" role="note">Authorized Rexnord Distributor · Jinharsh Group — <a href="./">Back to Interactive Catalogue</a></div>
+<header class="eh-header">
+  <nav class="eh-nav" aria-label="Engineering navigation">
+    <a class="eh-brand" href="./">OMEGA<sup>®</sup> <span>Rexnord</span></a>
+    <div class="eh-links">
+      <a href="./#products">Catalogue</a>
+      <a href="selection-guide.html">Selection Guide</a>
+      <a href="installation-guide.html">Installation</a>
+      <a href="genuine-omega.html">HDY / HSU</a>
+      <a href="catalogues.html" aria-current="page">Catalogues</a>
+    </div>
+    <div class="eh-cta">
+      <button class="eh-theme" id="ehTheme" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <a class="pp-btn" href="./#about">RFQ Cart</a>
+    </div>
+  </nav>
+</header>
+
+<main class="pp pp-wide">
+  <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="./">Rexnord Omega®</a> › <span>Official Catalogue Viewer</span></nav>
+  <h1 style="margin:6px 0">Rexnord Omega<sup>®</sup> Official Catalogues</h1>
+  <p style="color:var(--muted);margin-top:0">Click any page to zoom in, or download the original PDFs directly.</p>
+
+  <div class="cat-bar">
+    <div class="cat-tabs">
+      <button class="pp-btn" type="button" id="tabMetric">Metric 4000GB (20 pages)</button>
+      <button class="pp-btn soft" type="button" id="tabImperial">Imperial 4000 (18 pages)</button>
+    </div>
+    <div class="cat-tabs">
+      <a class="pp-btn soft" href="docs/omega-metric-catalog.pdf" target="_blank" rel="noopener">Metric PDF</a>
+      <a class="pp-btn soft" href="docs/omega-imperial-4000.pdf" target="_blank" rel="noopener">Imperial PDF</a>
+      <a class="pp-btn soft" href="docs/80152-english.pdf" target="_blank" rel="noopener">Manual 80152 PDF</a>
+    </div>
+  </div>
+
+  <div class="cat-pages" id="catPages"></div>
+</main>
+
+<div class="cat-zoom" id="catZoom"><img id="catZoomImg" alt="Zoomed catalogue page"/></div>
+
+<footer class="pp-foot">
+  <p>Rexnord Omega® Elastomeric Couplings · Authorized Distributor: <strong>Jinharsh Group</strong> (<a href="https://rexnord.co.in/" target="_blank" rel="noopener">rexnord.co.in</a>) · <a href="mailto:enquiry@rexnord.co.in">enquiry@rexnord.co.in</a></p>
+</footer>
+<script>
+  document.getElementById("ehTheme").addEventListener("click", function(){
+    var d = document.documentElement, n = d.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    d.setAttribute("data-theme", n);
+    try { localStorage.setItem("omega.theme", JSON.stringify(n)); } catch(e) {}
+  });
+  var pagesEl = document.getElementById("catPages");
+  var zoomEl = document.getElementById("catZoom");
+  var zoomImg = document.getElementById("catZoomImg");
+  function show(dir, count, label) {
+    var html = "";
+    for (var i = 1; i <= count; i++) {
+      var p = String(i).padStart(2, "0");
+      var src = "assets/" + dir + "/page-" + p + ".jpg";
+      html += '<div class="cat-pg"><img src="' + src + '" alt="' + label + ' page ' + i + '" loading="lazy"/><span>' + label + ' — Page ' + i + '</span></div>';
+    }
+    pagesEl.innerHTML = html;
+    document.getElementById("tabMetric").className = dir === "catalog-metric" ? "pp-btn" : "pp-btn soft";
+    document.getElementById("tabImperial").className = dir === "catalog-imperial" ? "pp-btn" : "pp-btn soft";
+  }
+  pagesEl.addEventListener("click", function(e){
+    var img = e.target.closest("img");
+    if (!img) return;
+    zoomImg.src = img.src;
+    zoomEl.classList.add("open");
+  });
+  zoomEl.addEventListener("click", function(){ zoomEl.classList.remove("open"); });
+  document.getElementById("tabMetric").onclick = function(){ show("catalog-metric", 20, "4000GB Metric"); };
+  document.getElementById("tabImperial").onclick = function(){ show("catalog-imperial", 18, "4000 Imperial"); };
+  show("catalog-metric", 20, "4000GB Metric");
+</script>
+</body>
+</html>
