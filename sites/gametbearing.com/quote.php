@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const QUOTE_TO   = 'crm@jinharsh.com, gamet@jinharsh.com, sales@gametbearing.com';
+const QUOTE_TO   = 'inbox@general.tools, sales@gametbearing.com';
 const QUOTE_FROM = 'GAMET Bearing RFQ <noreply@gametbearing.com>';
 const SITE       = 'https://gametbearing.com/';
 const ORIGINS    = [
