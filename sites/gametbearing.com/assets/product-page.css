@@ -87,12 +87,12 @@ h1{margin:6px 0 8px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
 .eh-alert{padding:15px 18px;border-radius:16px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);font-size:14px;margin:14px 0}
 .eh-callout{padding:15px 18px;border-radius:16px;background:var(--band);border:1px solid var(--band-line);color:var(--ink);font-size:14px;margin:14px 0}
 .eh-ok{padding:15px 18px;border-radius:16px;background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-ink);font-size:14px;margin:14px 0}
-.eh-code-strip{display:flex;flex-wrap:wrap;gap:6px;padding:18px;background:#0b1329;border-radius:18px;justify-content:center;margin:14px 0 18px;border:1px solid #1e3a8a}
-.eh-token{display:flex;flex-direction:column;align-items:center;padding:10px 13px;border-radius:12px;background:#162447;border:1.5px solid #3b82f666;color:#fff;min-width:58px}
+.eh-code-strip{display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:space-between;gap:5px;padding:14px 14px;background:#0b1329;border-radius:18px;margin:14px 0 18px;border:1px solid #1e3a8a;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.eh-token{flex:1 1 0;min-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9px 5px 8px;border-radius:11px;background:#162447;border:1.5px solid #3b82f666;color:#fff}
 .eh-token.accent{background:#1d4ed8;border-color:#93c5fd}
-.eh-token.sep{background:transparent;border-color:transparent;min-width:24px;justify-content:center;font-size:24px;color:#93c5fd;font-weight:800}
-.eh-token code{font:800 22px/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#fff}
-.eh-token small{margin-top:6px;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:#bfdbfe;text-align:center}
+.eh-token.sep{flex:0 0 20px;min-width:20px;padding:0;background:transparent;border-color:transparent;justify-content:center;font-size:24px;color:#93c5fd;font-weight:800}
+.eh-token code{font:800 clamp(15px,1.55vw,21px)/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#fff;white-space:nowrap}
+.eh-token small{margin-top:6px;font-size:9.5px;line-height:1.18;font-weight:750;letter-spacing:.03em;color:#bfdbfe;text-align:center}
 .eh-tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:750;background:var(--band);color:var(--link);border:1px solid var(--band-line)}
 
 .pp-foot{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:22px 16px 32px;text-align:center}
