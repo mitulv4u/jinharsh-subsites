@@ -11,7 +11,7 @@
 <meta property="og:title" content="Preparation &amp; Mounting of GAMET Super-Precision Spindle Bearings"/>
 <meta property="og:description" content="Spindle housing inspection, 70°C thermal cone mounting, oil vs grease lubrication, running-in procedures, and hollow-roller tapered bearing engineering."/>
 <meta property="og:url" content="https://gametbearing.com/installation-guide.html"/>
-<meta property="og:image" content="https://gametbearing.com/img/guide/lathe-spindle-assembly.webp"/>
+<meta property="og:image" content="https://gametbearing.com/img/guide/spindle-assembly-3d-iso.webp"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2728%27 height=%2728%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273.5%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E"/>
 <script type="application/ld+json">
 {
@@ -21,7 +21,7 @@
       "@type": "TechArticle",
       "headline": "Preparation & Mounting of GAMET Super-Precision Tapered Roller Spindle Bearings",
       "description": "Engineering handbook covering spindle preparation, 70°C thermal cone mounting, oil and grease lubrication, running-in, and hollow-roller on-apex geometry.",
-      "image": "https://gametbearing.com/img/guide/lathe-spindle-assembly.webp",
+      "image": "https://gametbearing.com/img/guide/spindle-assembly-3d-iso.webp",
       "url": "https://gametbearing.com/installation-guide.html",
       "author": { "@type": "Organization", "name": "GAMET Super-Precision Spindle Bearings" }
     },
@@ -40,7 +40,7 @@
 }
 </script>
 <script>(function(){var d=document.documentElement,t=null;try{t=JSON.parse(localStorage.getItem("gamet.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>
-<link rel="stylesheet" href="assets/product-page.css?v=10"/>
+<link rel="stylesheet" href="assets/product-page.css?v=11"/>
 </head>
 <body>
 <div class="pp-notice" role="note">GAMET Spindle Engineering Handbook — <a href="./">Search 1,156 Bearings &amp; Build RFQ</a></div>
@@ -77,39 +77,80 @@
       </div>
     </div>
     <figure class="eh-fig" style="margin:0">
-      <a href="img/guide/lathe-spindle-assembly.webp?v=9" target="_blank" rel="noopener" title="Open full 2800px high-resolution CAD blueprint"><img src="img/guide/lathe-spindle-assembly.webp?v=9" width="2800" height="1563" alt="Typical Lathe Spindle Assembly using Front Gamet H Type Double Row Flanged Bearing and Rear Gamet P Type Single Row Spring-Preloaded Bearing"/></a>
-      <figcaption><b>Typical Precision Lathe Spindle Arrangement:</b> Rigid <b>Type 'H' Double-Row Flanged</b> nose bearing paired with a sliding <b>Type 'P' Spring-Preloaded</b> rear tail bearing.</figcaption>
+      <a href="img/guide/spindle-assembly-3d-iso.webp?v=11" target="_blank" rel="noopener" title="Open full 2400px 3D depth cutaway render"><img src="img/guide/spindle-assembly-3d-iso.webp?v=11" width="2400" height="1340" alt="3D isometric cutaway of Typical Lathe Spindle Assembly using Front Gamet H Type Double Row Flanged Bearing and Rear Gamet P Type Single Row Spring-Preloaded Bearing"/></a>
+      <figcaption><b>3D Depth Cutaway:</b> Rigid <b>Type 'H' Double-Row Flanged</b> nose bearing + sliding <b>Type 'P' Spring-Preloaded</b> rear bearing · <a href="#spindleStudio" data-open-sp-mode="360"><b>Launch 360° Interactive 3D Orbit ↓</b></a></figcaption>
     </figure>
   </div>
 
-  <!-- Section 1: Spindle Arrangement Architecture -->
+  <!-- Section 1: Spindle Arrangement Architecture & 4-Mode 3D/360° Studio -->
   <section id="spindle-arrangement">
     <h2>1. Typical Machine Tool Spindle Arrangement (Front Type 'H' + Rear Type 'P')</h2>
-    <div class="eh-grid-2">
-      <div>
-        <p style="margin-top:0">In high-accuracy CNC turning centres, toolroom lathes, and cylindrical grinding workheads, the spindle must sustain heavy combined radial and axial cutting forces at the chuck nose while accommodating axial shaft growth as operating temperatures rise:</p>
-        <table class="pp-specs">
-          <thead><tr><th>Spindle Position</th><th>GAMET Configuration &amp; Engineering Role</th></tr></thead>
-          <tbody>
-            <tr>
-              <th><b>Workhead Nose (Front)</b><br/><span class="eh-tag">Gamet 'H' or 'G' Type</span></th>
-              <td><b>Double-Row Flanged ('H') or Plain ('G') Bearing:</b> Provides nearly double the radial stiffness of a single-row bearing. In Type 'H', the integral outer cup flange seats directly against the front face of a single through-bored spindle housing — eliminating internal housing shoulders and guaranteeing co-axial bore accuracy.</td>
-            </tr>
-            <tr>
-              <th><b>Drive End (Rear)</b><br/><span class="eh-tag">Gamet 'P' Type</span></th>
-              <td><b>Single-Row Integral Spring-Preloaded Bearing:</b> Houses calibrated coil preload springs inside an extended outer carrier cup. Because the outer cup slides freely within the rear housing bore, spring force maintains <b>constant system preload</b> regardless of differential thermal expansion between spindle shaft and cast-iron headstock.</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="pp-actions" style="margin-bottom:0">
-          <a class="pp-btn" href="./?q=HE">Browse Front Type H / HE Bearings</a>
-          <a class="pp-btn outline" href="./?q=Type%20P">Browse Rear Type P Spring Bearings</a>
+    <p style="margin-top:0">In high-accuracy CNC turning centres, toolroom lathes, and cylindrical grinding workheads, the spindle must sustain heavy combined radial and axial cutting forces at the chuck nose while accommodating axial shaft growth as operating temperatures rise. Switch between <b>3/4 Depth 3D</b>, <b>180° Side Cutaway</b>, live <b>360° Interactive WebGL Orbit &amp; Exploded View</b>, or the <b>2D CAD Blueprint</b>:</p>
+
+    <div class="sp-studio" id="spindleStudio">
+      <div class="sp-head">
+        <div class="sp-tabs" role="tablist" aria-label="Spindle cutaway view modes">
+          <button type="button" role="tab" class="active" data-sp-mode="iso" aria-selected="true">3/4 Depth 3D Cutaway</button>
+          <button type="button" role="tab" data-sp-mode="180" aria-selected="false">180° Side 3D Cutaway</button>
+          <button type="button" role="tab" data-sp-mode="360" aria-selected="false">Interactive 360° 3D Orbit</button>
+          <button type="button" role="tab" data-sp-mode="cad" aria-selected="false">2D CAD Blueprint</button>
+        </div>
+        <span class="eh-tag">2400 px Studio 3D + Real-Time WebGL</span>
+      </div>
+
+      <figure class="eh-fig sp-pane" data-sp-pane="iso">
+        <a href="img/guide/spindle-assembly-3d-iso.webp?v=11" target="_blank" rel="noopener" title="Open full 2400×1340 3D isometric cutaway in new tab"><img src="img/guide/spindle-assembly-3d-iso.webp?v=11" width="2400" height="1340" alt="3/4 isometric 3D depth cutaway of GAMET lathe spindle assembly showing rear Gamet P Type single-row spring-preloaded bearing and front Gamet H Type double-row flanged bearing"/></a>
+        <figcaption><b>3/4 Isometric 3D Depth View:</b> Deep perspective cutaway revealing the hollow chrome spindle bore, cobalt locknuts, splined drive gear, rear <b>Gamet 'P' Type</b> helical preload springs, and front <b>Gamet 'H' Type</b> double-row flanged nose assembly.</figcaption>
+      </figure>
+
+      <figure class="eh-fig sp-pane" data-sp-pane="180" hidden>
+        <a href="img/guide/spindle-assembly-3d-180.webp?v=11" target="_blank" rel="noopener" title="Open full 2400×1340 180° side 3D cutaway in new tab"><img src="img/guide/spindle-assembly-3d-180.webp?v=11" width="2400" height="1340" loading="lazy" alt="180-degree side 3D cutaway of GAMET lathe spindle assembly with P Type single-row rear bearing and H Type double-row front bearing"/></a>
+        <figcaption><b>180° Side Elevation 3D Cutaway:</b> Orthographic-perspective half-section illustrating exact axial load paths, labyrinth nose cap clearance, through-bored cast headstock alignment, and sliding rear carrier cup travel.</figcaption>
+      </figure>
+
+      <div class="sp-pane" data-sp-pane="360" hidden>
+        <div class="sp-canvas-wrap">
+          <canvas id="spindleCanvas" aria-label="Interactive 360-degree 3D GAMET lathe spindle assembly model"></canvas>
+          <div class="sp-hud">
+            <div class="sp-hud-labels">
+              <span class="sp-hud-pill">Rear: Gamet 'P' Spring-Preloaded</span>
+              <span class="sp-hud-pill">Front: Gamet 'H' Double-Row Flanged</span>
+            </div>
+            <span class="sp-hud-pill">Drag 360° · Scroll to Zoom</span>
+          </div>
+        </div>
+        <div class="sp-toolbar">
+          <button type="button" class="sp-tool-btn active" id="spCutBtn">Cutaway: 180° Open</button>
+          <button type="button" class="sp-tool-btn active" id="spSpinBtn">Rotation: Live</button>
+          <button type="button" class="sp-tool-btn" id="spResetBtn">Reset 3D Angle</button>
+          <label class="sp-slider" for="spExplode">Explode 3D <input id="spExplode" type="range" min="0" max="100" value="0"/></label>
         </div>
       </div>
-      <figure class="eh-fig">
-        <a href="img/guide/lathe-spindle-assembly.webp?v=9" target="_blank" rel="noopener" title="Open full 2800px high-resolution CAD blueprint"><img src="img/guide/lathe-spindle-assembly.webp?v=9" width="2800" height="1563" loading="lazy" alt="Cross-section of Gamet P Type Single Row rear bearing and Gamet H Type Double Row front spindle nose bearing"/></a>
-        <figcaption><b>Cross-Section Legend:</b> Cyan = Precision ground spindle shaft &amp; nose flange · Yellow = Precision locknuts &amp; spacers · Coral = Drive gear/pulley · Tan = Cast housing &amp; labyrinth end-caps.</figcaption>
+
+      <figure class="eh-fig sp-pane" data-sp-pane="cad" hidden>
+        <a href="img/guide/lathe-spindle-assembly.webp?v=9" target="_blank" rel="noopener" title="Open full 2800×1563 2D CAD cross-section blueprint"><img src="img/guide/lathe-spindle-assembly.webp?v=9" width="2800" height="1563" loading="lazy" alt="2D engineering CAD cross-section of Gamet P Type Single Row rear bearing and Gamet H Type Double Row front spindle nose bearing"/></a>
+        <figcaption><b>2D Engineering Cross-Section Legend:</b> Cyan = Precision ground spindle shaft &amp; nose flange · Yellow = Precision locknuts &amp; spacers · Coral = Drive gear/pulley · Tan = Cast housing &amp; labyrinth end-caps.</figcaption>
       </figure>
+    </div>
+
+    <div style="margin-top:18px">
+      <table class="pp-specs">
+        <thead><tr><th>Spindle Position</th><th>GAMET Configuration &amp; Engineering Role</th></tr></thead>
+        <tbody>
+          <tr>
+            <th><b>Workhead Nose (Front)</b><br/><span class="eh-tag">Gamet 'H' or 'G' Type</span></th>
+            <td><b>Double-Row Flanged ('H') or Plain ('G') Bearing:</b> Provides nearly double the radial stiffness of a single-row bearing. In Type 'H', the integral outer cup flange seats directly against the front face of a single through-bored spindle housing — eliminating internal housing shoulders and guaranteeing co-axial bore accuracy.</td>
+          </tr>
+          <tr>
+            <th><b>Drive End (Rear)</b><br/><span class="eh-tag">Gamet 'P' Type</span></th>
+            <td><b>Single-Row Integral Spring-Preloaded Bearing:</b> Houses calibrated coil preload springs inside an extended outer carrier cup. Because the outer cup slides freely within the rear housing bore, spring force maintains <b>constant system preload</b> regardless of differential thermal expansion between spindle shaft and cast-iron headstock.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pp-actions" style="margin-bottom:0">
+        <a class="pp-btn" href="./?q=HE">Browse Front Type H / HE Bearings</a>
+        <a class="pp-btn outline" href="./?q=Type%20P">Browse Rear Type P Spring Bearings</a>
+      </div>
     </div>
   </section>
 
@@ -219,6 +260,7 @@
 <footer class="pp-foot">
   <a href="./">Interactive GAMET Catalogue</a> · <a href="nomenclature-types.html">Nomenclature &amp; Common Sizes</a> · <a href="installation-guide.html">Preparation &amp; Mounting</a> · <a href="genuine-packaging.html">Genuine Packaging</a> · <a href="oem-spindle-bearings.html">OEM Spindles</a> · <a href="p/">All 1,156 Bearings</a> · <a href="mailto:sales@gametbearing.com">sales@gametbearing.com</a>
 </footer>
+<script src="assets/js/spindle3d.js?v=11" defer></script>
 <script>document.getElementById("ehTheme")?.addEventListener("click",function(){var d=document.documentElement,n=d.getAttribute("data-theme")==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("gamet.theme",JSON.stringify(n))}catch(e){}});</script>
 </body>
 </html>
