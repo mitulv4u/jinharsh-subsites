@@ -52,7 +52,7 @@ if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-schem
 d.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0d0d0f":"#f5f5f7"})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2728%27 height=%2728%27 rx=%278%27 fill=%27%231d4ed8%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273.5%27 fill=%27%2393c5fd%27/%3E%3C/svg%3E"/>
 <link rel="preload" href="assets/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="assets/site.css?v=7"/>
+<link rel="stylesheet" href="assets/site.css?v=10"/>
 </head>
 <body>
 <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
@@ -331,15 +331,15 @@ d.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-co
 var done=false;
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function data(){
-  return get("data/parts/index.json?v=7").then(function(ix){
-    return Promise.all(ix.parts.map(function(f){return get("data/parts/"+f+"?v=7")})).then(function(parts){
+  return get("data/parts/index.json?v=10").then(function(ix){
+    return Promise.all(ix.parts.map(function(f){return get("data/parts/"+f+"?v=10")})).then(function(parts){
       ix.products=[].concat.apply([],parts);delete ix.parts;return ix})})}
 function add(tag,attrs){var e=document.createElement(tag);for(var k in attrs)e[k]=attrs[k];document.head.appendChild(e);return e}
 function start(){
   if(done)return;done=true;
   window.gametData=data().catch(function(){return null});
-  ["app","core","art","icons","motion","animations"].forEach(function(m){add("link",{rel:"modulepreload",href:"assets/js/"+m+".mjs?v=7"})});
-  var app=function(){if(!app.done){app.done=true;add("script",{type:"module",src:"assets/js/app.mjs?v=7"})}};
+  ["app","core","art","icons","motion","animations"].forEach(function(m){add("link",{rel:"modulepreload",href:"assets/js/"+m+".mjs?v=10"})});
+  var app=function(){if(!app.done){app.done=true;add("script",{type:"module",src:"assets/js/app.mjs?v=10"})}};
   add("script",{src:"assets/js/vendor/gsap.min.js",async:false,onerror:app});
   add("script",{src:"assets/js/vendor/ScrollTrigger.min.js",async:false,onload:app,onerror:app});
 }
