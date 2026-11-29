@@ -116,7 +116,10 @@ h1{margin:6px 0 8px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
 .sp-slider input{accent-color:var(--btn);width:130px;cursor:pointer}
 
 /* Interactive 5-Type Comparison Chart Hotspots & Tooltips */
-.ft-chart-wrap{position:relative;border-radius:16px;overflow:visible;background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px #0b13290d}
+.ft-orig-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center;padding:12px 10px 6px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
+.ft-orig-item{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.ft-orig-item img{width:auto;max-width:100%;height:112px;object-fit:contain;display:block}
+.ft-chart-wrap{position:relative;border-radius:0 0 16px 16px;overflow:visible;background:#fff;border:1px solid var(--line);border-top:0;box-shadow:0 8px 28px #0b13290d}
 .ft-chart-wrap img{display:block;width:100%;height:auto;border-radius:15px}
 .ft-hotspot{position:absolute;transform:translate(-50%,-50%);z-index:4}
 .ft-hotspot:hover,.ft-hotspot:focus-within{z-index:20}
