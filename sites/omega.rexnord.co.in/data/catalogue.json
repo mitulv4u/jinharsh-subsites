@@ -1,0 +1,5036 @@
+{
+  "meta": {
+    "brand": "Rexnord Omega®",
+    "distributor": "Jinharsh Group (rexnord.co.in)",
+    "source": "Rexnord Omega Catalog 4000GB (Metric) & Manual 80152",
+    "facetOrder": [
+      "torque_class",
+      "bore_class",
+      "speed_class",
+      "hub_options"
+    ],
+    "totalRecords": 33
+  },
+  "categories": [
+    {
+      "name": "Close-Coupled E-Series",
+      "art": "coupling",
+      "blurb": "15 sizes (E2–E140) · 21.5 to 38,442 Nm · Straight bore, Taper-Lock & QD hubs",
+      "records": 15
+    },
+    {
+      "name": "Spacer ES-Series",
+      "art": "spacer",
+      "blurb": "12 sizes (ES2-R–ES80) · Clear shaft gap · Reversible hubs & extended SE sleeves",
+      "records": 12
+    },
+    {
+      "name": "Special Designs",
+      "art": "special",
+      "blurb": "HDY +25% torque, HSU hot/humid urethane, 303/304 SS wash-down, E2LD & spline hubs",
+      "records": 6
+    }
+  ],
+  "catalogues": [
+    {
+      "pdf": "omega-metric-catalog.pdf",
+      "href": "docs/omega-metric-catalog.pdf",
+      "category": "Close-Coupled E-Series|Spacer ES-Series|Special Designs",
+      "brand": "Rexnord Omega®",
+      "title": "Rexnord Omega 4000GB Metric Catalogue (20 pp)",
+      "art": "coupling",
+      "blurb": "Complete metric ratings, service factors, straight & bushed dimensions, spacer adjustability, Table 7 physical parameters & ordering guide.",
+      "records": 33,
+      "size_mb": 2.4
+    },
+    {
+      "pdf": "omega-imperial-4000.pdf",
+      "href": "docs/omega-imperial-4000.pdf",
+      "category": "Close-Coupled E-Series|Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "title": "Rexnord Omega 4000 Imperial Catalogue (18 pp)",
+      "art": "spacer",
+      "blurb": "Inch bores, HP/100 RPM & lb-in ratings, QD/Taper-Lock bushings and ANSI/NEMA shaft spacing.",
+      "records": 27,
+      "size_mb": 2.1
+    },
+    {
+      "pdf": "80152-english.pdf",
+      "href": "docs/80152-english.pdf",
+      "category": "Close-Coupled E-Series|Spacer ES-Series|Special Designs",
+      "brand": "Rexnord Omega®",
+      "title": "Rexnord Omega Installation & Maintenance Manual 80152",
+      "art": "special",
+      "blurb": "Step-by-step hub mounting, capscrew tightening torques, alignment checks and split-element replacement.",
+      "records": 27,
+      "size_mb": 0.9
+    }
+  ],
+  "products": [
+    {
+      "id": "e2",
+      "cat_nr": "E2-M",
+      "ord_nr": "Element E2",
+      "title": "Rexnord Omega E2 Close-Coupled Elastomeric Coupling",
+      "heading": "A 89 mm OD · Max bore 28 mm · 21.5 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø89 × 94 mm (max bore 28 mm)",
+      "dimensions_inch": "Ø3.5 × 3.7 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 35 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore Only"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "21.5 Nm (190 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "53.8 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.0023 kW/RPM (0.31 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 28 mm (up to 1.1 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "89 mm (3.5 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "24 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "36–46 mm"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "47 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "84–94 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "0.55 kg"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 4.7 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 433 Nm/rad · Axial 105 N/mm · Radial 226 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.000323 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E2 / 2HRB · 2HSB · 2HCB"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Small pumps, dosing units, light blowers."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 21.5,
+        "kwPerRpm": 0.0023,
+        "maxRpm": 7500,
+        "maxBoreSb": 28,
+        "minBoreSb": 13,
+        "maxBoreBu": null,
+        "bushing": null,
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e3",
+      "cat_nr": "E3-M",
+      "ord_nr": "Element E3",
+      "title": "Rexnord Omega E3 Close-Coupled Elastomeric Coupling",
+      "heading": "A 102 mm OD · Max bore 34 mm · 41.2 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø102 × 122 mm (max bore 34 mm)",
+      "dimensions_inch": "Ø4.02 × 4.8 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 35 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "41.2 Nm (365 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "103 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.0043 kW/RPM (0.58 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 34 mm (up to 1.34 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1008 (max bore 25 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "102 mm (4.02 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "38 mm (SB) / 22 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "8–46 mm (SB) / 43 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "59 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "84–122 mm (SB) / 87 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "1.1 kg (SB) / 1.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 4.7 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 842 Nm/rad · Axial 114 N/mm · Radial 235 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.000733 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E3 / 3HRB · 3HSB · 3HCB · 3HTL"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Chemical dosing pumps, small fans."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 41.2,
+        "kwPerRpm": 0.0043,
+        "maxRpm": 7500,
+        "maxBoreSb": 34,
+        "minBoreSb": 13,
+        "maxBoreBu": 25,
+        "bushing": "1008",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e4",
+      "cat_nr": "E4-M",
+      "ord_nr": "Element E4",
+      "title": "Rexnord Omega E4 Close-Coupled Elastomeric Coupling",
+      "heading": "A 116 mm OD · Max bore 42 mm · 62 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø116 × 122 mm (max bore 42 mm)",
+      "dimensions_inch": "Ø4.57 × 4.8 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "62 Nm (549 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "155 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.0066 kW/RPM (0.89 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 42 mm (up to 1.65 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1008 (max bore 25 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "116 mm (4.57 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "38 mm (SB) / 22 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "8–46 mm (SB) / 43 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "66 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "84–122 mm (SB) / 87 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "1.4 kg (SB) / 1.3 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 4.7 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 777 Nm/rad · Axial 123 N/mm · Radial 245 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.00123 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E4 / 4HRB · 4HSB · 4HCB · 4HTL · 4HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Centrifugal pumps, HVAC blowers."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 62,
+        "kwPerRpm": 0.0066,
+        "maxRpm": 7500,
+        "maxBoreSb": 42,
+        "minBoreSb": 13,
+        "maxBoreBu": 25,
+        "bushing": "1008",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e5",
+      "cat_nr": "E5-M",
+      "ord_nr": "Element E5",
+      "title": "Rexnord Omega E5 Close-Coupled Elastomeric Coupling",
+      "heading": "A 137 mm OD · Max bore 48 mm · 104.5 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø137 × 147 mm (max bore 48 mm)",
+      "dimensions_inch": "Ø5.39 × 5.79 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "104.5 Nm (925 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "261.3 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.011 kW/RPM (1.48 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 48 mm (up to 1.89 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1210 (max bore 32 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "137 mm (5.39 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "44 mm (SB) / 25 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "8–59 mm (SB) / 52 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "80 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "97–147 mm (SB) / 102 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "2.5 kg (SB) / 2.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 1,490 Nm/rad · Axial 181 N/mm · Radial 264 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.00323 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E5 / 5HRB · 5HSB · 5HCB · 5HTL · 5HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Process pumps, mixers, light conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 104.5,
+        "kwPerRpm": 0.011,
+        "maxRpm": 7500,
+        "maxBoreSb": 48,
+        "minBoreSb": 13,
+        "maxBoreBu": 32,
+        "bushing": "1210",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e10",
+      "cat_nr": "E10-M",
+      "ord_nr": "Element E10",
+      "title": "Rexnord Omega E10 Close-Coupled Elastomeric Coupling",
+      "heading": "A 162 mm OD · Max bore 55 mm · 163.8 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø162 × 147 mm (max bore 55 mm)",
+      "dimensions_inch": "Ø6.38 × 5.79 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "163.8 Nm (1,450 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "409.5 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.017 kW/RPM (2.28 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 55 mm (up to 2.17 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1610 (max bore 42 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "162 mm (6.38 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "44 mm (SB) / 25 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "8–59 mm (SB) / 52 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "93 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "97–147 mm (SB) / 102 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "3.7 kg (SB) / 2.8 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 1,750 Nm/rad · Axial 251 N/mm · Radial 468 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.00645 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E10 / 10HRB · 10HSB · 10HCB · 10HTL · 10HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Process pumps, air compressors, fans."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 163.8,
+        "kwPerRpm": 0.017,
+        "maxRpm": 7500,
+        "maxBoreSb": 55,
+        "minBoreSb": 13,
+        "maxBoreBu": 42,
+        "bushing": "1610",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e20",
+      "cat_nr": "E20-M",
+      "ord_nr": "Element E20",
+      "title": "Rexnord Omega E20 Close-Coupled Elastomeric Coupling",
+      "heading": "A 184 mm OD · Max bore 60 mm · 260 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø184 × 165 mm (max bore 60 mm)",
+      "dimensions_inch": "Ø7.24 × 6.5 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "260 Nm (2,301 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "650 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.027 kW/RPM (3.62 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "6,600 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "21 – 60 mm (up to 2.36 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1610 (max bore 42 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "184 mm (7.24 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "50 mm (SB) / 25 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "13–65 mm (SB) / 64 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "114 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "113–165 mm (SB) / 114 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "5.9 kg (SB) / 4.2 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 2,460 Nm/rad · Axial 272 N/mm · Radial 482 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.0161 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E20 / 20HRB · 20HSB · 20HCB · 20HTL · 20HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Centrifugal pumps, compressors, conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 260,
+        "kwPerRpm": 0.027,
+        "maxRpm": 6600,
+        "maxBoreSb": 60,
+        "minBoreSb": 21,
+        "maxBoreBu": 42,
+        "bushing": "1610",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e30",
+      "cat_nr": "E30-M",
+      "ord_nr": "Element E30",
+      "title": "Rexnord Omega E30 Close-Coupled Elastomeric Coupling",
+      "heading": "A 210 mm OD · Max bore 75 mm · 412 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø210 × 182 mm (max bore 75 mm)",
+      "dimensions_inch": "Ø8.27 × 7.17 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "412 Nm (3,647 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "1,030 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.043 kW/RPM (5.77 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,800 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "21 – 75 mm (up to 2.95 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 2012 (max bore 50 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "210 mm (8.27 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "58 mm (SB) / 32 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "12–69 mm (SB) / 65 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "138 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "125–182 mm (SB) / 129 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "9.6 kg (SB) / 6.4 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 4,855 Nm/rad · Axial 280 N/mm · Radial 503 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.0337 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E30 / 30HRB · 30HSB · 30HCB · 30HTL · 30HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Cooling tower fans, process pumps, mixers."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 412,
+        "kwPerRpm": 0.043,
+        "maxRpm": 5800,
+        "maxBoreSb": 75,
+        "minBoreSb": 21,
+        "maxBoreBu": 50,
+        "bushing": "2012",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e40",
+      "cat_nr": "E40-M",
+      "ord_nr": "Element E40",
+      "title": "Rexnord Omega E40 Close-Coupled Elastomeric Coupling",
+      "heading": "A 241 mm OD · Max bore 85 mm · 622 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø241 × 202 mm (max bore 85 mm)",
+      "dimensions_inch": "Ø9.49 × 7.95 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "622 Nm (5,505 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "1,555 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.066 kW/RPM (8.85 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,000 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "26 – 85 mm (up to 3.35 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 2517 (max bore 60 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "241 mm (9.49 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "63 mm (SB) / 45 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "8–75 mm (SB) / 60 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "168 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "135–202 mm (SB) / 150 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "15.9 kg (SB) / 10.1 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 7,315 Nm/rad · Axial 314 N/mm · Radial 522 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.0806 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E40 / 40HRB · 40HSB · 40HCB · 40HTL · 40HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Heavy pumps, industrial fans, screw conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 622,
+        "kwPerRpm": 0.066,
+        "maxRpm": 5000,
+        "maxBoreSb": 85,
+        "minBoreSb": 26,
+        "maxBoreBu": 60,
+        "bushing": "2517",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e50",
+      "cat_nr": "E50-M",
+      "ord_nr": "Element E50",
+      "title": "Rexnord Omega E50 Close-Coupled Elastomeric Coupling",
+      "heading": "A 279 mm OD · Max bore 90 mm · 864 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø279 × 230 mm (max bore 90 mm)",
+      "dimensions_inch": "Ø10.98 × 9.06 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "864 Nm (7,647 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "2,160 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.09 kW/RPM (12.07 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,200 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "26 – 90 mm (up to 3.54 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 2517 (max bore 60 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "279 mm (10.98 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "70 mm (SB) / 45 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "11–91 mm (SB) / 76 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "207 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "151–230 mm (SB) / 166 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "24.5 kg (SB) / 14.6 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 15,200 Nm/rad · Axial 409 N/mm · Radial 543 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.158 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E50 / 50HRB · 50HSB · 50HCB · 50HTL · 50HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Compressors, mixers, pulp & paper drives."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 864,
+        "kwPerRpm": 0.09,
+        "maxRpm": 4200,
+        "maxBoreSb": 90,
+        "minBoreSb": 26,
+        "maxBoreBu": 60,
+        "bushing": "2517",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e60",
+      "cat_nr": "E60-M",
+      "ord_nr": "Element E60",
+      "title": "Rexnord Omega E60 Close-Coupled Elastomeric Coupling",
+      "heading": "A 318 mm OD · Max bore 105 mm · 1,412 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø318 × 262 mm (max bore 105 mm)",
+      "dimensions_inch": "Ø12.52 × 10.31 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "1,412 Nm (12,497 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "3,530 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.148 kW/RPM (19.85 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,800 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "31 – 105 mm (up to 4.13 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 3020 (max bore 75 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "318 mm (12.52 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "82 mm (SB) / 51 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "8–97 mm (SB) / 84 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "222 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "173–262 mm (SB) / 186 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "32.8 kg (SB) / 21.4 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 9.5 mm · Radial 3.2 mm · Angular 2.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 27,200 Nm/rad · Axial 446 N/mm · Radial 560 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.267 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E60 / 60HRB · 60HSB · 60HCB · 60HTL · 60HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Forced draft fans, extruders, belt conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 1412,
+        "kwPerRpm": 0.148,
+        "maxRpm": 3800,
+        "maxBoreSb": 105,
+        "minBoreSb": 31,
+        "maxBoreBu": 75,
+        "bushing": "3020",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e70",
+      "cat_nr": "E70-M",
+      "ord_nr": "Element E70",
+      "title": "Rexnord Omega E70 Close-Coupled Elastomeric Coupling",
+      "heading": "A 356 mm OD · Max bore 120 mm · 2,486 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø356 × 281 mm (max bore 120 mm)",
+      "dimensions_inch": "Ø14.02 × 11.06 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "2,486 Nm (22,003 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "6,215 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.262 kW/RPM (35.13 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,600 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "31 – 120 mm (up to 4.72 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 3535 (max bore 90 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "356 mm (14.02 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "85 mm (SB) / 89 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "18–109 mm (SB) / 60 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "235 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "189–281 mm (SB) / 238 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "39.0 kg (SB) / 31.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 9.5 mm · Radial 3.2 mm · Angular 2.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 34,300 Nm/rad · Axial 527 N/mm · Radial 591 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.366 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E70 / 70HRB · 70HSB · 70HCB · 70HTL · 70HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Large compressors, stone crushers, agitators."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 2486,
+        "kwPerRpm": 0.262,
+        "maxRpm": 3600,
+        "maxBoreSb": 120,
+        "minBoreSb": 31,
+        "maxBoreBu": 90,
+        "bushing": "3535",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e80",
+      "cat_nr": "E80-M",
+      "ord_nr": "Element E80",
+      "title": "Rexnord Omega E80 Close-Coupled Elastomeric Coupling",
+      "heading": "A 406 mm OD · Max bore 155 mm · 4,463 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø406 × 377 mm (max bore 155 mm)",
+      "dimensions_inch": "Ø15.98 × 14.84 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "4,463 Nm (39,501 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "11,158 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.467 kW/RPM (62.63 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,000 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "31 – 155 mm (up to 6.1 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 4040 (max bore 100 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "406 mm (15.98 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "114 mm (SB) / 102 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "17–149 mm (SB) / 95 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "286 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "245–377 mm (SB) / 299 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "77.0 kg (SB) / 38.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 9.5 mm · Radial 3.2 mm · Angular 2.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 45,300 Nm/rad · Axial 883 N/mm · Radial 622 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "1.05 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E80 / 80HRB · 80HSB · 80HCB · 80HTL · 80HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Typical applications: Heavy conveyors, crushers, large pumps."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 4463,
+        "kwPerRpm": 0.467,
+        "maxRpm": 2000,
+        "maxBoreSb": 155,
+        "minBoreSb": 31,
+        "maxBoreBu": 100,
+        "bushing": "4040",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e100",
+      "cat_nr": "E100-M",
+      "ord_nr": "Element E100",
+      "title": "Rexnord Omega E100 Close-Coupled Elastomeric Coupling",
+      "heading": "A 533 mm OD · Max bore 171 mm · 9,605 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø533 × 375 mm (max bore 171 mm)",
+      "dimensions_inch": "Ø20.98 × 14.76 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "9,605 Nm (85,011 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "24,013 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "1.0 kW/RPM (134.1 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,900 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "48 – 171 mm (up to 6.73 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 4545 (max bore 110 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "533 mm (20.98 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "140 mm (SB) / 114 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "44–95 mm (SB) / 38–152 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "359 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "324–375 mm (SB) / 267–381 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "111.0 kg (SB) / 113.8 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 15.0 mm · Radial 4.8 mm · Angular 1.5°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 90,600 Nm/rad · Axial 1,050 N/mm · Radial 700 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "2.2 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 95 / 228 / 361 mm · HTL C: 152 / 285 / 418 mm (1,500 std / 1,800 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E100 / 100HRB · 100HSB · 100HCB · 100HTL · 100HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Inboard bushed hubs require bushing installation from the coupling end; reverse-taper hubs available on request.",
+        "Typical applications: Steel mill runout tables, mining, extruders."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 9605,
+        "kwPerRpm": 1.0,
+        "maxRpm": 1900,
+        "maxBoreSb": 171,
+        "minBoreSb": 48,
+        "maxBoreBu": 110,
+        "bushing": "4545",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e120",
+      "cat_nr": "E120-M",
+      "ord_nr": "Element E120",
+      "title": "Rexnord Omega E120 Close-Coupled Elastomeric Coupling",
+      "heading": "A 635 mm OD · Max bore 190 mm · 19,221 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø635 × 429 mm (max bore 190 mm)",
+      "dimensions_inch": "Ø25.0 × 16.89 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "19,221 Nm (170,120 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "48,028 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "2.0 kW/RPM (268.2 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,800 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "48 – 190 mm (up to 7.48 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 5050 (max bore 125 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "635 mm (25.0 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "152 mm (SB) / 127 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "57–124 mm (SB) / 51–181 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "448 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "362–429 mm (SB) / 304–435 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "193.0 kg (SB) / 185.8 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 15.0 mm · Radial 4.8 mm · Angular 1.5°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 194,000 Nm/rad · Axial 1,226 N/mm · Radial 762 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "2.93 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 124 / 251 / 378 mm · HTL C: 181 / 308 / 435 mm (1,500 std / 1,800 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E120 / 120HRB · 120HSB · 120HCB · 120HTL · 120HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Inboard bushed hubs require bushing installation from the coupling end; reverse-taper hubs available on request.",
+        "Typical applications: Heavy crushers, cement mills, hoists."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 19221,
+        "kwPerRpm": 2.0,
+        "maxRpm": 1800,
+        "maxBoreSb": 190,
+        "minBoreSb": 48,
+        "maxBoreBu": 125,
+        "bushing": "5050",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e140",
+      "cat_nr": "E140-M",
+      "ord_nr": "Element E140",
+      "title": "Rexnord Omega E140 Close-Coupled Elastomeric Coupling",
+      "heading": "A 762 mm OD · Max bore 229 mm · 38,442 Nm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Ø762 × 483 mm (max bore 229 mm)",
+      "dimensions_inch": "Ø30.0 × 19.02 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Standard E (Close-Coupled)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "38,442 Nm (340,241 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "96,105 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "4.0 kW/RPM (536.41 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "48 – 229 mm (up to 9.02 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 7060 (max bore 178 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "762 mm (30.0 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "178 mm (SB) / 152 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "76–127 mm (SB) / 76–178 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "530 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "432–483 mm (SB) / 381–483 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "339.0 kg (SB) / 294.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 15.0 mm · Radial 4.8 mm · Angular 1.5°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional CF · Axial CF · Radial CF"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "6.74 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E140 / 140HRB · 140HSB · 140HCB · 140HTL · 140HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Inboard bushed hubs require bushing installation from the coupling end; reverse-taper hubs available on request.",
+        "Typical applications: Maximum-torque turbine & mill drives."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 6)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Straight-Bored Drawing (p. 6)"
+        },
+        {
+          "src": "img/drawings/dwg-close-bushed.webp",
+          "label": "Close-Coupled Compression-Bushed Drawing (p. 7)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 38442,
+        "kwPerRpm": 4.0,
+        "maxRpm": 1500,
+        "maxBoreSb": 229,
+        "minBoreSb": 48,
+        "maxBoreBu": 178,
+        "bushing": "7060",
+        "isSpacer": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es2-r",
+      "cat_nr": "ES2-R-M",
+      "ord_nr": "Element ES2-R",
+      "title": "Rexnord Omega ES2-R Spacer Elastomeric Coupling (High-Speed Ring)",
+      "heading": "A 89 mm OD · Max bore 28 mm · 21.5 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø89 × 149 mm (max bore 28 mm)",
+      "dimensions_inch": "Ø3.5 × 5.87 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 35 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore Only"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "21.5 Nm (190 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "53.8 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.0023 kW/RPM (0.31 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 28 mm (up to 1.1 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "89 mm (3.5 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "24 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "91–100 mm"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "47 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "146–149 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "1.0 kg"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 4.7 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 433 Nm/rad · Axial 105 N/mm · Radial 226 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.000528 kg·m²"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES2-R / 2HRB · 2HSB · 2HCB"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Small pumps, dosing units, light blowers."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 21.5,
+        "kwPerRpm": 0.0023,
+        "maxRpm": 7500,
+        "maxBoreSb": 28,
+        "minBoreSb": 13,
+        "maxBoreBu": null,
+        "bushing": null,
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es3-r",
+      "cat_nr": "ES3-R-M",
+      "ord_nr": "Element ES3-R",
+      "title": "Rexnord Omega ES3-R Spacer Elastomeric Coupling (High-Speed Ring)",
+      "heading": "A 102 mm OD · Max bore 34 mm · 41.2 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø102 × 216 mm (max bore 34 mm)",
+      "dimensions_inch": "Ø4.02 × 8.5 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 35 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "41.2 Nm (365 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "103 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.0043 kW/RPM (0.58 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 34 mm (up to 1.34 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1008 (max bore 25 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "102 mm (4.02 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "38 mm (SB) / 22 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "85–140 mm (SB) / 97–137 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "59 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "184–216 mm (SB) / 184 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "1.8 kg (SB) / 1.5 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 4.7 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 842 Nm/rad · Axial 114 N/mm · Radial 235 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.00167 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 140 / 190 / 240 mm · HTL C: 137 / 187 / 237 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES3-R / 3HRB · 3HSB · 3HCB · 3HTL"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Chemical dosing pumps, small fans."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 41.2,
+        "kwPerRpm": 0.0043,
+        "maxRpm": 7500,
+        "maxBoreSb": 34,
+        "minBoreSb": 13,
+        "maxBoreBu": 25,
+        "bushing": "1008",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es4-r",
+      "cat_nr": "ES4-R-M",
+      "ord_nr": "Element ES4-R",
+      "title": "Rexnord Omega ES4-R Spacer Elastomeric Coupling (High-Speed Ring)",
+      "heading": "A 116 mm OD · Max bore 42 mm · 62 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø116 × 216 mm (max bore 42 mm)",
+      "dimensions_inch": "Ø4.57 × 8.5 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "62 Nm (549 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "155 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.0066 kW/RPM (0.89 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 42 mm (up to 1.65 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1008 (max bore 25 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "116 mm (4.57 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "38 mm (SB) / 22 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "85–140 mm (SB) / 97–137 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "66 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "184–216 mm (SB) / 184 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "2.3 kg (SB) / 2.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 4.7 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 777 Nm/rad · Axial 123 N/mm · Radial 245 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.00267 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 140 / 190 / 240 mm · HTL C: 137 / 187 / 237 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES4-R / 4HRB · 4HSB · 4HCB · 4HTL · 4HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Centrifugal pumps, HVAC blowers."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 62,
+        "kwPerRpm": 0.0066,
+        "maxRpm": 7500,
+        "maxBoreSb": 42,
+        "minBoreSb": 13,
+        "maxBoreBu": 25,
+        "bushing": "1008",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es5-r",
+      "cat_nr": "ES5-R-M",
+      "ord_nr": "Element ES5-R",
+      "title": "Rexnord Omega ES5-R Spacer Elastomeric Coupling (High-Speed Ring)",
+      "heading": "A 137 mm OD · Max bore 48 mm · 104.5 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø137 × 228 mm (max bore 48 mm)",
+      "dimensions_inch": "Ø5.39 × 8.98 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "104.5 Nm (925 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "261.3 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.011 kW/RPM (1.48 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 48 mm (up to 1.89 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1210 (max bore 32 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "137 mm (5.39 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "44 mm (SB) / 25 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "89–140 mm (SB) / 94–133 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "80 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "184–228 mm (SB) / 184 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "3.4 kg (SB) / 3.4 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 1,490 Nm/rad · Axial 181 N/mm · Radial 264 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.00586 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 140 / 190 / 240 mm · HTL C: 133 / 183 / 233 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES5-R / 5HRB · 5HSB · 5HCB · 5HTL · 5HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Process pumps, mixers, light conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 104.5,
+        "kwPerRpm": 0.011,
+        "maxRpm": 7500,
+        "maxBoreSb": 48,
+        "minBoreSb": 13,
+        "maxBoreBu": 32,
+        "bushing": "1210",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es10-r",
+      "cat_nr": "ES10-R-M",
+      "ord_nr": "Element ES10-R",
+      "title": "Rexnord Omega ES10-R Spacer Elastomeric Coupling (High-Speed Ring)",
+      "heading": "A 162 mm OD · Max bore 55 mm · 163.8 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø162 × 228 mm (max bore 55 mm)",
+      "dimensions_inch": "Ø6.38 × 8.98 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "163.8 Nm (1,450 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "409.5 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.017 kW/RPM (2.28 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "13 – 55 mm (up to 2.17 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1610 (max bore 42 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "162 mm (6.38 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "44 mm (SB) / 25 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "89–140 mm (SB) / 94–133 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "93 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "184–228 mm (SB) / 184 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "4.7 kg (SB) / 3.7 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 1.6 mm · Angular 4.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 1,750 Nm/rad · Axial 251 N/mm · Radial 468 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.00997 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 140 / 190 / 240 mm · HTL C: 133 / 183 / 233 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES10-R / 10HRB · 10HSB · 10HCB · 10HTL · 10HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Process pumps, air compressors, fans."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 163.8,
+        "kwPerRpm": 0.017,
+        "maxRpm": 7500,
+        "maxBoreSb": 55,
+        "minBoreSb": 13,
+        "maxBoreBu": 42,
+        "bushing": "1610",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es20",
+      "cat_nr": "ES20-M",
+      "ord_nr": "Element ES20",
+      "title": "Rexnord Omega ES20 Spacer Elastomeric Coupling",
+      "heading": "A 184 mm OD · Max bore 60 mm · 260 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø184 × 280 mm (max bore 60 mm)",
+      "dimensions_inch": "Ø7.24 × 11.02 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "36 – 70 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "260 Nm (2,301 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "650 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.027 kW/RPM (3.62 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,800 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "21 – 60 mm (up to 2.36 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 1610 (max bore 42 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "184 mm (7.24 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "50 mm (SB) / 25 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "67–180 mm (SB) / 123–172 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "114 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "238–280 mm (SB) / 238 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "7.1 kg (SB) / 5.8 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 2,460 Nm/rad · Axial 272 N/mm · Radial 482 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.0211 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 180 / 250 / 320 mm · HTL C: 172 / 242 / 312 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES20 / 20HRB · 20HSB · 20HCB · 20HTL · 20HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Centrifugal pumps, compressors, conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 260,
+        "kwPerRpm": 0.027,
+        "maxRpm": 4800,
+        "maxBoreSb": 60,
+        "minBoreSb": 21,
+        "maxBoreBu": 42,
+        "bushing": "1610",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es30",
+      "cat_nr": "ES30-M",
+      "ord_nr": "Element ES30",
+      "title": "Rexnord Omega ES30 Spacer Elastomeric Coupling",
+      "heading": "A 210 mm OD · Max bore 75 mm · 412 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø210 × 293 mm (max bore 75 mm)",
+      "dimensions_inch": "Ø8.27 × 11.54 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "412 Nm (3,647 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "1,030 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.043 kW/RPM (5.77 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,200 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "21 – 75 mm (up to 2.95 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 2012 (max bore 50 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "210 mm (8.27 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "58 mm (SB) / 32 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "54–180 mm (SB) / 117–165 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "138 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "238–293 mm (SB) / 238 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "11.4 kg (SB) / 8.8 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 4,855 Nm/rad · Axial 280 N/mm · Radial 503 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.044 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 180 / 250 / 320 mm · HTL C: 165 / 235 / 305 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES30 / 30HRB · 30HSB · 30HCB · 30HTL · 30HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Cooling tower fans, process pumps, mixers."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 412,
+        "kwPerRpm": 0.043,
+        "maxRpm": 4200,
+        "maxBoreSb": 75,
+        "minBoreSb": 21,
+        "maxBoreBu": 50,
+        "bushing": "2012",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es40",
+      "cat_nr": "ES40-M",
+      "ord_nr": "Element ES40",
+      "title": "Rexnord Omega ES40 Spacer Elastomeric Coupling",
+      "heading": "A 241 mm OD · Max bore 85 mm · 622 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø241 × 307 mm (max bore 85 mm)",
+      "dimensions_inch": "Ø9.49 × 12.09 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "622 Nm (5,505 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "1,555 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.066 kW/RPM (8.85 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,600 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "26 – 85 mm (up to 3.35 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 2517 (max bore 60 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "241 mm (9.49 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "63 mm (SB) / 45 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "41–180 mm (SB) / 104–153 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "168 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "238–307 mm (SB) / 238–244 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "18.2 kg (SB) / 13.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 7,315 Nm/rad · Axial 314 N/mm · Radial 522 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.1 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 180 / 250 / 320 mm · HTL C: 153 / 223 / 293 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES40 / 40HRB · 40HSB · 40HCB · 40HTL · 40HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Heavy pumps, industrial fans, screw conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 622,
+        "kwPerRpm": 0.066,
+        "maxRpm": 3600,
+        "maxBoreSb": 85,
+        "minBoreSb": 26,
+        "maxBoreBu": 60,
+        "bushing": "2517",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es50",
+      "cat_nr": "ES50-M",
+      "ord_nr": "Element ES50",
+      "title": "Rexnord Omega ES50 Spacer Elastomeric Coupling",
+      "heading": "A 279 mm OD · Max bore 90 mm · 864 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø279 × 319 mm (max bore 90 mm)",
+      "dimensions_inch": "Ø10.98 × 12.56 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "864 Nm (7,647 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "2,160 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.09 kW/RPM (12.07 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,100 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "26 – 90 mm (up to 3.54 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 2517 (max bore 60 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "279 mm (10.98 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "70 mm (SB) / 45 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "28–180 mm (SB) / 104–153 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "207 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "238–319 mm (SB) / 238–244 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "27.3 kg (SB) / 18.0 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 6.3 mm · Radial 2.4 mm · Angular 3.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 15,200 Nm/rad · Axial 409 N/mm · Radial 543 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.188 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 180 / 250 / 320 mm · HTL C: 153 / 223 / 293 mm (1,800 std / 3,600 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES50 / 50HRB · 50HSB · 50HCB · 50HTL · 50HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Compressors, mixers, pulp & paper drives."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 864,
+        "kwPerRpm": 0.09,
+        "maxRpm": 3100,
+        "maxBoreSb": 90,
+        "minBoreSb": 26,
+        "maxBoreBu": 60,
+        "bushing": "2517",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es60",
+      "cat_nr": "ES60-M",
+      "ord_nr": "Element ES60",
+      "title": "Rexnord Omega ES60 Spacer Elastomeric Coupling",
+      "heading": "A 318 mm OD · Max bore 105 mm · 1,412 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø318 × 415 mm (max bore 105 mm)",
+      "dimensions_inch": "Ø12.52 × 16.34 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "1,412 Nm (12,497 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "3,530 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.148 kW/RPM (19.85 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,800 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "31 – 105 mm (up to 4.13 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 3020 (max bore 75 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "318 mm (12.52 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "82 mm (SB) / 51 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "66–250 mm (SB) / 155–223 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "222 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "318–415 mm (SB) / 318–326 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "38.2 kg (SB) / 29.7 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 9.5 mm · Radial 3.2 mm · Angular 2.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 27,200 Nm/rad · Axial 446 N/mm · Radial 560 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.343 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 250 / 367 / 484 mm · HTL C: 223 / 340 / 457 mm (1,800 std / 3,200 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES60 / 60HRB · 60HSB · 60HCB · 60HTL · 60HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Forced draft fans, extruders, belt conveyors."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 1412,
+        "kwPerRpm": 0.148,
+        "maxRpm": 2800,
+        "maxBoreSb": 105,
+        "minBoreSb": 31,
+        "maxBoreBu": 75,
+        "bushing": "3020",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es70",
+      "cat_nr": "ES70-M",
+      "ord_nr": "Element ES70",
+      "title": "Rexnord Omega ES70 Spacer Elastomeric Coupling",
+      "heading": "A 356 mm OD · Max bore 120 mm · 2,486 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø356 × 421 mm (max bore 120 mm)",
+      "dimensions_inch": "Ø14.02 × 16.57 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "71 – 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "2,486 Nm (22,003 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "6,215 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.262 kW/RPM (35.13 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,600 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "31 – 120 mm (up to 4.72 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 3535 (max bore 90 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "356 mm (14.02 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "85 mm (SB) / 89 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "59–250 mm (SB) / 116–185 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "235 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "318–421 mm (SB) / 318–364 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "46.4 kg (SB) / 39.4 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 9.5 mm · Radial 3.2 mm · Angular 2.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 34,300 Nm/rad · Axial 527 N/mm · Radial 591 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "0.47 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 250 / 386 / 522 mm · HTL C: 185 / 321 / 458 mm (1,800 std / 3,000 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES70 / 70HRB · 70HSB · 70HCB · 70HTL · 70HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Large compressors, stone crushers, agitators."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 2486,
+        "kwPerRpm": 0.262,
+        "maxRpm": 2600,
+        "maxBoreSb": 120,
+        "minBoreSb": 31,
+        "maxBoreBu": 90,
+        "bushing": "3535",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "es80",
+      "cat_nr": "ES80-M",
+      "ord_nr": "Element ES80",
+      "title": "Rexnord Omega ES80 Spacer Elastomeric Coupling",
+      "heading": "A 406 mm OD · Max bore 155 mm · 4,463 Nm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Ø406 × 478 mm (max bore 155 mm)",
+      "dimensions_inch": "Ø15.98 × 18.82 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (clear shaft gap)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 120 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore + Bushed (TL/QD)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "4,463 Nm (39,501 lb-in)"
+        },
+        {
+          "key": "torque_max",
+          "label": "Peak / Max torque",
+          "value": "11,158 Nm"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating (kW/RPM)",
+          "value": "0.467 kW/RPM (62.63 HP/100 RPM)"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,800 RPM"
+        },
+        {
+          "key": "bore_sb",
+          "label": "Straight bore range",
+          "value": "31 – 155 mm (up to 6.1 in)"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Compression bushing",
+          "value": "Taper-Lock 4040 (max bore 100 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "406 mm (15.98 in)"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "114 mm (SB) / 102 mm (Bushed)"
+        },
+        {
+          "key": "dim_c",
+          "label": "Shaft gap (C)",
+          "value": "37–250 mm (SB) / 104–172 mm (Bushed)"
+        },
+        {
+          "key": "dim_d",
+          "label": "Hub diameter (D)",
+          "value": "286 mm"
+        },
+        {
+          "key": "dim_f",
+          "label": "Overall length (F)",
+          "value": "318–478 mm (SB) / 318–377 mm (Bushed)"
+        },
+        {
+          "key": "weight",
+          "label": "Coupling weight",
+          "value": "81.8 kg (SB) / 46.4 kg (Bushed, excl. bushing)"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment capacity",
+          "value": "Axial 9.5 mm · Radial 3.2 mm · Angular 2.0°"
+        },
+        {
+          "key": "stiffness",
+          "label": "Dynamic stiffness",
+          "value": "Torsional 45,300 Nm/rad · Axial 883 N/mm · Radial 622 N/mm"
+        },
+        {
+          "key": "inertia",
+          "label": "Mass moment of inertia (WR²)",
+          "value": "1.14 kg·m²"
+        },
+        {
+          "key": "extended_spacer",
+          "label": "Extended spacer (SE)",
+          "value": "SHRB C: 250 / 393 / 536 mm · HTL C: 172 / 315 / 458 mm (1,800 std / 2,000 matched RPM)"
+        },
+        {
+          "key": "element_grades",
+          "label": "Element grades",
+          "value": "Standard Orange (−40 to +93 °C) · HDY Yellow (+25% torque) · HSU Green (hot/humid)"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES80 / 80HRB · 80HSB · 80HCB · 80HTL · 80HQD"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Typical applications: Heavy conveyors, crushers, large pumps."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 8)",
+        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Straight-Bored Hub Drawing (p. 8)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-bushed.webp",
+          "label": "Spacer Compression-Bushed Drawing (p. 9)"
+        },
+        {
+          "src": "img/drawings/dwg-spacer-extended.webp",
+          "label": "Extended Spacer Sleeve Drawing (p. 11)"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 4463,
+        "kwPerRpm": 0.467,
+        "maxRpm": 1800,
+        "maxBoreSb": 155,
+        "minBoreSb": 31,
+        "maxBoreBu": 100,
+        "bushing": "4040",
+        "isSpacer": true
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "hdy-element",
+      "cat_nr": "HDY",
+      "ord_nr": "E2-HDY – E140-HDY",
+      "title": "Rexnord Omega HDY Heavy-Duty Yellow Element",
+      "heading": "Up to +25% torque rating · +40% torsional stiffness",
+      "category": "Special Designs",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=3"
+      },
+      "page": 3,
+      "printed_page": 3,
+      "dimensions_mm": "Interchangeable with standard E2–E140 & ES hubs",
+      "dimensions_inch": "Identical envelope to standard Omega",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Special Design (HDY)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Interchangeable with Standard E & ES Hubs"
+        },
+        {
+          "key": "torque_gain",
+          "label": "Torque advantage",
+          "value": "Up to +25% above standard orange element"
+        },
+        {
+          "key": "stiffness_gain",
+          "label": "Torsional stiffness",
+          "value": "+40% higher for system compatibility"
+        },
+        {
+          "key": "misalignment",
+          "label": "Misalignment note",
+          "value": "Lower misalignment rating than standard orange due to higher stiffness"
+        },
+        {
+          "key": "element_grades",
+          "label": "Identification",
+          "value": "Pigmented yellow polyurethane split-in-half element"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Direct drop-in replacement on existing Rexnord Omega hubs when extra torque capacity or higher torsional stiffness is needed."
+      ],
+      "image": {
+        "src": "assets/omega-hdy-yellow.png",
+        "thumb": "assets/omega-hdy-yellow.png",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 3)",
+        "evidence_detail": "Rexnord Omega Catalog 4000GB, page 3.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Standard E Envelope Drawing (p. 6)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "hsu-element",
+      "cat_nr": "HSU",
+      "ord_nr": "E2-HSU – E140-HSU",
+      "title": "Rexnord Omega HSU Hot & Humid Urethane Element",
+      "heading": "Hydrolytically Stable Urethane · Chemical & steam resistance",
+      "category": "Special Designs",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=3"
+      },
+      "page": 3,
+      "printed_page": 3,
+      "dimensions_mm": "Interchangeable with existing E & ES hubs",
+      "dimensions_inch": "Identical envelope to standard Omega",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Special Design (HSU)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Interchangeable with Standard E & ES Hubs"
+        },
+        {
+          "key": "environment",
+          "label": "Operating environment",
+          "value": "Hot, humid, acidic & alkaline atmospheres"
+        },
+        {
+          "key": "applications",
+          "label": "Proven industries",
+          "value": "Steel mill roll tables, pulp & paper, chemical, power generation, screw compressors"
+        },
+        {
+          "key": "element_grades",
+          "label": "Identification",
+          "value": "Green Hydrolytically Stable Urethane element"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Tested in steel mills, pulp & paper mills, chemical plants, and power generation facilities for long life under heat and moisture."
+      ],
+      "image": {
+        "src": "assets/omega-hsu-green.png",
+        "thumb": "assets/omega-hsu-green.png",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 3 & 12)",
+        "evidence_detail": "Rexnord Omega Catalog 4000GB, pages 3 and 12.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Spacer Envelope Drawing (p. 8)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "ss-washdown",
+      "cat_nr": "SS-WD",
+      "ord_nr": "303 / 304 SS Shoes & Hubs",
+      "title": "Rexnord Omega Stainless Steel Wash-Down Coupling",
+      "heading": "303/304 stainless steel shoes & hubs · Wash-down chemical resistant",
+      "category": "Special Designs",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=3"
+      },
+      "page": 3,
+      "printed_page": 12,
+      "dimensions_mm": "Available across standard Omega sizes",
+      "dimensions_inch": "See standard E / ES dimensions",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Special Design (Wash-Down)"
+        },
+        {
+          "key": "hardware",
+          "label": "Hardware & shoes",
+          "value": "Corrosion-resistant 303 / 304 stainless steel"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Stainless Steel Hubs Available"
+        },
+        {
+          "key": "environment",
+          "label": "Chemical resistance",
+          "value": "Resistant to food, beverage & pharmaceutical wash-down chemicals"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Ideal for food processing, breweries, dairies, and corrosive chemical wash-down zones."
+      ],
+      "image": {
+        "src": "assets/omega-washdown-ss.png",
+        "thumb": "assets/omega-washdown-ss.png",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 3 & 12)",
+        "evidence_detail": "Rexnord Omega Catalog 4000GB, pages 3 and 12.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Envelope Drawing (p. 6)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e2ld",
+      "cat_nr": "E2LD",
+      "ord_nr": "E2LD Light-Duty Element",
+      "title": "Rexnord Omega E2LD Light-Duty Low-Profile Coupling",
+      "heading": "63.5 mm minimum OD · Max torque 11 Nm",
+      "category": "Special Designs",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=12"
+      },
+      "page": 12,
+      "printed_page": 12,
+      "dimensions_mm": "Ø63.5 mm OD",
+      "dimensions_inch": "Ø2.50 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Special Design (Light-Duty)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Max torque rating",
+          "value": "11 Nm (97 lb-in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "63.5 mm (2.50 in) low-profile"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Compact low-profile element for tight radial clearances and fractional-kW drives."
+      ],
+      "image": {
+        "src": "assets/omega-family-hero.png",
+        "thumb": "assets/omega-family-hero.png",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 12)",
+        "evidence_detail": "Rexnord Omega Catalog 4000GB, page 12.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Close-Coupled Envelope Drawing (p. 6)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "positive-drive",
+      "cat_nr": "POS-DRV",
+      "ord_nr": "Omega Positive Drive",
+      "title": "Rexnord Omega Positive Drive Coupling",
+      "heading": "Interlocking drive with fail-safe requirement",
+      "category": "Special Designs",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=12"
+      },
+      "page": 12,
+      "printed_page": 12,
+      "dimensions_mm": "Custom-engineered to application",
+      "dimensions_inch": "Consult Jinharsh / Rexnord",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Special Design (Positive Drive)"
+        },
+        {
+          "key": "feature",
+          "label": "Safety feature",
+          "value": "Interlocking metallic lugs for fail-safe torque continuity"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Maintains emergency mechanical drive if the elastomeric element is overloaded or damaged."
+      ],
+      "image": {
+        "src": "assets/omega-family-hero.png",
+        "thumb": "assets/omega-family-hero.png",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 12)",
+        "evidence_detail": "Rexnord Omega Catalog 4000GB, page 12.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Standard Envelope Drawing (p. 6)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "spline-bore-hub",
+      "cat_nr": "SPLINE-HUB",
+      "ord_nr": "Spline / Keyless Hub",
+      "title": "Rexnord Omega Spline Bore & Keyless Hub Designs",
+      "heading": "Involute / straight splines & keyless locking assemblies",
+      "category": "Special Designs",
+      "brand": "Rexnord Omega®",
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega 4000GB Metric Catalogue",
+        "href": "docs/omega-metric-catalog.pdf#page=12"
+      },
+      "page": 12,
+      "printed_page": 12,
+      "dimensions_mm": "Custom bore & shaft-gap configurations",
+      "dimensions_inch": "Specify tooth count, pitch, PA & fit class",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Special Design (Hubs)"
+        },
+        {
+          "key": "spline_spec",
+          "label": "Spline parameters required",
+          "value": "Teeth, pitch fraction, 30° PA, tooth/root shape, tolerance class I–VII, fit"
+        },
+        {
+          "key": "keyless",
+          "label": "Keyless options",
+          "value": "Optional keyless hub/bushing designs for larger bores & custom shaft gaps"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Consult Jinharsh Group with shaft drawing or spline callout for custom-bored and tapered-bore hubs (AGMA 9002-A86)."
+      ],
+      "image": {
+        "src": "assets/omega-family-hero.png",
+        "thumb": "assets/omega-family-hero.png",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord 4000GB (p. 12 & 18)",
+        "evidence_detail": "Rexnord Omega Catalog 4000GB, pages 12 and 18.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-adjust.webp",
+          "label": "Hub Positioning & Shaft Engagement (p. 10)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord 4000GB Data",
+      "verification": "Verified against Rexnord Catalog 4000GB"
+    }
+  ]
+}

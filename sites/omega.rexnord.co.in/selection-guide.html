@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai"/>
+<title>Rexnord Omega® Coupling Selection Guide — Service Factors &amp; Sizing Formula (4000GB)</title>
+<meta name="description" content="Official Rexnord Omega® Catalog 4000GB selection guide: kW/RPM sizing formula, service factor tables by driven machine (pumps, compressors, conveyors, crushers), and ambient temperature derating up to 93°C."/>
+<link rel="canonical" href="https://omega.rexnord.co.in/selection-guide.html"/>
+<script>(function(){var d=document.documentElement,t=null;try{t=JSON.parse(localStorage.getItem("omega.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="assets/product-page.css?v=1"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DYKEW5CW9E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DYKEW5CW9E");</script>
+</head>
+<body>
+<div class="pp-notice" role="note">Authorized Rexnord Distributor · Jinharsh Group — <a href="./#selector">Use Interactive Size Selector</a></div>
+<header class="eh-header">
+  <nav class="eh-nav" aria-label="Engineering navigation">
+    <a class="eh-brand" href="./">OMEGA<sup>®</sup> <span>Rexnord</span></a>
+    <div class="eh-links">
+      <a href="./#products">Catalogue</a>
+      <a href="selection-guide.html" aria-current="page">Selection Guide</a>
+      <a href="installation-guide.html">Installation</a>
+      <a href="genuine-omega.html">HDY / HSU</a>
+      <a href="catalogues.html">Catalogues</a>
+    </div>
+    <div class="eh-cta">
+      <button class="eh-theme" id="ehTheme" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <a class="pp-btn" href="./#selector">Size Selector</a>
+    </div>
+  </nav>
+</header>
+
+<main class="pp pp-wide">
+  <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="./">Rexnord Omega®</a> › <span>Selection Guide &amp; Service Factors</span></nav>
+
+  <div class="eh-hero">
+    <div>
+      <p class="pp-eyebrow">Rexnord Catalog 4000GB · Pages 4–5</p>
+      <h1>How to Select a Rexnord Omega<sup>®</sup> Coupling</h1>
+      <p>Verify four parameters in order: <strong>Service Factor</strong>, <strong>Design kW/RPM</strong>, <strong>Maximum Shaft Bore</strong> (straight-bored vs Taper-Lock/QD bushed), and <strong>Shaft Gap / Operating Speed</strong>.</p>
+      <div class="pp-actions" style="margin-top:16px">
+        <a class="pp-btn" href="./#selector">Open Interactive Size Selector</a>
+        <a class="pp-btn soft" href="docs/omega-metric-catalog.pdf#page=4" target="_blank" rel="noopener">Open 4000GB PDF (p. 4)</a>
+      </div>
+    </div>
+    <div class="pp-pic" style="background:#fff;padding:14px;border-radius:14px">
+      <img src="img/drawings/dwg-close-straight.webp" alt="Rexnord Omega close-coupled dimensions A B C D F" style="max-height:210px"/>
+    </div>
+  </div>
+
+  <section class="pp-card" style="padding:24px;margin-top:20px">
+    <h2 style="margin-top:0">1. Sizing Equations (Catalog 4000GB, p. 4)</h2>
+    <div class="eh-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px">
+      <div style="padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+        <strong>Metric (kW per RPM)</strong>
+        <p style="font-family:monospace;font-size:14px;margin:8px 0">Design kW/RPM = (Motor kW × SF) / RPM</p>
+        <p style="font-size:13px;color:var(--muted);margin:0">Design Torque (Nm) = 9,550 × Motor kW × SF / RPM. Select a size whose catalogued kW/RPM and Nm rating ≥ Design value.</p>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+        <strong>Imperial (HP per 100 RPM)</strong>
+        <p style="font-family:monospace;font-size:14px;margin:8px 0">Design HP/100 = (Motor HP × SF × 100) / RPM</p>
+        <p style="font-size:13px;color:var(--muted);margin:0">Design Torque (lb-in) = 63,025 × HP × SF / RPM. Note: 1 kW/RPM = 134.102 HP/100 RPM.</p>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+        <strong>High-Temperature Derating</strong>
+        <p style="font-size:13px;margin:8px 0">Standard element operating range: <strong>−40 °C to +93 °C</strong>.</p>
+        <p style="font-size:13px;color:var(--muted);margin:0">Above 65 °C, add to Service Factor: <strong>66 °C (+0.25)</strong> · <strong>74 °C (+0.50)</strong> · <strong>82 °C (+0.75)</strong> · <strong>93 °C (+1.00)</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-card" style="padding:24px;margin-top:20px">
+    <h2 style="margin-top:0">2. Service Factors by Driven Equipment (Catalog 4000GB, p. 5)</h2>
+    <p style="color:var(--muted);font-size:13.5px">Values below assume an electric motor or turbine prime mover. For reciprocating engines or frequent high-inertia starts, increase Service Factor by 0.5–1.0.</p>
+    <div style="overflow-x:auto">
+      <table class="pp-specs" style="width:100%;border-collapse:collapse;margin-top:12px">
+        <thead><tr><th style="text-align:left;padding:10px">Application / Driven Machine</th><th style="text-align:left;padding:10px">Typical SF</th><th style="text-align:left;padding:10px">Recommended Option</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:10px">Centrifugal Blowers, Light Fans, Uniform Conveyors</td><td style="padding:10px"><strong>1.00 – 1.25</strong></td><td style="padding:10px">Standard Orange E / ES-R</td></tr>
+          <tr><td style="padding:10px">Centrifugal Pumps, Rotary Lobes, Gear Reducers</td><td style="padding:10px"><strong>1.25 – 1.50</strong></td><td style="padding:10px">Spacer ES (for back-pullout seal access)</td></tr>
+          <tr><td style="padding:10px">Agitators, Mixers, Belt Conveyors, Line Shafts</td><td style="padding:10px"><strong>1.50</strong></td><td style="padding:10px">Standard E / ES · SS Wash-Down for food</td></tr>
+          <tr><td style="padding:10px">Multi-Cylinder Reciprocating Pumps, Paper Mill Drives</td><td style="padding:10px"><strong>1.75 – 2.00</strong></td><td style="padding:10px">HSU Green for hot/humid paper mills</td></tr>
+          <tr><td style="padding:10px">Screw Compressors, Extruders, Cooling Tower Fans</td><td style="padding:10px"><strong>2.00</strong></td><td style="padding:10px">ES Extended Spacer (SE) or HSU</td></tr>
+          <tr><td style="padding:10px">Crushers, Ball Mills, Heavy Shock / Reversing Steel Mill Rolls</td><td style="padding:10px"><strong>2.50 – 3.00</strong></td><td style="padding:10px">HDY Heavy-Duty Yellow (+25% torque)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pp-card" style="padding:24px;margin-top:20px">
+    <h2 style="margin-top:0">3. Hub &amp; Ordering Code Matrix (Catalog 4000GB, p. 18)</h2>
+    <p style="font-size:13.5px">Every complete Omega coupling requires <strong>1 Element</strong> + <strong>2 Hubs</strong> (plus 2 bushings if using Taper-Lock or QD hubs — bushings are not included with hubs):</p>
+    <ul style="line-height:1.8;font-size:13.5px">
+      <li><code>E2 – E140</code> : Standard close-coupled split element · <code>ES2-R – ES80</code> : Spacer split element</li>
+      <li><code>[size]HRB</code> : Straight hub — rough bore (sizes 2–140)</li>
+      <li><code>[size]HSB</code> : Straight hub — finished stock bore with keyway &amp; setscrew (sizes 2–60)</li>
+      <li><code>[size]HCB</code> : Straight hub — custom bore &amp; keyway machined to drawing (sizes 2–140)</li>
+      <li><code>[size]HTL</code> : Taper-Lock® bushed hub (sizes 3–140, bushings 1008–7060)</li>
+      <li><code>[size]HQD</code> : QD® bushed hub (sizes 4–140)</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pp-foot">
+  <p>Rexnord Omega® Elastomeric Couplings · Authorized Distributor: <strong>Jinharsh Group</strong> (<a href="https://rexnord.co.in/" target="_blank" rel="noopener">rexnord.co.in</a>) · <a href="mailto:enquiry@rexnord.co.in">enquiry@rexnord.co.in</a></p>
+</footer>
+<script>
+  document.getElementById("ehTheme").addEventListener("click", function(){
+    var d = document.documentElement, n = d.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    d.setAttribute("data-theme", n);
+    try { localStorage.setItem("omega.theme", JSON.stringify(n)); } catch(e) {}
+  });
+</script>
+</body>
+</html>
