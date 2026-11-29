@@ -1,28 +1,34 @@
 {
   "meta": {
     "brand": "Rexnord Omega®",
-    "distributor": "Jinharsh Group (rexnord.co.in)",
-    "source": "Rexnord Omega Catalog 4000GB (Metric) & Manual 80152",
+    "email": "mail@rexnord.co.in",
+    "source": "Rexnord Omega Catalog 4000GB & April 2026 Price List",
     "facetOrder": [
       "torque_class",
       "bore_class",
       "speed_class",
       "hub_options"
     ],
-    "totalRecords": 33
+    "totalRecords": 63
   },
   "categories": [
     {
       "name": "Close-Coupled E-Series",
       "art": "coupling",
-      "blurb": "15 sizes (E2–E140) · 21.5 to 38,442 Nm · Straight bore, Taper-Lock & QD hubs",
-      "records": 15
+      "blurb": "Complete Rough-Bore Couplings (E2–E140) · ₹16,137 to ₹7,60,662 INR",
+      "records": 16
     },
     {
       "name": "Spacer ES-Series",
       "art": "spacer",
-      "blurb": "12 sizes (ES2-R–ES80) · Clear shaft gap · Reversible hubs & extended SE sleeves",
-      "records": 12
+      "blurb": "Complete Spacer Couplings (ES2-R–ES80) · ₹18,128 to ₹1,88,430 INR",
+      "records": 13
+    },
+    {
+      "name": "Spare Flex Elements",
+      "art": "coupling",
+      "blurb": "Replacement Split-in-Half Elements (E2–E120 & ES2-R–ES80) · ₹9,341 to ₹2,63,146 INR",
+      "records": 28
     },
     {
       "name": "Special Designs",
@@ -35,12 +41,12 @@
     {
       "pdf": "omega-metric-catalog.pdf",
       "href": "docs/omega-metric-catalog.pdf",
-      "category": "Close-Coupled E-Series|Spacer ES-Series|Special Designs",
+      "category": "Close-Coupled E-Series|Spacer ES-Series|Spare Flex Elements|Special Designs",
       "brand": "Rexnord Omega®",
       "title": "Rexnord Omega 4000GB Metric Catalogue (20 pp)",
       "art": "coupling",
-      "blurb": "Complete metric ratings, service factors, straight & bushed dimensions, spacer adjustability, Table 7 physical parameters & ordering guide.",
-      "records": 33,
+      "blurb": "Complete metric ratings, service factors, straight & bushed dimensions, spacer adjustability, Table 7 & ordering guide.",
+      "records": 63,
       "size_mb": 2.4
     },
     {
@@ -51,7 +57,7 @@
       "title": "Rexnord Omega 4000 Imperial Catalogue (18 pp)",
       "art": "spacer",
       "blurb": "Inch bores, HP/100 RPM & lb-in ratings, QD/Taper-Lock bushings and ANSI/NEMA shaft spacing.",
-      "records": 27,
+      "records": 29,
       "size_mb": 2.1
     },
     {
@@ -62,19 +68,20 @@
       "title": "Rexnord Omega Installation & Maintenance Manual 80152",
       "art": "special",
       "blurb": "Step-by-step hub mounting, capscrew tightening torques, alignment checks and split-element replacement.",
-      "records": 27,
+      "records": 29,
       "size_mb": 0.9
     }
   ],
   "products": [
     {
       "id": "e2",
-      "cat_nr": "E2-M",
-      "ord_nr": "Element E2",
-      "title": "Rexnord Omega E2 Close-Coupled Elastomeric Coupling",
-      "heading": "A 89 mm OD · Max bore 28 mm · 21.5 Nm",
+      "cat_nr": "E2",
+      "ord_nr": "Rough Bore Complete · ₹16,137",
+      "title": "Rexnord Omega E2 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹16,137 · 21.5 Nm · Max bore 28 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 16137,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -89,7 +96,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹16,137 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹9,341 INR"
         },
         {
           "key": "torque_class",
@@ -189,7 +206,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E2 / 2HRB · 2HSB · 2HCB"
+          "value": "Rough Bore · 2HRB/2HSB/2HCB"
         }
       ],
       "under_review": [],
@@ -197,11 +214,11 @@
         "Typical applications: Small pumps, dosing units, light blowers."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -218,7 +235,9 @@
         "minBoreSb": 13,
         "maxBoreBu": null,
         "bushing": null,
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 16137
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -226,12 +245,13 @@
     },
     {
       "id": "e3",
-      "cat_nr": "E3-M",
-      "ord_nr": "Element E3",
-      "title": "Rexnord Omega E3 Close-Coupled Elastomeric Coupling",
-      "heading": "A 102 mm OD · Max bore 34 mm · 41.2 Nm",
+      "cat_nr": "E3",
+      "ord_nr": "Rough Bore Complete · ₹19,301",
+      "title": "Rexnord Omega E3 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹19,301 · 41.2 Nm · Max bore 34 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 19301,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -246,7 +266,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹19,301 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹10,727 INR"
         },
         {
           "key": "torque_class",
@@ -351,7 +381,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E3 / 3HRB · 3HSB · 3HCB · 3HTL"
+          "value": "Rough Bore · 3HRB/3HSB/3HCB/3HTL"
         }
       ],
       "under_review": [],
@@ -359,11 +389,11 @@
         "Typical applications: Chemical dosing pumps, small fans."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -384,7 +414,9 @@
         "minBoreSb": 13,
         "maxBoreBu": 25,
         "bushing": "1008",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 19301
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -392,12 +424,13 @@
     },
     {
       "id": "e4",
-      "cat_nr": "E4-M",
-      "ord_nr": "Element E4",
-      "title": "Rexnord Omega E4 Close-Coupled Elastomeric Coupling",
-      "heading": "A 116 mm OD · Max bore 42 mm · 62 Nm",
+      "cat_nr": "E4",
+      "ord_nr": "Rough Bore Complete · ₹22,363",
+      "title": "Rexnord Omega E4 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹22,363 · 62 Nm · Max bore 42 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 22363,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -412,7 +445,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹22,363 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹11,997 INR"
         },
         {
           "key": "torque_class",
@@ -517,7 +560,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E4 / 4HRB · 4HSB · 4HCB · 4HTL · 4HQD"
+          "value": "Rough Bore · 4HRB/4HSB/4HCB/4HTL/4HQD"
         }
       ],
       "under_review": [],
@@ -525,11 +568,11 @@
         "Typical applications: Centrifugal pumps, HVAC blowers."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -550,7 +593,9 @@
         "minBoreSb": 13,
         "maxBoreBu": 25,
         "bushing": "1008",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 22363
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -558,12 +603,13 @@
     },
     {
       "id": "e5",
-      "cat_nr": "E5-M",
-      "ord_nr": "Element E5",
-      "title": "Rexnord Omega E5 Close-Coupled Elastomeric Coupling",
-      "heading": "A 137 mm OD · Max bore 48 mm · 104.5 Nm",
+      "cat_nr": "E5",
+      "ord_nr": "Rough Bore Complete · ₹27,872",
+      "title": "Rexnord Omega E5 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹27,872 · 104.5 Nm · Max bore 48 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 27872,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -578,7 +624,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹27,872 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹13,978 INR"
         },
         {
           "key": "torque_class",
@@ -683,7 +739,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E5 / 5HRB · 5HSB · 5HCB · 5HTL · 5HQD"
+          "value": "Rough Bore · 5HRB/5HSB/5HCB/5HTL/5HQD"
         }
       ],
       "under_review": [],
@@ -691,11 +747,11 @@
         "Typical applications: Process pumps, mixers, light conveyors."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -716,7 +772,9 @@
         "minBoreSb": 13,
         "maxBoreBu": 32,
         "bushing": "1210",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 27872
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -724,12 +782,13 @@
     },
     {
       "id": "e10",
-      "cat_nr": "E10-M",
-      "ord_nr": "Element E10",
-      "title": "Rexnord Omega E10 Close-Coupled Elastomeric Coupling",
-      "heading": "A 162 mm OD · Max bore 55 mm · 163.8 Nm",
+      "cat_nr": "E10",
+      "ord_nr": "Rough Bore Complete · ₹36,572",
+      "title": "Rexnord Omega E10 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹36,572 · 163.8 Nm · Max bore 55 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 36572,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -744,7 +803,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹36,572 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹18,904 INR"
         },
         {
           "key": "torque_class",
@@ -849,7 +918,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E10 / 10HRB · 10HSB · 10HCB · 10HTL · 10HQD"
+          "value": "Rough Bore · 10HRB/10HSB/10HCB/10HTL/10HQD"
         }
       ],
       "under_review": [],
@@ -857,11 +926,11 @@
         "Typical applications: Process pumps, air compressors, fans."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -882,20 +951,91 @@
         "minBoreSb": 13,
         "maxBoreBu": 42,
         "bushing": "1610",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 36572
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
       "verification": "Verified against Rexnord Catalog 4000GB"
     },
     {
-      "id": "e20",
-      "cat_nr": "E20-M",
-      "ord_nr": "Element E20",
-      "title": "Rexnord Omega E20 Close-Coupled Elastomeric Coupling",
-      "heading": "A 184 mm OD · Max bore 60 mm · 260 Nm",
+      "id": "e15",
+      "cat_nr": "E15",
+      "ord_nr": "Rough Bore Complete · Element E15",
+      "title": "Rexnord Omega E15 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹44,759 · Flex Element: ₹21,003",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 44759,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=6"
+      },
+      "page": 6,
+      "printed_page": 6,
+      "dimensions_mm": "Intermediate size (confirm bore via mail@rexnord.co.in)",
+      "dimensions_inch": "Intermediate size",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹44,759 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹21,003 INR"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HSB/HCB) + Bushed"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "E15 / 15HRB · 15HSB · 15HCB"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Listed in Regal Rexnord India Omega Coupling & Spares Price List (valid from 1 April 2026). Contact mail@rexnord.co.in for exact dimensional sheet."
+      ],
+      "image": {
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Price List (Apr 2026)",
+        "evidence_detail": "Complete coupling with rough-bore hubs.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Series Dimensional Drawing (p. 6)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e20",
+      "cat_nr": "E20",
+      "ord_nr": "Rough Bore Complete · ₹52,305",
+      "title": "Rexnord Omega E20 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹52,305 · 260 Nm · Max bore 60 mm",
+      "category": "Close-Coupled E-Series",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 52305,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -910,7 +1050,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹52,305 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹23,037 INR"
         },
         {
           "key": "torque_class",
@@ -1015,7 +1165,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E20 / 20HRB · 20HSB · 20HCB · 20HTL · 20HQD"
+          "value": "Rough Bore · 20HRB/20HSB/20HCB/20HTL/20HQD"
         }
       ],
       "under_review": [],
@@ -1023,11 +1173,11 @@
         "Typical applications: Centrifugal pumps, compressors, conveyors."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -1048,7 +1198,9 @@
         "minBoreSb": 21,
         "maxBoreBu": 42,
         "bushing": "1610",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 52305
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -1056,12 +1208,13 @@
     },
     {
       "id": "e30",
-      "cat_nr": "E30-M",
-      "ord_nr": "Element E30",
-      "title": "Rexnord Omega E30 Close-Coupled Elastomeric Coupling",
-      "heading": "A 210 mm OD · Max bore 75 mm · 412 Nm",
+      "cat_nr": "E30",
+      "ord_nr": "Rough Bore Complete · ₹72,997",
+      "title": "Rexnord Omega E30 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹72,997 · 412 Nm · Max bore 75 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 72997,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -1076,7 +1229,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹72,997 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹28,846 INR"
         },
         {
           "key": "torque_class",
@@ -1181,7 +1344,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E30 / 30HRB · 30HSB · 30HCB · 30HTL · 30HQD"
+          "value": "Rough Bore · 30HRB/30HSB/30HCB/30HTL/30HQD"
         }
       ],
       "under_review": [],
@@ -1189,11 +1352,11 @@
         "Typical applications: Cooling tower fans, process pumps, mixers."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -1214,7 +1377,9 @@
         "minBoreSb": 21,
         "maxBoreBu": 50,
         "bushing": "2012",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 72997
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -1222,12 +1387,13 @@
     },
     {
       "id": "e40",
-      "cat_nr": "E40-M",
-      "ord_nr": "Element E40",
-      "title": "Rexnord Omega E40 Close-Coupled Elastomeric Coupling",
-      "heading": "A 241 mm OD · Max bore 85 mm · 622 Nm",
+      "cat_nr": "E40",
+      "ord_nr": "Rough Bore Complete · ₹100,513",
+      "title": "Rexnord Omega E40 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹100,513 · 622 Nm · Max bore 85 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 100513,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -1242,7 +1408,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹100,513 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹34,276 INR"
         },
         {
           "key": "torque_class",
@@ -1347,7 +1523,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E40 / 40HRB · 40HSB · 40HCB · 40HTL · 40HQD"
+          "value": "Rough Bore · 40HRB/40HSB/40HCB/40HTL/40HQD"
         }
       ],
       "under_review": [],
@@ -1355,11 +1531,11 @@
         "Typical applications: Heavy pumps, industrial fans, screw conveyors."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -1380,7 +1556,9 @@
         "minBoreSb": 26,
         "maxBoreBu": 60,
         "bushing": "2517",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 100513
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -1388,12 +1566,13 @@
     },
     {
       "id": "e50",
-      "cat_nr": "E50-M",
-      "ord_nr": "Element E50",
-      "title": "Rexnord Omega E50 Close-Coupled Elastomeric Coupling",
-      "heading": "A 279 mm OD · Max bore 90 mm · 864 Nm",
+      "cat_nr": "E50",
+      "ord_nr": "Rough Bore Complete · ₹131,763",
+      "title": "Rexnord Omega E50 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹131,763 · 864 Nm · Max bore 90 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 131763,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -1408,7 +1587,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹131,763 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹41,793 INR"
         },
         {
           "key": "torque_class",
@@ -1513,7 +1702,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E50 / 50HRB · 50HSB · 50HCB · 50HTL · 50HQD"
+          "value": "Rough Bore · 50HRB/50HSB/50HCB/50HTL/50HQD"
         }
       ],
       "under_review": [],
@@ -1521,11 +1710,11 @@
         "Typical applications: Compressors, mixers, pulp & paper drives."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -1546,7 +1735,9 @@
         "minBoreSb": 26,
         "maxBoreBu": 60,
         "bushing": "2517",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 131763
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -1554,12 +1745,13 @@
     },
     {
       "id": "e60",
-      "cat_nr": "E60-M",
-      "ord_nr": "Element E60",
-      "title": "Rexnord Omega E60 Close-Coupled Elastomeric Coupling",
-      "heading": "A 318 mm OD · Max bore 105 mm · 1,412 Nm",
+      "cat_nr": "E60",
+      "ord_nr": "Rough Bore Complete · ₹159,004",
+      "title": "Rexnord Omega E60 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹159,004 · 1,412 Nm · Max bore 105 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 159004,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -1574,7 +1766,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹159,004 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹51,736 INR"
         },
         {
           "key": "torque_class",
@@ -1679,7 +1881,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E60 / 60HRB · 60HSB · 60HCB · 60HTL · 60HQD"
+          "value": "Rough Bore · 60HRB/60HSB/60HCB/60HTL/60HQD"
         }
       ],
       "under_review": [],
@@ -1687,11 +1889,11 @@
         "Typical applications: Forced draft fans, extruders, belt conveyors."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -1712,7 +1914,9 @@
         "minBoreSb": 31,
         "maxBoreBu": 75,
         "bushing": "3020",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 159004
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -1720,12 +1924,13 @@
     },
     {
       "id": "e70",
-      "cat_nr": "E70-M",
-      "ord_nr": "Element E70",
-      "title": "Rexnord Omega E70 Close-Coupled Elastomeric Coupling",
-      "heading": "A 356 mm OD · Max bore 120 mm · 2,486 Nm",
+      "cat_nr": "E70",
+      "ord_nr": "Rough Bore Complete · ₹197,299",
+      "title": "Rexnord Omega E70 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹197,299 · 2,486 Nm · Max bore 120 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 197299,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -1740,7 +1945,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹197,299 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹72,181 INR"
         },
         {
           "key": "torque_class",
@@ -1845,7 +2060,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E70 / 70HRB · 70HSB · 70HCB · 70HTL · 70HQD"
+          "value": "Rough Bore · 70HRB/70HSB/70HCB/70HTL/70HQD"
         }
       ],
       "under_review": [],
@@ -1853,11 +2068,11 @@
         "Typical applications: Large compressors, stone crushers, agitators."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -1878,7 +2093,9 @@
         "minBoreSb": 31,
         "maxBoreBu": 90,
         "bushing": "3535",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 197299
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -1886,12 +2103,13 @@
     },
     {
       "id": "e80",
-      "cat_nr": "E80-M",
-      "ord_nr": "Element E80",
-      "title": "Rexnord Omega E80 Close-Coupled Elastomeric Coupling",
-      "heading": "A 406 mm OD · Max bore 155 mm · 4,463 Nm",
+      "cat_nr": "E80",
+      "ord_nr": "Rough Bore Complete · ₹311,598",
+      "title": "Rexnord Omega E80 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹311,598 · 4,463 Nm · Max bore 155 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 311598,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -1906,7 +2124,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹311,598 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹103,420 INR"
         },
         {
           "key": "torque_class",
@@ -2011,7 +2239,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E80 / 80HRB · 80HSB · 80HCB · 80HTL · 80HQD"
+          "value": "Rough Bore · 80HRB/80HSB/80HCB/80HTL/80HQD"
         }
       ],
       "under_review": [],
@@ -2019,11 +2247,11 @@
         "Typical applications: Heavy conveyors, crushers, large pumps."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -2044,7 +2272,9 @@
         "minBoreSb": 31,
         "maxBoreBu": 100,
         "bushing": "4040",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 311598
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -2052,12 +2282,13 @@
     },
     {
       "id": "e100",
-      "cat_nr": "E100-M",
-      "ord_nr": "Element E100",
-      "title": "Rexnord Omega E100 Close-Coupled Elastomeric Coupling",
-      "heading": "A 533 mm OD · Max bore 171 mm · 9,605 Nm",
+      "cat_nr": "E100",
+      "ord_nr": "Rough Bore Complete · ₹496,463",
+      "title": "Rexnord Omega E100 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹496,463 · 9,605 Nm · Max bore 171 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 496463,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -2072,7 +2303,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹496,463 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹168,374 INR"
         },
         {
           "key": "torque_class",
@@ -2182,7 +2423,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E100 / 100HRB · 100HSB · 100HCB · 100HTL · 100HQD"
+          "value": "Rough Bore · 100HRB/100HSB/100HCB/100HTL/100HQD"
         }
       ],
       "under_review": [],
@@ -2191,11 +2432,11 @@
         "Typical applications: Steel mill runout tables, mining, extruders."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -2216,7 +2457,9 @@
         "minBoreSb": 48,
         "maxBoreBu": 110,
         "bushing": "4545",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 496463
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -2224,12 +2467,13 @@
     },
     {
       "id": "e120",
-      "cat_nr": "E120-M",
-      "ord_nr": "Element E120",
-      "title": "Rexnord Omega E120 Close-Coupled Elastomeric Coupling",
-      "heading": "A 635 mm OD · Max bore 190 mm · 19,221 Nm",
+      "cat_nr": "E120",
+      "ord_nr": "Rough Bore Complete · ₹760,662",
+      "title": "Rexnord Omega E120 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹760,662 · 19,221 Nm · Max bore 190 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 760662,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -2244,7 +2488,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹760,662 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹263,146 INR"
         },
         {
           "key": "torque_class",
@@ -2354,7 +2608,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E120 / 120HRB · 120HSB · 120HCB · 120HTL · 120HQD"
+          "value": "Rough Bore · 120HRB/120HSB/120HCB/120HTL/120HQD"
         }
       ],
       "under_review": [],
@@ -2363,11 +2617,11 @@
         "Typical applications: Heavy crushers, cement mills, hoists."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -2388,7 +2642,9 @@
         "minBoreSb": 48,
         "maxBoreBu": 125,
         "bushing": "5050",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": 760662
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -2396,12 +2652,13 @@
     },
     {
       "id": "e140",
-      "cat_nr": "E140-M",
-      "ord_nr": "Element E140",
-      "title": "Rexnord Omega E140 Close-Coupled Elastomeric Coupling",
-      "heading": "A 762 mm OD · Max bore 229 mm · 38,442 Nm",
+      "cat_nr": "E140",
+      "ord_nr": "Rough Bore Complete",
+      "title": "Rexnord Omega E140 Close-Coupled Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): On Request · 38,442 Nm · Max bore 229 mm",
       "category": "Close-Coupled E-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": null,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -2416,7 +2673,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Standard E (Close-Coupled)"
+          "value": "Close-Coupled E (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "On Request (mail@rexnord.co.in)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "On Request"
         },
         {
           "key": "torque_class",
@@ -2521,7 +2788,7 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "E140 / 140HRB · 140HSB · 140HCB · 140HTL · 140HQD"
+          "value": "Rough Bore · 140HRB/140HSB/140HCB/140HTL/140HQD"
         }
       ],
       "under_review": [],
@@ -2530,11 +2797,11 @@
         "Typical applications: Maximum-torque turbine & mill drives."
       ],
       "image": {
-        "src": "assets/omega-split-element.jpg",
-        "thumb": "assets/omega-split-element.jpg",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 6)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 6–7 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 6–7 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -2555,7 +2822,9 @@
         "minBoreSb": 48,
         "maxBoreBu": 178,
         "bushing": "7060",
-        "isSpacer": false
+        "isSpacer": false,
+        "isElement": false,
+        "priceInr": null
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -2563,12 +2832,13 @@
     },
     {
       "id": "es2-r",
-      "cat_nr": "ES2-R-M",
-      "ord_nr": "Element ES2-R",
-      "title": "Rexnord Omega ES2-R Spacer Elastomeric Coupling (High-Speed Ring)",
-      "heading": "A 89 mm OD · Max bore 28 mm · 21.5 Nm",
+      "cat_nr": "ES2-R",
+      "ord_nr": "Rough Bore Complete · ₹18,128",
+      "title": "Rexnord Omega ES2-R Spacer Complete Coupling (Rough Bore) — High-Speed Ring",
+      "heading": "List Price (Rough Bore): ₹18,128 · 21.5 Nm · Max bore 28 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 18128,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -2583,7 +2853,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹18,128 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹11,485 INR"
         },
         {
           "key": "torque_class",
@@ -2683,13 +2963,13 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES2-R / 2HRB · 2HSB · 2HCB"
+          "value": "Rough Bore · 2HRB/2HSB/2HCB"
         }
       ],
       "under_review": [],
       "notes": [
         "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Small pumps, dosing units, light blowers."
       ],
       "image": {
@@ -2697,7 +2977,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -2714,7 +2994,9 @@
         "minBoreSb": 13,
         "maxBoreBu": null,
         "bushing": null,
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 18128
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -2722,12 +3004,13 @@
     },
     {
       "id": "es3-r",
-      "cat_nr": "ES3-R-M",
-      "ord_nr": "Element ES3-R",
-      "title": "Rexnord Omega ES3-R Spacer Elastomeric Coupling (High-Speed Ring)",
-      "heading": "A 102 mm OD · Max bore 34 mm · 41.2 Nm",
+      "cat_nr": "ES3-R",
+      "ord_nr": "Rough Bore Complete · ₹22,558",
+      "title": "Rexnord Omega ES3-R Spacer Complete Coupling (Rough Bore) — High-Speed Ring",
+      "heading": "List Price (Rough Bore): ₹22,558 · 41.2 Nm · Max bore 34 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 22558,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -2742,7 +3025,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹22,558 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹14,056 INR"
         },
         {
           "key": "torque_class",
@@ -2852,13 +3145,13 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES3-R / 3HRB · 3HSB · 3HCB · 3HTL"
+          "value": "Rough Bore · 3HRB/3HSB/3HCB/3HTL"
         }
       ],
       "under_review": [],
       "notes": [
         "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Chemical dosing pumps, small fans."
       ],
       "image": {
@@ -2866,7 +3159,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -2891,7 +3184,9 @@
         "minBoreSb": 13,
         "maxBoreBu": 25,
         "bushing": "1008",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 22558
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -2899,12 +3194,13 @@
     },
     {
       "id": "es4-r",
-      "cat_nr": "ES4-R-M",
-      "ord_nr": "Element ES4-R",
-      "title": "Rexnord Omega ES4-R Spacer Elastomeric Coupling (High-Speed Ring)",
-      "heading": "A 116 mm OD · Max bore 42 mm · 62 Nm",
+      "cat_nr": "ES4-R",
+      "ord_nr": "Rough Bore Complete · ₹26,784",
+      "title": "Rexnord Omega ES4-R Spacer Complete Coupling (Rough Bore) — High-Speed Ring",
+      "heading": "List Price (Rough Bore): ₹26,784 · 62 Nm · Max bore 42 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 26784,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -2919,7 +3215,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹26,784 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹16,451 INR"
         },
         {
           "key": "torque_class",
@@ -3029,13 +3335,13 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES4-R / 4HRB · 4HSB · 4HCB · 4HTL · 4HQD"
+          "value": "Rough Bore · 4HRB/4HSB/4HCB/4HTL/4HQD"
         }
       ],
       "under_review": [],
       "notes": [
         "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Centrifugal pumps, HVAC blowers."
       ],
       "image": {
@@ -3043,7 +3349,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -3068,7 +3374,9 @@
         "minBoreSb": 13,
         "maxBoreBu": 25,
         "bushing": "1008",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 26784
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -3076,12 +3384,13 @@
     },
     {
       "id": "es5-r",
-      "cat_nr": "ES5-R-M",
-      "ord_nr": "Element ES5-R",
-      "title": "Rexnord Omega ES5-R Spacer Elastomeric Coupling (High-Speed Ring)",
-      "heading": "A 137 mm OD · Max bore 48 mm · 104.5 Nm",
+      "cat_nr": "ES5-R",
+      "ord_nr": "Rough Bore Complete · ₹35,353",
+      "title": "Rexnord Omega ES5-R Spacer Complete Coupling (Rough Bore) — High-Speed Ring",
+      "heading": "List Price (Rough Bore): ₹35,353 · 104.5 Nm · Max bore 48 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 35353,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -3096,7 +3405,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹35,353 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹21,569 INR"
         },
         {
           "key": "torque_class",
@@ -3206,13 +3525,13 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES5-R / 5HRB · 5HSB · 5HCB · 5HTL · 5HQD"
+          "value": "Rough Bore · 5HRB/5HSB/5HCB/5HTL/5HQD"
         }
       ],
       "under_review": [],
       "notes": [
         "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Process pumps, mixers, light conveyors."
       ],
       "image": {
@@ -3220,7 +3539,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -3245,7 +3564,9 @@
         "minBoreSb": 13,
         "maxBoreBu": 32,
         "bushing": "1210",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 35353
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -3253,12 +3574,13 @@
     },
     {
       "id": "es10-r",
-      "cat_nr": "ES10-R-M",
-      "ord_nr": "Element ES10-R",
-      "title": "Rexnord Omega ES10-R Spacer Elastomeric Coupling (High-Speed Ring)",
-      "heading": "A 162 mm OD · Max bore 55 mm · 163.8 Nm",
+      "cat_nr": "ES10-R",
+      "ord_nr": "Rough Bore Complete · ₹44,656",
+      "title": "Rexnord Omega ES10-R Spacer Complete Coupling (Rough Bore) — High-Speed Ring",
+      "heading": "List Price (Rough Bore): ₹44,656 · 163.8 Nm · Max bore 55 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 44656,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -3273,7 +3595,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹44,656 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹27,303 INR"
         },
         {
           "key": "torque_class",
@@ -3383,13 +3715,13 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES10-R / 10HRB · 10HSB · 10HCB · 10HTL · 10HQD"
+          "value": "Rough Bore · 10HRB/10HSB/10HCB/10HTL/10HQD"
         }
       ],
       "under_review": [],
       "notes": [
         "High-speed ring (-R) is standard on sizes ES2-R through ES10-R.",
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Process pumps, air compressors, fans."
       ],
       "image": {
@@ -3397,7 +3729,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -3422,20 +3754,91 @@
         "minBoreSb": 13,
         "maxBoreBu": 42,
         "bushing": "1610",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 44656
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
       "verification": "Verified against Rexnord Catalog 4000GB"
     },
     {
-      "id": "es20",
-      "cat_nr": "ES20-M",
-      "ord_nr": "Element ES20",
-      "title": "Rexnord Omega ES20 Spacer Elastomeric Coupling",
-      "heading": "A 184 mm OD · Max bore 60 mm · 260 Nm",
+      "id": "es15-r",
+      "cat_nr": "ES15-R",
+      "ord_nr": "Rough Bore Complete · Element ES15-R",
+      "title": "Rexnord Omega ES15-R Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹52,818 · Flex Element: ₹29,706",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 52818,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=8"
+      },
+      "page": 8,
+      "printed_page": 8,
+      "dimensions_mm": "Intermediate size (confirm bore via mail@rexnord.co.in)",
+      "dimensions_inch": "Intermediate size",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹52,818 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹29,706 INR"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HSB/HCB) + Bushed"
+        },
+        {
+          "key": "order_codes",
+          "label": "Hub order codes",
+          "value": "ES15-R / 15HRB · 15HSB · 15HCB"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Listed in Regal Rexnord India Omega Coupling & Spares Price List (valid from 1 April 2026). Contact mail@rexnord.co.in for exact dimensional sheet."
+      ],
+      "image": {
+        "src": "assets/omega-spacer-orange.jpg",
+        "thumb": "assets/omega-spacer-orange.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Price List (Apr 2026)",
+        "evidence_detail": "Complete coupling with rough-bore hubs.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Series Dimensional Drawing (p. 8)"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es20",
+      "cat_nr": "ES20",
+      "ord_nr": "Rough Bore Complete · ₹60,829",
+      "title": "Rexnord Omega ES20 Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹60,829 · 260 Nm · Max bore 60 mm",
+      "category": "Spacer ES-Series",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 60829,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -3450,7 +3853,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹60,829 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹31,806 INR"
         },
         {
           "key": "torque_class",
@@ -3560,12 +3973,12 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES20 / 20HRB · 20HSB · 20HCB · 20HTL · 20HQD"
+          "value": "Rough Bore · 20HRB/20HSB/20HCB/20HTL/20HQD"
         }
       ],
       "under_review": [],
       "notes": [
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Centrifugal pumps, compressors, conveyors."
       ],
       "image": {
@@ -3573,7 +3986,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -3598,7 +4011,9 @@
         "minBoreSb": 21,
         "maxBoreBu": 42,
         "bushing": "1610",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 60829
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -3606,12 +4021,13 @@
     },
     {
       "id": "es30",
-      "cat_nr": "ES30-M",
-      "ord_nr": "Element ES30",
-      "title": "Rexnord Omega ES30 Spacer Elastomeric Coupling",
-      "heading": "A 210 mm OD · Max bore 75 mm · 412 Nm",
+      "cat_nr": "ES30",
+      "ord_nr": "Rough Bore Complete · ₹86,050",
+      "title": "Rexnord Omega ES30 Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹86,050 · 412 Nm · Max bore 75 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 86050,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -3626,7 +4042,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹86,050 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹42,126 INR"
         },
         {
           "key": "torque_class",
@@ -3736,12 +4162,12 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES30 / 30HRB · 30HSB · 30HCB · 30HTL · 30HQD"
+          "value": "Rough Bore · 30HRB/30HSB/30HCB/30HTL/30HQD"
         }
       ],
       "under_review": [],
       "notes": [
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Cooling tower fans, process pumps, mixers."
       ],
       "image": {
@@ -3749,7 +4175,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -3774,7 +4200,9 @@
         "minBoreSb": 21,
         "maxBoreBu": 50,
         "bushing": "2012",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 86050
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -3782,12 +4210,13 @@
     },
     {
       "id": "es40",
-      "cat_nr": "ES40-M",
-      "ord_nr": "Element ES40",
-      "title": "Rexnord Omega ES40 Spacer Elastomeric Coupling",
-      "heading": "A 241 mm OD · Max bore 85 mm · 622 Nm",
+      "cat_nr": "ES40",
+      "ord_nr": "Rough Bore Complete · ₹118,000",
+      "title": "Rexnord Omega ES40 Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹118,000 · 622 Nm · Max bore 85 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 118000,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -3802,7 +4231,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹118,000 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹51,953 INR"
         },
         {
           "key": "torque_class",
@@ -3912,12 +4351,12 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES40 / 40HRB · 40HSB · 40HCB · 40HTL · 40HQD"
+          "value": "Rough Bore · 40HRB/40HSB/40HCB/40HTL/40HQD"
         }
       ],
       "under_review": [],
       "notes": [
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Heavy pumps, industrial fans, screw conveyors."
       ],
       "image": {
@@ -3925,7 +4364,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -3950,7 +4389,9 @@
         "minBoreSb": 26,
         "maxBoreBu": 60,
         "bushing": "2517",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 118000
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -3958,12 +4399,13 @@
     },
     {
       "id": "es50",
-      "cat_nr": "ES50-M",
-      "ord_nr": "Element ES50",
-      "title": "Rexnord Omega ES50 Spacer Elastomeric Coupling",
-      "heading": "A 279 mm OD · Max bore 90 mm · 864 Nm",
+      "cat_nr": "ES50",
+      "ord_nr": "Rough Bore Complete · ₹153,094",
+      "title": "Rexnord Omega ES50 Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹153,094 · 864 Nm · Max bore 90 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 153094,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -3978,7 +4420,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹153,094 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹63,246 INR"
         },
         {
           "key": "torque_class",
@@ -4088,12 +4540,12 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES50 / 50HRB · 50HSB · 50HCB · 50HTL · 50HQD"
+          "value": "Rough Bore · 50HRB/50HSB/50HCB/50HTL/50HQD"
         }
       ],
       "under_review": [],
       "notes": [
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Compressors, mixers, pulp & paper drives."
       ],
       "image": {
@@ -4101,7 +4553,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -4126,7 +4578,9 @@
         "minBoreSb": 26,
         "maxBoreBu": 60,
         "bushing": "2517",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 153094
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -4134,12 +4588,13 @@
     },
     {
       "id": "es60",
-      "cat_nr": "ES60-M",
-      "ord_nr": "Element ES60",
-      "title": "Rexnord Omega ES60 Spacer Elastomeric Coupling",
-      "heading": "A 318 mm OD · Max bore 105 mm · 1,412 Nm",
+      "cat_nr": "ES60",
+      "ord_nr": "Rough Bore Complete · ₹188,430",
+      "title": "Rexnord Omega ES60 Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): ₹188,430 · 1,412 Nm · Max bore 105 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": 188430,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -4154,7 +4609,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "₹188,430 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹81,957 INR"
         },
         {
           "key": "torque_class",
@@ -4264,12 +4729,12 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES60 / 60HRB · 60HSB · 60HCB · 60HTL · 60HQD"
+          "value": "Rough Bore · 60HRB/60HSB/60HCB/60HTL/60HQD"
         }
       ],
       "under_review": [],
       "notes": [
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Forced draft fans, extruders, belt conveyors."
       ],
       "image": {
@@ -4277,7 +4742,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -4302,7 +4767,9 @@
         "minBoreSb": 31,
         "maxBoreBu": 75,
         "bushing": "3020",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": 188430
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -4310,12 +4777,13 @@
     },
     {
       "id": "es70",
-      "cat_nr": "ES70-M",
-      "ord_nr": "Element ES70",
-      "title": "Rexnord Omega ES70 Spacer Elastomeric Coupling",
-      "heading": "A 356 mm OD · Max bore 120 mm · 2,486 Nm",
+      "cat_nr": "ES70",
+      "ord_nr": "Rough Bore Complete",
+      "title": "Rexnord Omega ES70 Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): On Request · 2,486 Nm · Max bore 120 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": null,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -4330,7 +4798,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "On Request (mail@rexnord.co.in)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹105,418 INR"
         },
         {
           "key": "torque_class",
@@ -4440,12 +4918,12 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES70 / 70HRB · 70HSB · 70HCB · 70HTL · 70HQD"
+          "value": "Rough Bore · 70HRB/70HSB/70HCB/70HTL/70HQD"
         }
       ],
       "under_review": [],
       "notes": [
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Large compressors, stone crushers, agitators."
       ],
       "image": {
@@ -4453,7 +4931,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -4478,7 +4956,9 @@
         "minBoreSb": 31,
         "maxBoreBu": 90,
         "bushing": "3535",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": null
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
@@ -4486,12 +4966,13 @@
     },
     {
       "id": "es80",
-      "cat_nr": "ES80-M",
-      "ord_nr": "Element ES80",
-      "title": "Rexnord Omega ES80 Spacer Elastomeric Coupling",
-      "heading": "A 406 mm OD · Max bore 155 mm · 4,463 Nm",
+      "cat_nr": "ES80",
+      "ord_nr": "Rough Bore Complete",
+      "title": "Rexnord Omega ES80 Spacer Complete Coupling (Rough Bore)",
+      "heading": "List Price (Rough Bore): On Request · 4,463 Nm · Max bore 155 mm",
       "category": "Spacer ES-Series",
       "brand": "Rexnord Omega®",
+      "list_price_inr": null,
       "catalogue": {
         "pdf": "omega-metric-catalog.pdf",
         "title": "Rexnord Omega 4000GB Metric Catalogue",
@@ -4506,7 +4987,17 @@
         {
           "key": "series",
           "label": "Series",
-          "value": "Spacer ES (clear shaft gap)"
+          "value": "Spacer ES (Complete Coupling)"
+        },
+        {
+          "key": "list_price",
+          "label": "List price (Rough Bore)",
+          "value": "On Request (mail@rexnord.co.in)"
+        },
+        {
+          "key": "elm_price",
+          "label": "Spare flex element price",
+          "value": "₹143,563 INR"
         },
         {
           "key": "torque_class",
@@ -4616,12 +5107,12 @@
         {
           "key": "order_codes",
           "label": "Hub order codes",
-          "value": "ES80 / 80HRB · 80HSB · 80HCB · 80HTL · 80HQD"
+          "value": "Rough Bore · 80HRB/80HSB/80HCB/80HTL/80HQD"
         }
       ],
       "under_review": [],
       "notes": [
-        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs (inboard/outboard) adjust spacing on site.",
+        "Clear space between hubs with no center spool; minimum shaft gap 6 mm; reversible hubs adjust spacing on site.",
         "Typical applications: Heavy conveyors, crushers, large pumps."
       ],
       "image": {
@@ -4629,7 +5120,7 @@
         "thumb": "assets/omega-spacer-orange.jpg",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 8)",
-        "evidence_detail": "Dimensions & ratings from Rexnord Omega Catalog 4000GB, pages 8–9 and Table 7 (p. 17).",
+        "evidence_detail": "Complete coupling with rough-bore hubs. Ratings from 4000GB pp. 8–9 & Table 7 (p. 17).",
         "enlarged": false
       },
       "drawings": [
@@ -4654,11 +5145,2427 @@
         "minBoreSb": 31,
         "maxBoreBu": 100,
         "bushing": "4040",
-        "isSpacer": true
+        "isSpacer": true,
+        "isElement": false,
+        "priceInr": null
       },
       "status": "verified",
       "status_label": "Official Rexnord 4000GB Data",
       "verification": "Verified against Rexnord Catalog 4000GB"
+    },
+    {
+      "id": "e2-element",
+      "cat_nr": "E2 Element",
+      "ord_nr": "Flex Element Only · ₹9,341",
+      "title": "Rexnord Omega E2 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹9,341 · 21.5 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 9341,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø89 mm OD (split-in-half)",
+      "dimensions_inch": "Ø3.5 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹9,341 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "21.5 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "89 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e3-element",
+      "cat_nr": "E3 Element",
+      "ord_nr": "Flex Element Only · ₹10,727",
+      "title": "Rexnord Omega E3 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹10,727 · 41.2 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 10727,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø102 mm OD (split-in-half)",
+      "dimensions_inch": "Ø4.02 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹10,727 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "41.2 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "102 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e4-element",
+      "cat_nr": "E4 Element",
+      "ord_nr": "Flex Element Only · ₹11,997",
+      "title": "Rexnord Omega E4 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹11,997 · 62 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 11997,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø116 mm OD (split-in-half)",
+      "dimensions_inch": "Ø4.57 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹11,997 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "62 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "116 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e5-element",
+      "cat_nr": "E5 Element",
+      "ord_nr": "Flex Element Only · ₹13,978",
+      "title": "Rexnord Omega E5 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹13,978 · 104.5 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 13978,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø137 mm OD (split-in-half)",
+      "dimensions_inch": "Ø5.39 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹13,978 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "104.5 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "137 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e10-element",
+      "cat_nr": "E10 Element",
+      "ord_nr": "Flex Element Only · ₹18,904",
+      "title": "Rexnord Omega E10 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹18,904 · 163.8 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 18904,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø162 mm OD (split-in-half)",
+      "dimensions_inch": "Ø6.38 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹18,904 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "163.8 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "162 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e15-element",
+      "cat_nr": "E15 Element",
+      "ord_nr": "Flex Element Only · ₹21,003",
+      "title": "Rexnord Omega E15 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹21,003",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 21003,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Split-in-half polyurethane element",
+      "dimensions_inch": "Split-in-half element",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹21,003 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e20-element",
+      "cat_nr": "E20 Element",
+      "ord_nr": "Flex Element Only · ₹23,037",
+      "title": "Rexnord Omega E20 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹23,037 · 260 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 23037,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø184 mm OD (split-in-half)",
+      "dimensions_inch": "Ø7.24 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹23,037 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "260 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "6,600 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "184 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e30-element",
+      "cat_nr": "E30 Element",
+      "ord_nr": "Flex Element Only · ₹28,846",
+      "title": "Rexnord Omega E30 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹28,846 · 412 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 28846,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø210 mm OD (split-in-half)",
+      "dimensions_inch": "Ø8.27 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹28,846 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "412 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,800 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "210 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e40-element",
+      "cat_nr": "E40 Element",
+      "ord_nr": "Flex Element Only · ₹34,276",
+      "title": "Rexnord Omega E40 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹34,276 · 622 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 34276,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø241 mm OD (split-in-half)",
+      "dimensions_inch": "Ø9.49 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹34,276 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "622 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,000 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "241 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e50-element",
+      "cat_nr": "E50 Element",
+      "ord_nr": "Flex Element Only · ₹41,793",
+      "title": "Rexnord Omega E50 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹41,793 · 864 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 41793,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø279 mm OD (split-in-half)",
+      "dimensions_inch": "Ø10.98 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹41,793 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "864 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,200 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "279 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e60-element",
+      "cat_nr": "E60 Element",
+      "ord_nr": "Flex Element Only · ₹51,736",
+      "title": "Rexnord Omega E60 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹51,736 · 1,412 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 51736,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø318 mm OD (split-in-half)",
+      "dimensions_inch": "Ø12.52 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹51,736 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "1,412 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,800 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "318 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e70-element",
+      "cat_nr": "E70 Element",
+      "ord_nr": "Flex Element Only · ₹72,181",
+      "title": "Rexnord Omega E70 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹72,181 · 2,486 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 72181,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø356 mm OD (split-in-half)",
+      "dimensions_inch": "Ø14.02 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹72,181 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "2,486 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,600 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "356 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e80-element",
+      "cat_nr": "E80 Element",
+      "ord_nr": "Flex Element Only · ₹103,420",
+      "title": "Rexnord Omega E80 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹103,420 · 4,463 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 103420,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø406 mm OD (split-in-half)",
+      "dimensions_inch": "Ø15.98 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹103,420 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "4,463 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,000 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "406 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e100-element",
+      "cat_nr": "E100 Element",
+      "ord_nr": "Flex Element Only · ₹168,374",
+      "title": "Rexnord Omega E100 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹168,374 · 9,605 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 168374,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø533 mm OD (split-in-half)",
+      "dimensions_inch": "Ø20.98 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹168,374 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "9,605 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,900 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "533 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "e120-element",
+      "cat_nr": "E120 Element",
+      "ord_nr": "Flex Element Only · ₹263,146",
+      "title": "Rexnord Omega E120 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹263,146 · 19,221 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 263146,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø635 mm OD (split-in-half)",
+      "dimensions_inch": "Ø25.0 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Close-Coupled E)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹263,146 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "19,221 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,800 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "635 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-close-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es2-r-element",
+      "cat_nr": "ES2-R Element",
+      "ord_nr": "Flex Element Only · ₹11,485",
+      "title": "Rexnord Omega ES2-R Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹11,485 · 21.5 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 11485,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø89 mm OD (split-in-half)",
+      "dimensions_inch": "Ø3.5 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹11,485 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "21.5 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "89 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es3-r-element",
+      "cat_nr": "ES3-R Element",
+      "ord_nr": "Flex Element Only · ₹14,056",
+      "title": "Rexnord Omega ES3-R Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹14,056 · 41.2 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 14056,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø102 mm OD (split-in-half)",
+      "dimensions_inch": "Ø4.02 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹14,056 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "41.2 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "102 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es4-r-element",
+      "cat_nr": "ES4-R Element",
+      "ord_nr": "Flex Element Only · ₹16,451",
+      "title": "Rexnord Omega ES4-R Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹16,451 · 62 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 16451,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø116 mm OD (split-in-half)",
+      "dimensions_inch": "Ø4.57 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹16,451 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "62 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "116 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es5-r-element",
+      "cat_nr": "ES5-R Element",
+      "ord_nr": "Flex Element Only · ₹21,569",
+      "title": "Rexnord Omega ES5-R Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹21,569 · 104.5 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 21569,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø137 mm OD (split-in-half)",
+      "dimensions_inch": "Ø5.39 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹21,569 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 150 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "104.5 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "137 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es10-r-element",
+      "cat_nr": "ES10-R Element",
+      "ord_nr": "Flex Element Only · ₹27,303",
+      "title": "Rexnord Omega ES10-R Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹27,303 · 163.8 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 27303,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø162 mm OD (split-in-half)",
+      "dimensions_inch": "Ø6.38 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹27,303 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "163.8 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "162 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es15-r-element",
+      "cat_nr": "ES15-R Element",
+      "ord_nr": "Flex Element Only · ₹29,706",
+      "title": "Rexnord Omega ES15-R Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹29,706",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 29706,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Split-in-half polyurethane element",
+      "dimensions_inch": "Split-in-half element",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹29,706 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es20-element",
+      "cat_nr": "ES20 Element",
+      "ord_nr": "Flex Element Only · ₹31,806",
+      "title": "Rexnord Omega ES20 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹31,806 · 260 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 31806,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø184 mm OD (split-in-half)",
+      "dimensions_inch": "Ø7.24 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹31,806 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "260 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,800 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "184 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es30-element",
+      "cat_nr": "ES30 Element",
+      "ord_nr": "Flex Element Only · ₹42,126",
+      "title": "Rexnord Omega ES30 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹42,126 · 412 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 42126,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø210 mm OD (split-in-half)",
+      "dimensions_inch": "Ø8.27 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹42,126 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "412 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,200 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "210 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es40-element",
+      "cat_nr": "ES40 Element",
+      "ord_nr": "Flex Element Only · ₹51,953",
+      "title": "Rexnord Omega ES40 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹51,953 · 622 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 51953,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø241 mm OD (split-in-half)",
+      "dimensions_inch": "Ø9.49 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹51,953 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "622 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,600 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "241 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es50-element",
+      "cat_nr": "ES50 Element",
+      "ord_nr": "Flex Element Only · ₹63,246",
+      "title": "Rexnord Omega ES50 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹63,246 · 864 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 63246,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø279 mm OD (split-in-half)",
+      "dimensions_inch": "Ø10.98 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹63,246 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "151 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "864 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,100 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "279 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es60-element",
+      "cat_nr": "ES60 Element",
+      "ord_nr": "Flex Element Only · ₹81,957",
+      "title": "Rexnord Omega ES60 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹81,957 · 1,412 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 81957,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø318 mm OD (split-in-half)",
+      "dimensions_inch": "Ø12.52 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹81,957 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "1,412 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,800 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "318 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es70-element",
+      "cat_nr": "ES70 Element",
+      "ord_nr": "Flex Element Only · ₹105,418",
+      "title": "Rexnord Omega ES70 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹105,418 · 2,486 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 105418,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø356 mm OD (split-in-half)",
+      "dimensions_inch": "Ø14.02 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹105,418 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,001 – 5,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "2,486 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,600 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "356 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
+    },
+    {
+      "id": "es80-element",
+      "cat_nr": "ES80 Element",
+      "ord_nr": "Flex Element Only · ₹143,563",
+      "title": "Rexnord Omega ES80 Spare Split Flex Element Only",
+      "heading": "Flex Element List Price: ₹143,563 · 4,463 Nm",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Omega®",
+      "list_price_inr": 143563,
+      "catalogue": {
+        "pdf": "omega-metric-catalog.pdf",
+        "title": "Rexnord Omega Price List (Apr 2026) & 4000GB",
+        "href": "docs/omega-metric-catalog.pdf#page=18"
+      },
+      "page": 18,
+      "printed_page": 18,
+      "dimensions_mm": "Ø406 mm OD (split-in-half)",
+      "dimensions_inch": "Ø15.98 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Spacer ES)"
+        },
+        {
+          "key": "list_price",
+          "label": "Element list price (INR)",
+          "value": "₹143,563 INR (Valid 1 Apr 2026)"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Fits existing Straight Bore, Taper-Lock & QD hubs"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 5,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,000 RPM"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Nominal torque (SF 1.0)",
+          "value": "4,463 Nm"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,800 RPM"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "406 mm"
+        },
+        {
+          "key": "element_grades",
+          "label": "Available grades",
+          "value": "Standard Orange · HDY Yellow (+25% torque) · HSU Green"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Polyurethane-to-metal bonded split-in-half replacement element. Installs radially without moving shafts or hubs."
+      ],
+      "image": {
+        "src": "assets/omega-split-element.jpg",
+        "thumb": "assets/omega-split-element.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Rexnord Spares Price List (Apr 2026)",
+        "evidence_detail": "Replacement split-in-half elastomeric flex element.",
+        "enlarged": false
+      },
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-spacer-straight.webp",
+          "label": "Element & Hub Assembly Drawing"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Data",
+      "verification": "Verified against Rexnord Price List & 4000GB"
     },
     {
       "id": "hdy-element",
@@ -4906,8 +7813,8 @@
         "Compact low-profile element for tight radial clearances and fractional-kW drives."
       ],
       "image": {
-        "src": "assets/omega-family-hero.png",
-        "thumb": "assets/omega-family-hero.png",
+        "src": "assets/omega-close-coupled.png",
+        "thumb": "assets/omega-close-coupled.png",
         "evidence": "official_catalog",
         "evidence_label": "Official Rexnord 4000GB (p. 12)",
         "evidence_detail": "Rexnord Omega Catalog 4000GB, page 12.",
@@ -4939,7 +7846,7 @@
       "page": 12,
       "printed_page": 12,
       "dimensions_mm": "Custom-engineered to application",
-      "dimensions_inch": "Consult Jinharsh / Rexnord",
+      "dimensions_inch": "Contact mail@rexnord.co.in",
       "box_qty": null,
       "specs": [
         {
@@ -5012,7 +7919,7 @@
       ],
       "under_review": [],
       "notes": [
-        "Consult Jinharsh Group with shaft drawing or spline callout for custom-bored and tapered-bore hubs (AGMA 9002-A86)."
+        "Email shaft drawing or spline callout to mail@rexnord.co.in for custom-bored and tapered-bore hubs (AGMA 9002-A86)."
       ],
       "image": {
         "src": "assets/omega-family-hero.png",

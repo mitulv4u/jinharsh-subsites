@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-const QUOTE_TO   = 'inbox@general.tools, enquiry@rexnord.co.in';
-const QUOTE_FROM = 'Rexnord Omega RFQ <noreply@rexnord.co.in>';
+const QUOTE_TO   = 'inbox@general.tools, mail@rexnord.co.in';
+const QUOTE_FROM = 'Rexnord Omega RFQ <mail@rexnord.co.in>';
 const SITE       = 'https://omega.rexnord.co.in/';
 const ORIGINS    = [
     'https://omega.rexnord.co.in',
@@ -177,7 +177,7 @@ $html = '<div style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-s
       . '<div style="background:#0b1329;color:#ffffff;padding:12px 16px;border-radius:10px;border-left:5px solid #f97316;margin-bottom:14px">'
       . '<span style="display:inline-block;background:#f97316;color:#ffffff;font-size:11px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:6px">omega.rexnord.co.in</span>'
       . '<div style="font-size:20px;font-weight:bold;color:#ffffff">Omega Coupling RFQ ' . h($ref) . '</div>'
-      . '<div style="color:#fed7aa;font-size:12px">Received ' . h($received) . ' · Forwarded via omega.rexnord.co.in (Jinharsh Group)</div>'
+      . '<div style="color:#fed7aa;font-size:12px">Received ' . h($received) . ' · Forwarded via omega.rexnord.co.in</div>'
       . '</div>'
       . '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:16px">' . $dl . '</table>'
       . '<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">'

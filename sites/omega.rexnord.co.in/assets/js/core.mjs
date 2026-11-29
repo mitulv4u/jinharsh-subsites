@@ -5,15 +5,16 @@ export const PAGE_SIZE = 36;
 export const MAX_COMPARE = 4;
 export const MAX_QTY = 99999;
 /** Where a quotation request is emailed (quote.php). */
-export const QUOTE_TO = "inbox@general.tools";
+export const QUOTE_TO = "mail@rexnord.co.in";
 /** The currencies a visitor can ask prices in ("" = no preference). quote.php has the same list. */
 export const CURRENCIES = [["INR", "Indian rupees (INR)"], ["USD", "US dollars (USD)"], ["EUR", "Euros (EUR)"], ["GBP", "British pounds (GBP)"], ["", "No preference"]];
 const currencyName = (c) => (c ? (CURRENCIES.find(([k]) => k === c) || [])[1] : "") || ""; // "No preference": not shown
 export const FACET_MAX_VALUES = 14;
 
 const CARD_PRIORITY = {
-  "Close-Coupled E-Series": ["torque_nom", "bore_sb", "max_rpm"],
-  "Spacer ES-Series": ["torque_nom", "bore_sb", "max_rpm"],
+  "Close-Coupled E-Series": ["list_price", "torque_nom"],
+  "Spacer ES-Series": ["list_price", "torque_nom"],
+  "Spare Flex Elements": ["list_price", "torque_nom"],
   "Special Designs": ["torque_gain", "environment", "hardware", "torque_nom"],
 };
 
@@ -299,8 +300,8 @@ export function quoteText(items, byId, contact, when = new Date(), { sent = fals
   const t = quoteTotals(items);
   const lines = [
     "REXNORD OMEGA® COUPLING QUOTATION REQUEST",
-    sent ? `Sent via omega.rexnord.co.in (Authorized Rexnord Distributor · Jinharsh Group) to ${QUOTE_TO}.`
-      : "Prepared on omega.rexnord.co.in (Authorized Rexnord Distributor · Jinharsh Group). Not sent yet.",
+    sent ? `Sent via omega.rexnord.co.in to ${QUOTE_TO}.`
+      : "Prepared on omega.rexnord.co.in. Not sent yet.",
     `Your reference: ${quoteRef(when)}`,
     `Prepared: ${quoteTime(when)}`,
     "",
@@ -359,7 +360,7 @@ export function quoteHtml(items, byId, contact, when = new Date(), { screen = tr
   return `<div class="qd" style="font-family:'Ubuntu Sans',Arial,Helvetica,sans-serif;color:#1d1d1f;font-size:12px;line-height:1.45;letter-spacing:0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
 <td style="vertical-align:bottom;padding-right:12px"><div style="font-size:20px;font-weight:750;letter-spacing:-.02em">Quotation request</div>
-<div style="font-size:11px;${muted}">Rexnord Omega® Elastomeric Couplings · Jinharsh Group</div></td>
+<div style="font-size:11px;${muted}">Rexnord Omega® Elastomeric Couplings · omega.rexnord.co.in</div></td>
 <td style="vertical-align:bottom;text-align:right;font-size:11px;${muted}">Ref. ${quoteRef(when)}<br/>${quoteTime(when)}</td></tr></table>
 <div style="height:3px;background:#f97316;border-radius:2px;margin:12px 0 18px"></div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
@@ -372,8 +373,8 @@ export function quoteHtml(items, byId, contact, when = new Date(), { screen = tr
 <tfoot><tr><td colspan="4" style="padding:10px 8px;text-align:right;font-weight:700">Total units</td><td style="padding:10px 8px;text-align:right;font-weight:800;font-size:14px">${t.units}</td></tr></tfoot>
 </table>
 ${val("notes") ? `<div style="margin-top:16px;padding:10px 12px;border-left:3px solid #f97316;background:#fff7ed;border-radius:0 8px 8px 0">${label("Notes")}<div style="white-space:pre-wrap">${html(val("notes"))}</div></div>` : ""}
-<div style="margin-top:20px;padding-top:10px;border-top:1px solid #e7e7ea;font-size:10.5px;${muted}">${sent ? `<b style="color:#1d1d1f">Sent</b> via omega.rexnord.co.in (Authorized Rexnord Distributor · Jinharsh Group).`
-    : '<b style="color:#1d1d1f">Not sent.</b> Prepared on omega.rexnord.co.in; please email to enquiry@rexnord.co.in or inbox@general.tools.'}
+<div style="margin-top:20px;padding-top:10px;border-top:1px solid #e7e7ea;font-size:10.5px;${muted}">${sent ? `<b style="color:#1d1d1f">Sent</b> via omega.rexnord.co.in to mail@rexnord.co.in.`
+    : '<b style="color:#1d1d1f">Not sent.</b> Prepared on omega.rexnord.co.in; please email to mail@rexnord.co.in.'}
 Specifications sourced from Rexnord Omega Catalog 4000GB. Please confirm shaft bore, keyway and hub type (HRB/HSB/HCB/HTL/HQD).</div>
 </div>`;
 }

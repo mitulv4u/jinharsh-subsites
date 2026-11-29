@@ -315,7 +315,7 @@ function warmSearchIndex() {
 
 // ---------------------------------------------------------------- static sections
 function renderHero() {
-  const stats = [[27, "E & ES sizes"], [6, "special designs"], [(state.data.catalogues || []).length, "official catalogues"]];
+  const stats = [[29, "complete couplings"], [28, "spare flex elements"], [6, "special designs"]];
   $("#heroStats").innerHTML = stats.map(([n, label]) => `<span><b>${fx.motionOK() ? 0 : n}</b> ${label}</span>`).join("");
   anim.introDone.then(() => setTimeout(() => $$("#heroStats b").forEach((b, i) => fx.countTo(b, stats[i][0], 1400)), 40));
 }
