@@ -335,8 +335,9 @@ function add(tag,attrs){var e=document.createElement(tag);for(var k in attrs)e[k
 function start(){
   if(done)return;done=true;
   window.gametData=window.__gvLoad?window.__gvLoad().catch(function(){return null}):null;
-  ["app","core","art","icons","motion","animations"].forEach(function(m){add("link",{rel:"modulepreload",href:"assets/js/"+m+".mjs?v=12"})});
-  var app=function(){if(!app.done){app.done=true;add("script",{type:"module",src:"assets/js/app.mjs?v=12"})}};
+  ["core","art","icons","motion","animations"].forEach(function(m){add("link",{rel:"modulepreload",href:"assets/js/"+m+".mjs?v=12"})});
+  add("link",{rel:"modulepreload",href:"assets/js/app.mjs?v=15"});
+  var app=function(){if(!app.done){app.done=true;add("script",{type:"module",src:"assets/js/app.mjs?v=15"})}};
   add("script",{src:"assets/js/vendor/gsap.min.js",async:false,onerror:app});
   add("script",{src:"assets/js/vendor/ScrollTrigger.min.js",async:false,onload:app,onerror:app});
 }
