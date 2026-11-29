@@ -960,8 +960,9 @@ function unboxThenShow(card, id) {
  *  between them, and to the real picture, cannot be seen. */
 function buildCarton(r, stage, small = "", product = null) {
   const sr = stage.getBoundingClientRect();
-  // A carton's proportions, centred on the picture tile (wide tiles would make a flat slab).
-  const h = r.height, w = Math.min(r.width, Math.round(h * 1.28)), d = Math.round(Math.min(w, h) * 0.56);
+  const isDeep = /Double Row|Spring Preloaded|[GHP]$/.test(`${product?.category || ""} ${product?.type_suffix || ""}`);
+  // Carton proportions match real UK boxes: slim flat carton for Single-Row (Plain/C), deep carton for Double-Row (G/H) & Type P.
+  const h = r.height, w = Math.min(r.width, Math.round(h * (isDeep ? 1.18 : 1.32))), d = Math.round(Math.min(w, h) * (isDeep ? 0.66 : 0.44));
   const left = r.left + (r.width - w) / 2;
   const mouth = { x: left + w / 2, y: r.top + h * 0.25 }; // where things go in and come out of the box
   const layer = document.createElement("div");
