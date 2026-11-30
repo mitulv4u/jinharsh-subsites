@@ -1,0 +1,73 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block dotfiles except .well-known
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Block empty User-Agents
+    RewriteCond %{HTTP_USER_AGENT} ^\s*$
+    RewriteRule .* - [F,L]
+
+    # Block AI crawlers, LLM cloners, URL-to-Markdown readers, website copiers, CLI scrapers & spy bots
+    # (Preserves Googlebot, Bingbot, DuckDuckBot, Slurp, Applebot, YandexBot)
+    RewriteCond %{HTTP_USER_AGENT} (GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|CCBot|Google-Extended|Applebot-Extended|PerplexityBot|Perplexity-User|Bytespider|Diffbot|Firecrawl|JinaBot|Crawl4AI|Cohere-ai|cohere-training|Meta-ExternalAgent|Meta-ExternalFetcher|FacebookBot|Amazonbot|YouBot|PetalBot|ImagesiftBot|omgili|Webzio-Extended|Timpibot|Scrapy|HTTrack|WebCopier|Teleport|WebZIP|SiteSnucker|Wget/|curl/|python-requests|python-httpx|aiohttp|Go-http-client|axios/|node-fetch|undici|libwww-perl|PhpCrawl|AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block AI URL-cloner / proxy-reader Referers
+    RewriteCond %{HTTP_REFERER} (r\.jina\.ai|jina\.ai|firecrawl\.dev|diffbot\.com|scraperapi\.com|zyte\.com|brightdata\.com|webscraper\.io) [NC]
+    RewriteRule .* - [F,L]
+
+    # Hotlink protection for images & drawings
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?viva\.rexnord\.co\.in(/|$) [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)?(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com)(/|$) [NC]
+    RewriteRule \.(webp|png|jpg|jpeg|svg)$ - [F,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType text/javascript .mjs
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType text/javascript "access plus 30 days"
+    ExpiresByType application/json "access plus 1 hour"
+    ExpiresByType application/pdf "access plus 30 days"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set Connection keep-alive
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self';"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Robots-Tag "noai, noimageai"
+    Header always set TDM-Reservation "1"
+
+    <FilesMatch "\.(webp|gif|png|jpg|jpeg|svg|ico|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|mjs)$">
+        Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+    </FilesMatch>
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>

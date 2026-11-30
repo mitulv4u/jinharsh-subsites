@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai"/>
+<title>Rexnord Viva® Coupling Selection Guide — Service Factors &amp; Sizing Formula (Sizes 110–460)</title>
+<meta name="description" content="Official Rexnord Viva® elastomeric coupling selection guide: kW/RPM sizing formula, service factor tables by driven machine (pumps, compressors, fans, mixers), and Type V / VS / VSX configuration matrix."/>
+<link rel="canonical" href="https://viva.rexnord.co.in/selection-guide.html"/>
+<script>(function(){var d=document.documentElement,t=null;try{t=JSON.parse(localStorage.getItem("viva.theme"))}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>
+<link rel="stylesheet" href="assets/product-page.css?v=1"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DYKEW5CW9E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-DYKEW5CW9E");</script>
+</head>
+<body>
+<div class="pp-notice" role="note">Authorized Rexnord Distributor — <a href="./#selector">Use Interactive Size Selector</a></div>
+<header class="eh-header">
+  <nav class="eh-nav" aria-label="Engineering navigation">
+    <a class="eh-brand" href="./">VIVA<sup>®</sup> <span>Rexnord</span></a>
+    <div class="eh-links">
+      <a href="./#products">Catalogue</a>
+      <a href="./#selector">Size Selector</a>
+      <a href="selection-guide.html" aria-current="page">Selection Guide</a>
+      <a href="installation-guide.html">Installation</a>
+      <a href="viva-vs-omega.html">Viva vs Omega</a>
+      <a href="p/index.html">Datasheets</a>
+    </div>
+    <div class="eh-cta">
+      <button class="eh-theme" id="ehTheme" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <a class="pp-btn" href="./#selector">Size Selector</a>
+    </div>
+  </nav>
+</header>
+
+<main class="pp pp-wide">
+  <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="./">Rexnord Viva®</a> › <span>Selection Guide &amp; Service Factors</span></nav>
+
+  <div class="eh-hero">
+    <div>
+      <p class="pp-eyebrow">Rexnord Viva® Flyers · Sizes 110–460</p>
+      <h1>How to Select a Rexnord Viva<sup>®</sup> Coupling</h1>
+      <p>Verify four parameters in order: <strong>Service Factor</strong>, <strong>Design Torque (Nm) / kW per 100 RPM</strong>, <strong>Maximum Shaft Bore</strong> (straight-bored vs Taper-Lock® bushed), and <strong>Shaft Gap / Operating Speed</strong>.</p>
+      <div class="pp-actions" style="margin-top:16px">
+        <a class="pp-btn" href="./#selector">Open Interactive Size Selector</a>
+        <a class="pp-btn soft" href="docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf" target="_blank" rel="noopener">Open Type V Flyer PDF</a>
+      </div>
+    </div>
+    <div class="pp-pic" style="background:#fff;padding:14px;border-radius:14px">
+      <img src="img/drawings/dwg-viva-v.webp" alt="Rexnord Viva Type V close-coupled dimensions" style="max-height:210px"/>
+    </div>
+  </div>
+
+  <section class="pp-card" style="padding:24px;margin-top:20px">
+    <h2 style="margin-top:0">1. Sizing Equations (Sizes 110–460)</h2>
+    <div class="eh-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px">
+      <div style="padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+        <strong>Metric Torque (Nm)</strong>
+        <p style="font-family:monospace;font-size:14px;margin:8px 0">Design Torque (Nm) = (9,550 × kW × SF) / RPM</p>
+        <p style="font-size:13px;color:var(--muted);margin:0">Compare against Continuous Torque Rating (62 Nm on Size 110 up to 5,500 Nm on Size 460). Peak momentary torque is 2× continuous.</p>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+        <strong>Power per 100 RPM</strong>
+        <p style="font-family:monospace;font-size:14px;margin:8px 0">Design kW/100 = (Motor kW × SF × 100) / RPM</p>
+        <p style="font-size:13px;color:var(--muted);margin:0">Verify both continuous torque and maximum RPM limit (from 5,500 RPM on Size 110 to 1,900 RPM on Size 460).</p>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+        <strong>Operating Environment</strong>
+        <p style="font-size:13px;margin:8px 0">Polyurethane V-notch element: <strong>−40 °C to +93 °C</strong> · <strong>ATEX II 2GD c T5</strong>.</p>
+        <p style="font-size:13px;color:var(--muted);margin:0">Non-lubricated, non-sparking polyurethane resists oil, ozone, and wash-down chemicals. Above 65 °C, add +0.25 to +1.00 to SF.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-card" style="padding:24px;margin-top:20px">
+    <h2 style="margin-top:0">2. Service Factors &amp; Viva Series Selection</h2>
+    <p style="color:var(--muted);font-size:13.5px">Values below assume electric motor or turbine drives. For reciprocating engines or frequent high-inertia starts, increase Service Factor by 0.5–1.0.</p>
+    <div style="overflow-x:auto">
+      <table class="pp-specs" style="width:100%;border-collapse:collapse;margin-top:12px">
+        <thead><tr><th style="text-align:left;padding:10px">Application / Driven Machine</th><th style="text-align:left;padding:10px">Typical SF</th><th style="text-align:left;padding:10px">Recommended Viva Configuration</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:10px">Centrifugal Blowers, Light Fans, Uniform Conveyors</td><td style="padding:10px"><strong>1.00 – 1.25</strong></td><td style="padding:10px">Type V Close-Coupled (Straight Bore or Taper-Lock®)</td></tr>
+          <tr><td style="padding:10px">API / ANSI Process Pumps, Back-Pullout Centrifugal Pumps</td><td style="padding:10px"><strong>1.25 – 1.50</strong></td><td style="padding:10px">Type VS Spacer (100 / 140 / 180 mm DBSE) for seal access</td></tr>
+          <tr><td style="padding:10px">Agitators, Mixers, Belt Conveyors, Line Shafts</td><td style="padding:10px"><strong>1.50</strong></td><td style="padding:10px">Type V or Type VS Spacer with Taper-Lock®</td></tr>
+          <tr><td style="padding:10px">Long-Span Pumps, Cooling Tower Drives, Paper Mill Rolls</td><td style="padding:10px"><strong>1.75 – 2.00</strong></td><td style="padding:10px">Type VSX Extended Spacer (up to 250 mm DBSE)</td></tr>
+          <tr><td style="padding:10px">Screw Compressors, Extruders, Gear Reducers</td><td style="padding:10px"><strong>2.00</strong></td><td style="padding:10px">Type V / VS sized with 2.0× Service Factor</td></tr>
+          <tr><td style="padding:10px">Crushers, Heavy Shock / Reversing Mill Drives</td><td style="padding:10px"><strong>2.50 – 3.00</strong></td><td style="padding:10px">Verify peak torque ≤ 2× rated or consult Rexnord Engineering</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pp-card" style="padding:24px;margin-top:20px">
+    <h2 style="margin-top:0">3. Viva Series &amp; Ordering Architecture</h2>
+    <p style="font-size:13.5px">Every complete Rexnord Viva® coupling comprises <strong>2 Hubs</strong> (straight-bored or Taper-Lock®) + <strong>1 Split-in-Half Yellow V-Notch Element</strong> (supplied with metric capscrews):</p>
+    <ul style="line-height:1.8;font-size:13.5px">
+      <li><code>V110 – V460</code> : Close-Coupled Type V — compact shaft-to-shaft spacing, straight-bored or Taper-Lock® hubs</li>
+      <li><code>VS110 – VS460</code> : Spacer Type VS — standard 100 mm, 140 mm, and 180 mm DBSE pump-spacer hubs</li>
+      <li><code>VSX110 – VSX460</code> : Extended Spacer Type VSX — extended DBSE up to 250 mm with Taper-Lock® hub options</li>
+      <li><code>EL110 – EL460</code> : Spare Split-in-Half Polyurethane Element Kit — drop-in replacement with hardware; zero hub disturbance</li>
+      <li><strong>Visual Safety Check:</strong> Double rows of radial capscrew holes on the hubs allow instant visual verification of proper element seating and torque alignment.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pp-foot">
+  <p>Rexnord Viva® Elastomeric Couplings · Authorized Distributor: <strong>Rexnord Viva® Couplings</strong> (<a href="https://rexnord.co.in/" target="_blank" rel="noopener">rexnord.co.in</a>) · <a href="mailto:mail@rexnord.co.in">mail@rexnord.co.in</a></p>
+</footer>
+<script>
+  document.getElementById("ehTheme").addEventListener("click", function(){
+    var d = document.documentElement, n = d.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    d.setAttribute("data-theme", n);
+    try { localStorage.setItem("viva.theme", JSON.stringify(n)); } catch(e) {}
+  });
+</script>
+</body>
+</html>

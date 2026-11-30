@@ -1,0 +1,5445 @@
+{
+  "meta": {
+    "brand": "Rexnord Viva®",
+    "email": "mail@rexnord.co.in",
+    "source": "Rexnord Viva Type V, VS & VSX Engineering Flyers (Sizes 110–460)",
+    "facetOrder": [
+      "torque_class",
+      "bore_class",
+      "speed_class",
+      "hub_options"
+    ],
+    "totalRecords": 44
+  },
+  "categories": [
+    {
+      "name": "Close-Coupled V-Series",
+      "art": "coupling",
+      "blurb": "11 sizes (V110–V460) · 62 to 6,270 Nm · Max bore up to 170 mm",
+      "records": 11
+    },
+    {
+      "name": "Spacer VS-Series",
+      "art": "spacer",
+      "blurb": "11 sizes (VS110–VS460) · DBSE 100 mm · Opt. large hubs up to 190 mm",
+      "records": 11
+    },
+    {
+      "name": "Extended Spacer VSX-Series",
+      "art": "spacer",
+      "blurb": "11 sizes (VSX110–VSX460) · Taper-Lock® 1108–5050 · DBSE 150 mm+",
+      "records": 11
+    },
+    {
+      "name": "Spare Flex Elements",
+      "art": "special",
+      "blurb": "Weight-matched yellow V-notch half-elements (V110–V460) · AGMA Class 8",
+      "records": 11
+    }
+  ],
+  "catalogues": [
+    {
+      "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+      "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+      "category": "Close-Coupled V-Series|Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "title": "Rexnord Viva Type V Close-Coupled Flyer (Sizes 110–460)",
+      "art": "coupling",
+      "blurb": "Complete torque, speed, straight-bore & dimensional tables for V110–V460.",
+      "records": 22,
+      "size_mb": 0.6
+    },
+    {
+      "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+      "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "title": "Rexnord Viva Type VS Spacer Flyer (Sizes 110–460)",
+      "art": "spacer",
+      "blurb": "Spacer coupling dimensions, standard & optional large hub bores, DBSE 100 mm.",
+      "records": 11,
+      "size_mb": 0.6
+    },
+    {
+      "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+      "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "title": "Rexnord Viva Type VSX Extended Spacer Flyer (Taper-Lock)",
+      "art": "spacer",
+      "blurb": "Extended spacer dimensions with Taper-Lock® bushings 1108–5050 and high-speed rings.",
+      "records": 11,
+      "size_mb": 0.6
+    }
+  ],
+  "products": [
+    {
+      "id": "v110",
+      "cat_nr": "V110",
+      "ord_nr": "V110 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V110 Close-Coupled Elastomeric Coupling",
+      "heading": "62 Nm · Max bore 48 mm · Max 7,500 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø111 × 114 mm (max bore 48 mm)",
+      "dimensions_inch": "Ø4.37 × 4.49 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "62 Nm (549 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0065 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "12 – 38 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "48 mm (1.89 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "111 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "44 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "23 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "114 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "46 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "1.7 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 62,
+        "kwPerRpm": 0.0065,
+        "maxRpm": 7500,
+        "maxBore": 48,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v130",
+      "cat_nr": "V130",
+      "ord_nr": "V130 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V130 Close-Coupled Elastomeric Coupling",
+      "heading": "105 Nm · Max bore 55 mm · Max 7,500 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø127 × 127 mm (max bore 55 mm)",
+      "dimensions_inch": "Ø5.0 × 5.0 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "105 Nm (929 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.011 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "12 – 45 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "55 mm (2.17 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "127 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "48 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "27 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "127 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "51 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "2.5 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 105,
+        "kwPerRpm": 0.011,
+        "maxRpm": 7500,
+        "maxBore": 55,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v150",
+      "cat_nr": "V150",
+      "ord_nr": "V150 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V150 Close-Coupled Elastomeric Coupling",
+      "heading": "164 Nm · Max bore 60 mm · Max 7,500 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø146 × 141 mm (max bore 60 mm)",
+      "dimensions_inch": "Ø5.75 × 5.55 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "164 Nm (1,452 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0172 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "7,500 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "16 – 50 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "60 mm (2.36 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "146 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "55 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "32 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "141 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "54 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "3.8 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 164,
+        "kwPerRpm": 0.0172,
+        "maxRpm": 7500,
+        "maxBore": 60,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v170",
+      "cat_nr": "V170",
+      "ord_nr": "V170 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V170 Close-Coupled Elastomeric Coupling",
+      "heading": "260 Nm · Max bore 70 mm · Max 6,600 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø168 × 160 mm (max bore 70 mm)",
+      "dimensions_inch": "Ø6.61 × 6.3 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "260 Nm (2,301 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0272 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "6,600 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "19 – 55 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "70 mm (2.76 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "168 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "62 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "37 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "160 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "60 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "5.2 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 260,
+        "kwPerRpm": 0.0272,
+        "maxRpm": 6600,
+        "maxBore": 70,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v190",
+      "cat_nr": "V190",
+      "ord_nr": "V190 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V190 Close-Coupled Elastomeric Coupling",
+      "heading": "412 Nm · Max bore 75 mm · Max 5,800 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø191 × 178 mm (max bore 75 mm)",
+      "dimensions_inch": "Ø7.52 × 7.01 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "412 Nm (3,647 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0431 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,800 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "19 – 60 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "75 mm (2.95 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "191 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "68 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "41 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "178 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "67 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "8.0 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 412,
+        "kwPerRpm": 0.0431,
+        "maxRpm": 5800,
+        "maxBore": 75,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v215",
+      "cat_nr": "V215",
+      "ord_nr": "V215 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V215 Close-Coupled Elastomeric Coupling",
+      "heading": "620 Nm · Max bore 85 mm · Max 5,000 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø216 × 197 mm (max bore 85 mm)",
+      "dimensions_inch": "Ø8.5 × 7.76 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "620 Nm (5,487 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0649 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,000 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "24 – 70 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "85 mm (3.35 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "216 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "78 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "46 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "197 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "73 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "12.1 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 620,
+        "kwPerRpm": 0.0649,
+        "maxRpm": 5000,
+        "maxBore": 85,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v245",
+      "cat_nr": "V245",
+      "ord_nr": "V245 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V245 Close-Coupled Elastomeric Coupling",
+      "heading": "865 Nm · Max bore 95 mm · Max 4,500 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø244 × 224 mm (max bore 95 mm)",
+      "dimensions_inch": "Ø9.61 × 8.82 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "865 Nm (7,656 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0906 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,500 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "28 – 80 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "95 mm (3.74 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "244 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "89 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "52 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "224 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "83 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "17.5 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 865,
+        "kwPerRpm": 0.0906,
+        "maxRpm": 4500,
+        "maxBore": 95,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v290",
+      "cat_nr": "V290",
+      "ord_nr": "V290 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V290 Close-Coupled Elastomeric Coupling",
+      "heading": "1,412 Nm · Max bore 110 mm · Max 4,000 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø290 × 259 mm (max bore 110 mm)",
+      "dimensions_inch": "Ø11.42 × 10.2 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "101 – 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "1,412 Nm (12,497 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.1479 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,000 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "38 – 90 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "110 mm (4.33 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "290 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "103 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "62 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "259 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "95 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "27.0 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 1412,
+        "kwPerRpm": 0.1479,
+        "maxRpm": 4000,
+        "maxBore": 110,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v365",
+      "cat_nr": "V365",
+      "ord_nr": "V365 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V365 Close-Coupled Elastomeric Coupling",
+      "heading": "2,508 Nm · Max bore 130 mm · Max 3,600 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø365 × 319 mm (max bore 130 mm)",
+      "dimensions_inch": "Ø14.37 × 12.56 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "101 – 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "2,508 Nm (22,198 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.2626 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,600 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "48 – 110 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "130 mm (5.12 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "365 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "127 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "78 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "319 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "117 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "49.0 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 2508,
+        "kwPerRpm": 0.2626,
+        "maxRpm": 3600,
+        "maxBore": 130,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v425",
+      "cat_nr": "V425",
+      "ord_nr": "V425 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V425 Close-Coupled Elastomeric Coupling",
+      "heading": "4,463 Nm · Max bore 150 mm · Max 3,100 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø425 × 373 mm (max bore 150 mm)",
+      "dimensions_inch": "Ø16.73 × 14.69 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "4,463 Nm (39,501 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.4673 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,100 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "60 – 130 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "150 mm (5.91 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "425 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "151 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "90 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "373 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "137 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "83.0 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 4463,
+        "kwPerRpm": 0.4673,
+        "maxRpm": 3100,
+        "maxBore": 150,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v460",
+      "cat_nr": "V460",
+      "ord_nr": "V460 · HRB / HCB / HTL / HQD",
+      "title": "Rexnord Viva V460 Close-Coupled Elastomeric Coupling",
+      "heading": "6,270 Nm · Max bore 170 mm · Max 2,800 RPM",
+      "category": "Close-Coupled V-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Close-Coupled Flyer",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø457 × 403 mm (max bore 170 mm)",
+      "dimensions_inch": "Ø17.99 × 15.87 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Close-Coupled Type V"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (HRB/HCB) + Taper-Lock / QD"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "6,270 Nm (55,494 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.6565 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,800 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Standard bore range",
+          "value": "75 – 150 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Maximum bore",
+          "value": "170 mm (6.69 in)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "457 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "164 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Hub collar / C",
+          "value": "97 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "403 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap (N)",
+          "value": "146 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "118.0 kg"
+        },
+        {
+          "key": "element",
+          "label": "Flex element",
+          "value": "Yellow split-in-half polyurethane · Patented V-notch · ATEX II 2GD c T5"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Reversible hubs with double row of radial bolt holes; metric fasteners standard. Viva components are not interchangeable with Omega."
+      ],
+      "image": {
+        "src": "assets/viva-coupling.jpg",
+        "thumb": "assets/viva-coupling.jpg",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Photo",
+        "evidence_detail": "Close-coupled Viva Type V assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-coupling.jpg",
+        "assets/viva-vs-spacer.webp"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Viva Type V Close-Coupled Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 6270,
+        "kwPerRpm": 0.6565,
+        "maxRpm": 2800,
+        "maxBore": 170,
+        "isSpacer": false,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "vs110",
+      "cat_nr": "VS110",
+      "ord_nr": "VS110 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS110 Spacer Elastomeric Coupling",
+      "heading": "62 Nm · DBSE 100 mm · Opt. max bore 48 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø111 × 189 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø4.37 × 7.44 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "62 Nm (549 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0065 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,200 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "38 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "48 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "111 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "44 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "48 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "189 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "1.8 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 62,
+        "kwPerRpm": 0.0065,
+        "maxRpm": 5200,
+        "maxBore": 48,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs130",
+      "cat_nr": "VS130",
+      "ord_nr": "VS130 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS130 Spacer Elastomeric Coupling",
+      "heading": "105 Nm · DBSE 100 mm · Opt. max bore 55 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø127 × 195 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø5.0 × 7.68 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "105 Nm (929 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.011 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,500 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "42 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "55 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "127 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "48 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "54 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "195 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "2.7 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 105,
+        "kwPerRpm": 0.011,
+        "maxRpm": 4500,
+        "maxBore": 55,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs150",
+      "cat_nr": "VS150",
+      "ord_nr": "VS150 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS150 Spacer Elastomeric Coupling",
+      "heading": "164 Nm · DBSE 100 mm · Opt. max bore 60 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø146 × 208 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø5.75 × 8.19 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "164 Nm (1,452 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0172 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,000 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "48 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "60 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "146 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "54 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "65 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "208 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "4.1 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 164,
+        "kwPerRpm": 0.0172,
+        "maxRpm": 4000,
+        "maxBore": 60,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs170",
+      "cat_nr": "VS170",
+      "ord_nr": "VS170 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS170 Spacer Elastomeric Coupling",
+      "heading": "260 Nm · DBSE 100 mm · Opt. max bore 75 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø168 × 220 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø6.61 × 8.66 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "260 Nm (2,301 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0272 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,500 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "55 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "75 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "168 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "60 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "73 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "220 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "6.0 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 260,
+        "kwPerRpm": 0.0272,
+        "maxRpm": 3500,
+        "maxBore": 75,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs190",
+      "cat_nr": "VS190",
+      "ord_nr": "VS190 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS190 Spacer Elastomeric Coupling",
+      "heading": "412 Nm · DBSE 100 mm · Opt. max bore 85 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø191 × 240 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø7.52 × 9.45 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "412 Nm (3,647 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0431 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,000 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "65 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "85 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "191 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "70 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "84 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "240 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "9.4 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 412,
+        "kwPerRpm": 0.0431,
+        "maxRpm": 3000,
+        "maxBore": 85,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs215",
+      "cat_nr": "VS215",
+      "ord_nr": "VS215 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS215 Spacer Elastomeric Coupling",
+      "heading": "620 Nm · DBSE 100 mm · Opt. max bore 90 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø216 × 259 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø8.5 × 10.2 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "620 Nm (5,487 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0649 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,600 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "75 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "90 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "216 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "79 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "92 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "259 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "13.6 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 620,
+        "kwPerRpm": 0.0649,
+        "maxRpm": 2600,
+        "maxBore": 90,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs245",
+      "cat_nr": "VS245",
+      "ord_nr": "VS245 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS245 Spacer Elastomeric Coupling",
+      "heading": "865 Nm · DBSE 100 mm · Opt. max bore 105 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø244 × 284 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø9.61 × 11.18 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "101 – 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "865 Nm (7,656 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0906 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,400 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "85 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "105 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "244 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "92 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "103 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "284 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "19.9 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 865,
+        "kwPerRpm": 0.0906,
+        "maxRpm": 2400,
+        "maxBore": 105,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs290",
+      "cat_nr": "VS290",
+      "ord_nr": "VS290 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS290 Spacer Elastomeric Coupling",
+      "heading": "1,412 Nm · DBSE 100 mm · Opt. max bore 120 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø290 × 310 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø11.42 × 12.2 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "101 – 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "1,412 Nm (12,497 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.1479 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,000 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "100 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "120 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "290 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "105 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "119 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "310 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "32.0 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 1412,
+        "kwPerRpm": 0.1479,
+        "maxRpm": 2000,
+        "maxBore": 120,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs365",
+      "cat_nr": "VS365",
+      "ord_nr": "VS365 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS365 Spacer Elastomeric Coupling",
+      "heading": "2,508 Nm · DBSE 100 mm · Opt. max bore 140 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø365 × 360 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø14.37 × 14.17 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "101 – 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "2,508 Nm (22,198 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.2626 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,800 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "115 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "140 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "365 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "130 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "146 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "360 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "58.0 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 2508,
+        "kwPerRpm": 0.2626,
+        "maxRpm": 1800,
+        "maxBore": 140,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs425",
+      "cat_nr": "VS425",
+      "ord_nr": "VS425 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS425 Spacer Elastomeric Coupling",
+      "heading": "4,463 Nm · DBSE 100 mm · Opt. max bore 165 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø425 × 412 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø16.73 × 16.22 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "4,463 Nm (39,501 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.4673 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,500 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "140 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "165 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "425 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "156 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "170 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "412 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "96.0 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 4463,
+        "kwPerRpm": 0.4673,
+        "maxRpm": 1500,
+        "maxBore": 165,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vs460",
+      "cat_nr": "VS460",
+      "ord_nr": "VS460 · Spacer DBSE 100 mm",
+      "title": "Rexnord Viva VS460 Spacer Elastomeric Coupling",
+      "heading": "6,270 Nm · DBSE 100 mm · Opt. max bore 190 mm",
+      "category": "Spacer VS-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf",
+        "title": "Rexnord Viva Type VS Spacer Flyer",
+        "href": "docs/Rexnord_Viva_Spacer_Coupled_VS_Premium_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø457 × 442 mm (DBSE 100 mm)",
+      "dimensions_inch": "Ø17.99 × 17.4 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spacer Coupled Type VS"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Over 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Straight Bore (Std / Large Hub) + Bushed"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "6,270 Nm (55,494 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.6565 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,300 RPM"
+        },
+        {
+          "key": "bore_std",
+          "label": "Std hub max bore",
+          "value": "155 mm"
+        },
+        {
+          "key": "bore_max",
+          "label": "Opt. large hub max bore",
+          "value": "190 mm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "457 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "171 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "184 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "442 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Shaft gap DBSE (N)",
+          "value": "100 mm"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "129.0 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Accommodates standard pump DBSE without disturbing connected equipment; optional high-speed rings (-R) available."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VS",
+        "evidence_detail": "Spacer-coupled Viva Type VS assembly.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vs.webp",
+          "label": "Viva Type VS Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 6270,
+        "kwPerRpm": 0.6565,
+        "maxRpm": 1300,
+        "maxBore": 190,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VS Flyer"
+    },
+    {
+      "id": "vsx110",
+      "cat_nr": "VSX110",
+      "ord_nr": "VSX110 · Taper-Lock 1108",
+      "title": "Rexnord Viva VSX110 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "62 Nm · Bushing 1108 (9 – 28 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø111 × 246 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø4.37 × 9.69 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 1108 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "62 Nm (549 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0065 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "5,200 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "1108 (bore 9 – 28 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "111 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "22 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "48 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "246 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "1.4 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 62,
+        "kwPerRpm": 0.0065,
+        "maxRpm": 5200,
+        "maxBore": 28,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx130",
+      "cat_nr": "VSX130",
+      "ord_nr": "VSX130 · Taper-Lock 1210",
+      "title": "Rexnord Viva VSX130 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "105 Nm · Bushing 1210 (11 – 32 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø127 × 252 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø5.0 × 9.92 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 1210 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "105 Nm (929 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.011 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,500 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "1210 (bore 11 – 32 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "127 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "25 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "54 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "252 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "2.2 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 105,
+        "kwPerRpm": 0.011,
+        "maxRpm": 4500,
+        "maxBore": 32,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx150",
+      "cat_nr": "VSX150",
+      "ord_nr": "VSX150 · Taper-Lock 1610",
+      "title": "Rexnord Viva VSX150 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "164 Nm · Bushing 1610 (14 – 42 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø146 × 266 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø5.75 × 10.47 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 1610 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "164 Nm (1,452 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0172 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "4,000 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "1610 (bore 14 – 42 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "146 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "25 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "65 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "266 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "3.3 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 164,
+        "kwPerRpm": 0.0172,
+        "maxRpm": 4000,
+        "maxBore": 42,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx170",
+      "cat_nr": "VSX170",
+      "ord_nr": "VSX170 · Taper-Lock 2012",
+      "title": "Rexnord Viva VSX170 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "260 Nm · Bushing 2012 (14 – 50 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø168 × 286 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø6.61 × 11.26 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 2012 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "260 Nm (2,301 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0272 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,500 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "2012 (bore 14 – 50 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "168 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "32 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "73 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "286 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "4.9 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 260,
+        "kwPerRpm": 0.0272,
+        "maxRpm": 3500,
+        "maxBore": 50,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx190",
+      "cat_nr": "VSX190",
+      "ord_nr": "VSX190 · Taper-Lock 2517",
+      "title": "Rexnord Viva VSX190 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "412 Nm · Bushing 2517 (16 – 60 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø191 × 319 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø7.52 × 12.56 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 2517 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "412 Nm (3,647 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0431 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "3,000 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "2517 (bore 16 – 60 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "191 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "45 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "84 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "319 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "7.5 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 412,
+        "kwPerRpm": 0.0431,
+        "maxRpm": 3000,
+        "maxBore": 60,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx215",
+      "cat_nr": "VSX215",
+      "ord_nr": "VSX215 · Taper-Lock 2517",
+      "title": "Rexnord Viva VSX215 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "620 Nm · Bushing 2517 (16 – 60 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø216 × 329 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø8.5 × 12.95 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "Up to 60 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 2517 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "620 Nm (5,487 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0649 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,600 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "2517 (bore 16 – 60 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "216 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "45 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "92 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "329 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "10.7 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 620,
+        "kwPerRpm": 0.0649,
+        "maxRpm": 2600,
+        "maxBore": 60,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx245",
+      "cat_nr": "VSX245",
+      "ord_nr": "VSX245 · Taper-Lock 3020",
+      "title": "Rexnord Viva VSX245 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "865 Nm · Bushing 3020 (22 – 75 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø244 × 353 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø9.61 × 13.9 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 3020 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "865 Nm (7,656 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.0906 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,400 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "3020 (bore 22 – 75 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "244 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "51 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "103 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "353 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "15.4 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 865,
+        "kwPerRpm": 0.0906,
+        "maxRpm": 2400,
+        "maxBore": 75,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx290",
+      "cat_nr": "VSX290",
+      "ord_nr": "VSX290 · Taper-Lock 3535",
+      "title": "Rexnord Viva VSX290 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "1,412 Nm · Bushing 3535 (35 – 90 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø290 × 460 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø11.42 × 18.11 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 3535 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "1,412 Nm (12,497 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.1479 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "2,000 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "3535 (bore 35 – 90 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "290 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "89 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "119 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "460 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "29.7 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 1412,
+        "kwPerRpm": 0.1479,
+        "maxRpm": 2000,
+        "maxBore": 90,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx365",
+      "cat_nr": "VSX365",
+      "ord_nr": "VSX365 · Taper-Lock 4040",
+      "title": "Rexnord Viva VSX365 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "2,508 Nm · Bushing 4040 (40 – 100 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø365 × 515 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø14.37 × 20.28 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "61 – 100 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 4040 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "2,508 Nm (22,198 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.2626 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,800 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "4040 (bore 40 – 100 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "365 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "102 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "146 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "515 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "52.3 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 2508,
+        "kwPerRpm": 0.2626,
+        "maxRpm": 1800,
+        "maxBore": 100,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx425",
+      "cat_nr": "VSX425",
+      "ord_nr": "VSX425 · Taper-Lock 4545",
+      "title": "Rexnord Viva VSX425 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "4,463 Nm · Bushing 4545 (55 – 110 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø425 × 568 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø16.73 × 22.36 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "101 – 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 4545 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "4,463 Nm (39,501 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.4673 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,500 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "4545 (bore 55 – 110 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "425 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "114 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "170 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "568 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "82.5 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 4463,
+        "kwPerRpm": 0.4673,
+        "maxRpm": 1500,
+        "maxBore": 110,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "vsx460",
+      "cat_nr": "VSX460",
+      "ord_nr": "VSX460 · Taper-Lock 5050",
+      "title": "Rexnord Viva VSX460 Extended Spacer Coupling (Taper-Lock)",
+      "heading": "6,270 Nm · Bushing 5050 (70 – 125 mm) · DBSE 150 mm",
+      "category": "Extended Spacer VSX-Series",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Type VSX Flyer",
+        "href": "docs/Rexnord_Viva_Extended_Spacer_VSX_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø457 × 609 mm (DBSE 150 mm)",
+      "dimensions_inch": "Ø17.99 × 23.98 in",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Extended Spacer Type VSX"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "bore_class",
+          "label": "Max bore class",
+          "value": "101 – 140 mm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Up to 2,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Hub options",
+          "value": "Taper-Lock 5050 (High-Speed Rings Std)"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "6,270 Nm (55,494 lb-in)"
+        },
+        {
+          "key": "kw_per_rpm",
+          "label": "Power rating",
+          "value": "0.6565 kW/RPM"
+        },
+        {
+          "key": "max_rpm",
+          "label": "Max speed",
+          "value": "1,300 RPM"
+        },
+        {
+          "key": "bushing_no",
+          "label": "Taper-Lock bushing",
+          "value": "5050 (bore 70 – 125 mm)"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "457 mm"
+        },
+        {
+          "key": "dim_b",
+          "label": "Hub length (B)",
+          "value": "127 mm"
+        },
+        {
+          "key": "dim_c",
+          "label": "Spacer shoe / C",
+          "value": "184 mm"
+        },
+        {
+          "key": "dim_l",
+          "label": "Overall length (L)",
+          "value": "609 mm"
+        },
+        {
+          "key": "dim_n",
+          "label": "Extended DBSE (N)",
+          "value": "150 mm (up to 250–300 mm)"
+        },
+        {
+          "key": "weight",
+          "label": "Approx. weight",
+          "value": "117.8 kg"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "High-speed rings (-R) are standard on VSX series; handles extended distance-between-shaft-ends with 3-component design."
+      ],
+      "image": {
+        "src": "assets/viva-vs-spacer.webp",
+        "thumb": "assets/viva-vs-spacer.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Official Rexnord Viva® Type VSX",
+        "evidence_detail": "Extended spacer Viva Type VSX with Taper-Lock.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-vs-spacer.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-vsx.webp",
+          "label": "Viva Type VSX Extended Spacer Blueprint"
+        }
+      ],
+      "numeric": {
+        "torqueNm": 6270,
+        "kwPerRpm": 0.6565,
+        "maxRpm": 1300,
+        "maxBore": 125,
+        "isSpacer": true,
+        "isElement": false
+      },
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva VSX Flyer"
+    },
+    {
+      "id": "v110-element",
+      "cat_nr": "V110 Element",
+      "ord_nr": "V110 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V110 Spare Split Flex Element Only",
+      "heading": "62 Nm · Ø111 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø111 mm OD (split-in-half)",
+      "dimensions_inch": "Ø4.37 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "62 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "111 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v130-element",
+      "cat_nr": "V130 Element",
+      "ord_nr": "V130 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V130 Spare Split Flex Element Only",
+      "heading": "105 Nm · Ø127 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø127 mm OD (split-in-half)",
+      "dimensions_inch": "Ø5.0 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "105 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "127 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v150-element",
+      "cat_nr": "V150 Element",
+      "ord_nr": "V150 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V150 Spare Split Flex Element Only",
+      "heading": "164 Nm · Ø146 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø146 mm OD (split-in-half)",
+      "dimensions_inch": "Ø5.75 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Up to 200 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "164 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "146 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v170-element",
+      "cat_nr": "V170 Element",
+      "ord_nr": "V170 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V170 Spare Split Flex Element Only",
+      "heading": "260 Nm · Ø168 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø168 mm OD (split-in-half)",
+      "dimensions_inch": "Ø6.61 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "260 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "168 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v190-element",
+      "cat_nr": "V190 Element",
+      "ord_nr": "V190 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V190 Spare Split Flex Element Only",
+      "heading": "412 Nm · Ø191 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø191 mm OD (split-in-half)",
+      "dimensions_inch": "Ø7.52 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "412 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "191 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v215-element",
+      "cat_nr": "V215 Element",
+      "ord_nr": "V215 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V215 Spare Split Flex Element Only",
+      "heading": "620 Nm · Ø216 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø216 mm OD (split-in-half)",
+      "dimensions_inch": "Ø8.5 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "Over 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "620 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "216 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v245-element",
+      "cat_nr": "V245 Element",
+      "ord_nr": "V245 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V245 Spare Split Flex Element Only",
+      "heading": "865 Nm · Ø244 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø244 mm OD (split-in-half)",
+      "dimensions_inch": "Ø9.61 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "201 – 1,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "865 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "244 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v290-element",
+      "cat_nr": "V290 Element",
+      "ord_nr": "V290 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V290 Spare Split Flex Element Only",
+      "heading": "1,412 Nm · Ø290 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø290 mm OD (split-in-half)",
+      "dimensions_inch": "Ø11.42 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "1,412 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "290 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v365-element",
+      "cat_nr": "V365 Element",
+      "ord_nr": "V365 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V365 Spare Split Flex Element Only",
+      "heading": "2,508 Nm · Ø365 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø365 mm OD (split-in-half)",
+      "dimensions_inch": "Ø14.37 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "1,001 – 3,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "2,508 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "365 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v425-element",
+      "cat_nr": "V425 Element",
+      "ord_nr": "V425 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V425 Spare Split Flex Element Only",
+      "heading": "4,463 Nm · Ø425 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø425 mm OD (split-in-half)",
+      "dimensions_inch": "Ø16.73 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "4,463 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "425 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    },
+    {
+      "id": "v460-element",
+      "cat_nr": "V460 Element",
+      "ord_nr": "V460 Weight-Matched Half-Element Pair",
+      "title": "Rexnord Viva V460 Spare Split Flex Element Only",
+      "heading": "6,270 Nm · Ø457 mm OD · Patented V-Notch Polyurethane",
+      "category": "Spare Flex Elements",
+      "brand": "Rexnord Viva®",
+      "catalogue": {
+        "pdf": "Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf",
+        "title": "Rexnord Viva Flex Element Kit",
+        "href": "docs/Rexnord_Viva_Straight_Bored_Hubs_Complete_Flyer.pdf"
+      },
+      "page": 1,
+      "printed_page": 1,
+      "dimensions_mm": "Ø457 mm OD (split-in-half)",
+      "dimensions_inch": "Ø17.99 in OD",
+      "box_qty": null,
+      "specs": [
+        {
+          "key": "series",
+          "label": "Series",
+          "value": "Spare Flex Element (Yellow V-Notch)"
+        },
+        {
+          "key": "torque_class",
+          "label": "Torque class",
+          "value": "Over 3,000 Nm"
+        },
+        {
+          "key": "speed_class",
+          "label": "Speed class",
+          "value": "2,501 – 4,500 RPM"
+        },
+        {
+          "key": "hub_options",
+          "label": "Compatibility",
+          "value": "Interchangeable across V, VS & VSX hubs of same size"
+        },
+        {
+          "key": "torque_nom",
+          "label": "Continuous torque",
+          "value": "6,270 Nm"
+        },
+        {
+          "key": "dim_a",
+          "label": "Outside diameter (A)",
+          "value": "457 mm"
+        },
+        {
+          "key": "balance",
+          "label": "Factory balance",
+          "value": "Weight-matched pair · ANSI/AGMA 9000 Class 8"
+        },
+        {
+          "key": "atex",
+          "label": "Certification",
+          "value": "ATEX II 2GD c T5 approved"
+        }
+      ],
+      "under_review": [],
+      "notes": [
+        "Patented V-notch channels shear stresses for uniform center-line tear overload protection; replace in-place without moving hubs."
+      ],
+      "image": {
+        "src": "assets/viva-element.webp",
+        "thumb": "assets/viva-element.webp",
+        "evidence": "official_catalog",
+        "evidence_label": "Viva® Split Flex Element Kit",
+        "evidence_detail": "Weight-matched yellow polyurethane half-elements & metric capscrews.",
+        "enlarged": false
+      },
+      "gallery": [
+        "assets/viva-element.webp",
+        "assets/viva-coupling.jpg"
+      ],
+      "drawings": [
+        {
+          "src": "img/drawings/dwg-viva-v.webp",
+          "label": "Element & Hub Assembly Blueprint"
+        }
+      ],
+      "status": "verified",
+      "status_label": "Official Rexnord Viva® Data",
+      "verification": "Verified against Rexnord Viva Flyer"
+    }
+  ]
+}
