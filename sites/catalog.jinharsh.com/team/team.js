@@ -604,7 +604,7 @@ $('#qChips').addEventListener('click', (e) => {
   M.rise($$('#queries .qcard').slice(0, 10), { step: 22, y: 6 });
 });
 
-// ---------- tick boxes: choose queries, then Archive them (or Restore them from "Archived") ----------
+// ---------- tick boxes: choose queries, then Archive them (or Restore or Delete them from "Archived") ----------
 function paintBulk() {
   const bar = $('#qBulk'); if (!bar) return;
   const n = QSEL.size, arch = QF.f === 'archived', can = QLIST.filter((r) => r.id).length;
@@ -614,6 +614,7 @@ function paintBulk() {
   bar.innerHTML = `<span class="qb-n"><b>${n}</b><span class="qb-long"> selected</span></span>
     ${n < can ? `<button class="ju-btn sm ghost" type="button" data-qbulk="all" aria-label="Select all ${can}"><span class="qb-long">Select all ${can}</span><span class="qb-short">All ${can}</span></button>` : ''}
     <span class="qb-gap"></span>
+    ${arch ? `<button class="ju-btn sm qb-del" type="button" data-qbulk="delete" title="Delete for good" aria-label="Delete">${icon('trash-2')}<span class="qb-del-t">Delete</span></button>` : ''}
     <button class="ju-btn sm${arch ? '' : ' accent'}" type="button" data-qbulk="${arch ? 'restore' : 'archive'}">${icon(arch ? 'archive-restore' : 'archive')}${arch ? 'Restore' : 'Archive'}</button>
     <button class="ju-icon" type="button" data-qbulk="clear" title="Clear the selection (Esc)" aria-label="Clear the selection">${icon('x')}</button>`;
   if (!was) M.play(bar, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
@@ -637,6 +638,7 @@ $('#qBulk').addEventListener('click', (e) => {
   const k = b.dataset.qbulk;
   if (k === 'clear') { QSEL.clear(); QLAST = -1; syncPicks(); return; }
   if (k === 'all') { QLIST.forEach((r) => { if (r.id) QSEL.add(r.id); }); M.bump(b, 1.06); syncPicks(); return; }
+  if (k === 'delete') { deleteQueries([...QSEL], b); return; }
   archiveQueries([...QSEL], k === 'archive', b);
 });
 document.addEventListener('keydown', (e) => {
@@ -677,6 +679,46 @@ async function archiveQueries(ids, archive, from) {
     paintQueries(); dispatchEvent(new Event('tp:status'));
     toast(archive ? 'Could not archive. Please try again.' : 'Could not restore. Please try again.');
   }
+}
+// delete for good: only archived queries can be deleted (archive first, delete second), after "Are you sure?".
+// The whole team sees it. The server keeps a private copy of what it removed, so a mistake can still be put back by hand.
+async function deleteQueries(ids, from) {
+  ids = [...new Set(ids.filter(Boolean))];
+  if (!ids.length) return;
+  const n = ids.length;
+  const ok = await confirmSheet({ title: n === 1 ? 'Delete this query?' : `Delete ${n} queries?`,
+    text: `${n === 1 ? 'It goes' : 'They go'} from the Team Portal and the CSV for everyone. This cannot be undone. (Anything already sent to Odoo stays there.)`, yes: 'Delete' });
+  if (!ok) return;
+  if (from && from.isConnected) M.bump(from, 1.08);
+  const going = $$('#queries .qcard').filter((c) => { const cb = c.querySelector('[data-pick]'); return cb && ids.includes(cb.dataset.pick); });
+  const out = Promise.all(going.map((c, k) => M.play(c, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }],
+    { duration: 220, delay: Math.min(k, 8) * 30, easing: 'ease-in', fill: 'forwards' })));
+  let j = null;
+  try {
+    const r = await fetch(`${API}?action=query_delete`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Team-Token': TOKEN }, body: JSON.stringify({ ids }) });
+    j = await r.json().catch(() => ({}));
+    if (r.status === 401) { signOut('Your sign-in has ended. Please sign in again.'); return; }
+    if (!r.ok || !j.ok) throw new Error(j.error || 'Could not delete');
+  } catch {
+    await out;
+    paintQueries();   // (the cards come back)
+    toast('Could not delete. Please try again.');
+    return;
+  }
+  await out;
+  const gone = new Set(j.deleted || []);
+  const asked = new Set();   // its "Asked" line in the Visitors list goes too (the same time, email and name)
+  for (const q of DATA.inquiries || []) if (gone.has(q.id)) asked.add(`${q.timestamp_ist}|${q.email || ''}|${q.name || ''}`);
+  DATA.inquiries = (DATA.inquiries || []).filter((q) => !gone.has(q.id));
+  DATA.events = (DATA.events || []).filter((e) => !(e.type === 'query' && asked.has(`${e.timestamp_ist}|${e.email || ''}|${e.name || ''}`)));
+  DATA.query_status = { ...(DATA.query_status || {}) };
+  for (const id of gone) delete DATA.query_status[id];
+  if (DATA.summary) DATA.summary.total_inquiries = DATA.inquiries.length;
+  for (const id of ids) QSEL.delete(id);
+  QLAST = -1;
+  $$('.ju-overlay [data-x]').forEach((x) => x.click());   // (a query's details window closes: it is gone)
+  paintNumbers(); paintEvents(); paintQueries(); dispatchEvent(new Event('tp:status'));
+  toast(gone.size ? `${gone.size} ${gone.size === 1 ? 'query' : 'queries'} deleted.` : 'Nothing deleted: only archived queries can be deleted.');
 }
 let qqT = 0;
 $('#qq').addEventListener('input', (e) => { clearTimeout(qqT); qqT = setTimeout(() => { QF.q = e.target.value.trim().toLowerCase(); paintQueries(); }, 150); });
@@ -723,6 +765,8 @@ document.addEventListener('click', (e) => {
   if (c) { setQueryStatus(c.dataset.setstatus, c.dataset.s, c); return; }
   const a = e.target.closest('[data-qarchive]');            // Archive / Restore inside a query's details
   if (a) archiveQueries([a.dataset.qarchive], a.dataset.a === '1', a);
+  const d = e.target.closest('[data-qdelete]');             // Delete inside an archived query's details
+  if (d) deleteQueries([d.dataset.qdelete], d);
 }, true);
 
 // ---------- a row opens its details in a window ----------
@@ -936,6 +980,7 @@ function renderQuery(r) {
     </div>
     ${qArchived(r) ? `<p class="q-arch-note ju-small">${icon('archive')}Archived${qStatusInfo(r).ab ? ' by ' + esc(qStatusInfo(r).ab.split('@')[0]) : ''}${qStatusInfo(r).aa ? ', ' + esc(when(qStatusInfo(r).aa)) : ''}. It is out of the lists until it is restored.</p>` : ''}
     <div class="btns detail-btns"><button class="ju-btn" type="button" data-copy="${esc(all)}">${icon('copy')}Copy all details</button>
+      ${r.id && qArchived(r) ? `<button class="ju-btn ghost q-del" type="button" data-qdelete="${esc(r.id)}" title="Delete for good">${icon('trash-2')}Delete</button>` : ''}
       ${r.id ? `<button class="ju-btn ghost" type="button" data-qarchive="${esc(r.id)}" data-a="${qArchived(r) ? 0 : 1}" title="${qArchived(r) ? 'Bring it back into the lists' : 'Put it away: of no use (a test, spam, a repeat)'}">${icon(qArchived(r) ? 'archive-restore' : 'archive')}${qArchived(r) ? 'Restore' : 'Archive'}</button>` : ''}</div>`;
 }
 
