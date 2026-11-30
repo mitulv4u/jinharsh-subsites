@@ -1699,22 +1699,40 @@ function wire() {
   });
   grid.addEventListener("error", (e) => { if (e.target.tagName === "IMG") placeholderFor(e.target); }, true);
   fx.tilt(grid, ".product");
-  // Hero: a spotlight and a lean that follow the mouse. The hammer strikes when clicked, and once by
-  // itself when the page is first opened in a visit (remembered for the visit only).
   const heroTool = $(".tool-wrap");
-  fx.hammerPivot(heroTool);
-  const strikeHammer = () => fx.strike(heroTool, { onImpact: () => fx.nudge($(".hero-visual")) });
   fx.heroFollow($(".hero"), { tool: heroTool, orbit: $(".orbit") });
   fx.embers($(".hero-visual"));
-  heroTool?.addEventListener("click", strikeHammer);
-  let struck = false;
-  try { struck = sessionStorage.getItem("omega.struck") === "1"; } catch { /* storage unavailable */ }
-  if (heroTool && !struck) anim.introDone.then(() => setTimeout(() => {
-    const r = heroTool.getBoundingClientRect();
-    if (document.visibilityState !== "visible" || r.bottom < 0 || r.top > innerHeight) return;
-    try { sessionStorage.setItem("omega.struck", "1"); } catch { /* storage unavailable */ }
-    strikeHammer();
-  }, 1100));
+  if (heroTool) {
+    const svg = $(".hero-tool", heroTool);
+    const swing = $(".swing", heroTool);
+    heroTool.style.cursor = "grab";
+    heroTool.style.touchAction = "none";
+    let dragging = false, startAngle = 0, baseRot = 0, currentRot = 0;
+    const ptrAngle = (e) => {
+      const r = heroTool.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    };
+    heroTool.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      heroTool.setPointerCapture?.(e.pointerId);
+      heroTool.style.cursor = "grabbing";
+      if (swing) swing.style.animation = "none";
+      startAngle = ptrAngle(e);
+      baseRot = currentRot;
+    });
+    heroTool.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      currentRot = baseRot + (ptrAngle(e) - startAngle);
+      if (svg) svg.style.transform = `rotate(${currentRot.toFixed(1)}deg)`;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      heroTool.style.cursor = "grab";
+    };
+    heroTool.addEventListener("pointerup", endDrag);
+    heroTool.addEventListener("pointercancel", endDrag);
+  }
   fx.wordsIn($$(".hero h1, .section-head h2, .quote-card h3"), { after: anim.introDone });
   fx.magnetic(".btn.primary");
   fx.typeHints($("#mainSearch"), ["E20", "ES40", "HDY", "HSU", "1610", "38442", "wash-down"]);
