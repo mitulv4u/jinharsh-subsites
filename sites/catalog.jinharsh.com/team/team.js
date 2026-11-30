@@ -260,8 +260,8 @@ async function openDash() {
   $('#gate').hidden = true;
   $('#dash').hidden = false;
   $('#signOut').hidden = false;
-  const asked = { visitors: 'analytics', queries: 'queries', upload: 'upload', settings: 'settings' }[location.hash.slice(1)];
-  let tab = asked || sessionStorage.getItem('jh_team_tab') || 'analytics';
+  const asked = { dashboard: 'dashboard', visitors: 'analytics', queries: 'queries', upload: 'upload', settings: 'settings' }[location.hash.slice(1)];
+  let tab = asked || sessionStorage.getItem('jh_team_tab') || 'dashboard';
   await load();
   if (tab === 'settings' && !isAdmin()) tab = 'analytics';
   showTab(tab, false);
@@ -1018,9 +1018,28 @@ function showTab(tab, animate) {
   if (tab === 'settings' && !isAdmin()) tab = 'analytics';
   sessionStorage.setItem('jh_team_tab', tab);
   $$('.tabs [data-tab]').forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  for (const t of ['analytics', 'queries', 'upload', 'settings']) $(`#tab-${t}`).hidden = t !== tab;
+  for (const t of ['dashboard', 'analytics', 'queries', 'upload', 'settings']) $(`#tab-${t}`).hidden = t !== tab;
+  dashTab(tab === 'dashboard');
   try { history.replaceState(null, '', `#${tab === 'analytics' ? 'visitors' : tab}`); } catch {}   // (a link can open a tab: …/team.html#queries)
   if (animate) M.play($(`#tab-${tab}`), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+
+// ---------- the Dashboard (team/dash.js, fetched the first time it is opened) ----------
+let DASH = null;
+function dashTab(on) {
+  if (!on) { if (DASH) DASH.hideDashboard(); return; }
+  (DASH ? Promise.resolve(DASH) : import('/hub/team/dash.js?v=1').then((m) => {
+    m.initDashboard({
+      api: API, token: () => TOKEN, signOut, toast, config: () => (DATA && DATA.config) || {},
+      showQueries: () => {   // "Open them": the queries still waiting
+        QF.f = 'new'; QSEL.clear(); QLAST = -1;
+        paintQueries(); showTab('queries', true);
+        scrollTo({ top: 0, behavior: M.calm() ? 'auto' : 'smooth' });
+      },
+    }, $('#tab-dashboard'));
+    return (DASH = m);
+  })).then((m) => { if (!$('#tab-dashboard').hidden && TOKEN) m.showDashboard(); })
+    .catch(() => { $('#tab-dashboard').innerHTML = '<div class="ju-card db-wait">Could not open the Dashboard. Please refresh the page.</div>'; });
 }
 
 // ---------- upload a catalogue ----------
