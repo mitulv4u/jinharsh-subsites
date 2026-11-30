@@ -131,10 +131,9 @@
       <div class="quick" id="heroStats"><span>Loading Omega catalogue…</span></div>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="orbit"></div>
-      <div class="hero-badge">Vertical Split-in-Half Flex ✳</div>
-      <div class="tool-wrap">
+    <div class="hero-visual">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="tool-wrap" title="Drag to rotate coupling">
         <svg class="hero-tool" viewBox="0 0 420 380" role="img" aria-label="Rexnord Omega vertical split-in-half elastomeric coupling">
           <defs>
             <linearGradient id="omShaftV" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
@@ -333,7 +332,7 @@
       loadScript(BASE + "vendor/gsap.min.js"),
       loadScript(BASE + "vendor/ScrollTrigger.min.js"),
     ]);
-    await import("./" + BASE + "app.mjs?v=4");
+    await import("./" + BASE + "app.mjs?v=5");
     await import("./" + BASE + "selector.mjs?v=4");
   })();
 </script>
