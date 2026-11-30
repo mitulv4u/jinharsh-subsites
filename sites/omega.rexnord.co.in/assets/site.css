@@ -1218,3 +1218,5 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-p
 
 #resultsBar{scroll-margin-top:calc(74px + var(--note-h))}
 .links a,.links .nav-link{white-space:nowrap}
+.nowrap{white-space:nowrap;display:inline-block}
+h1 .reg{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px;font-weight:700}
