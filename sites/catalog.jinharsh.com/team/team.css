@@ -460,10 +460,17 @@
 .q-bulk .ju-btn.ghost:hover, .q-bulk .ju-icon:hover { background: color-mix(in srgb, var(--ink-text) 14%, transparent); }
 .q-bulk .ju-btn:not(.ghost):not(.accent) { background: var(--ink-text); color: var(--ink); }
 .q-bulk .qb-short { display: none; }
+/* Delete (in "Archived" only): red, so it never looks like Restore */
+.q-bulk .ju-btn.qb-del:not(.ghost):not(.accent) { background: var(--bad); border-color: var(--bad); color: #fff; }
+.q-bulk .ju-btn.qb-del:not(.ghost):not(.accent):hover { background: color-mix(in srgb, var(--bad) 86%, #000); }
+.q-bulk .ju-btn.qb-del .i { color: #fff; }
+.detail-btns .q-del, .detail-btns .q-del .i { color: var(--bad); }
+.detail-btns .q-del:hover { background: var(--bad-soft); }
 @media (max-width: 440px) {                     /* a phone: "1 · All 2 · Archive · ✕" so the ✕ stays inside */
   .q-bulk { gap: 6px; padding-left: 14px; }
   .q-bulk .qb-long { display: none; }
   .q-bulk .qb-short { display: inline; }
+  .q-bulk .qb-del-t { display: none; }            /* (just the bin there) */
 }
 .q-arch-note { display: flex; align-items: center; gap: 6px; margin: -4px 0 14px; color: var(--muted); }
 .q-arch-note .i { width: 14px; height: 14px; flex: none; }

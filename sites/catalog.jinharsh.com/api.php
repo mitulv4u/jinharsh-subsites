@@ -147,6 +147,30 @@ function read_jsonl(string $file, int $limit = 1000): array {
     return $out;
 }
 
+// goes through a locked .jsonl file one line at a time: the lines $drop() returns something for are left out (and given
+// back), the rest go into a temporary copy that put_back_jsonl() writes over the file. Light on memory however big it is.
+function split_jsonl($fh, callable $drop): array {
+    $keep = fopen('php://temp/maxmemory:2097152', 'w+');
+    $dropped = [];
+    if (!$keep) return [null, []];
+    rewind($fh);
+    while (($line = fgets($fh)) !== false) {
+        $t = rtrim($line, "\r\n");
+        if (trim($t) === '') continue;
+        $item = $drop($t);
+        if ($item !== null) { $dropped[] = $item; continue; }
+        fwrite($keep, $t . "\n");
+    }
+    return [$keep, $dropped];
+}
+function put_back_jsonl($fh, $keep): void {
+    ftruncate($fh, 0);
+    rewind($fh);
+    rewind($keep);
+    stream_copy_to_stream($keep, $fh);
+    fflush($fh);
+}
+
 function require_auth(array $config, string $minRole = 'uploader'): array {
     $token = $_SERVER['HTTP_X_TEAM_TOKEN'] ?? $_GET['token'] ?? $_POST['token'] ?? '';
     if ($token !== '') {
@@ -734,6 +758,84 @@ switch ($action) {
         fwrite($fh, json_encode((object)$all, JSON_UNESCAPED_SLASHES));
         fflush($fh); flock($fh, LOCK_UN); fclose($fh);
         echo json_encode(['ok' => true, 'status' => (object)$out], JSON_UNESCAPED_SLASHES);
+        break;
+    }
+
+    case 'query_delete': {
+        // the team deletes queries for good, but only ones already archived (archive first, delete second).
+        // Body: { ids: [queryId, ...] }. Each one leaves the Team Portal, the CSV and the Visitors list ("Asked") for everyone.
+        // A copy of everything removed goes to deleted-queries.jsonl in the private data folder (never shown or downloaded),
+        // so a mistake can still be put back by hand.
+        $user = require_auth($config, 'uploader');
+        $body = read_json_body();
+        $ids  = [];
+        foreach ((array)($body['ids'] ?? []) as $x) {
+            $one = substr(preg_replace('/[^a-z0-9]/i', '', (string)$x), 0, 40);
+            if ($one !== '') $ids[$one] = true;
+        }
+        if (!$ids || count($ids) > 1000) {
+            http_response_code(400);
+            echo json_encode(['ok' => false, 'error' => 'No queries chosen']);
+            break;
+        }
+        $sf = @fopen($DATA_DIR . '/query-status.json', 'c+');
+        if (!$sf) { http_response_code(500); echo json_encode(['ok' => false, 'error' => 'Could not save']); break; }
+        flock($sf, LOCK_EX);
+        $all  = json_decode((string)stream_get_contents($sf), true) ?: [];
+        $gone = [];
+        foreach (array_keys($ids) as $id) {
+            $id = (string)$id;
+            if (is_array($all[$id] ?? null) && !empty($all[$id]['a'])) $gone[$id] = true;   // (archived ones only)
+        }
+        $by = (string)($user['email'] ?? ''); $at = date('Y-m-d H:i:s');
+        $failed = false; $bin = ''; $keepQ = null; $keepE = null; $gotQ = []; $gotE = [];
+        $qf = $gone ? @fopen($INQUIRY_FILE, 'c+') : null;
+        $ef = null;
+        if ($gone && !$qf) $failed = true;
+        if ($qf) {
+            flock($qf, LOCK_EX);
+            [$keepQ, $gotQ] = split_jsonl($qf, function (string $line) use ($gone) {
+                $r = json_decode($line, true);
+                return is_array($r) && isset($gone[(string)($r['id'] ?? '')]) ? $r : null;
+            });
+            // the matching "Asked" lines in the Visitors list (the same time, email and name)
+            $asked = [];
+            foreach ($gotQ as $r) {
+                $asked[($r['timestamp_ist'] ?? '') . '|' . ($r['email'] ?? '') . '|' . ($r['name'] ?? '')] = true;
+                $bin .= json_encode(['kind' => 'query', 'deleted_by' => $by, 'deleted_at' => $at, 'status' => $all[(string)$r['id']] ?? null, 'record' => $r], JSON_UNESCAPED_SLASHES) . "\n";
+            }
+            if ($asked && ($ef = @fopen($EVENTS_FILE, 'c+'))) {
+                flock($ef, LOCK_EX);
+                [$keepE, $gotE] = split_jsonl($ef, function (string $line) use ($asked) {
+                    if (strpos($line, '"query"') === false) return null;
+                    $e = json_decode($line, true);
+                    return is_array($e) && ($e['type'] ?? '') === 'query'
+                        && isset($asked[($e['timestamp_ist'] ?? '') . '|' . ($e['email'] ?? '') . '|' . ($e['name'] ?? '')]) ? $e : null;
+                });
+                foreach ($gotE as $e) $bin .= json_encode(['kind' => 'visitors-line', 'deleted_by' => $by, 'deleted_at' => $at, 'record' => $e], JSON_UNESCAPED_SLASHES) . "\n";
+            }
+            if (!$keepQ || ($ef && !$keepE)) $failed = true;
+            // the copy first; only then out of the records
+            if (!$failed && $bin !== '' && @file_put_contents($DATA_DIR . '/deleted-queries.jsonl', $bin, FILE_APPEND | LOCK_EX) === false) $failed = true;
+            if (!$failed) {
+                if ($gotQ) put_back_jsonl($qf, $keepQ);
+                if ($ef && $gotE) put_back_jsonl($ef, $keepE);
+            }
+            if ($keepE) fclose($keepE);
+            if ($keepQ) fclose($keepQ);
+            if ($ef) { flock($ef, LOCK_UN); fclose($ef); }
+            flock($qf, LOCK_UN); fclose($qf);
+        }
+        if ($failed) {
+            flock($sf, LOCK_UN); fclose($sf);
+            http_response_code(500);
+            echo json_encode(['ok' => false, 'error' => 'Could not delete']);
+            break;
+        }
+        foreach (array_keys($gone) as $id) unset($all[(string)$id]);
+        if ($gone) { ftruncate($sf, 0); rewind($sf); fwrite($sf, json_encode((object)$all, JSON_UNESCAPED_SLASHES)); fflush($sf); }
+        flock($sf, LOCK_UN); fclose($sf);
+        echo json_encode(['ok' => true, 'deleted' => array_map('strval', array_keys($gone))], JSON_UNESCAPED_SLASHES);
         break;
     }
 
