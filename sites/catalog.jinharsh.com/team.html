@@ -56,7 +56,8 @@
         </div>
         <div class="dash-tools">
           <div class="ju-seg tabs" role="tablist" aria-label="Team Portal">
-            <button type="button" role="tab" data-tab="analytics" class="on"><span class="ti" data-i="chart-column"></span><span>Visitors</span></button>
+            <button type="button" role="tab" data-tab="dashboard" class="on"><span class="ti" data-i="layout-grid"></span><span>Dashboard</span></button>
+            <button type="button" role="tab" data-tab="analytics"><span class="ti" data-i="chart-column"></span><span>Visitors</span></button>
             <button type="button" role="tab" data-tab="queries"><span class="ti" data-i="message-square-text"></span><span>Queries</span><span class="tab-badge" id="qTabBadge" hidden></span></button>
             <button type="button" role="tab" data-tab="upload"><span class="ti" data-i="upload"></span><span>Upload</span></button>
             <button type="button" role="tab" data-tab="settings" id="settingsTab" hidden><span class="ti" data-i="settings"></span><span>Settings</span></button>
@@ -65,8 +66,11 @@
         </div>
       </div>
 
+      <!-- the dashboard: drawn by team/dash.js when it is first opened -->
+      <div class="tab" id="tab-dashboard"></div>
+
       <!-- visitors -->
-      <div class="tab" id="tab-analytics">
+      <div class="tab" id="tab-analytics" hidden>
         <div class="ju-card now idle" id="now">
           <div class="now-h">
             <span class="pulse" aria-hidden="true"></span>

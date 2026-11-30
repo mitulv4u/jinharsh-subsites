@@ -171,6 +171,34 @@ function put_back_jsonl($fh, $keep): void {
     fflush($fh);
 }
 
+// ---------- for the Dashboard tab (action=dashboard) ----------
+// a date "2026-11-30" as a day number (days since 1 Jan 1970), the same in every time zone
+function dash_day(string $d): int {
+    static $memo = [];
+    if (!isset($memo[$d])) $memo[$d] = (int)floor(gmmktime(12, 0, 0, (int)substr($d, 5, 2), (int)substr($d, 8, 2), (int)substr($d, 0, 4)) / 86400);
+    return $memo[$d];
+}
+function dash_is_day($s): bool {
+    return is_string($s) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $s) === 1 && checkdate((int)substr($s, 5, 2), (int)substr($s, 8, 2), (int)substr($s, 0, 4));
+}
+// the date of the first record in a .jsonl file (records are added in time order), or ''
+function dash_first_date(string $file): string {
+    $fh = @fopen($file, 'r');
+    if (!$fh) return '';
+    $out = '';
+    while (($line = fgets($fh)) !== false) {
+        $j = json_decode($line, true);
+        if (is_array($j) && preg_match('/^\d{4}-\d{2}-\d{2}/', (string)($j['timestamp_ist'] ?? ''), $m)) { $out = $m[0]; break; }
+    }
+    fclose($fh);
+    return $out;
+}
+// a small number for a name: a name seen for the first time gets the next number, and its details go into $list
+function dash_ix(array &$map, array &$list, string $key, $item): int {
+    if (!isset($map[$key])) { $map[$key] = count($list); $list[] = $item; }
+    return $map[$key];
+}
+
 function require_auth(array $config, string $minRole = 'uploader'): array {
     $token = $_SERVER['HTTP_X_TEAM_TOKEN'] ?? $_GET['token'] ?? $_POST['token'] ?? '';
     if ($token !== '') {
@@ -836,6 +864,141 @@ switch ($action) {
         if ($gone) { ftruncate($sf, 0); rewind($sf); fwrite($sf, json_encode((object)$all, JSON_UNESCAPED_SLASHES)); fflush($sf); }
         flock($sf, LOCK_UN); fclose($sf);
         echo json_encode(['ok' => true, 'deleted' => array_map('strval', array_keys($gone))], JSON_UNESCAPED_SLASHES);
+        break;
+    }
+
+    case 'dashboard': {
+        // the Dashboard tab: every visit and query of the chosen days, and of as many days just before them (to compare),
+        // as columns of small numbers; the Team Portal counts and draws everything itself. The records are read one
+        // line at a time, so this stays light however long they get. People are numbered by their internet address;
+        // the addresses themselves are not sent. Archived queries (tests, spam, repeats) are left out, as everywhere.
+        require_auth($config, 'uploader');
+        $today = date('Y-m-d');
+        $to = (string)($_GET['to'] ?? '');
+        if (!dash_is_day($to) || $to > $today) $to = $today;
+        $from = (string)($_GET['from'] ?? '');
+        $all = $from === 'all';
+        if ($all) $from = min(array_filter([dash_first_date($EVENTS_FILE), dash_first_date($INQUIRY_FILE), $to]));
+        elseif (!dash_is_day($from)) $from = date('Y-m-d', strtotime($to . ' -29 days'));
+        if ($from > $to) $from = $to;
+        $toN = dash_day($to);
+        $fromN = max(dash_day($from), $toN - 3659);              // ten years at most
+        $days = $toN - $fromN + 1;
+        $baseN = $all ? $fromN : $fromN - $days;                // the same number of days before, to compare with
+        $MAX = 250000;                                          // more than this at once: ask for fewer days
+        $more = false;
+
+        $KIND = ['visit' => 1, 'view' => 2, 'download' => 3, 'share' => 4, 'video' => 5];
+        $cats = []; $catMap = []; $places = []; $placeMap = []; $srcs = []; $srcMap = []; $devs = []; $devMap = [];
+        $team = []; $teamMap = []; $pMap = []; $firstN = [];
+        $E = ['m' => [], 'k' => [], 'c' => [], 'p' => [], 'g' => [], 's' => [], 'd' => []];
+        $Q = ['m' => [], 'c' => [], 'p' => [], 'g' => [], 's' => [], 'st' => [], 'b' => [], 'w' => []];
+        $noPlace = ['', 'Unknown', 'Local/Private'];
+
+        $fh = @fopen($EVENTS_FILE, 'r');
+        while ($fh && ($line = fgets($fh)) !== false) {
+            $ev = json_decode($line, true);
+            if (!is_array($ev) || !preg_match('/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/', (string)($ev['timestamp_ist'] ?? ''), $t)) continue;
+            $dn = dash_day($t[1]);
+            $ip = substr((string)($ev['ip'] ?? ''), 0, 64);
+            if ($ip !== '' && !isset($firstN[$ip])) $firstN[$ip] = $dn;          // the day each person first came
+            if ($dn < $baseN || $dn > $toN) continue;
+            $k = $KIND[(string)($ev['type'] ?? '')] ?? -1;
+            if ($k < 0) continue;                                             // ("Asked" lines: queries are counted from the queries)
+            if (count($E['m']) >= $MAX) { $more = true; continue; }
+            $cid = substr((string)($ev['catalog_id'] ?? ''), 0, 120);
+            if ($k === 1 && $cid === '') $k = 0;                              // a visit to the front page
+            $c = -1;
+            if ($cid !== '') {
+                $c = dash_ix($catMap, $cats, $cid, [$cid, '', '']);
+                if (!empty($ev['catalog_title'])) $cats[$c][1] = substr((string)$ev['catalog_title'], 0, 200);
+                if (!empty($ev['brand'])) $cats[$c][2] = substr((string)$ev['brand'], 0, 100);
+            }
+            $city = trim((string)($ev['city'] ?? ''));
+            $g = in_array($city, $noPlace, true) ? -1
+                : dash_ix($placeMap, $places, $city . '|' . ($ev['country'] ?? ''), [$city, (string)($ev['region'] ?? ''), (string)($ev['country'] ?? '')]);
+            $src = substr((string)($ev['source'] ?? ''), 0, 60);
+            $dev = substr((string)($ev['device'] ?? ''), 0, 40);
+            $pk = $ip !== '' ? $ip : '?';
+            if (!isset($pMap[$pk])) $pMap[$pk] = count($pMap);
+            $E['m'][] = ($dn - $baseN) * 1440 + (int)$t[2] * 60 + (int)$t[3];   // minutes since the first day shown
+            $E['k'][] = $k;
+            $E['c'][] = $c;
+            $E['p'][] = $pMap[$pk];
+            $E['g'][] = $g;
+            $E['s'][] = $src === '' ? -1 : dash_ix($srcMap, $srcs, $src, $src);
+            $E['d'][] = $dev === '' ? -1 : dash_ix($devMap, $devs, $dev, $dev);
+        }
+        if ($fh) fclose($fh);
+
+        $status = load_query_status($DATA_DIR);
+        $ST = ['new' => 0, 'contacted' => 1, 'done' => 2];
+        $waiting = 0; $oldest = '';
+        $fh = @fopen($INQUIRY_FILE, 'r');
+        while ($fh && ($line = fgets($fh)) !== false) {
+            $r = json_decode($line, true);
+            if (!is_array($r) || !preg_match('/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/', (string)($r['timestamp_ist'] ?? ''), $t)) continue;
+            $info = $status[(string)($r['id'] ?? '')] ?? [];
+            if (!empty($info['a'])) continue;                                 // archived
+            $st = $ST[(string)($info['s'] ?? 'new')] ?? 0;
+            if ($st === 0) { $waiting++; if ($oldest === '') $oldest = (string)$r['timestamp_ist']; }   // (all of them, any day)
+            $dn = dash_day($t[1]);
+            if ($dn < $baseN || $dn > $toN) continue;
+            $ip = substr((string)($r['ip'] ?? ''), 0, 64);
+            $pk = $ip !== '' ? $ip : '?';
+            if (!isset($pMap[$pk])) $pMap[$pk] = count($pMap);
+            if ($ip !== '' && !isset($firstN[$ip])) $firstN[$ip] = $dn;
+            $cid = substr((string)($r['catalog_id'] ?? ''), 0, 120);
+            $c = -1;
+            if ($cid !== '') {
+                $c = dash_ix($catMap, $cats, $cid, [$cid, '', '']);
+                if ($cats[$c][1] === '' && !empty($r['catalog_title'])) $cats[$c][1] = substr((string)$r['catalog_title'], 0, 200);
+                if ($cats[$c][2] === '' && !empty($r['brand'])) $cats[$c][2] = substr((string)$r['brand'], 0, 100);
+            }
+            $city = trim((string)($r['city'] ?? ''));
+            $src = substr((string)($r['source'] ?? ''), 0, 60);
+            $w = -1;                                                          // minutes until someone answered it
+            if ($st > 0 && !empty($info['at'])) {
+                $a = strtotime((string)$info['at']); $b = strtotime((string)$r['timestamp_ist']);
+                if ($a && $b && $a >= $b) $w = (int)round(($a - $b) / 60);
+            }
+            $by = $st > 0 ? explode('@', (string)($info['by'] ?? ''))[0] : '';
+            $Q['m'][] = ($dn - $baseN) * 1440 + (int)$t[2] * 60 + (int)$t[3];
+            $Q['c'][] = $c;
+            $Q['p'][] = $pMap[$pk];
+            $Q['g'][] = in_array($city, $noPlace, true) ? -1
+                : dash_ix($placeMap, $places, $city . '|' . ($r['country'] ?? ''), [$city, (string)($r['region'] ?? ''), (string)($r['country'] ?? '')]);
+            $Q['s'][] = $src === '' ? -1 : dash_ix($srcMap, $srcs, $src, $src);
+            $Q['st'][] = $st;
+            $Q['b'][] = $by === '' ? -1 : dash_ix($teamMap, $team, $by, $by);
+            $Q['w'][] = $w;
+        }
+        if ($fh) fclose($fh);
+
+        $first = [];                                                          // for each person: the first day they came
+        foreach ($pMap as $pk => $i) $first[$i] = isset($firstN[$pk]) ? $firstN[$pk] - $baseN : 0;
+
+        $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | (defined('JSON_INVALID_UTF8_SUBSTITUTE') ? JSON_INVALID_UTF8_SUBSTITUTE : 0);
+        echo json_encode([
+            'ok'      => true,
+            'from'    => gmdate('Y-m-d', $fromN * 86400),
+            'to'      => $to,
+            'days'    => $days,
+            'base'    => gmdate('Y-m-d', $baseN * 86400),
+            'all'     => $all,
+            'today'   => $today,
+            'now'     => (int)date('G') * 60 + (int)date('i'),
+            'more'    => $more,
+            'cats'    => $cats,
+            'places'  => $places,
+            'sources' => $srcs,
+            'devices' => $devs,
+            'team'    => $team,
+            'ev'      => $E,
+            'q'       => $Q,
+            'first'   => $first,
+            'waiting' => ['n' => $waiting, 'oldest' => $oldest],
+        ], $flags);
         break;
     }
 
