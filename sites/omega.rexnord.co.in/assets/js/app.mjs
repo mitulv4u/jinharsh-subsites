@@ -1335,13 +1335,28 @@ async function sendQuote(items, when, website, button) {
   if (button) { button.disabled = true; button.innerHTML = "Sending…"; }
   const stop = new AbortController();
   const timer = setTimeout(() => stop.abort(), 20000);
+  const payload = core.quotePayload(items, state.byId, state.contact, when);
   try {
     const res = await fetch("quote.php", {
       method: "POST", headers: { "Content-Type": "application/json" }, signal: stop.signal,
-      body: JSON.stringify({ ...core.quotePayload(items, state.byId, state.contact, when), website }),
+      body: JSON.stringify({ ...payload, website }),
     });
     const out = await res.json().catch(() => null);
     if (out?.ok && out.mailed === true) return { sent: true };
+    // Fallback to inquiry API if quote.php is not yet enabled (e.g. 503 static vhost)
+    if (!res.ok || out?.mailed === false) {
+      const text = core.quoteText(items, state.byId, state.contact, when, { sent: true });
+      const fb = await fetch("https://api.jinharsh.com/inquiries", {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: stop.signal,
+        body: JSON.stringify({
+          name: payload.contact.name, email: payload.contact.email, phone: payload.contact.phone,
+          company: payload.contact.company, message: text,
+          source_domain: "omega.rexnord.co.in",
+          product_category: `Rexnord Omega Couplings (${payload.contact.currency || "INR"})`,
+        }),
+      }).catch(() => null);
+      if (fb?.ok) return { sent: true };
+    }
     if (out?.error) return { sent: false, why: String(out.error) };
     return { sent: false, why: "The website could not send it just now." };
   } catch {
