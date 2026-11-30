@@ -1696,7 +1696,8 @@ function wire() {
       fx.drawCheck(b);
       return;
     }
-    if (e.target.closest("[data-detail]")) unboxThenShow(host, id);
+    if (e.target.closest(".product-actions, .compare-check, .actions, input, label, a, button:not([data-detail])")) return;
+    unboxThenShow(host, id);
   });
   grid.addEventListener("change", (e) => {
     const c = e.target.closest("[data-compare]");
