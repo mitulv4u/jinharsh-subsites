@@ -1703,7 +1703,7 @@ function wire() {
   fx.heroFollow($(".hero"), { tool: heroTool, orbit: $(".orbit") });
   fx.embers($(".hero-visual"));
   if (heroTool) {
-    const svg = $(".hero-tool", heroTool);
+    const target = $("#omegaCouplingGroup", heroTool) || $(".hero-tool", heroTool);
     const swing = $(".swing", heroTool);
     heroTool.style.cursor = "grab";
     heroTool.style.touchAction = "none";
@@ -1723,7 +1723,7 @@ function wire() {
     heroTool.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       currentRot = baseRot + (ptrAngle(e) - startAngle);
-      if (svg) svg.style.transform = `rotate(${currentRot.toFixed(1)}deg)`;
+      if (target) target.style.transform = `rotate(${currentRot.toFixed(1)}deg)`;
     });
     const endDrag = () => {
       if (!dragging) return;
