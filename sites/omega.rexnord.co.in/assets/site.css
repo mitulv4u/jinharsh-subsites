@@ -1217,3 +1217,4 @@ html:active-view-transition-type(page)::view-transition-new(root){animation:vt-p
 @media(max-width:520px){.sel-grid{grid-template-columns:1fr}}
 
 #resultsBar{scroll-margin-top:calc(74px + var(--note-h))}
+.links a,.links .nav-link{white-space:nowrap}
