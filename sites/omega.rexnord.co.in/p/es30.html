@@ -96,6 +96,15 @@
       setTimeout(function(){ b.textContent = "Copy Link"; }, 1800);
     });
   });
+  var mainImg = document.getElementById("ppMainImg");
+  if (mainImg) {
+    document.querySelectorAll(".pp-thumb").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        mainImg.src = btn.getAttribute("data-src");
+        document.querySelectorAll(".pp-thumb").forEach(function(b){ b.classList.toggle("active", b === btn); });
+      });
+    });
+  }
 </script>
 </body>
 </html>

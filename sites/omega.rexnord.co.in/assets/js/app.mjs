@@ -1101,11 +1101,14 @@ function showDetails(id, { focusNav = "", dir = 0, still = false } = {}) {
         <div class="pd-drawings">${p.drawings.map((d) => `<figure class="pd-dwg"><img src="${esc(d.src)}" alt="${esc(d.label)}" loading="lazy"/><figcaption>${esc(d.label)}</figcaption></figure>`).join("")}</div>
       </section>` : "";
   const pageUrl = `p/${encodeURIComponent(p.id)}.html`;
+  const gallery = (p.gallery && p.gallery.length > 1) ? p.gallery : null;
+  const sliderBar = gallery ? `<div class="pd-slider-bar" role="group" aria-label="Product photos">${gallery.map((g, idx) => `<button type="button" class="pd-thumb${idx === 0 ? " active" : ""}" data-slide="${idx}" aria-label="Photo ${idx + 1}"><img src="${esc(g)}" alt="" width="44" height="44"/></button>`).join("")}</div>` : "";
   openModal("Coupling details", `
     <article class="pd">
       <div class="pd-hero">
         <figure class="pd-media">
           <div class="pd-stage">${image}</div>
+          ${sliderBar}
           <figcaption class="pd-caption">${icon("info")}<span>${evidence}</span></figcaption>
         </figure>
         <div class="pd-copy">
@@ -1140,6 +1143,14 @@ function showDetails(id, { focusNav = "", dir = 0, still = false } = {}) {
   if (dir || still) cancelEntrance();
   if (dir) fx.carousel($(".pd-stage", modal), oldPic, dir, [$(".pd-copy", modal), $(".pd-caption", modal)]);
   fx.loupe($(".pd-stage", modal));
+  if (gallery) {
+    modal.querySelectorAll(".pd-thumb").forEach((btn) => btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.slide);
+      const img = $(".pd-stage > img", modal);
+      if (img && gallery[idx]) img.src = gallery[idx];
+      modal.querySelectorAll(".pd-thumb").forEach((b) => b.classList.toggle("active", b === btn));
+    }));
+  }
   if (focusNav) $(`[data-detail-nav][aria-label="${focusNav}"]`, modal)?.focus({ preventScroll: true });
 }
 

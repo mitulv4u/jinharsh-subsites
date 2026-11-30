@@ -60,7 +60,7 @@
     </div>
 
     <figure class="pp-pic">
-      <div class="pp-pic-box"><img src="../assets/omega-close-coupled.png" alt="Rexnord Omega E10 Close-Coupled Complete Coupling (Rough Bore)"/><small>Official Rexnord 4000GB (p. 6)</small></div><div class="pp-pic-box"><img src="../img/drawings/dwg-close-straight.webp" alt="Close-Coupled Straight-Bored Drawing (p. 6)" loading="lazy"/><small>Close-Coupled Straight-Bored Drawing (p. 6)</small></div><div class="pp-pic-box"><img src="../img/drawings/dwg-close-bushed.webp" alt="Close-Coupled Compression-Bushed Drawing (p. 7)" loading="lazy"/><small>Close-Coupled Compression-Bushed Drawing (p. 7)</small></div>
+      <div class="pp-pic-box"><img id="ppMainImg" src="../assets/omega-close-coupled.png" alt="Rexnord Omega E10 Close-Coupled Complete Coupling (Rough Bore)"/><div class="pp-slider-bar" role="group" aria-label="Product photos"><button type="button" class="pp-thumb active" data-src="../assets/omega-close-coupled.png" aria-label="Photo 1"><img src="../assets/omega-close-coupled.png" alt="" width="48" height="48"/></button><button type="button" class="pp-thumb" data-src="../assets/omega-e-detail-2.webp" aria-label="Photo 2"><img src="../assets/omega-e-detail-2.webp" alt="" width="48" height="48"/></button></div><small>Official Rexnord 4000GB (p. 6)</small></div><div class="pp-pic-box"><img src="../img/drawings/dwg-close-straight.webp" alt="Close-Coupled Straight-Bored Drawing (p. 6)" loading="lazy"/><small>Close-Coupled Straight-Bored Drawing (p. 6)</small></div><div class="pp-pic-box"><img src="../img/drawings/dwg-close-bushed.webp" alt="Close-Coupled Compression-Bushed Drawing (p. 7)" loading="lazy"/><small>Close-Coupled Compression-Bushed Drawing (p. 7)</small></div>
     </figure>
 
     <div>
@@ -96,6 +96,15 @@
       setTimeout(function(){ b.textContent = "Copy Link"; }, 1800);
     });
   });
+  var mainImg = document.getElementById("ppMainImg");
+  if (mainImg) {
+    document.querySelectorAll(".pp-thumb").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        mainImg.src = btn.getAttribute("data-src");
+        document.querySelectorAll(".pp-thumb").forEach(function(b){ b.classList.toggle("active", b === btn); });
+      });
+    });
+  }
 </script>
 </body>
 </html>
