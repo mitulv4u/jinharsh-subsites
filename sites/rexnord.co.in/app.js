@@ -379,7 +379,7 @@
           var R=Math.max.apply(null,fs.map(function(o){return o.f.model.R})),box=D.createElement('div');box.className='cmp3';
           box.innerHTML='<p class="cmp3-h">True relative size — drawn to each catalogue’s bore, outside diameter and width</p><div class="cmp3-g">'+fs.map(function(o){var d=o.x.d;return'<figure><div class="cmp3-s"></div><figcaption><b>'+esc(o.x.p.partNumber)+'</b>'+d.d+' × '+d.D+' × '+(Math.round(d.B*10)/10)+' mm</figcaption></figure>'}).join('')+'</div>';
           var mb=m.querySelector('.mbody');mb.insertBefore(box,mb.firstChild);var hs=box.querySelectorAll('.cmp3-s');
-          fs.forEach(function(o,i){RX.modal3d(R3.turntable(hs[i],{model:o.f.model,R:R,view:[-.55,-.6]}))})}).catch(function(){});
+          fs.forEach(function(o,i){var d=o.x.d;RX.modal3d(R3.turntable(hs[i],{model:o.f.model,R:R,view:[-.55,-.6],full:{title:o.x.p.partNumber+' — '+o.f.what+', true size',caption:'Bore '+d.d+' · outside diameter '+d.D+' · width '+(Math.round(d.B*10)/10)+' mm from the catalogue; rolling elements and cage are illustrative.'}}))})}).catch(function(){});
         m.querySelector('[data-ccopy]').onclick=function(){RX.copy(['Spec\t'+ps.map(function(p){return p.partNumber}).join('\t')].concat(keys.map(function(k){return k+'\t'+ps.map(function(p){var sp=RX.specOf(p.partNumber);return sp&&RX.clean(sp[k])||''}).join('\t')})).join('\n'),'Table copied (paste into Excel)')};
         m.addEventListener('click',function(e){var r=e.target.closest('[data-crm]');if(r){RX.cmp.toggle(r.getAttribute('data-crm'),false);if(RX.cmp.all().length)RX.cmp.open();else RX.modalClose()}})})}};
   var MO=null,M3=[];
@@ -488,7 +488,7 @@
     m.classList.add('qvm');RX.saved.sync();RX.rfq.sync();
     /* no catalogue photo: a 3D drawing of the product type (drawn to the part's own sizes for bearings when they are known) */
     if(!pic&&RX.can3d())RX.load3d().then(function(R3){var fp=R3.forPart(p,RX.SPECS?RX.dims3d(p):null),media=m.querySelector('.qv-media');if(!fp||!media||!m.isConnected)return;
-      var host=D.createElement('div');host.className='qv3';media.appendChild(host);var t=RX.modal3d(R3.turntable(host,{model:fp.model,intro:'build'}));if(!t){host.remove();return}
+      var host=D.createElement('div');host.className='qv3';media.appendChild(host);var t=RX.modal3d(R3.turntable(host,{model:fp.model,intro:'build',full:{title:pn+' — 3D '+fp.what,caption:fp.exact?'Drawn to this part’s catalogue bore, outside diameter and width; rolling elements and cage are illustrative.':'A 3D drawing of the product type — not this exact part.'}}));if(!t){host.remove();return}
       media.classList.add('has3d');var tag=media.querySelector('.img-tag');if(tag)tag.textContent=fp.exact?'3D · drawn to catalogue sizes':'3D type drawing';
       var nt=m.querySelector('.qv-note');if(nt)nt.textContent=fp.exact?'Drawn to this part’s catalogue bore, outside diameter and width; balls and cage are illustrative. Drag to turn it.':'The catalogue page has no product photo, so a 3D drawing of the product type is shown — not this exact part. Drag to turn it.'}).catch(function(){})};
   D.addEventListener('click',function(e){var b=e.target.closest('[data-detail]');if(!b)return;e.preventDefault();var pn=b.getAttribute('data-detail');RX.details(pn);if(RX.box)RX.box.open(b.classList.contains('product-image')?b:null,pn)});
