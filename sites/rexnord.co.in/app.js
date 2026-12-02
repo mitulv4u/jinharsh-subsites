@@ -70,8 +70,11 @@
      • Any number that starts with a unit word (rpm, psi, lbs, kg) is a column header, not a part. */
   RX.isArtifactRow=function(p){var pn=String((p&&p.partNumber)||'').trim();if(RX.isArtifact(pn))return true;if(/^(rpm|psi|lbs?|kgs?)\b/i.test(pn))return true;
     if(/10500E\.pdf$/i.test((p&&p.catalogPdf)||'')&&/^(rpm\s*)?\d{3,4}$/i.test(pn))return true;return false};
+  /* the small catalogue summary (counts, sources, pictures — 19 KB) on its own, so a page that only shows counts never
+     downloads the 29,760 parts */
+  var IX=null;RX.index=function(){return IX||(IX=fetch('data/catalog/index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(idx){RX.INDEX=idx;return idx}))};
   RX.parts=function(){if(P)return P;
-    return P=fetch('data/catalog/index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(idx){RX.INDEX=idx;
+    return P=RX.index().then(function(idx){
       return Promise.all(idx.categories.map(function(c){return fetch(c.file+(idx.build?'?b='+idx.build:'')).then(function(r){return r.json()})})).then(function(chunks){var all=[];chunks.forEach(function(ch){ch.forEach(function(r){all.push(fromRow(r))})});
         RX.QUARANTINED=idx.quarantined;RX.RECOVERED=idx.recovered;RX.PARTS=all;precompute();return all})})
     .catch(function(){return fetch('data/parts.json').then(function(r){return r.json()}).then(function(d){var seen={},clean=[],q=0,fixed=0;
@@ -293,10 +296,10 @@
   RX.readBOMFile=function(f,cb){if(!f)return;var r=new FileReader();r.onload=function(){var rows=RX.addBOM(String(r.result));if(cb)cb(rows)};r.readAsText(f)};
 
   /* ---------- RFQ panel: same markup in the slide-over drawer and on rfq.html ---------- */
-  RX.rfqPanelHTML=function(inline){return'<div class="dtop"><div class="tabs" role="tablist"><button data-dtab="list" aria-selected="true">Selected parts</button><button data-dtab="bulk" aria-selected="false">Paste / import BOM</button></div><div class="dtools"><button data-csv title="Download as CSV">CSV</button><button data-copyrfq title="Copy as text">Copy</button><button data-clear title="Clear list">Clear</button></div></div>'+
+  RX.rfqPanelHTML=function(inline){return'<div class="dtop"><div class="tabs" role="tablist"><button type="button" role="tab" data-dtab="list" aria-selected="true">Selected parts</button><button type="button" role="tab" data-dtab="bulk" aria-selected="false">Paste / import BOM</button></div><div class="dtools"><button data-csv title="Download as CSV">CSV</button><button data-copyrfq title="Copy as text">Copy</button><button data-clear title="Clear list">Clear</button></div></div>'+
     '<div class="dbody"><div data-dpane="list"><ul class="lines" data-lines></ul><p class="dempty" data-dempty>Your list is empty. Search a part and click <b style="color:var(--ambert)">+ Quote</b>, or paste a BOM.</p></div>'+
     '<div data-dpane="bulk" hidden><textarea class="field bomta" data-bulk placeholder="6205 x 4&#10;SB-22210, 2&#10;SKF 6205 x 10"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn btn-p btn-sm" data-bulkadd>Add to list</button><label class="btn btn-o btn-sm" style="cursor:pointer">Import CSV / TXT<input type="file" accept=".csv,.txt" data-bulkfile hidden></label></div><p style="font-size:.76rem;color:var(--mute);margin-top:8px">Quantities like <span class="mono">6205 x 4</span> are understood. Competitor numbers are matched through the interchange. Unknown numbers are kept and flagged for our engineers.</p></div>'+
-    '<form class="dform" data-form novalidate><h3>Your details</h3><div class="g"><label class="full">Name *<input class="field" name="name" autocomplete="name" required></label><label class="full">Business email *<input class="field" name="email" type="email" autocomplete="email" required></label><label>Phone (10 digits) *<input class="field mono" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98XXXXXXXX" required></label><label>Company name<input class="field" name="company" autocomplete="organization"></label><label class="full">Delivery location (city / plant)<input class="field" name="location" autocomplete="address-level2"></label><label>GSTIN <span style="opacity:.6">(optional)</span><input class="field mono" name="gstin" style="text-transform:uppercase" pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]"></label><label>Needed by <span style="opacity:.6">(optional)</span><input class="field" name="needby" placeholder="e.g. 2 weeks, urgent"></label><label class="full">Notes<textarea class="field" name="notes" rows="2" style="min-height:56px" placeholder="Application, drawing reference, clearance class…"></textarea></label></div><div class="msg" data-msg role="alert"></div></form>'+
+    '<form class="dform" data-form novalidate><h3>Your details</h3><div class="g"><label class="full">Name *<input class="field" name="name" autocomplete="name" required></label><label class="full">Business email *<input class="field" name="email" type="email" autocomplete="email" required></label><label>Phone (10 digits) *<input class="field mono" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="98XXXXXXXX" required></label><label>Company name<input class="field" name="company" autocomplete="organization"></label><label class="full">Delivery location (city / plant)<input class="field" name="location" autocomplete="address-level2"></label><label>GSTIN <span>(optional)</span><input class="field mono" name="gstin" style="text-transform:uppercase" pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]"></label><label>Needed by <span>(optional)</span><input class="field" name="needby" placeholder="e.g. 2 weeks, urgent"></label><label class="full">Notes<textarea class="field" name="notes" rows="2" style="min-height:56px" placeholder="Application, drawing reference, clearance class…"></textarea></label></div><div class="msg" data-msg role="alert"></div></form>'+
     '<div class="done" data-done hidden><div class="ok">✓</div><h3 style="font-size:1.05rem">RFQ sent</h3><p style="color:var(--mute);font-size:.88rem;margin-top:6px">We received <b data-donen></b> line item(s). Your reference: <b class="mono" data-ticket></b>. The Nagdevi sales desk will reply to your email within one business day.</p></div></div>'+
     '<div class="dfoot"><div class="sla">'+I(IC.badge,16)+'<span>Official commercial quote dispatched within 1 business day <span class="mute">(Mon–Sat, 9:30 AM – 6:30 PM IST · Nagdevi Sales Desk)</span>. No prices online.</span></div><div class="row"><button class="btn btn-a" data-send>Send RFQ</button><a class="btn btn-o" data-mail href="#" title="Open in your email app with the list prefilled">'+I(IC.mail,16)+'Email</a></div>'+(inline?'':'<p class="fine">Your list is saved on this device until you send it.</p>')+'</div>'};
   RX.rfqRender=function(el){var a=rfqLoad(),ul=el.querySelector('[data-lines]'),em=el.querySelector('[data-dempty]');if(!ul)return;em.hidden=a.length>0;el.querySelectorAll('[data-dcount]').forEach(function(c){c.textContent=a.length});
@@ -371,12 +374,15 @@
       '<div data-xb class="chips" hidden>Brand:</div><div data-bom hidden><textarea class="field bomta" placeholder="One line per part. Quantities like  6205 x 4   or   SB-22210, 2   are understood. Competitor numbers are matched too."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn btn-p" data-bomadd>Add list to RFQ</button><label class="btn btn-o" style="cursor:pointer">Import CSV / TXT<input type="file" accept=".csv,.txt" data-bomfile hidden></label><span class="mute" style="font-size:.78rem">Unknown numbers are kept and flagged for our engineers.</span></div></div>'+
       (o.chips!==false?'<div class="chips">Try: <button class="chipbtn" data-try="6205">6205</button><button class="chipbtn" data-try="SB-22210">SB-22210</button><button class="chipbtn" data-try="SKF 6205" data-mode="xref">SKF 6205</button><button class="chipbtn" data-try="Wrapflex coupling">Wrapflex coupling</button><button class="chipbtn" data-try="Falk 1040T10">Falk 1040T10</button></div>':'');
     var q=host.querySelector('input[type=text]'),sugs=host.querySelector('.sugs'),om=host.querySelector('[data-omni]'),bom=host.querySelector('[data-bom]'),xb=host.querySelector('[data-xb]');
-    function setMode(m){mode=m;host.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===m)});om.hidden=m==='bom';bom.hidden=m!=='bom';xb.hidden=m!=='xref';RX.motion.pill(host.querySelector('.tabs'));
+    function setMode(m){mode=m;host.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===m)});om.hidden=m==='bom';bom.hidden=m!=='bom';xb.hidden=m!=='xref';if(m==='xref')brandChips();RX.motion.pill(host.querySelector('.tabs'));
       q.placeholder=m==='xref'?'Competitor number, e.g. SKF 6205 or Dodge P2B-SC-100':(o.placeholder||'Type a part number, description or competitor number');if(m!=='bom'&&o.autofocus!==false)q.focus();if(o.onMode)o.onMode(m)}
     function hide(){sugs.classList.remove('open');q.setAttribute('aria-expanded','false');sel=-1}
     function row(h,sub,right,attrs){return'<div role="option" class="sug" '+attrs+'><div class="t"><span class="pn">'+h+'</span><span class="ds">'+sub+'</span></div>'+(right||'')+'</div>'}
     function hl(pn,v){var r=new RegExp('('+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i');return esc(pn).replace(r,'<mark>$1</mark>')}
-    function suggest(){var v=q.value.trim();if(!RX.PARTS){return}
+    /* the catalogue loads on first use of the box (pages like home do not load it up front) */
+    function load(){Promise.all([RX.parts(),RX.xref()]).then(function(){if(q.value.trim())suggest()})}
+    q.addEventListener('focus',load,{once:true});
+    function suggest(){var v=q.value.trim();if(!RX.PARTS){load();return}
       if(v.length<2){var rc=RX.recent();if(rc.length){sugs.innerHTML='<div class="sh">Recent searches</div>'+rc.map(function(r){return row('<span style="font-family:var(--sans);font-weight:500">'+esc(r)+'</span>','',I(IC.hist,16),'data-recent="'+esc(r)+'"')}).join('');sugs.classList.add('open')}else hide();return}
       var s=RX.suggest(v),h='';if(s.corr)h+='<div class="pe">Showing results for <b style="color:var(--ink)">'+esc(s.corr)+'</b></div>';
       if(mode!=='xref'&&s.parts.length)h+='<div class="sh">Rexnord parts</div>'+s.parts.map(function(p){var b=RX.bore(p);return row(hl(p.partNumber,RX.stripBrand(v)),esc((p.type||'')+' · '+(p.brand||''))+(b?' · bore '+esc(b):''),'<button class="addb" data-add="'+esc(p.partNumber)+'">+ Quote</button>','data-go="'+esc(p.partNumber)+'"')}).join('');
@@ -399,7 +405,8 @@
     host.querySelectorAll('[data-try]').forEach(function(c){c.onclick=function(){setMode(c.getAttribute('data-mode')||'pn');q.value=c.getAttribute('data-try');go()}});
     host.querySelector('[data-bomadd]').onclick=function(){var ta=bom.querySelector('textarea');var rows=RX.addBOM(ta.value);if(rows.length){ta.value='';RX.rfqOpen(false)}};
     host.querySelector('[data-bomfile]').onchange=function(){RX.readBOMFile(this.files[0],function(){RX.rfqOpen(false)});this.value=''};
-    RX.xref().then(function(){var bs=Object.keys(RX.XREF_BRANDS||{}).sort(function(a,b){return RX.XREF_BRANDS[b]-RX.XREF_BRANDS[a]}).slice(0,8);xb.insertAdjacentHTML('beforeend',bs.map(function(b){return'<button class="chipbtn" data-xbr="'+esc(b)+'">'+esc(b)+'</button>'}).join(''))});
+    /* competitor brand chips: only when the cross-reference tab is used (the 12k-line list is not needed before) */
+    function brandChips(){if(xb._done)return;xb._done=1;RX.xref().then(function(){var bs=Object.keys(RX.XREF_BRANDS||{}).sort(function(a,b){return RX.XREF_BRANDS[b]-RX.XREF_BRANDS[a]}).slice(0,8);xb.insertAdjacentHTML('beforeend',bs.map(function(b){return'<button class="chipbtn" data-xbr="'+esc(b)+'">'+esc(b)+'</button>'}).join(''))})}
     xb.addEventListener('click',function(e){var b=e.target.closest('[data-xbr]');if(b){q.value=b.getAttribute('data-xbr')+' ';q.focus()}});
     setMode(mode);if(o.value){q.value=o.value}qcSync();
     return{input:q,setMode:setMode,mode:function(){return mode},hide:hide,sync:qcSync}};
@@ -465,7 +472,7 @@
       '<div class="results"><div class="results-bar"><div class="results-top"><div class="count" data-count tabindex="-1" aria-live="polite">Loading the catalogue…</div><div class="results-tools"><button class="btn outline filters-toggle" type="button" data-fopen aria-expanded="false">Filters <span class="filter-badge" data-fbadge hidden></span></button>'+
       '<select data-sort aria-label="Sort parts"><option value="">Best match</option><option value="pic">Pictures first</option><option value="pn">Part number A–Z</option><option value="bore">Bore: small to large</option><option value="bored">Bore: large to small</option></select>'+
       '<div class="segmented" role="group" aria-label="Result view"><button type="button" data-view="cards">Cards</button><button type="button" data-view="table">Table</button></div></div></div><div class="chips" data-chips></div></div>'+
-      '<div data-xnote></div><div data-grid>'+RX.cardSkeleton(6)+'</div><div class="more" data-more></div></div></div><div class="sheet-scrim" data-scrim></div>';
+      '<h2 class="sr-only">Parts</h2><div data-xnote></div><div data-grid>'+RX.cardSkeleton(6)+'</div><div class="more" data-more></div></div></div><div class="sheet-scrim" data-scrim></div>';
     var $=function(s){return host.querySelector(s)},F=$('[data-filters]');
     function base(){var r=RX.search({q:S.q,bmin:S.bmin,bmax:S.bmax,sort:S.sort==='pn'?'pn':(S.sort==='bore'||S.sort==='bored')?'dim':'',dir:S.sort==='bored'?'desc':'asc'});xh=r.xhits;return r.rows}
     function pass(p,skip){if(skip!=='c'&&S.cats.length&&S.cats.indexOf(p.category)<0)return false;if(skip!=='b'&&S.brands.length&&S.brands.indexOf(p.brand)<0)return false;
@@ -495,7 +502,9 @@
       else{var old=from?null:RX.motion.measure(g);if(!from)g.innerHTML='<div class="products">'+sl.map(RX.card).join('')+'</div>';else g.firstChild.insertAdjacentHTML('beforeend',sl.map(RX.card).join(''));RX.motion.stagger(Array.prototype.slice.call(g.firstChild.children,from));if(old)RX.motion.flip(g,old)}
       var left=list.length-S.n,mb=$('[data-more]');mb.innerHTML=left>0?'<button class="btn soft" type="button" data-moreload>Show more parts <span class="muted-on">('+RX.fmt(left)+' more)</span></button>':(list.length>24?'<p class="end">That’s all '+RX.fmt(list.length)+' parts.</p>':'');
       if(io){io.disconnect();var b=mb.querySelector('[data-moreload]');if(b&&S.n<240)io.observe(b)}}
-    function render(){SV={};RX.saved.all().forEach(function(pn){SV[pn]=1});var rows=base();list=rows.filter(function(p){return pass(p)});
+    /* o.lazy (home page): the catalogue loads when the browser comes near the screen or the visitor uses it — not on page load */
+    var ready=false,started=false;function start(){if(started)return;started=true;Promise.all([RX.parts(),RX.xref()]).then(function(){ready=true;render()})}
+    function render(){if(!ready){start();return}SV={};RX.saved.all().forEach(function(pn){SV[pn]=1});var rows=base();list=rows.filter(function(p){return pass(p)});
       /* browsing without a query: a varied gallery — one part per catalogue picture, categories taken in turn, then the rest */
       if(!S.q&&!S.sort){var seenP={},firsts={},rest=[],nopic=[];list.forEach(function(p){var pc=RX.pic(p);if(!pc){nopic.push(p);return}if(seenP[pc.id]){rest.push(p);return}seenP[pc.id]=1;(firsts[p.category]=firsts[p.category]||[]).push(p)});
         var out=[],cs=CAT_ORDER.filter(function(c){return firsts[c]}),i=0,more=true;while(more){more=false;cs.forEach(function(c){if(firsts[c][i]){out.push(firsts[c][i]);more=true}});i++}list=out.concat(rest,nopic)}
@@ -525,7 +534,10 @@
     if(o.autoload&&'IntersectionObserver' in W)io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var b=en.target;io.unobserve(b);var from=S.n;S.n+=24;page(from)}})},{rootMargin:'400px 0px'});
     var api={state:S,render:render,set:function(k,v){S[k]=v;S.n=24;render()},query:function(q){S.q=q;S.n=24;render()},cats:function(c){S.cats=c;S.types=[];S.n=24;render()}};
     RX.motion.drag({host:F,sheet:function(){return F},scroller:function(){return F},scrim:function(){return $('[data-scrim]')},active:function(){return F.classList.contains('open')},close:function(){sheet(false)}});
-    Promise.all([RX.parts(),RX.xref()]).then(render);return api};
+    if(o.lazy&&'IntersectionObserver' in W){var lz=new IntersectionObserver(function(es){if(es.some(function(en){return en.isIntersecting})){lz.disconnect();start()}},{rootMargin:'200px 0px'});
+      /* measured once pictures and fonts have settled — earlier the page is shorter and the browser looks closer than it is */
+      if(D.readyState==='complete')lz.observe(host);else W.addEventListener('load',function(){lz.observe(host)},{once:true})}else start();
+    return api};
 
   /* ---------- motion (GROZ-style, plain): intro · hero entrance + parallax · scroll progress · reveals · fly-to-quote ----------
      Only when motion is welcome (html.mo). Nothing is ever left hidden: reveals have a failsafe, the intro has a CSS
@@ -596,7 +608,8 @@
     if(fresh){void p.offsetWidth;p.style.transition=''}p._at=1}
   RX.motion.pill=function(box){if(!box)return;var p=box.querySelector(':scope>.mpill');
     if(!p){p=D.createElement('span');p.className='mpill';p.setAttribute('aria-hidden','true');box.insertBefore(p,box.firstChild);box.classList.add('has-pill');
-      if(W.ResizeObserver)new ResizeObserver(function(){pillPlace(box,false)}).observe(box)}
+      /* first placement waits for the browser's own layout (the observer reports after it) — never forces one while the page is building */
+      if(W.ResizeObserver){new ResizeObserver(function(){pillPlace(box,false)}).observe(box);return}}
     pillPlace(box,true)};
 
   /* a number rolls to its new value */
@@ -658,7 +671,7 @@
     function f(){tk=false;var y=W.scrollY,h=D.documentElement.scrollHeight-W.innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
       if(MO_OK&&y<900){tiles.forEach(function(t,i){t.style.translate='0 '+(-y*F[i%4]).toFixed(1)+'px'});if(copy)copy.style.translate='0 '+(y*.04).toFixed(1)+'px'}
       if(cue)cue.classList.toggle('gone',y>40)}
-    W.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f()};
+    W.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});tk=true;requestAnimationFrame(f)};
   /* add to quote: the card's picture flies into the Quote button, which bounces when it lands */
   D.addEventListener('click',function(ev){var b=ev.target.closest('[data-add]');if(!b||!MO_OK||b.classList.contains('flash'))return;var pn=b.getAttribute('data-add');if(RX.rfq.has(pn)&&!b.hasAttribute('data-qty'))return;
     var box=b.closest('.product,.qv,.pgrid'),img=box&&box.querySelector('.product-image img,.product-image .art,.qv-media img,.qv-media .art,.pfig img,.pfig .art');
@@ -786,7 +799,9 @@
   function nl(href,label,key){return'<a href="'+href+'"'+(page===key?' class="on" aria-current="page"':'')+'>'+label+'</a>'}
 
   D.addEventListener('DOMContentLoaded',function(){
-    var content=D.body.innerHTML;D.body.innerHTML='';
+    /* the page's own content moves into <main> as it is (no innerHTML round trip: nothing is re-parsed, pictures already
+       loading keep loading, and the browser keeps the layout it has done) */
+    var main=D.createElement('main');main.className='main';while(D.body.firstChild)main.appendChild(D.body.firstChild);
     var nav=D.createElement('header');nav.className='top site-header';
     nav.innerHTML='<nav class="gnav" aria-label="Main"><a class="brand" href="index.html" aria-label="Rexnord in India — home"><span class="brand-mark lg" aria-hidden="true">R</span><span class="brand-word">REXNORD<small>in India · Jinharsh</small></span></a>'+
       '<div class="links">'+nl('index.html#products','Products','home')+'<div class="nav-cats"><button class="nav-link" type="button" id="catBtn" aria-expanded="false" aria-controls="catMenu">Categories'+I(IC.chev,14)+'</button><div class="cat-menu" id="catMenu" hidden>'+
@@ -804,15 +819,15 @@
     mn.innerHTML='<a href="index.html">'+I(IC.home,16)+'Home</a><a href="search.html">'+I(IC.search,16)+'Search parts</a>'+CATS.map(function(c){return'<a class="sub" href="search.html?cat='+c[0]+'">'+I(IC[c[2]],16)+c[0]+'</a>'}).join('')+
       '<a href="library.html">'+I(IC.book,16)+'Catalogues</a><a href="cross-reference.html">'+I(IC.xref,16)+'Cross-reference</a><a href="search.html?saved=1">'+I(IC.heart,16)+'Saved parts</a><a href="contact.html">'+I(IC.mail,16)+'Contact</a><a href="'+PHONE_HREF+'">'+I(IC.phone,16)+PHONE+'</a><button type="button" data-mtheme>'+I(IC.sun,16)+'Light / dark theme</button>';
     D.body.appendChild(mn);
-    var main=D.createElement('main');main.className='main';main.innerHTML=content;D.body.appendChild(main);
+    D.body.appendChild(main);
     var ft=D.createElement('footer');ft.className='gfoot';
     ft.innerHTML='<div class="gfoot-in"><div class="gf-brand"><a class="brand" href="index.html"><span class="brand-mark lg" aria-hidden="true">R</span><span class="brand-word">REXNORD<small>in India · Jinharsh</small></span></a><p>Jinharsh Industrial Solutions Pvt. Ltd. — authorized Regal Rexnord channel partner in India since 1993.<br>76/78 Nagdevi Street, Masjid Bunder, Mumbai 400003</p><p><a href="'+PHONE_HREF+'">'+PHONE+'</a> · <a href="mailto:'+MAIL+'">'+MAIL+'</a></p></div>'+
-      '<nav aria-label="Footer"><div><h4>Parts</h4>'+CATS.map(function(c){return'<a href="search.html?cat='+c[0]+'">'+c[0]+'</a>'}).join('')+'</div><div><h4>Tools</h4><a href="search.html">Search</a><a href="cross-reference.html">Cross-reference</a><a href="library.html">Catalogues</a><a href="rfq.html">Quote list</a></div><div><h4>Company</h4><a href="index.html#about">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div></nav></div>'+
+      '<nav aria-label="Footer"><div><h2>Parts</h2>'+CATS.map(function(c){return'<a href="search.html?cat='+c[0]+'">'+c[0]+'</a>'}).join('')+'</div><div><h2>Tools</h2><a href="search.html">Search</a><a href="cross-reference.html">Cross-reference</a><a href="library.html">Catalogues</a><a href="rfq.html">Quote list</a></div><div><h2>Company</h2><a href="index.html#about">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div></nav></div>'+
       '<p class="tm">© '+new Date().getFullYear()+' Jinharsh Industrial Solutions Pvt. Ltd. Rexnord®, Falk®, Link-Belt®, Rex®, Sealmaster®, McGill®, Rollway®, Browning®, Dodge®, LEESON®, Marathon®, CENTA® and other marks are trademarks of Regal Rexnord Corporation or its affiliates, used to identify genuine products supplied by an authorized distributor. Pictures are reproduced from the manufacturer catalogues they cite.</p>';
     D.body.appendChild(ft);
     /* RFQ drawer */
     OV=D.createElement('div');OV.className='ov';D.body.appendChild(OV);
-    DR=D.createElement('aside');DR.className='drawer';DR.setAttribute('role','dialog');DR.setAttribute('aria-modal','true');DR.setAttribute('aria-label','Request for Quotation');
+    DR=D.createElement('div');DR.className='drawer';DR.setAttribute('role','dialog');DR.setAttribute('aria-modal','true');DR.setAttribute('aria-label','Request for Quotation');
     DR.innerHTML='<div class="dhd"><div><h2>Your quote list</h2><p><span data-dcount>0</span> line items · saved on this device</p></div><button class="ibtn dclose" aria-label="Close">'+I(IC.x,16)+'</button></div>'+RX.rfqPanelHTML(false);
     D.body.appendChild(DR);RX.rfqWire(DR);DR.querySelector('.dclose').onclick=RX.rfqClose;OV.onclick=RX.rfqClose;
     /* batch action dock for selected rows */
