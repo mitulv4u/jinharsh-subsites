@@ -395,18 +395,20 @@ function mountedKind(pn,t){var b=pn.toUpperCase().replace(/[\s-]+/g,'');
   if(/^(FX|SFT|VFT|FT)\d/.test(b))return'flange2';if(/^(FC|FCB|FCU|FCEU|SFC|RFP)\d/.test(b))return'round';
   if(/^(F|FB|FBE|FBMH|EFB|ZF|ZFS|ZEF|ZB|ZBS|SF|SFB|VF|VF4|RFB|RFBA|FATN|FFTN|MF)\d*/.test(b))return'flange4';
   return null}
-RX3D.forPart=function(p,dims){var pn=String(p.partNumber||'').toUpperCase(),cat=p.category||'',t=(p.type||'').toLowerCase(),k;
+RX3D.forPart=function(p,dims){var r=forPart(p,dims);return r&&lazy(r)};
+function lazy(r){var made=null,mk=r.make;delete r.make;Object.defineProperty(r,'model',{get:function(){return made||(made=mk())}});return r}
+function forPart(p,dims){var pn=String(p.partNumber||'').toUpperCase(),cat=p.category||'',t=(p.type||'').toLowerCase(),k;
   if(cat==='Couplings'){k=/grid/.test(t)?'grid':/disc/.test(t)?'disc':/gear/.test(t)?'gear':/elastomeric|wrapflex/.test(t)?'elastomeric':/flange/.test(t)?'flange':/fluid/.test(t)?'fluid':/chain/.test(t)?'chain':/driveshaft/.test(t)?'driveshaft':null;
-    if(!k)return null;var cm=RX3D.coupling(k);return{model:cm,exact:false,what:cm.name}}
-  if(cat==='Chains')return/industrial chain/.test(t)?{model:RX3D.chain(),exact:false,what:'roller chain'}:null;
-  if(cat==='Motors')return{model:RX3D.motor(),exact:false,what:'electric motor'};
+    if(!k)return null;return{make:function(){return RX3D.coupling(k)},exact:false,what:k+(k==='driveshaft'?'':' coupling')}}
+  if(cat==='Chains')return/industrial chain/.test(t)?{make:RX3D.chain,exact:false,what:'roller chain'}:null;
+  if(cat==='Motors')return{make:RX3D.motor,exact:false,what:'electric motor'};
   if(cat!=='Bearings')return null;
-  if(/cam yoke|yoke roller|track roller/.test(t)||/^(CYR|CYRD|MCYR|MCYRD|YR)/.test(pn.replace(/\s/g,'')))return{model:RX3D.camFollower(true),exact:false,what:'yoke roller'};
-  if(/cam follower/.test(t)||/^(CF|CFD|CFH|MCF|MCFR|MCFD|PCF|VCF|FCF|SCF)/.test(pn.replace(/\s/g,'')))return{model:RX3D.camFollower(false),exact:false,what:'stud cam follower'};
+  if(/cam yoke|yoke roller|track roller/.test(t)||/^(CYR|CYRD|MCYR|MCYRD|YR)/.test(pn.replace(/\s/g,'')))return{make:function(){return RX3D.camFollower(true)},exact:false,what:'yoke roller'};
+  if(/cam follower/.test(t)||/^(CF|CFD|CFH|MCF|MCFR|MCFD|PCF|VCF|FCF|SCF)/.test(pn.replace(/\s/g,'')))return{make:function(){return RX3D.camFollower(false)},exact:false,what:'stud cam follower'};
   if(/rod end|airframe/.test(t))return null;
-  if(/insert/.test(t)||/^(ER|UG|U|Y)\d/.test(pn.replace(/[\s-]/g,''))){var im=RX3D.mounted('insert');return{model:im,exact:false,what:im.name}}
-  var mk=mountedKind(pn,t);if(mk){var mm=RX3D.mounted(mk);return{model:mm,exact:false,what:mm.name}}
+  if(/insert/.test(t)||/^(ER|UG|U|Y)\d/.test(pn.replace(/[\s-]/g,''))){return{make:function(){return RX3D.mounted('insert')},exact:false,what:'insert ball bearing'}}
+  var mk=mountedKind(pn,t);if(mk)return{make:function(){return RX3D.mounted(mk)},exact:false,what:{pillow:'pillow block bearing unit',flange4:'4-bolt flange bearing unit',flange2:'2-bolt flange bearing unit',round:'round flange bearing unit',takeup:'take-up bearing unit',cartridge:'cartridge bearing unit'}[mk]};
   k=bearingKind(pn,t);if(!k)return null;
-  if(dims)return{model:RX3D.bearing({d:dims.d,D:dims.D,B:dims.B,kind:k,shields:/(ZZ|2Z|2RS|RS1|RSH|LLU|DDU|\bZ\b|-Z)/.test(pn)}),exact:true,kind:k,what:KIND_NAME[k]};
-  var B=RX3D.bearing({d:25,D:52,B:k==='spherical'||k==='selfalign'?18:k==='tapered'?16:15,kind:k,shields:false});return{model:B,exact:false,kind:k,what:KIND_NAME[k]}};
+  if(dims)return{make:function(){return RX3D.bearing({d:dims.d,D:dims.D,B:dims.B,kind:k,shields:/(ZZ|2Z|2RS|RS1|RSH|LLU|DDU|\bZ\b|-Z)/.test(pn)})},exact:true,kind:k,what:KIND_NAME[k]};
+  return{make:function(){return RX3D.bearing({d:25,D:52,B:k==='spherical'||k==='selfalign'?18:k==='tapered'?16:15,kind:k,shields:false})},exact:false,kind:k,what:KIND_NAME[k]}}
 })(window,document);

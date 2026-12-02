@@ -6,7 +6,7 @@
 <title>Part — Rexnord in India</title>
 <meta name="description" content="Genuine Regal Rexnord part: catalog specifications with the source catalog page, equivalent interchange and related parts. Authorized distributor in India.">
 <link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/app.css?v=20261202g">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/app.css?v=20261202i">
 <style>
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--brandt);font-weight:600;font-size:.88rem;margin-bottom:18px}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -24,7 +24,7 @@
    Turn that path into the canonical ?pn= form before anything else runs. */
 if(/^\/part\/[^/]+$/.test(location.pathname)){try{var _pn=decodeURIComponent(location.pathname.slice(6));history.replaceState(null,'','/part.html?pn='+encodeURIComponent(_pn)+location.hash)}catch(e){}}
 </script>
-<script src="/app.js?v=20261202g"></script>
+<script src="/app.js?v=20261202i"></script>
 <script type="module">import('/js/cad/rxcad.mjs').catch(function(){});</script>
 <script>
 document.addEventListener('rx-ready',function(){
@@ -36,14 +36,14 @@ document.addEventListener('rx-ready',function(){
     out.innerHTML='<div class="hdr"><div><div class="pid">Part number</div><h1 class="pn">'+e(pn)+'</h1><div class="desc">&nbsp;</div><div class="chips"><span class="chip skl" style="width:74px">&nbsp;</span><span class="chip skl" style="width:84px">&nbsp;</span></div></div>'+
       '<div class="hbtns np"><button class="heart inline" type="button" tabindex="-1" aria-hidden="true">'+I(IC.heart,18)+'</button><button class="btn btn-o" tabindex="-1" aria-hidden="true">'+(RX.unit()==='mm'?'mm → in':'in → mm')+'</button><button class="btn btn-o" tabindex="-1" aria-hidden="true">'+I(IC.print,15)+'Print</button></div></div>'+
       '<div class="pgrid"><div><div class="pfig">'+(st&&st.pn===pn?'<img src="'+e(st.src)+'" alt="" decoding="sync">':RX.loader('Loading part'))+'</div></div><div><div class="side skl" style="height:210px"></div></div></div>'})();
-  function xrefs(p){return(RX.XREF_BY_TARGET&&RX.XREF_BY_TARGET[p._n])||[]}
+  function xrefs(p){return p._x||(RX.XREF_BY_TARGET&&RX.XREF_BY_TARGET[p._n])||[]}
   /* related parts: real catalog parts of the same family. Series = the letters before the first digit plus the first
      two digits ("PB224", "22", "VCF-"), so a 6205 suggests 62xx, not an unrelated number. */
   /* series: leading letters + leading digits minus the last two (the size code): 6206 → "62", 22213 → "222",
      PB22423 → "PB224", VCF-2 1/2 → "VCF-". Same-series parts are ordered by nearest size number. */
   function series(pn){var m=String(pn).toUpperCase().match(/^([A-Z\- ]*)(\d*)/);if(!m)return'';var L=m[1],Dg=m[2];if(Dg.length<=2)return L.length>=2?L:'';return L+Dg.slice(0,Dg.length-2)}
   function sizeNum(pn){var m=String(pn).match(/\d+/);return m?+m[0]:0}
-  function related(p){var o=[],seen={},sr=series(p.partNumber);seen[p.partNumber]=1;function take(f){for(var i=0;i<RX.PARTS.length&&o.length<6;i++){var r=RX.PARTS[i];if(!seen[r.partNumber]&&f(r)){seen[r.partNumber]=1;o.push(r)}}}
+  function related(p){if(p._rel)return p._rel.map(function(pn){return{partNumber:pn}});var o=[],seen={},sr=series(p.partNumber);seen[p.partNumber]=1;function take(f){for(var i=0;i<RX.PARTS.length&&o.length<6;i++){var r=RX.PARTS[i];if(!seen[r.partNumber]&&f(r)){seen[r.partNumber]=1;o.push(r)}}}
     var bad=/^(rpm|psi|kw|lbs?|kgs?|mm|in)\b/i;
     if(sr.length>=2){var me=sizeNum(p.partNumber),fam=RX.PARTS.filter(function(r){return r.partNumber!==p.partNumber&&!bad.test(r.partNumber)&&!RX.isArtifactRow(r)&&r.brand===p.brand&&r.type===p.type&&series(r.partNumber)===sr});
       fam.sort(function(a,b){return Math.abs(sizeNum(a.partNumber)-me)-Math.abs(sizeNum(b.partNumber)-me)||(a.partNumber<b.partNumber?-1:1)});fam.slice(0,6).forEach(function(r){seen[r.partNumber]=1;o.push(r)})}
@@ -53,7 +53,8 @@ document.addEventListener('rx-ready',function(){
   var cur3d=null;
   function mm(v){return(Math.round(v*10)/10)+' mm'}
   function part3d(p,hasPic){var fig=out.querySelector('.pfig');if(!fig||!RX.can3d()||!/^(Bearings|Couplings|Chains|Motors)$/.test(p.category||''))return;var dims=RX.dims3d(p);
-    RX.load3d().then(function(R3){var fp=R3.forPart(p,dims);if(!fp||!document.body.contains(fig))return;
+    function after(f){if(document.readyState==='complete')(window.requestIdleCallback||setTimeout)(f,{timeout:1500});else window.addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f,{timeout:1500})},{once:true})}
+    after(function(){RX.load3d().then(function(R3){var fp=R3.forPart(p,dims);if(!fp||!document.body.contains(fig))return;
       var cap=fp.exact?'3D drawn to this part’s catalogue sizes — bore '+mm(dims.d)+' · outside diameter '+mm(dims.D)+' · width '+mm(dims.B)+'. Balls or rollers and cage are illustrative.':'3D drawing of '+(/^[aeiou]/i.test(fp.what)?'an ':'a ')+fp.what+' — it shows the product type, not this exact part.';
       var bar=document.createElement('div');bar.className='p3-bar';
       bar.innerHTML=(hasPic?'<div class="segmented p3-seg" role="group" aria-label="Figure"><button type="button" data-v="pic">Picture</button><button type="button" data-v="3d">3D'+(fp.exact?' · true size':'')+'</button></div>':'<span></span>')+
@@ -65,10 +66,10 @@ document.addEventListener('rx-ready',function(){
         fig.classList.toggle('show3d',v);capEl.hidden=!v;xb.hidden=!v;
         if(seg){seg.querySelectorAll('[data-v]').forEach(function(b){var a=(b.getAttribute('data-v')==='3d')===v;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)});RX.motion.pill(seg)}}
       bar.addEventListener('click',function(ev){var b=ev.target.closest('[data-v]');if(b)show(b.getAttribute('data-v')==='3d')});
-      show(!hasPic)}).catch(function(){})}
+      show(!hasPic)}).catch(function(){})})}
   function render(p){
     if(cur3d){cur3d.destroy();cur3d=null}
-    var pic=RX.pic(p),src0=RX.src(p),fig='<div class="pfig'+(pic?'':' none')+'">'+(pic?'<img src="'+pic.full+'" width="'+pic.w+'" height="'+pic.h+'" alt="Catalogue picture'+(src0?' from '+e(src0.title):'')+'">':RX.art(p))+
+    var pic=RX.pic(p),src0=RX.src(p),fig='<div class="pfig'+(pic?'':' none')+'">'+(pic?'<img fetchpriority="high" src="'+pic.full+'" width="'+pic.w+'" height="'+pic.h+'" alt="Catalogue picture'+(src0?' from '+e(src0.title):'')+'">':RX.art(p))+
       '<span class="img-tag'+(pic?'':' muted')+'">'+(pic?'Catalogue picture'+(src0&&src0.page?' · p.'+src0.page:'')+' — shows the product family':'Type drawing — the catalogue page has no photo')+'</span></div>';
     var rows=RX.specRows(p.partNumber),notes=RX.specNotes(p.partNumber),src=RX.source(p.partNumber),xr=xrefs(p),rel=related(p),live=RX.SITE_URL+'/part.html?pn='+encodeURIComponent(p.partNumber),sp=RX.specOf(p.partNumber);
     out.innerHTML='<div class="hdr"><div><div class="pid">'+(p._label?'Catalogue reference':'Part number')+'</div><h1 class="pn">'+e(p.partNumber)+'</h1><div class="desc">'+e(p.type||p.category||'')+'</div>'+
@@ -101,7 +102,8 @@ document.addEventListener('rx-ready',function(){
       if(left>0)setTimeout(function(){tryCad(left-1)},250);else slot.remove()})(12);
     part3d(p,!!pic);
   }
-  Promise.all([RX.parts(),RX.xref(),RX.specs(),RX.manifest(),RX.motion.settled()]).then(function(){var p=RX.find(pn);if(!p){out.innerHTML='<div class="empty show"><h2>Part “'+e(pn)+'” not found</h2><p><a href="search.html?q='+encodeURIComponent(pn)+'" class="brandt" style="font-weight:600">Search for it →</a> or <a href="rfq.html" class="brandt" style="font-weight:600">ask our engineers</a>.</p></div>';return}render(p)});
+  /* the part's own bundle (row, specs, related, cross-references) — the full catalogue only if the address uses an old spelling */
+  Promise.all([RX.one(pn),RX.manifest(),RX.motion.settled()]).then(function(r){if(r[0])return r[0];return Promise.all([RX.parts(),RX.xref(),RX.specs()]).then(function(){return RX.find(pn)})}).then(function(p){if(!p){out.innerHTML='<div class="empty show"><h2>Part “'+e(pn)+'” not found</h2><p><a href="search.html?q='+encodeURIComponent(pn)+'" class="brandt" style="font-weight:600">Search for it →</a> or <a href="rfq.html" class="brandt" style="font-weight:600">ask our engineers</a>.</p></div>';return}render(p)});
 });
 </script>
 </body>
