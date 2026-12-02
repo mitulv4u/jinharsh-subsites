@@ -72,6 +72,22 @@
     if(/10500E\.pdf$/i.test((p&&p.catalogPdf)||'')&&/^(rpm\s*)?\d{3,4}$/i.test(pn))return true;return false};
   /* the small catalogue summary (counts, sources, pictures — 19 KB) on its own, so a page that only shows counts never
      downloads the 29,760 parts */
+  /* 3D (js/rx3d.js): fetched only when a page actually shows a model, with the same version tag as app.js */
+  var AV=((D.currentScript&&D.currentScript.src)||'').split('v=')[1]||'',L3=null;
+  RX.load3d=function(){return L3||(L3=new Promise(function(ok,no){if(W.RX3D)return ok(W.RX3D);var s=D.createElement('script');s.src='/js/rx3d.js?v='+AV;s.onload=function(){ok(W.RX3D)};s.onerror=function(){L3=null;no()};D.head.appendChild(s)}))};
+  /* quote sent: a small bearing assembles itself above the tick (a 3D flourish only; the tick and text carry the message) */
+  RX.doneBearing=function(box){if(!box||!RX.can3d())return;var holder=box.closest('[data-rfq-panel]')||box;RX.load3d().then(function(R3){if(box.hidden)return;var h=box.querySelector('.done3d');if(!h){h=D.createElement('div');h.className='done3d';box.insertBefore(h,box.firstChild)}
+    if(holder._d3)holder._d3.destroy();holder._d3=R3.turntable(h,{model:R3.bearing({d:25,D:52,B:15,kind:'ball',shields:true}),intro:'build',view:[-.7,-.4]})}).catch(function(){})};
+  RX.can3d=function(){try{var c=D.createElement('canvas');return!!(W.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
+  /* a bearing's own catalogue sizes for a true-size model: bore and outside diameter from the normalized catalogue (unit already
+     decided there), width only from a width line whose unit is stated ("Width B (mm)", "15 mm", inch + mm pairs). Anything
+     missing or implausible → null, and no true-size model is drawn. */
+  RX.dims3d=function(p){if(!p||p.category!=='Bearings'||p.bore_mm==null||p.od_mm==null)return null;var sp=RX.specOf(p.partNumber)||{},B=null,k,m;
+    for(k in sp){var kl=k.toLowerCase(),v=String(sp[k]).replace(',','.').trim();if(!/width/.test(kl)||/bore|internal|roller|housing|flange|groove|slot|cage|base/.test(kl))continue;
+      if(/inch\s*mm/.test(kl)&&(m=v.match(/^(\d*\.?\d+)\s+(\d*\.?\d+)$/))){B=+m[2];break}
+      if((m=v.match(/^(\d*\.?\d+)\s*mm$/))||(/\(mm\)|\bmm\b/.test(kl)&&(m=v.match(/^(\d*\.?\d+)$/)))){B=+m[1];break}
+      if((m=v.match(/^(\d*\.?\d+)\s*(in|")$/))){B=+m[1]*25.4;break}}
+    var d=+p.bore_mm,Dd=+p.od_mm;if(!B||!(Dd>d)||d<=0||B<=0||B>Dd*1.5||Dd-d<Dd*.04)return null;return{d:d,D:Dd,B:B}};
   var IX=null;RX.index=function(){return IX||(IX=fetch('data/catalog/index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(idx){RX.INDEX=idx;return idx}))};
   RX.parts=function(){if(P)return P;
     return P=RX.index().then(function(idx){
@@ -334,8 +350,8 @@
     var d={name:name,company:g('company'),email:em,phone:ph,gstin:gst,location:g('location'),needby:g('needby'),ticket:ticket,partNumber:a[0].pn+(a.length>1?' +'+(a.length-1)+' more':''),qty:a.reduce(function(s,x){return s+(parseInt(x.qty)||0)},0),
       message:'RFQ '+ticket+' — '+a.length+' line item(s):\n'+lines+(g('location')?'\n\nDelivery: '+g('location'):'')+(g('needby')?'\nNeeded by: '+g('needby'):'')+(g('notes')?'\n\nNotes: '+g('notes'):''),lines:JSON.stringify(a.map(function(x){return{pn:x.pn,qty:x.qty,note:x.note||'',known:x.known}})),page:location.pathname,source:'rfq-v5'};
     btn.disabled=true;btn.textContent='Sending…';
-    fetch(QEP,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){var n=a.length;RX.rfq.clear();el.querySelector('[data-donen]').textContent=n;el.querySelector('[data-ticket]').textContent=ticket;el.querySelector('[data-done]').hidden=false;f.hidden=true;el.querySelector('[data-dpane="list"]').hidden=true;el.querySelector('[data-dpane="bulk"]').hidden=true;btn.textContent='Sent ✓';
-        setTimeout(function(){el.querySelector('[data-done]').hidden=true;f.hidden=false;el.querySelector('[data-dtab="list"]').click();btn.textContent='Send RFQ';RX.rfqRender(el)},6000)})
+    fetch(QEP,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){var n=a.length;RX.rfq.clear();el.querySelector('[data-donen]').textContent=n;el.querySelector('[data-ticket]').textContent=ticket;el.querySelector('[data-done]').hidden=false;f.hidden=true;RX.doneBearing(el.querySelector('[data-done]'));el.querySelector('[data-dpane="list"]').hidden=true;el.querySelector('[data-dpane="bulk"]').hidden=true;btn.textContent='Sent ✓';
+        setTimeout(function(){if(el._d3){el._d3.destroy();el._d3=null}el.querySelector('[data-done]').hidden=true;f.hidden=false;el.querySelector('[data-dtab="list"]').click();btn.textContent='Send RFQ';RX.rfqRender(el)},6000)})
       .catch(function(){msg.innerHTML='<b>We couldn\'t submit your request.</b> Please check your connection and try again, or email <a href="mailto:'+MAIL+'">'+MAIL+'</a>.';msg.className='msg err';btn.textContent='Retry'})
       .finally(function(){btn.disabled=false;if(btn.textContent==='Sending…')btn.textContent='Send RFQ'})};
   var DR=null,OV=null,lastF=null;
@@ -357,12 +373,21 @@
             return'<tr'+(diff?' class="diff"':'')+'><td class="k">'+esc(k)+(diff?' <span style="color:var(--brandt);font-size:.7rem">≠</span>':'')+'</td>'+vals.map(function(v){return'<td>'+(v?RX.units(k,esc(v)):'<span class="mute">—</span>')+'</td>'}).join('')+'</tr>'}).join('')+
           '<tr><td class="k">Source catalog</td>'+ps.map(function(p){var s=RX.source(p.partNumber);return'<td style="font-family:var(--sans);font-size:.78rem">'+(s?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:var(--brandt)">'+esc(s.title)+(s.page?' p.'+s.page:'')+'</a>':'')+'</td>'}).join('')+'</tr></tbody></table>'+(keys.length?'':'<p class="mute" style="padding:12px 0;font-size:.88rem">No structured specifications for these parts yet — the source catalogs are authoritative.</p>')+'</div>';
         var m=RX.modal(h);m.querySelector('[data-cclear]').onclick=function(){RX.cmp.clear();RX.modalClose()};
+        /* true relative size: every bearing with bore, outside diameter and width in its catalogue, drawn at one shared scale */
+        var tv=ps.map(function(p){return{p:p,d:RX.dims3d(p)}}).filter(function(x){return x.d});
+        if(tv.length&&RX.can3d())RX.load3d().then(function(R3){var fs=tv.map(function(x){return{x:x,f:R3.forPart(x.p,x.d)}}).filter(function(o){return o.f&&o.f.exact});if(!fs.length||!m.isConnected)return;
+          var R=Math.max.apply(null,fs.map(function(o){return o.f.model.R})),box=D.createElement('div');box.className='cmp3';
+          box.innerHTML='<p class="cmp3-h">True relative size — drawn to each catalogue’s bore, outside diameter and width</p><div class="cmp3-g">'+fs.map(function(o){var d=o.x.d;return'<figure><div class="cmp3-s"></div><figcaption><b>'+esc(o.x.p.partNumber)+'</b>'+d.d+' × '+d.D+' × '+(Math.round(d.B*10)/10)+' mm</figcaption></figure>'}).join('')+'</div>';
+          var mb=m.querySelector('.mbody');mb.insertBefore(box,mb.firstChild);var hs=box.querySelectorAll('.cmp3-s');
+          fs.forEach(function(o,i){RX.modal3d(R3.turntable(hs[i],{model:o.f.model,R:R,view:[-.55,-.6]}))})}).catch(function(){});
         m.querySelector('[data-ccopy]').onclick=function(){RX.copy(['Spec\t'+ps.map(function(p){return p.partNumber}).join('\t')].concat(keys.map(function(k){return k+'\t'+ps.map(function(p){var sp=RX.specOf(p.partNumber);return sp&&RX.clean(sp[k])||''}).join('\t')})).join('\n'),'Table copied (paste into Excel)')};
         m.addEventListener('click',function(e){var r=e.target.closest('[data-crm]');if(r){RX.cmp.toggle(r.getAttribute('data-crm'),false);if(RX.cmp.all().length)RX.cmp.open();else RX.modalClose()}})})}};
-  var MO=null;
-  RX.modal=function(html,small){if(RX.box)RX.box.stop();if(!MO){MO=D.createElement('div');MO.className='mov';MO.innerHTML='<div class="modal" role="dialog" aria-modal="true"></div>';D.body.appendChild(MO);if(RX.motion&&RX.motion.dragModal)RX.motion.dragModal(MO);MO.addEventListener('click',function(e){if(e.target===MO||e.target.closest('[data-mclose]'))RX.modalClose()})}
+  var MO=null,M3=[];
+  /* 3D views inside a pop-up free their graphics context when the pop-up changes or closes */
+  RX.modal3d=function(t){if(t)M3.push(t);return t};function kill3d(){M3.forEach(function(t){try{t.destroy()}catch(e){}});M3=[]}
+  RX.modal=function(html,small){kill3d();if(RX.box)RX.box.stop();if(!MO){MO=D.createElement('div');MO.className='mov';MO.innerHTML='<div class="modal" role="dialog" aria-modal="true"></div>';D.body.appendChild(MO);if(RX.motion&&RX.motion.dragModal)RX.motion.dragModal(MO);MO.addEventListener('click',function(e){if(e.target===MO||e.target.closest('[data-mclose]'))RX.modalClose()})}
     var m=MO.firstChild;m.className='modal'+(small?' sm':'');m.innerHTML=html;MO.classList.add('show');requestAnimationFrame(function(){MO.classList.add('in')});D.body.style.overflow='hidden';return m};
-  RX.modalClose=function(){if(!MO||!MO.classList.contains('show'))return;
+  RX.modalClose=function(){if(!MO||!MO.classList.contains('show'))return;kill3d();
     /* a quick look opened from a card closes back into its box (RX.box); otherwise it fades */
     if(RX.box&&RX.box.close(function(){MO.classList.remove('in','show');D.body.style.overflow=''}))return;MO.classList.remove('in');D.body.style.overflow='';setTimeout(function(){MO.classList.remove('show')},200)};
   RX.keysHelp=function(){RX.modal('<div class="mhd"><h2>Keyboard shortcuts</h2><button class="ibtn" data-mclose aria-label="Close">'+I(IC.x,16)+'</button></div><div class="mbody"><dl class="keys"><dt><span class="kbd">Ctrl K</span></dt><dd>Focus search</dd><dt><span class="kbd">↑ ↓ Enter</span></dt><dd>Move in suggestions, open</dd><dt><span class="kbd">R</span></dt><dd>Open RFQ list</dd><dt><span class="kbd">C</span></dt><dd>Open compare</dd><dt><span class="kbd">T</span></dt><dd>Toggle light / dark</dd><dt><span class="kbd">Esc</span></dt><dd>Close anything</dd></dl></div>',true)};
@@ -460,7 +485,12 @@
       (s?'<a class="qv-src" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+I(IC.file,16)+'<span><small>Source catalogue</small>'+esc(s.title)+(s.page?' · page '+s.page:'')+'</span>'+I(IC.ext,14)+'</a>':'')+
       '<div class="qv-act"><button class="btn primary" type="button" data-add="'+esc(pn)+'" data-label="Add to quote" data-label-in="✓ In quote">'+(RX.rfq.has(pn)?'✓ In quote':'Add to quote')+'</button><a class="btn soft" href="part.html?pn='+encodeURIComponent(pn)+'">Full specifications</a><button class="heart inline" type="button" data-save="'+esc(pn)+'">'+I(IC.heart,18)+'</button></div>'+
       '<p class="qv-note">'+(pic?'Printed on the catalogue page this part is listed on. The picture shows the product family — check the catalogue table for this exact part.':'The catalogue page has no product photo, so a plain drawing of the product type is shown instead.')+'</p></div></div>');
-    m.classList.add('qvm');RX.saved.sync();RX.rfq.sync()};
+    m.classList.add('qvm');RX.saved.sync();RX.rfq.sync();
+    /* no catalogue photo: a 3D drawing of the product type (drawn to the part's own sizes for bearings when they are known) */
+    if(!pic&&RX.can3d())RX.load3d().then(function(R3){var fp=R3.forPart(p,RX.SPECS?RX.dims3d(p):null),media=m.querySelector('.qv-media');if(!fp||!media||!m.isConnected)return;
+      var host=D.createElement('div');host.className='qv3';media.appendChild(host);var t=RX.modal3d(R3.turntable(host,{model:fp.model,intro:'build'}));if(!t){host.remove();return}
+      media.classList.add('has3d');var tag=media.querySelector('.img-tag');if(tag)tag.textContent=fp.exact?'3D · drawn to catalogue sizes':'3D type drawing';
+      var nt=m.querySelector('.qv-note');if(nt)nt.textContent=fp.exact?'Drawn to this part’s catalogue bore, outside diameter and width; balls and cage are illustrative. Drag to turn it.':'The catalogue page has no product photo, so a 3D drawing of the product type is shown — not this exact part. Drag to turn it.'}).catch(function(){})};
   D.addEventListener('click',function(e){var b=e.target.closest('[data-detail]');if(!b)return;e.preventDefault();var pn=b.getAttribute('data-detail');RX.details(pn);if(RX.box)RX.box.open(b.classList.contains('product-image')?b:null,pn)});
 
   /* ---------- products browser: "Refine results" sidebar · Cards | Table · chips · show more (home + search page) ---------- */

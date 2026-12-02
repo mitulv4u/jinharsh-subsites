@@ -9,7 +9,7 @@
 <!-- the intro plays once per visit, only when motion is welcome and the device is not low-end -->
 <script>(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(matchMedia("(max-width: 760px), (pointer: coarse)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||sessionStorage.getItem("rx_intro"))return;sessionStorage.setItem("rx_intro","1");d.classList.add("intro")}catch(e){}})()</script>
 <link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jinharsh Industrial Solutions Pvt. Ltd.","alternateName":"Rexnord in India","url":"https://rexnord.co.in/","telephone":"+91 22 40900014","email":"mail@rexnord.co.in","foundingDate":"1993","address":{"@type":"PostalAddress","streetAddress":"76/78 Nagdevi Street, Masjid Bunder","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400003","addressCountry":"IN"},"areaServed":"IN"}</script>
 </head>
 <body>
@@ -39,6 +39,27 @@
   <div class="trust-item"><span class="trust-icon" data-ic="book"></span><div><strong>Check the source</strong><small>Every part links to its catalogue page</small></div></div>
   <div class="trust-item"><span class="trust-icon" data-ic="file"></span><div><strong>Prepare a clear quote</strong><small>One list, quoted by email within 1 business day</small></div></div>
 </div>
+
+<!-- "Inside a bearing": a 3D ball bearing that comes apart as you scroll (js/rx3d.js, loaded only when this is near the screen) -->
+<section class="inside" id="inside" aria-labelledby="insideTitle">
+  <div class="ins-stick">
+    <div class="ins-copy">
+      <p class="ins-eyebrow">Inside a ball bearing</p>
+      <h2 id="insideTitle">Four parts. One smooth turn.</h2>
+      <ol class="ins-steps">
+        <li data-n="1" data-step class="on"><b>Two precision rings</b><span>Hardened steel inner and outer rings, each ground with a raceway for the balls.</span></li>
+        <li data-n="2" data-step><b>Rolling elements</b><span>Steel balls carry the load and turn sliding friction into rolling.</span></li>
+        <li data-n="3" data-step><b>The cage</b><span>Keeps every ball evenly spaced, even at high speed.</span></li>
+        <li data-n="4" data-step><b>Shields</b><span>Keep the grease in and the dirt out, for a long, quiet life.</span></li>
+      </ol>
+      <a class="btn primary" href="search.html?cat=Bearings">Find your bearing</a>
+      <p class="ins-note">A deep-groove ball bearing, drawn live in 3D — an illustration, not to scale. Check each part's catalogue for its dimensions.</p>
+    </div>
+    <div class="ins-stage" aria-hidden="true">
+      <canvas></canvas>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="categories" aria-labelledby="catTitle">
   <div class="section-head"><div><h2 id="catTitle">What are you looking for?</h2><p>Start with a product line. The rest is easy.</p></div><a class="link" href="search.html">Browse everything →</a></div>
@@ -76,7 +97,7 @@
 </div>
 
 <script>window.PAGE='home';</script>
-<script src="app.js?v=20261202b"></script>
+<script src="app.js?v=20261202d"></script>
 <script>
 document.addEventListener('rx-ready',function(){
   var e=RX.esc,I=RX.icon,IC=RX.IC;
@@ -91,6 +112,10 @@ document.addEventListener('rx-ready',function(){
   document.getElementById('categoryGrid').addEventListener('click',function(ev){var a=ev.target.closest('[data-cat]');if(!a)return;ev.preventDefault();B.cats([a.getAttribute('data-cat')]);document.getElementById('products').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
   document.getElementById('bannerQuote').onclick=function(){RX.rfqOpen()};
   document.querySelector('[data-bom]').onclick=function(){RX.rfqOpen();var t=document.querySelector('.drawer [data-dtab="bulk"]');if(t)t.click()};
+  /* 3D bearing: fetched only after the page has fully loaded and the section is within one screen — never during first load */
+  (function(){var sec=document.getElementById('inside');if(!sec||!('IntersectionObserver' in window))return;
+    function go(){var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();RX.load3d().then(function(R3){R3.mount(sec)}).catch(function(){sec.classList.add('no3d')})},{rootMargin:'100% 0px'});io.observe(sec)}
+    if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true})})();
   /* counts come from the small catalogue summary (tools/normalize.js also writes them into this page), never the parts */
   RX.index().then(function(ix){var by={};ix.categories.forEach(function(c){by[c.name]=c.count});
     document.querySelectorAll('[data-catn]').forEach(function(el){var c=by[el.getAttribute('data-catn')];if(c)el.textContent=RX.fmt(c)+' parts →'});

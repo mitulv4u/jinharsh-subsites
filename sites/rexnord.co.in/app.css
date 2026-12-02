@@ -915,3 +915,54 @@ html.mo .sugs.open{animation:sugin .2s var(--ease);transform-origin:50% 0}
 /* catalogue reference (tools/check_parts.py): the code is a size/family label, not a printed order code */
 .ulab{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 7px;border-radius:6px;background:var(--amber-t);color:var(--ambert);font-size:11px;font-weight:600;letter-spacing:0;white-space:nowrap;font-family:inherit}
 .ulab-note{margin:6px 0 2px;padding:8px 10px;border-radius:var(--r);background:var(--amber-t);color:var(--ambert);font-size:12px;line-height:1.45}
+/* "Inside a ball bearing" (index.html #inside + js/rx3d.js): a sticky panel while the visitor scrolls 3 screens;
+   the 3D bearing comes apart and goes back together. Plain panel, no glow; the canvas fades in once ready. */
+.inside{position:relative;height:300vh;margin:28px 0}
+.ins-stick{position:sticky;top:calc(var(--nav) + 10px);height:calc(100vh - var(--nav) - 20px);height:calc(100svh - var(--nav) - 20px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(16px,3vw,40px);padding:0 clamp(20px,4vw,56px);background:var(--surf);border:1px solid var(--line);border-radius:var(--rx);overflow:hidden}
+.ins-eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brandt);margin:0 0 10px}
+.ins-copy h2{font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 22px}
+.ins-steps{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
+.ins-steps li{position:relative;padding-left:40px;opacity:.36;transition:opacity .4s var(--ease)}
+.ins-steps li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surf2);color:var(--ink2);transition:background .4s var(--ease),color .4s var(--ease)}
+.ins-steps li.on{opacity:1}.ins-steps li.on::before{background:var(--brand);color:#fff}
+.ins-steps b{display:block;font-size:1rem;margin-bottom:2px}.ins-steps span{display:block;font-size:.88rem;line-height:1.5;color:var(--mute)}
+.ins-note{font-size:11.5px;line-height:1.5;color:var(--mute);margin:14px 0 0;max-width:42ch}
+.ins-stage{position:relative;height:100%;min-height:280px}
+.ins-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s var(--ease)}
+.ready3d .ins-stage canvas{opacity:1}
+.r3-lbl{position:absolute;left:0;top:0;z-index:2;translate:-50% -170%;padding:4px 10px;border-radius:999px;background:var(--surf);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none;will-change:transform,opacity}
+.no3d .ins-stage{display:none}.inside.no3d{height:auto}.no3d .ins-stick{position:relative;height:auto;grid-template-columns:1fr;padding:clamp(24px,4vw,48px)}.no3d .ins-steps li{opacity:1}
+@media(max-width:760px){
+  .inside{height:280vh;margin:18px 0}
+  .ins-stick{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:0;padding:0 18px 18px}
+  .ins-stage{order:-1;min-height:0}
+  .ins-copy h2{font-size:1.45rem;margin-bottom:12px}.ins-eyebrow{margin-top:4px}
+  .ins-steps{margin-bottom:14px}.ins-steps li:not(.on){display:none}
+  .ins-note{display:none}.ins-copy .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.inside{height:auto}.ins-stick{position:relative;height:auto;min-height:560px}.ins-steps li{opacity:1;display:block!important}.r3-lbl{transition:none}}
+
+/* 3D views (js/rx3d.js turntable): canvas fills its holder, fades in, drag to turn; the page still scrolls on touch */
+.r3-host{position:relative}
+.r3-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s var(--ease)}
+.r3-cv:active{cursor:grabbing}.r3-ready .r3-cv{opacity:1}
+/* part page: Picture | 3D, take apart, honest caption */
+.pfig .p3-stage{position:absolute;inset:0;display:none}.pfig.show3d .p3-stage{display:block}
+.pfig.show3d{height:380px}.pfig.show3d>img,.pfig.show3d>.art,.pfig.show3d>.img-tag{visibility:hidden}
+.p3-bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}.p3-bar>*{pointer-events:auto}
+.p3-bar .segmented{background:var(--surf2)}.p3-bar .p3-x{background:var(--surf);border:1px solid var(--line);width:auto;flex:none;margin-left:auto;padding:7px 14px}
+.p3-cap{font-size:12px;line-height:1.5;color:var(--mute);margin:-8px 0 16px}
+@media(max-width:760px){.pfig.show3d{height:300px}}
+/* product line banner: the line's model on the right (below the text on phones) */
+.lh>.lh3{position:absolute;right:0;top:0;bottom:0;width:46%;z-index:0}
+.lh.has3d .wm{display:none}.lh.has3d>h1,.lh.has3d>p{max-width:52%}
+@media(max-width:760px){.lh>.lh3{position:relative;width:auto;height:230px;margin:10px -8px 4px}.lh.has3d>h1,.lh.has3d>p{max-width:none}}
+/* compare: true relative size */
+.cmp3{margin:0 0 16px}.cmp3-h{font-size:12px;color:var(--mute);margin:0 0 8px}
+.cmp3-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cmp3 figure{margin:0;background:var(--plate);border-radius:14px;padding:6px 6px 10px}.cmp3-s{height:190px}
+.cmp3 figcaption{font-size:12px;text-align:center;color:var(--mute)}.cmp3 figcaption b{display:block;color:var(--ink);font-size:13px}
+/* quick look without a catalogue photo, quote sent, page not found */
+.qv-media.has3d .art{display:none}.qv3{position:absolute;inset:0}
+.done3d{height:120px;max-width:240px;margin:0 auto 4px}
+.nf3{height:150px;max-width:380px;margin:0 auto 6px}

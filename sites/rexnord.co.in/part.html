@@ -6,7 +6,7 @@
 <title>Part — Rexnord in India</title>
 <meta name="description" content="Genuine Regal Rexnord part: catalog specifications with the source catalog page, equivalent interchange and related parts. Authorized distributor in India.">
 <link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/app.css?v=20261202b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/app.css?v=20261202d">
 <style>
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--brandt);font-weight:600;font-size:.88rem;margin-bottom:18px}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -24,7 +24,7 @@
    Turn that path into the canonical ?pn= form before anything else runs. */
 if(/^\/part\/[^/]+$/.test(location.pathname)){try{var _pn=decodeURIComponent(location.pathname.slice(6));history.replaceState(null,'','/part.html?pn='+encodeURIComponent(_pn)+location.hash)}catch(e){}}
 </script>
-<script src="/app.js?v=20261202b"></script>
+<script src="/app.js?v=20261202d"></script>
 <script type="module">import('/js/cad/rxcad.mjs').catch(function(){});</script>
 <script>
 document.addEventListener('rx-ready',function(){
@@ -48,7 +48,26 @@ document.addEventListener('rx-ready',function(){
     if(sr.length>=2){var me=sizeNum(p.partNumber),fam=RX.PARTS.filter(function(r){return r.partNumber!==p.partNumber&&!bad.test(r.partNumber)&&!RX.isArtifactRow(r)&&r.brand===p.brand&&r.type===p.type&&series(r.partNumber)===sr});
       fam.sort(function(a,b){return Math.abs(sizeNum(a.partNumber)-me)-Math.abs(sizeNum(b.partNumber)-me)||(a.partNumber<b.partNumber?-1:1)});fam.slice(0,6).forEach(function(r){seen[r.partNumber]=1;o.push(r)})}
     take(function(r){return!bad.test(r.partNumber)&&r.brand===p.brand&&r.type===p.type&&r.category===p.category});take(function(r){return!bad.test(r.partNumber)&&r.type===p.type&&r.category===p.category});return o}
+  /* 3D in the figure: a bearing drawn to its own catalogue sizes, or a 3D drawing of the product type. Shown at once when the
+     catalogue page has no photo; otherwise one tap away (Picture | 3D). Loaded only now, never during first load. */
+  var cur3d=null;
+  function mm(v){return(Math.round(v*10)/10)+' mm'}
+  function part3d(p,hasPic){var fig=out.querySelector('.pfig');if(!fig||!RX.can3d()||!/^(Bearings|Couplings|Chains|Motors)$/.test(p.category||''))return;var dims=RX.dims3d(p);
+    RX.load3d().then(function(R3){var fp=R3.forPart(p,dims);if(!fp||!document.body.contains(fig))return;
+      var cap=fp.exact?'3D drawn to this part’s catalogue sizes — bore '+mm(dims.d)+' · outside diameter '+mm(dims.D)+' · width '+mm(dims.B)+'. Balls or rollers and cage are illustrative.':'3D drawing of a '+fp.what+' — it shows the product type, not this exact part.';
+      var bar=document.createElement('div');bar.className='p3-bar';
+      bar.innerHTML=(hasPic?'<div class="segmented p3-seg" role="group" aria-label="Figure"><button type="button" data-v="pic">Picture</button><button type="button" data-v="3d">3D'+(fp.exact?' · true size':'')+'</button></div>':'<span></span>')+
+        '<button type="button" class="pbtn p3-x" data-off="Take apart" data-on="Put back together" aria-pressed="false" hidden>Take apart</button>';
+      var stage=document.createElement('div');stage.className='p3-stage';fig.appendChild(stage);fig.appendChild(bar);
+      var capEl=document.createElement('p');capEl.className='p3-cap';capEl.textContent=cap;capEl.hidden=true;fig.parentNode.insertBefore(capEl,fig.nextSibling);
+      var xb=bar.querySelector('.p3-x'),seg=bar.querySelector('.p3-seg');
+      function show(v){if(v&&!cur3d){cur3d=R3.turntable(stage,{model:fp.model,labels:true,explodeBtn:xb,intro:'build'});if(!cur3d){bar.remove();capEl.remove();return}}
+        fig.classList.toggle('show3d',v);capEl.hidden=!v;xb.hidden=!v;
+        if(seg){seg.querySelectorAll('[data-v]').forEach(function(b){var a=(b.getAttribute('data-v')==='3d')===v;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)});RX.motion.pill(seg)}}
+      bar.addEventListener('click',function(ev){var b=ev.target.closest('[data-v]');if(b)show(b.getAttribute('data-v')==='3d')});
+      show(!hasPic)}).catch(function(){})}
   function render(p){
+    if(cur3d){cur3d.destroy();cur3d=null}
     var pic=RX.pic(p),src0=RX.src(p),fig='<div class="pfig'+(pic?'':' none')+'">'+(pic?'<img src="'+pic.full+'" width="'+pic.w+'" height="'+pic.h+'" alt="Catalogue picture'+(src0?' from '+e(src0.title):'')+'">':RX.art(p))+
       '<span class="img-tag'+(pic?'':' muted')+'">'+(pic?'Catalogue picture'+(src0&&src0.page?' · p.'+src0.page:'')+' — shows the product family':'Type drawing — the catalogue page has no photo')+'</span></div>';
     var rows=RX.specRows(p.partNumber),notes=RX.specNotes(p.partNumber),src=RX.source(p.partNumber),xr=xrefs(p),rel=related(p),live=RX.SITE_URL+'/part.html?pn='+encodeURIComponent(p.partNumber),sp=RX.specOf(p.partNumber);
@@ -80,6 +99,7 @@ document.addEventListener('rx-ready',function(){
     (function tryCad(left){var slot=document.getElementById('cad');if(!slot)return;if(window.RXCAD){var ok=false;try{ok=RXCAD.capable(sp||{},p)}catch(x){}
       if(ok){slot.outerHTML='<button class="pbtn" id="cadb">'+I(IC.dl,15)+'CAD (STEP)</button>';document.getElementById('cadb').onclick=function(){try{RXCAD.download(p.partNumber,'step',sp,p)}catch(x){}}}else slot.remove();return}
       if(left>0)setTimeout(function(){tryCad(left-1)},250);else slot.remove()})(12);
+    part3d(p,!!pic);
   }
   Promise.all([RX.parts(),RX.xref(),RX.specs(),RX.manifest(),RX.motion.settled()]).then(function(){var p=RX.find(pn);if(!p){out.innerHTML='<div class="empty show"><h2>Part “'+e(pn)+'” not found</h2><p><a href="search.html?q='+encodeURIComponent(pn)+'" class="brandt" style="font-weight:600">Search for it →</a> or <a href="rfq.html" class="brandt" style="font-weight:600">ask our engineers</a>.</p></div>';return}render(p)});
 });
