@@ -1,177 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Rexnord India Authorized Partner</title>
-    <meta name="description" content="Contact us for Regal Rexnord bearings, couplings, and power transmission catalogs and quotes in India.">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Rexnord in India</title>
+<link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202a">
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.ci{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);padding:18px;display:flex;gap:14px;margin-bottom:12px}
+.ci .ib{width:40px;height:40px;border-radius:9px;background:var(--navy-t);color:var(--navy);display:grid;place-items:center;flex-shrink:0}
+.ci h3{font-size:.92rem;font-weight:700;margin-bottom:3px}
+.ci p{color:var(--mut);font-size:.86rem;line-height:1.5}
+.ci a{color:var(--navy);font-weight:600}
+.fm{background:var(--card);border:1px solid var(--line);border-radius:var(--rx);padding:26px}
+.fm h2{font-size:1.15rem;font-weight:700;margin-bottom:4px}
+.fm .s{color:var(--mut);font-size:.86rem;margin-bottom:18px}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:.7rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.msg{margin-top:12px;padding:12px 14px;border-radius:9px;font-size:.86rem;display:none;line-height:1.5}
+.msg.ok{display:block;background:var(--green-t);color:var(--green);border:1px solid rgba(14,138,95,.3)}
+.msg.err{display:block;background:var(--red-t);color:var(--red);border:1px solid rgba(217,45,39,.3)}
+@media(max-width:860px){.g{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="container">
-            <div class="top-bar-content">
-                <span class="auth-badge"><i class="fas fa-certificate"></i> Authorized Channel Partner India</span>
-                <div class="top-bar-contact">
-                    <a href="mailto:mail@rexnord.co.in"><i class="fas fa-envelope"></i> mail@rexnord.co.in</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <span class="logo-text">Rexnord<span class="highlight"> in India.</span></span>
-            </a>
-            <button class="mobile-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="products.html">Products</a></li>
-                <li><a href="part-search.html">Part Search</a></li>
-                <li><a href="contact.html" class="active">Contact Us</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Page Header -->
-    <header class="page-header" style="background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(44, 62, 80, 0.8) 100%), url('https://images.unsplash.com/photo-1581092335397-9583eb92d232?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;">
-        <div class="container">
-            <h1>Contact Us</h1>
-            <p class="breadcrumb"><a href="index.html">Home</a> / Contact</p>
-        </div>
-    </header>
-
-    <!-- Contact Section -->
-    <section class="section">
-        <div class="container">
-            <div class="contact-grid">
-                <!-- Info -->
-                <div>
-                    <h2 class="section-title">Get in Touch</h2>
-                    <p class="mb-4">As an authorized distributor for Regal Rexnord across India, our sales and engineering support teams are ready to assist you with component sizing, selection, and availability.</p>
-                    
-                    <br>
-                    <div class="contact-card">
-                        <i class="fas fa-envelope"></i>
-                        <h3>Email Us</h3>
-                        <p>For sales, quotes, and technical inquiries:</p>
-                        <a href="mailto:mail@rexnord.co.in" style="color: var(--primary-color);"><strong>mail@rexnord.co.in</strong></a>
-                    </div>
-
-                    <div class="contact-card">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <h3>Headquarters</h3>
-                        <p>India Operations</p>
-                        <p><em>(Please contact via email to schedule a visit or for specific regional office addresses)</em></p>
-                    </div>
-
-                    <!-- Authorised Partner Card Built in HTML natively -->
-                    <div style="background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); text-align: left; border: 1px solid #f0f0f0;">
-                        <h2 style="color: #0033A0; font-weight: 700; font-size: 1.8rem; margin-bottom: 25px;">Authorized Partner</h2>
-                        
-                        <div style="display: flex; align-items: flex-start; margin-bottom: 25px;">
-                            <div style="background: #e6e9f2; width: 45px; height: 45px; border-radius: 50%; display: flex; flex-shrink: 0; margin-right: 15px;"></div>
-                            <div>
-                                <h3 style="color: #0b2240; font-weight: 700; font-size: 1.15rem; margin-bottom: 8px;">Jinharsh Industrial Solutions Pvt. Ltd.</h3>
-                                <p style="color: #79879c; font-size: 0.95rem; line-height: 1.5; margin:0;">Head Office: 76/78 Nagdevi Street<br>Mumbai 400003, India</p>
-                            </div>
-                        </div>
-
-                        <div style="display: flex; align-items: flex-start;">
-                            <div style="background: #e6e9f2; width: 45px; height: 45px; border-radius: 50%; display: flex; flex-shrink: 0; margin-right: 15px;"></div>
-                            <div>
-                                <h3 style="color: #0b2240; font-weight: 700; font-size: 1.15rem; margin-bottom: 5px;">Phone Number</h3>
-                                <p style="color: #a5b0c0; font-size: 0.95rem; margin:0;"><a href="tel:+912240900014" style="color: inherit; text-decoration: none;">+91 22 40900014</a></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Form -->
-                <div>
-                    <div class="contact-card" style="margin-bottom: 0;">
-                        <h3>Send an Inquiry</h3>
-                        <p class="text-secondary" style="margin-bottom: 20px;">Fill out the form below and our team will get back to you promptly.</p>
-                        
-                        <form id="contactForm">
-                            <div class="form-group">
-                                <label for="name">Full Name *</label>
-                                <input type="text" id="name" class="form-control" required placeholder="Your Name">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="email">Email Address *</label>
-                                <input type="email" id="email" class="form-control" required placeholder="your.email@company.com">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="company">Company Name</label>
-                                <input type="text" id="company" class="form-control" placeholder="Optional">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="interest">Primary Interest</label>
-                                <select id="interest" class="form-control">
-                                    <option value="" disabled selected>Select an option...</option>
-                                    <option value="bearings">Bearings (Link-Belt/Sealmaster)</option>
-                                    <option value="couplings">Couplings (Falk Steelflex/Gear)</option>
-                                    <option value="chain">Industrial Chain</option>
-                                    <option value="other">Other / Support</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="message">Message *</label>
-                                <textarea id="message" class="form-control" required placeholder="Part numbers, application details, etc."></textarea>
-                            </div>
-                            
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col brand-col">
-                    <span class="logo-text">Rexnord<span class="highlight"> in India.</span></span>
-                    <p class="mt-2">Authorized distributor of Regal Rexnord products in India, providing premium power transmission solutions for industrial applications.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="products.html">Products</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact Info</h4>
-                    <ul class="contact-list">
-                        <li><i class="fas fa-envelope"></i> <a href="mailto:mail@rexnord.co.in">mail@rexnord.co.in</a></li>
-                        <li><i class="fas fa-location-dot"></i> <a href="https://maps.google.com/?q=Jinharsh+Industrial+Solutions+76/78+Nagdevi+Street+Masid+Bunder+Mumbai+400003" target="_blank" rel="noopener noreferrer">India</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 1993 Rexnord India Channel Partner. All rights reserved. <br><small>Note: This is the website of an authorized distributor - Jinharsh Industrial Solutions. "Rexnord" and related trademarks are the property of Regal Rexnord Corporation.</small></p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
+<div class="panel">
+<div class="phero"><div class="crumb"><a href="index.html">Home</a> / Contact</div><h1>Contact us</h1><p>Sales and engineering support for component sizing, cross-references, quotes and availability across India.</p></div>
+<div class="g">
+  <div>
+    <div class="ci"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1 0 2 1 2 2v12c0 1-1 2-2 2H4c-1 0-2-1-2-2V6c0-1 1-2 2-2z M22 6l-10 7L2 6"/></svg></span><div><h3>Email</h3><p>Sales, quotes and technical inquiries<br><a href="mailto:mail@rexnord.co.in">mail@rexnord.co.in</a></p></div></div>
+    <div class="ci"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></span><div><h3>Phone</h3><p>Jinharsh Industrial Solutions Pvt. Ltd.<br><a href="tel:+912240900014">+91 22 40900014</a></p></div></div>
+    <div class="ci"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><h3>Headquarters</h3><p>76/78 Nagdevi Street, Masjid Bunder,<br>Mumbai 400003, India</p></div></div>
+  </div>
+  <form class="fm" id="f" novalidate>
+    <h2>Send an inquiry</h2><p class="s">We reply within one business day.</p>
+    <div class="fg"><label for="n">Full name *</label><input class="field" id="n" autocomplete="name" required></div>
+    <div class="fg"><label for="e">Email *</label><input class="field" id="e" type="email" autocomplete="email" required></div>
+    <div class="fg"><label for="c">Company</label><input class="field" id="c" autocomplete="organization"></div>
+    <div class="fg"><label for="i">Primary interest</label><select class="sel field" id="i" style="width:100%"><option value="">Select…</option><option>Bearings</option><option>Couplings</option><option>Industrial Chain</option><option>Electric Motors</option><option>Other / Support</option></select></div>
+    <div class="fg"><label for="m">Message *</label><textarea class="field" id="m" placeholder="Part numbers, application details, quantities…" required></textarea></div>
+    <button type="submit" class="btn btn-p" id="s" style="width:100%">Submit inquiry</button>
+    <div class="msg" id="msg" role="alert"></div>
+  </form>
+</div>
+</div>
+<script>window.PAGE='contact';</script>
+<script src="app.js?v=20261202a"></script>
+<script>
+document.addEventListener('rx-ready',function(){
+  var f=document.getElementById('f'),m=document.getElementById('msg'),b=document.getElementById('s'),$=function(i){return document.getElementById(i)};
+  f.addEventListener('submit',function(ev){ev.preventDefault();m.className='msg';
+    var d={name:$('n').value.trim(),email:$('e').value.trim(),company:$('c').value.trim(),interest:$('i').value,message:$('m').value.trim(),source:'contact-v3',page:location.href};
+    if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||!d.message){m.textContent='Please fill in your name, a valid email, and a message.';m.className='msg err';return}
+    b.disabled=true;b.textContent='Sending…';
+    fetch('https://script.google.com/macros/s/AKfycbxtmPhlVtWmZYVphiwY6jYLFf0z3KnPXJ957dzQc2eYGKoAWr3lxo2DzBtU2rjC_hbtmg/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams(d)})
+      .then(function(){m.textContent='Thanks — your message has been received. We\'ll reply within one business day.';m.className='msg ok';f.reset()})
+      .catch(function(){m.innerHTML='We couldn\'t submit your message. Please check your connection and try again, or email <a href="mailto:mail@rexnord.co.in" style="color:inherit;text-decoration:underline">mail@rexnord.co.in</a>.';m.className='msg err';b.textContent='Retry'})
+      .finally(function(){b.disabled=false;if(b.textContent==='Sending…')b.textContent='Submit inquiry'})});
+});
+</script>
 </body>
 </html>

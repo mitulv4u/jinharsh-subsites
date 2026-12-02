@@ -1,0 +1,1617 @@
+{
+ "bearing-flyers": [
+  {
+   "file": "catalogs/bearing-flyers/10209E.pdf",
+   "title": "10209E",
+   "sizeMB": 1.1
+  },
+  {
+   "file": "catalogs/bearing-flyers/10500E.pdf",
+   "title": "10500E",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/bearing-flyers/1051E.pdf",
+   "title": "1051E",
+   "sizeMB": 3.2
+  },
+  {
+   "file": "catalogs/bearing-flyers/8752E.pdf",
+   "title": "8752E",
+   "sizeMB": 2.6
+  },
+  {
+   "file": "catalogs/bearing-flyers/9435E.pdf",
+   "title": "9435E",
+   "sizeMB": 3.1
+  },
+  {
+   "file": "catalogs/bearing-flyers/9607E_Rollway_Stainless_Steel_Bearings_Brochure.pdf",
+   "title": "9607E Rollway Stainless Steel Bearings Brochure",
+   "sizeMB": 10.7
+  },
+  {
+   "file": "catalogs/bearing-flyers/9609E.pdf",
+   "title": "9609E",
+   "sizeMB": 2.6
+  },
+  {
+   "file": "catalogs/bearing-flyers/9728E.pdf",
+   "title": "9728E",
+   "sizeMB": 7.1
+  },
+  {
+   "file": "catalogs/bearing-flyers/AR9-003.pdf",
+   "title": "Ar9 003",
+   "sizeMB": 1.6
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR1-009.pdf",
+   "title": "Br1 009",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR1-009E.pdf",
+   "title": "Br1 009E",
+   "sizeMB": 1.9
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR1-014E.pdf",
+   "title": "Br1 014E",
+   "sizeMB": 1.0
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR1-015.pdf",
+   "title": "Br1 015",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR101-100EN.pdf",
+   "title": "Br101 100En",
+   "sizeMB": 34.0
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR3-001E.pdf",
+   "title": "Br3 001E",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR3-006.pdf",
+   "title": "Br3 006",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/bearing-flyers/BR3-007.pdf",
+   "title": "Br3 007",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/bearing-flyers/MCC-1030-DL-EN-US-Web.pdf",
+   "title": "Mcc 1030 Dl En Us Web",
+   "sizeMB": 2.2
+  },
+  {
+   "file": "catalogs/bearing-flyers/browning-8972E-vbelt-bearings.pdf",
+   "title": "Browning 8972E Vbelt Bearings",
+   "sizeMB": 21.7
+  },
+  {
+   "file": "catalogs/bearing-flyers/mcgill-cam-follower-full-catalog.pdf",
+   "title": "Mcgill Cam Follower Full Catalog",
+   "sizeMB": 12.8
+  },
+  {
+   "file": "catalogs/bearing-flyers/sealmaster-bearing-product-catalog.pdf",
+   "title": "Sealmaster Bearing Product Catalog",
+   "sizeMB": 62.1
+  },
+  {
+   "file": "catalogs/bearing-flyers/sealmaster-ss-gold-10565E.pdf",
+   "title": "Sealmaster Ss Gold 10565E",
+   "sizeMB": 3.7
+  }
+ ],
+ "bearings": [
+  {
+   "file": "catalogs/bearings/browning-roller-bearings.pdf",
+   "title": "Browning Roller Bearings",
+   "sizeMB": 2.8
+  },
+  {
+   "file": "catalogs/bearings/duralon-composite-bearings.pdf",
+   "title": "Duralon Composite Bearings",
+   "sizeMB": 2.2
+  },
+  {
+   "file": "catalogs/bearings/duralon-mounted-bearings.pdf",
+   "title": "Duralon Mounted Bearings",
+   "sizeMB": 1.0
+  },
+  {
+   "file": "catalogs/bearings/linkbelt-b22400-series-roller-bearings.pdf",
+   "title": "Linkbelt B22400 Series Roller Bearings",
+   "sizeMB": 2.6
+  },
+  {
+   "file": "catalogs/bearings/linkbelt-cylindrical-roller-bearings.pdf",
+   "title": "Linkbelt Cylindrical Roller Bearings",
+   "sizeMB": 1.9
+  },
+  {
+   "file": "catalogs/bearings/linkbelt-large-bore-spherical-roller-bearings-part-numbers.pdf",
+   "title": "Linkbelt Large Bore Spherical Roller Bearings Part Numbers",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/bearings/mcgill-cam-follower-bearings.pdf",
+   "title": "Mcgill Cam Follower Bearings",
+   "sizeMB": 2.2
+  },
+  {
+   "file": "catalogs/bearings/mcgill-heavy-duty-camrol-bearings-brochure.pdf",
+   "title": "Mcgill Heavy Duty Camrol Bearings Brochure",
+   "sizeMB": 2.6
+  },
+  {
+   "file": "catalogs/bearings/mcgill-sealed-bearing.pdf",
+   "title": "Mcgill Sealed Bearing",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/bearings/regalrexnord-bearings.pdf",
+   "title": "Regalrexnord Bearings",
+   "sizeMB": 34.0
+  },
+  {
+   "file": "catalogs/bearings/rex-linkbelt-mounted-roller-bearings.pdf",
+   "title": "Rex Linkbelt Mounted Roller Bearings",
+   "sizeMB": 2.2
+  },
+  {
+   "file": "catalogs/bearings/rex-linkbelt-spherical-roller-bearings.pdf",
+   "title": "Rex Linkbelt Spherical Roller Bearings",
+   "sizeMB": 9.9
+  },
+  {
+   "file": "catalogs/bearings/rex-mounted-roller-bearings.pdf",
+   "title": "Rex Mounted Roller Bearings",
+   "sizeMB": 3.2
+  },
+  {
+   "file": "catalogs/bearings/rex-zaf5000-roller-bearing.pdf",
+   "title": "Rex Zaf5000 Roller Bearing",
+   "sizeMB": 0.6
+  },
+  {
+   "file": "catalogs/bearings/rollway-ball-bearings-electric-motors.pdf",
+   "title": "Rollway Ball Bearings Electric Motors",
+   "sizeMB": 0.6
+  },
+  {
+   "file": "catalogs/bearings/rollway-bearings.pdf",
+   "title": "Rollway Bearings",
+   "sizeMB": 10.8
+  },
+  {
+   "file": "catalogs/bearings/rollway-mcgill-sealed-spherical-roller-bearings.pdf",
+   "title": "Rollway Mcgill Sealed Spherical Roller Bearings",
+   "sizeMB": 2.3
+  },
+  {
+   "file": "catalogs/bearings/rollway-roller-bearings-metal-industry.pdf",
+   "title": "Rollway Roller Bearings Metal Industry",
+   "sizeMB": 3.1
+  },
+  {
+   "file": "catalogs/bearings/rollway-universal-matching-angular-contact-ball-bearing.pdf",
+   "title": "Rollway Universal Matching Angular Contact Ball Bearing",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/bearings/sealmaster-cylindrical-od-bearings.pdf",
+   "title": "Sealmaster Cylindrical Od Bearings",
+   "sizeMB": 0.9
+  },
+  {
+   "file": "catalogs/bearings/sealmaster-mounted-ball-bearings.pdf",
+   "title": "Sealmaster Mounted Ball Bearings",
+   "sizeMB": 4.1
+  }
+ ],
+ "chains": [
+  {
+   "file": "catalogs/chains/8rxcmpcat-en-rexnord-conveyor-components-catalog.pdf",
+   "title": "8Rxcmpcat En Rexnord Conveyor Components Catalog",
+   "sizeMB": 2.8
+  },
+  {
+   "file": "catalogs/chains/Rexnord - Industrial chains - cement industry.pdf",
+   "title": "Rexnord   Industrial Chains   Cement Industry",
+   "sizeMB": 2.1
+  },
+  {
+   "file": "catalogs/chains/Rexnord - Products_Drive and Roller Chain Catalog.pdf",
+   "title": "Rexnord   Products Drive And Roller Chain Catalog",
+   "sizeMB": 2.2
+  },
+  {
+   "file": "catalogs/chains/Rexnord - Products_Engineered Steel Chain 5050.pdf",
+   "title": "Rexnord   Products Engineered Steel Chain 5050",
+   "sizeMB": 3.4
+  },
+  {
+   "file": "catalogs/chains/Rexnord - Products_Oil Field Chains 7005.pdf",
+   "title": "Rexnord   Products Oil Field Chains 7005",
+   "sizeMB": 2.8
+  },
+  {
+   "file": "catalogs/chains/Rexnord - Products_Oil Field Chains.pdf",
+   "title": "Rexnord   Products Oil Field Chains",
+   "sizeMB": 7.1
+  },
+  {
+   "file": "catalogs/chains/Rexnord - TableTop, MatTop  & KleanTopProduct.pdf",
+   "title": "Rexnord   Tabletop, Mattop  & Kleantopproduct",
+   "sizeMB": 54.6
+  },
+  {
+   "file": "catalogs/chains/Rexnord - table top - mat top - chains - intralox - belt interchange.pdf",
+   "title": "Rexnord   Table Top   Mat Top   Chains   Intralox   Belt Interchange",
+   "sizeMB": 3.3
+  },
+  {
+   "file": "catalogs/chains/rexnord-industrial-chains-cement-industry.pdf",
+   "title": "Rexnord Industrial Chains Cement Industry",
+   "sizeMB": 2.1
+  },
+  {
+   "file": "catalogs/chains/rexnord-products-drive-and-roller-chain-catalog.pdf",
+   "title": "Rexnord Products Drive And Roller Chain Catalog",
+   "sizeMB": 2.2
+  },
+  {
+   "file": "catalogs/chains/rexnord-products-engineered-steel-chain-5050.pdf",
+   "title": "Rexnord Products Engineered Steel Chain 5050",
+   "sizeMB": 3.4
+  },
+  {
+   "file": "catalogs/chains/rexnord-products-oil-field-chains-7005.pdf",
+   "title": "Rexnord Products Oil Field Chains 7005",
+   "sizeMB": 2.8
+  },
+  {
+   "file": "catalogs/chains/rexnord-products-oil-field-chains.pdf",
+   "title": "Rexnord Products Oil Field Chains",
+   "sizeMB": 7.1
+  },
+  {
+   "file": "catalogs/chains/rexnord-table-top-mat-top-chains-intralox-belt-interchange.pdf",
+   "title": "Rexnord Table Top Mat Top Chains Intralox Belt Interchange",
+   "sizeMB": 3.3
+  },
+  {
+   "file": "catalogs/chains/rexnord-tabletop-mattop-kleantopproduct.pdf",
+   "title": "Rexnord Tabletop Mattop Kleantopproduct",
+   "sizeMB": 54.6
+  }
+ ],
+ "couplings": [
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0025-a00.pdf",
+   "title": "Barflex Tcbr 0025 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0025-b01.pdf",
+   "title": "Barflex Tcbr 0025 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0050-a00.pdf",
+   "title": "Barflex Tcbr 0050 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0050-b01.pdf",
+   "title": "Barflex Tcbr 0050 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0075-a00.pdf",
+   "title": "Barflex Tcbr 0075 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0075-b01.pdf",
+   "title": "Barflex Tcbr 0075 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0100-a00.pdf",
+   "title": "Barflex Tcbr 0100 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0100-b01.pdf",
+   "title": "Barflex Tcbr 0100 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0130-a00.pdf",
+   "title": "Barflex Tcbr 0130 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0160-a00.pdf",
+   "title": "Barflex Tcbr 0160 A00",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0160-b01.pdf",
+   "title": "Barflex Tcbr 0160 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0200-a00.pdf",
+   "title": "Barflex Tcbr 0200 A00",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0200-b01.pdf",
+   "title": "Barflex Tcbr 0200 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0300-a00.pdf",
+   "title": "Barflex Tcbr 0300 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0300-b01.pdf",
+   "title": "Barflex Tcbr 0300 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0400-a00.pdf",
+   "title": "Barflex Tcbr 0400 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0400-b01.pdf",
+   "title": "Barflex Tcbr 0400 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0500-a00.pdf",
+   "title": "Barflex Tcbr 0500 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0500-b01.pdf",
+   "title": "Barflex Tcbr 0500 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0600-a00.pdf",
+   "title": "Barflex Tcbr 0600 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-0600-b01.pdf",
+   "title": "Barflex Tcbr 0600 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-1000-a00.pdf",
+   "title": "Barflex Tcbr 1000 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-1000-b01.pdf",
+   "title": "Barflex Tcbr 1000 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-1500-a00.pdf",
+   "title": "Barflex Tcbr 1500 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-1500-b01.pdf",
+   "title": "Barflex Tcbr 1500 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-2100-a00.pdf",
+   "title": "Barflex Tcbr 2100 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-2100-b01.pdf",
+   "title": "Barflex Tcbr 2100 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-2600-a00.pdf",
+   "title": "Barflex Tcbr 2600 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-2600-b01.pdf",
+   "title": "Barflex Tcbr 2600 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-3400-a00.pdf",
+   "title": "Barflex Tcbr 3400 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-3400-b01.pdf",
+   "title": "Barflex Tcbr 3400 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-4200-a00.pdf",
+   "title": "Barflex Tcbr 4200 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-4200-b01.pdf",
+   "title": "Barflex Tcbr 4200 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-6200-a00.pdf",
+   "title": "Barflex Tcbr 6200 A00",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-6200-b01.pdf",
+   "title": "Barflex Tcbr 6200 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/barflex-tcbr-8200-b01.pdf",
+   "title": "Barflex Tcbr 8200 B01",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/browning-everflex-everflex-coupling-chcfr6p.pdf",
+   "title": "Browning Everflex Everflex Coupling Chcfr6P",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/centa-type-p-carbon-fibre-shafts-flyer-v2.pdf",
+   "title": "Centa Type P Carbon Fibre Shafts Flyer V2",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centa-type-s-carbon-fibre-shafts-flyer.pdf",
+   "title": "Centa Type S Carbon Fibre Shafts Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-sizes-30-800-flyer-v2.pdf",
+   "title": "Centaflex A Sizes 30 800 Flyer V2",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-technical-data-sheet.pdf",
+   "title": "Centaflex A Technical Data Sheet",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-type0-dimensions-flyer.pdf",
+   "title": "Centaflex A Type0 Dimensions Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-type0s-dimensions-flyer.pdf",
+   "title": "Centaflex A Type0S Dimensions Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-type1-dimensions-flyer.pdf",
+   "title": "Centaflex A Type1 Dimensions Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-type1s-dimensions-flyer.pdf",
+   "title": "Centaflex A Type1S Dimensions Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-type2-dimensions-flyer.pdf",
+   "title": "Centaflex A Type2 Dimensions Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-type2s-dimensions-flyer.pdf",
+   "title": "Centaflex A Type2S Dimensions Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-type3-comprehensive-flyer.pdf",
+   "title": "Centaflex A Type3 Comprehensive Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-a-typeg-dimensions-flyer.pdf",
+   "title": "Centaflex A Typeg Dimensions Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-b-flexible-couplings-data-sheet.pdf",
+   "title": "Centaflex B Flexible Couplings Data Sheet",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-b-spacer-couplings-data-sheet.pdf",
+   "title": "Centaflex B Spacer Couplings Data Sheet",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-b-taper-bush-aligned-brochure.pdf",
+   "title": "Centaflex B Taper Bush Aligned Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-co-couplings-blue-brochure.pdf",
+   "title": "Centaflex Co Couplings Blue Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-d-generator-couplings-brochure.pdf",
+   "title": "Centaflex D Generator Couplings Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-d-variants-couplings-brochure.pdf",
+   "title": "Centaflex D Variants Couplings Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-ds-sae-couplings-brochure.pdf",
+   "title": "Centaflex Ds Sae Couplings Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-e-type-1-couplings-brochure-fixed.pdf",
+   "title": "Centaflex E Type 1 Couplings Brochure Fixed",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-e-type-2-couplings-brochure.pdf",
+   "title": "Centaflex E Type 2 Couplings Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-e-type-3-couplings-brochure.pdf",
+   "title": "Centaflex E Type 3 Couplings Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-e-type-3-gz-portrait-brochure.pdf",
+   "title": "Centaflex E Type 3 Gz Portrait Brochure",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-t-technical-data-flyer.pdf",
+   "title": "Centaflex T Technical Data Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centaflex-x-technical-data-flyer.pdf",
+   "title": "Centaflex X Technical Data Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centalink-technical-data-flyer-cleaned.pdf",
+   "title": "Centalink Technical Data Flyer Cleaned",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centastart-v-technical-data-flyer.pdf",
+   "title": "Centastart V Technical Data Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/centflex-a-type-gb-gz-updated-flyer.pdf",
+   "title": "Centflex A Type Gb Gz Updated Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/coupling-addax-cooling-tower-flyer.pdf",
+   "title": "Coupling Addax Cooling Tower Flyer",
+   "sizeMB": 1.5
+  },
+  {
+   "file": "catalogs/couplings/coupling-airflex-gland-flyer.pdf",
+   "title": "Coupling Airflex Gland Flyer",
+   "sizeMB": 1.7
+  },
+  {
+   "file": "catalogs/couplings/coupling-autoflex-flyer.pdf",
+   "title": "Coupling Autoflex Flyer",
+   "sizeMB": 1.5
+  },
+  {
+   "file": "catalogs/couplings/coupling-disc-reciprocating-compressors-flyer.pdf",
+   "title": "Coupling Disc Reciprocating Compressors Flyer",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/couplings/coupling-disc-thomas-flyer.pdf",
+   "title": "Coupling Disc Thomas Flyer",
+   "sizeMB": 1.0
+  },
+  {
+   "file": "catalogs/couplings/coupling-gear-inch-flyer.pdf",
+   "title": "Coupling Gear Inch Flyer",
+   "sizeMB": 1.4
+  },
+  {
+   "file": "catalogs/couplings/coupling-gear-metric-flyer.pdf",
+   "title": "Coupling Gear Metric Flyer",
+   "sizeMB": 1.4
+  },
+  {
+   "file": "catalogs/couplings/coupling-grid-flyer.pdf",
+   "title": "Coupling Grid Flyer",
+   "sizeMB": 1.4
+  },
+  {
+   "file": "catalogs/couplings/coupling-omega-inch-flyer.pdf",
+   "title": "Coupling Omega Inch Flyer",
+   "sizeMB": 1.0
+  },
+  {
+   "file": "catalogs/couplings/coupling-omega-metric-flyer.pdf",
+   "title": "Coupling Omega Metric Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/coupling-pin-and-bush-penco-flex-flyer.pdf",
+   "title": "Coupling Pin And Bush Penco Flex Flyer",
+   "sizeMB": 2.1
+  },
+  {
+   "file": "catalogs/couplings/coupling-torus-flyer.pdf",
+   "title": "Coupling Torus Flyer",
+   "sizeMB": 2.3
+  },
+  {
+   "file": "catalogs/couplings/coupling-viva-flyer.pdf",
+   "title": "Coupling Viva Flyer",
+   "sizeMB": 0.6
+  },
+  {
+   "file": "catalogs/couplings/coupling-wrapflex-inch-flyer.pdf",
+   "title": "Coupling Wrapflex Inch Flyer",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/coupling-wrapflex-metric-flyer.pdf",
+   "title": "Coupling Wrapflex Metric Flyer",
+   "sizeMB": 0.6
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hf132-flyer.pdf",
+   "title": "Falk Fluid Couplings Hf132 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hf20-delayfill-flyer.pdf",
+   "title": "Falk Fluid Couplings Hf20 Delayfill Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hf25-flyer.pdf",
+   "title": "Falk Fluid Couplings Hf25 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hf31-flyer.pdf",
+   "title": "Falk Fluid Couplings Hf31 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hf32-flyer.pdf",
+   "title": "Falk Fluid Couplings Hf32 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hf41-heavyduty-flyer.pdf",
+   "title": "Falk Fluid Couplings Hf41 Heavyduty Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hf41-sheave-flyer.pdf",
+   "title": "Falk Fluid Couplings Hf41 Sheave Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-fluid-couplings-hfn20-gear-flyer.pdf",
+   "title": "Falk Fluid Couplings Hfn20 Gear Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-torus-elastomer-couplings-wa21-flyer.pdf",
+   "title": "Falk Torus Elastomer Couplings Wa21 Flyer",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/falk-torus-flywheel-adapter-wa90-flyer.pdf",
+   "title": "Falk Torus Flywheel Adapter Wa90 Flyer",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/falk-torus-full-spacer-wa33-flyer.pdf",
+   "title": "Falk Torus Full Spacer Wa33 Flyer",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/falk-torus-half-spacer-wa37-flyer.pdf",
+   "title": "Falk Torus Half Spacer Wa37 Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-elastomeric-couplings-inch-type-r10-flyer.pdf",
+   "title": "Falk Wrapflex Elastomeric Couplings Inch Type R10 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-elastomeric-couplings-inch-type-r35-flyer.pdf",
+   "title": "Falk Wrapflex Elastomeric Couplings Inch Type R35 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-elastomeric-couplings-metric-type-r10-flyer.pdf",
+   "title": "Falk Wrapflex Elastomeric Couplings Metric Type R10 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-full-spacer-inch-type-r31-flyer.pdf",
+   "title": "Falk Wrapflex Full Spacer Inch Type R31 Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-full-spacer-metric-type-r31-flyer.pdf",
+   "title": "Falk Wrapflex Full Spacer Metric Type R31 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-half-spacer-metric-type-r35-flyer.pdf",
+   "title": "Falk Wrapflex Half Spacer Metric Type R35 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-qd-bushings-inch-type-r10-flyer.pdf",
+   "title": "Falk Wrapflex Qd Bushings Inch Type R10 Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/falk-wrapflex-qd-bushings-metric-type-r10-flyer.pdf",
+   "title": "Falk Wrapflex Qd Bushings Metric Type R10 Flyer",
+   "sizeMB": 0.0
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd1-size-153-rough-bore-153-kd-1-ss.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd1 Size 153 Rough Bore 153 Kd 1 Ss",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd1-size-203-rough-bore-203-kd-1-ss.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd1 Size 203 Rough Bore 203 Kd 1 Ss",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd1-size-253-rough-bore-253-kd-1-ss.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd1 Size 253 Rough Bore 253 Kd 1 Ss",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd10-size-103-finished-bore-103-kd-10-ss-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd10 Size 103 Finished Bore 103 Kd 10 Ss Fb",
+   "sizeMB": 3.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd10-size-254-finished-bore-254-kd-10-ss-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd10 Size 254 Finished Bore 254 Kd 10 Ss Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd10-size-354-rough-bore-354-kd-10-ss.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd10 Size 354 Rough Bore 354 Kd 10 Ss",
+   "sizeMB": 3.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd10-size-404-rough-bore-404-kd-10-ss.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd10 Size 404 Rough Bore 404 Kd 10 Ss",
+   "sizeMB": 3.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd10-size-454-rough-bore-454-kd-10-ss.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd10 Size 454 Rough Bore 454 Kd 10 Ss",
+   "sizeMB": 3.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd11-size-304-rough-bore-304-kd-11-ss.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd11 Size 304 Rough Bore 304 Kd 11 Ss",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd11-size-454-finished-bore-454-kd-11-ss-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd11 Size 454 Finished Bore 454 Kd 11 Ss Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-103-finished-bore-103-kd-2-ls500-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 103 Finished Bore 103 Kd 2 Ls500 Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-103-rough-bore-103-kd-2-ss500.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 103 Rough Bore 103 Kd 2 Ss500",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-103-rough-bore-103-kd-2-ss700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 103 Rough Bore 103 Kd 2 Ss700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-153-finished-bore-153-kd-2-ss700-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 153 Finished Bore 153 Kd 2 Ss700 Fb",
+   "sizeMB": 3.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-153-rough-bore-153-kd-2-ss438.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 153 Rough Bore 153 Kd 2 Ss438",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-153-rough-bore-153-kd-2-ss500.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 153 Rough Bore 153 Kd 2 Ss500",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-153-rough-bore-153-kd-2-ss700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 153 Rough Bore 153 Kd 2 Ss700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-203-rough-bore-203-kd-2-js500.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 203 Rough Bore 203 Kd 2 Js500",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-203-rough-bore-203-kd-2-js700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 203 Rough Bore 203 Kd 2 Js700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-253-rough-bore-253-kd-2-ls700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 253 Rough Bore 253 Kd 2 Ls700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd2-size-303-rough-bore-303-kd-2-ss700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd2 Size 303 Rough Bore 303 Kd 2 Ss700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-204-finished-bore-204-kd-20-jl700-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 204 Finished Bore 204 Kd 20 Jl700 Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-204-finished-bore-204-kd-20-ss700-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 204 Finished Bore 204 Kd 20 Ss700 Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-204-rough-bore-204-kd-20-ss700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 204 Rough Bore 204 Kd 20 Ss700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-204-rough-bore-204-kd-20-ss900.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 204 Rough Bore 204 Kd 20 Ss900",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-254-finished-bore-254-kd-20-ll1000-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 254 Finished Bore 254 Kd 20 Ll1000 Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-254-rough-bore-254-kd-20-js700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 254 Rough Bore 254 Kd 20 Js700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-254-rough-bore-254-kd-20-ll700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 254 Rough Bore 254 Kd 20 Ll700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-254-rough-bore-254-kd-20-ss700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 254 Rough Bore 254 Kd 20 Ss700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-304-finished-bore-304-kd-20-ss900-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 304 Finished Bore 304 Kd 20 Ss900 Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-304-rough-bore-304-kd-20-ls800.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 304 Rough Bore 304 Kd 20 Ls800",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-304-rough-bore-304-kd-20-ss700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 304 Rough Bore 304 Kd 20 Ss700",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd20-size-354-rough-bore-354-kd-20-ss1000.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd20 Size 354 Rough Bore 354 Kd 20 Ss1000",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd21-size-103-finished-bore-103-kd-21-ls350-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd21 Size 103 Finished Bore 103 Kd 21 Ls350 Fb",
+   "sizeMB": 3.4
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd21-size-103-finished-bore-103-kd21-ss500-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd21 Size 103 Finished Bore 103 Kd21 Ss500 Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd21-size-103-rough-bore-103-kd-21-ss350.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd21 Size 103 Rough Bore 103 Kd 21 Ss350",
+   "sizeMB": 3.4
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd21-size-204-rough-bore-204-kd-21-ll700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd21 Size 204 Rough Bore 204 Kd 21 Ll700",
+   "sizeMB": 3.4
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd21-size-304-rough-bore-304-kd-21-ss700.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd21 Size 304 Rough Bore 304 Kd 21 Ss700",
+   "sizeMB": 3.4
+  },
+  {
+   "file": "catalogs/couplings/kop-flex-disc-coupling-style-kd4-size-103-finished-bore-103-kd-4-ss-fb.pdf",
+   "title": "Kop Flex Disc Coupling Style Kd4 Size 103 Finished Bore 103 Kd 4 Ss Fb",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-chain-style-c4016-c40-16.pdf",
+   "title": "Morse Chain Style C4016 C40 16",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-chain-style-c5018-c50-18.pdf",
+   "title": "Morse Chain Style C5018 C50 18",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-chain-style-c6024-c60-24.pdf",
+   "title": "Morse Chain Style C6024 C60 24",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-chain-style-c6030-c60-30.pdf",
+   "title": "Morse Chain Style C6030 C60 30",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-chain-style-c8020-c80-20.pdf",
+   "title": "Morse Chain Style C8020 C80 20",
+   "sizeMB": 2.8
+  },
+  {
+   "file": "catalogs/couplings/morse-style-c10018-c100-18.pdf",
+   "title": "Morse Style C10018 C100 18",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-c4020-c40-20.pdf",
+   "title": "Morse Style C4020 C40 20",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-c4026-c40-26.pdf",
+   "title": "Morse Style C4026 C40 26",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-c5016-c50-16.pdf",
+   "title": "Morse Style C5016 C50 16",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-c6018-c60-18.pdf",
+   "title": "Morse Style C6018 C60 18",
+   "sizeMB": 1.5
+  },
+  {
+   "file": "catalogs/couplings/morse-style-c8018-c80-18.pdf",
+   "title": "Morse Style C8018 C80 18",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-n4-cplg-chain-10-ft.pdf",
+   "title": "Morse Style N400 N4 Cplg Chain 10 Ft",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-n4-cplg-chain-50-ft.pdf",
+   "title": "Morse Style N400 N4 Cplg Chain 50 Ft",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-410-standard-bore-n410-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 410 Standard Bore N410 Coupling Ch",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-411-standard-bore-n411-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 411 Standard Bore N411 Coupling Ch",
+   "sizeMB": 0.6
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-412-standard-bore-n412-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 412 Standard Bore N412 Coupling Ch",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-413-standard-bore-n413-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 413 Standard Bore N413 Coupling Ch",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-414-standard-bore-n414-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 414 Standard Bore N414 Coupling Ch",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-415-standard-bore-n415-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 415 Standard Bore N415 Coupling Ch",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-417-standard-bore-n417-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 417 Standard Bore N417 Coupling Ch",
+   "sizeMB": 0.2
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-418-standard-bore-n418-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 418 Standard Bore N418 Coupling Ch",
+   "sizeMB": 0.6
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-420-standard-bore-n420-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 420 Standard Bore N420 Coupling Ch",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-421-standard-bore-n421-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 421 Standard Bore N421 Coupling Ch",
+   "sizeMB": 0.7
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-423-standard-bore-n423-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 423 Standard Bore N423 Coupling Ch",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n400-size-424-standard-bore-n424-coupling-ch.pdf",
+   "title": "Morse Style N400 Size 424 Standard Bore N424 Coupling Ch",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-n6-cplg-chain-10-ft.pdf",
+   "title": "Morse Style N600 N6 Cplg Chain 10 Ft",
+   "sizeMB": 1.5
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-611-standard-bore-n611-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 611 Standard Bore N611 Coupling Ch",
+   "sizeMB": 0.8
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-612-standard-bore-n612-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 612 Standard Bore N612 Coupling Ch",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-614-standard-bore-n614-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 614 Standard Bore N614 Coupling Ch",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-615-standard-bore-n615-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 615 Standard Bore N615 Coupling Ch",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-616-standard-bore-n616-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 616 Standard Bore N616 Coupling Ch",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-617-standard-bore-n617-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 617 Standard Bore N617 Coupling Ch",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-618-standard-bore-n618-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 618 Standard Bore N618 Coupling Ch",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-620-standard-bore-n620-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 620 Standard Bore N620 Coupling Ch",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/morse-style-n600-size-624-standard-bore-n624-coupling-ch.pdf",
+   "title": "Morse Style N600 Size 624 Standard Bore N624 Coupling Ch",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/omega-close-coupled-compression-bushed-hubs-flyer.pdf",
+   "title": "Omega Close Coupled Compression Bushed Hubs Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/omega-close-coupled-design-compression-bushed-hubs-flyer.pdf",
+   "title": "Omega Close Coupled Design Compression Bushed Hubs Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/omega-close-coupled-straight-bore-flyer.pdf",
+   "title": "Omega Close Coupled Straight Bore Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/omega-spacer-design-compression-bushed-hubs-flyer.pdf",
+   "title": "Omega Spacer Design Compression Bushed Hubs Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-products-coupling-addax-advantages.pdf",
+   "title": "Rexnord Products Coupling Addax Advantages",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-products-coupling-grid-t10-t20-componenets.pdf",
+   "title": "Rexnord Products Coupling Grid T10 T20 Componenets",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-products-coupling-grid.pdf",
+   "title": "Rexnord Products Coupling Grid",
+   "sizeMB": 1.4
+  },
+  {
+   "file": "catalogs/couplings/rexnord-products-coupling-spidalink.pdf",
+   "title": "Rexnord Products Coupling Spidalink",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/couplings/rexnord-products-euroflex.pdf",
+   "title": "Rexnord Products Euroflex",
+   "sizeMB": 2.8
+  },
+  {
+   "file": "catalogs/couplings/rexnord-products-tollok.pdf",
+   "title": "Rexnord Products Tollok",
+   "sizeMB": 0.9
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-017233-thomas-c-style-miniatures-disc-couplings-017233.pdf",
+   "title": "Rexnord Thomas 017233 Thomas C Style Miniatures Disc Couplings 017233",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10109259-cmr-disc-coupling-577813.pdf",
+   "title": "Rexnord Thomas 10109259 Cmr Disc Coupling 577813",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10124927-cmr-disc-coupling-607060.pdf",
+   "title": "Rexnord Thomas 10124927 Cmr Disc Coupling 607060",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10125281-cmr-disc-coupling-607428.pdf",
+   "title": "Rexnord Thomas 10125281 Cmr Disc Coupling 607428",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10126700-cmr-disc-coupling-608931.pdf",
+   "title": "Rexnord Thomas 10126700 Cmr Disc Coupling 608931",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10127616-cmr-disc-coupling-609973.pdf",
+   "title": "Rexnord Thomas 10127616 Cmr Disc Coupling 609973",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10130410-cmr-disc-coupling-612937.pdf",
+   "title": "Rexnord Thomas 10130410 Cmr Disc Coupling 612937",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10131227-cmr-disc-coupling-613798.pdf",
+   "title": "Rexnord Thomas 10131227 Cmr Disc Coupling 613798",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10192301-cmr-disc-coupling-10192301.pdf",
+   "title": "Rexnord Thomas 10192301 Cmr Disc Coupling 10192301",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10194481-thomas-c-style-miniatures-disc-couplings-10194481.pdf",
+   "title": "Rexnord Thomas 10194481 Thomas C Style Miniatures Disc Couplings 10194481",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10285915-thomas-c-style-miniatures-disc-couplings-10285915.pdf",
+   "title": "Rexnord Thomas 10285915 Thomas C Style Miniatures Disc Couplings 10285915",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10289221-cmr-disc-coupling-10289221.pdf",
+   "title": "Rexnord Thomas 10289221 Cmr Disc Coupling 10289221",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10292854-thomas-c-style-miniatures-disc-couplings-10292854.pdf",
+   "title": "Rexnord Thomas 10292854 Thomas C Style Miniatures Disc Couplings 10292854",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10352623-cmr-disc-coupling-10352623.pdf",
+   "title": "Rexnord Thomas 10352623 Cmr Disc Coupling 10352623",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10355560-thomas-c-style-miniatures-disc-couplings-10355560.pdf",
+   "title": "Rexnord Thomas 10355560 Thomas C Style Miniatures Disc Couplings 10355560",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10392759-cmr-disc-coupling-10392759.pdf",
+   "title": "Rexnord Thomas 10392759 Cmr Disc Coupling 10392759",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10394874-cmr-disc-coupling-10394874.pdf",
+   "title": "Rexnord Thomas 10394874 Cmr Disc Coupling 10394874",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10395229-cmr-disc-coupling-10395229.pdf",
+   "title": "Rexnord Thomas 10395229 Cmr Disc Coupling 10395229",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10401121-cmr-disc-coupling-10401121.pdf",
+   "title": "Rexnord Thomas 10401121 Cmr Disc Coupling 10401121",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10402565-cmr-disc-coupling-10402565.pdf",
+   "title": "Rexnord Thomas 10402565 Cmr Disc Coupling 10402565",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10446536-cmr-disc-coupling-10446536.pdf",
+   "title": "Rexnord Thomas 10446536 Cmr Disc Coupling 10446536",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10522950-cmr-disc-coupling-10522950.pdf",
+   "title": "Rexnord Thomas 10522950 Cmr Disc Coupling 10522950",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10526849-cmr-disc-coupling-10526849.pdf",
+   "title": "Rexnord Thomas 10526849 Cmr Disc Coupling 10526849",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10603270-cmr-disc-coupling-10603270.pdf",
+   "title": "Rexnord Thomas 10603270 Cmr Disc Coupling 10603270",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10609376-cmr-disc-coupling-10609376.pdf",
+   "title": "Rexnord Thomas 10609376 Cmr Disc Coupling 10609376",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10665858-cmr-disc-coupling-10665858.pdf",
+   "title": "Rexnord Thomas 10665858 Cmr Disc Coupling 10665858",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10669075-cmr-disc-coupling-10669075.pdf",
+   "title": "Rexnord Thomas 10669075 Cmr Disc Coupling 10669075",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10705483-cmr-disc-coupling-10705483.pdf",
+   "title": "Rexnord Thomas 10705483 Cmr Disc Coupling 10705483",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10707520-cmr-disc-coupling-10707520.pdf",
+   "title": "Rexnord Thomas 10707520 Cmr Disc Coupling 10707520",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10707555-cmr-disc-coupling-10707555.pdf",
+   "title": "Rexnord Thomas 10707555 Cmr Disc Coupling 10707555",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10707578-cmr-disc-coupling-10707578.pdf",
+   "title": "Rexnord Thomas 10707578 Cmr Disc Coupling 10707578",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10713340-cmr-disc-coupling-10713340.pdf",
+   "title": "Rexnord Thomas 10713340 Cmr Disc Coupling 10713340",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10725140-cmr-disc-coupling-10725140.pdf",
+   "title": "Rexnord Thomas 10725140 Cmr Disc Coupling 10725140",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10728494-cmr-disc-coupling-10728494.pdf",
+   "title": "Rexnord Thomas 10728494 Cmr Disc Coupling 10728494",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10730232-cmr-disc-coupling-10730232.pdf",
+   "title": "Rexnord Thomas 10730232 Cmr Disc Coupling 10730232",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10737133-cmr-disc-coupling-10737133.pdf",
+   "title": "Rexnord Thomas 10737133 Cmr Disc Coupling 10737133",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10756732-cmr-disc-coupling-10756732.pdf",
+   "title": "Rexnord Thomas 10756732 Cmr Disc Coupling 10756732",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10777727-cmr-disc-coupling-10777727.pdf",
+   "title": "Rexnord Thomas 10777727 Cmr Disc Coupling 10777727",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10781592-cmr-disc-coupling-10781592.pdf",
+   "title": "Rexnord Thomas 10781592 Cmr Disc Coupling 10781592",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10837446-cmr-disc-coupling-10837446.pdf",
+   "title": "Rexnord Thomas 10837446 Cmr Disc Coupling 10837446",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10845811-cmr-disc-coupling-10845811.pdf",
+   "title": "Rexnord Thomas 10845811 Cmr Disc Coupling 10845811",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10851114-cmr-disc-coupling-10851114.pdf",
+   "title": "Rexnord Thomas 10851114 Cmr Disc Coupling 10851114",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-10852349-cmr-disc-coupling-10852349.pdf",
+   "title": "Rexnord Thomas 10852349 Cmr Disc Coupling 10852349",
+   "sizeMB": 0.3
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-12cc040040-thomas-c-style-miniatures-disc-couplings-12cc040040.pdf",
+   "title": "Rexnord Thomas 12Cc040040 Thomas C Style Miniatures Disc Couplings 12Cc040040",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-25ca080120-thomas-c-style-miniatures-disc-couplings-25ca080120.pdf",
+   "title": "Rexnord Thomas 25Ca080120 Thomas C Style Miniatures Disc Couplings 25Ca080120",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-37cb080120-thomas-c-style-miniatures-disc-couplings-37cb080120.pdf",
+   "title": "Rexnord Thomas 37Cb080120 Thomas C Style Miniatures Disc Couplings 37Cb080120",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-37cb120140-thomas-c-style-miniatures-disc-couplings-37cb120140.pdf",
+   "title": "Rexnord Thomas 37Cb120140 Thomas C Style Miniatures Disc Couplings 37Cb120140",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-37cc080120-thomas-c-style-miniatures-disc-couplings-37cc080120.pdf",
+   "title": "Rexnord Thomas 37Cc080120 Thomas C Style Miniatures Disc Couplings 37Cc080120",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-37cc100120-thomas-c-style-miniatures-disc-couplings-37cc100120.pdf",
+   "title": "Rexnord Thomas 37Cc100120 Thomas C Style Miniatures Disc Couplings 37Cc100120",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-37cs120120-thomas-c-style-miniatures-disc-couplings-37cs120120.pdf",
+   "title": "Rexnord Thomas 37Cs120120 Thomas C Style Miniatures Disc Couplings 37Cs120120",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-50cb080080-thomas-c-style-miniatures-disc-couplings-50cb080080.pdf",
+   "title": "Rexnord Thomas 50Cb080080 Thomas C Style Miniatures Disc Couplings 50Cb080080",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-50cb100200-thomas-c-style-miniatures-disc-couplings-50cb100200.pdf",
+   "title": "Rexnord Thomas 50Cb100200 Thomas C Style Miniatures Disc Couplings 50Cb100200",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-50cc120164-thomas-c-style-miniatures-disc-couplings-50cc120164.pdf",
+   "title": "Rexnord Thomas 50Cc120164 Thomas C Style Miniatures Disc Couplings 50Cc120164",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-62ca200200-thomas-c-style-miniatures-disc-couplings-62ca200200.pdf",
+   "title": "Rexnord Thomas 62Ca200200 Thomas C Style Miniatures Disc Couplings 62Ca200200",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-62ca200240-thomas-c-style-miniatures-disc-couplings-62ca200240.pdf",
+   "title": "Rexnord Thomas 62Ca200240 Thomas C Style Miniatures Disc Couplings 62Ca200240",
+   "sizeMB": 0.5
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-62cb206206-thomas-c-style-miniatures-disc-couplings-62cb206206.pdf",
+   "title": "Rexnord Thomas 62Cb206206 Thomas C Style Miniatures Disc Couplings 62Cb206206",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-6790167-thomas-c-style-miniatures-disc-couplings-6790167.pdf",
+   "title": "Rexnord Thomas 6790167 Thomas C Style Miniatures Disc Couplings 6790167",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-75cb246246-thomas-c-style-miniatures-disc-couplings-75cb246246.pdf",
+   "title": "Rexnord Thomas 75Cb246246 Thomas C Style Miniatures Disc Couplings 75Cb246246",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-75cc206246-thomas-c-style-miniatures-disc-couplings-75cc206246.pdf",
+   "title": "Rexnord Thomas 75Cc206246 Thomas C Style Miniatures Disc Couplings 75Cc206246",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-dg00328-thomas-spacer-couplings-disc-couplings-dg00328.pdf",
+   "title": "Rexnord Thomas Dg00328 Thomas Spacer Couplings Disc Couplings Dg00328",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-g1amr225-thomas-amr-cmr-couplings-disc-couplings-g1amr225.pdf",
+   "title": "Rexnord Thomas G1Amr225 Thomas Amr Cmr Couplings Disc Couplings G1Amr225",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-thomas-g3asr71175-thomas-spacer-couplings-disc-couplings-g3asr71175.pdf",
+   "title": "Rexnord Thomas G3Asr71175 Thomas Spacer Couplings Disc Couplings G3Asr71175",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-viva-extended-spacer-vsx-complete-flyer.pdf",
+   "title": "Rexnord Viva Extended Spacer Vsx Complete Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-viva-extended-spacer-vsx-straight-bored-flyer.pdf",
+   "title": "Rexnord Viva Extended Spacer Vsx Straight Bored Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-viva-spacer-coupled-vs-premium-flyer.pdf",
+   "title": "Rexnord Viva Spacer Coupled Vs Premium Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-viva-straight-bored-hubs-complete-flyer.pdf",
+   "title": "Rexnord Viva Straight Bored Hubs Complete Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/rexnord-viva-taper-lock-hubs-premium-flyer.pdf",
+   "title": "Rexnord Viva Taper Lock Hubs Premium Flyer",
+   "sizeMB": 0.1
+  },
+  {
+   "file": "catalogs/couplings/tollok-couplings-flyer.pdf",
+   "title": "Tollok Couplings Flyer",
+   "sizeMB": 0.9
+  },
+  {
+   "file": "catalogs/couplings/tollok-training.pdf",
+   "title": "Tollok Training",
+   "sizeMB": 2.7
+  },
+  {
+   "file": "catalogs/couplings/wrapflex-part-numbers.pdf",
+   "title": "Wrapflex Part Numbers",
+   "sizeMB": 0.1
+  }
+ ],
+ "motors": [
+  {
+   "file": "catalogs/motors/hvac-or-r-replacement-motors.pdf",
+   "title": "Hvac Or R Replacement Motors",
+   "sizeMB": 18.7
+  },
+  {
+   "file": "catalogs/motors/leeson-catalog-1050.pdf",
+   "title": "Leeson Catalog 1050",
+   "sizeMB": 20.4
+  },
+  {
+   "file": "catalogs/motors/leeson-gearmotors-flyer.pdf",
+   "title": "Leeson Gearmotors Flyer",
+   "sizeMB": 1.2
+  },
+  {
+   "file": "catalogs/motors/leeson-iec-brakemotors-flyer.pdf",
+   "title": "Leeson Iec Brakemotors Flyer",
+   "sizeMB": 0.4
+  },
+  {
+   "file": "catalogs/motors/leeson-iec-industrial-and-commercial-duty-motors.pdf",
+   "title": "Leeson Iec Industrial And Commercial Duty Motors",
+   "sizeMB": 3.4
+  },
+  {
+   "file": "catalogs/motors/leeson-product-catalog-electric-motors-gearmotors-drives.pdf",
+   "title": "Leeson Product Catalog Electric Motors Gearmotors Drives",
+   "sizeMB": 41.0
+  },
+  {
+   "file": "catalogs/motors/lesson-dc-motors.pdf",
+   "title": "Lesson Dc Motors",
+   "sizeMB": 4.8
+  },
+  {
+   "file": "catalogs/motors/lesson-symax-pro-permanent-magnet-ac-motors-brochure-r10.pdf",
+   "title": "Lesson Symax Pro Permanent Magnet Ac Motors Brochure R10",
+   "sizeMB": 5.3
+  },
+  {
+   "file": "catalogs/motors/marathon-kf-falmeproof-motor-brochure.pdf",
+   "title": "Marathon Kf Falmeproof Motor Brochure",
+   "sizeMB": 0.7
+  }
+ ]
+}

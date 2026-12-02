@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Library — Rexnord in India</title>
+<meta name="description" content="Every official Regal Rexnord catalog we carry — 321 PDFs for bearings, couplings, chain and motors. Preview or download.">
+<link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202a">
+<style>
+.f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.f .sbar{flex:1;min-width:240px}
+.f .sel{width:auto;min-width:170px}
+.cl .acts{display:flex;gap:4px}.cl .acts a{width:34px;height:34px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}.cl .acts a:hover{border-color:var(--brand);color:var(--brandt)}
+</style>
+</head>
+<body>
+<div class="panel">
+<div class="phero"><div class="crumb"><a href="index.html">Home</a> / Technical Library</div><span class="eb">Technical library</span><h1>321 manufacturer catalogs, searchable</h1><p>Every official Regal Rexnord catalog we carry. Preview in the browser or download the PDF.</p></div>
+<div class="f"><div class="sbar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Search catalogs, e.g. Falk grid, Sealmaster, 9728E" aria-label="Search catalogs"></div>
+  <select class="sel" id="cat" aria-label="Product line"><option value="">All lines</option><option value="bearings">Bearings</option><option value="bearing-flyers">Bearing flyers</option><option value="couplings">Couplings</option><option value="chains">Chains</option><option value="motors">Motors</option></select><span class="chip blue" id="n">…</span></div>
+<div class="clist" id="out"></div><p class="pinfo" id="more" style="margin-top:14px"></p>
+</div>
+<script>window.PAGE='library';</script>
+<script src="app.js?v=20261202a"></script>
+<script>
+document.addEventListener('rx-ready',function(){
+  var e=RX.esc,I=RX.icon,IC=RX.IC,q=document.getElementById('q'),cat=document.getElementById('cat'),out=document.getElementById('out'),n=document.getElementById('n'),more=document.getElementById('more'),show=30;
+  var LAB={bearings:'Bearings','bearing-flyers':'Bearing flyers',couplings:'Couplings',chains:'Chains',motors:'Motors'};
+  function render(){var ws=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=cat.value;
+    var list=RX.CATALOGS.filter(function(x){return(!c||x.cat===c)&&ws.every(function(w){return(x.title+' '+x.file).toLowerCase().indexOf(w)>=0})});
+    n.textContent=list.length+' catalog'+(list.length===1?'':'s');
+    out.innerHTML=list.slice(0,show).map(function(x){return'<div class="card hov cl"><a class="pi" href="'+e(x.file)+'" target="_blank" rel="noopener" aria-label="Preview">'+I(IC.file,16)+'</a><a class="t" href="'+e(x.file)+'" target="_blank" rel="noopener"><b>'+e(x.title)+'</b><span>'+(LAB[x.cat]||x.cat)+' · '+x.mb+' MB · PDF</span></a><span class="acts"><a href="'+e(x.file)+'" target="_blank" rel="noopener" title="Preview" aria-label="Preview '+e(x.title)+'">'+I(IC.ext,14)+'</a><a href="'+e(x.file)+'" download title="Download" aria-label="Download '+e(x.title)+'">'+I(IC.dl,14)+'</a></span></div>'}).join('')||'<p class="mute">No catalog matches. Try one word, e.g. “grid”.</p>';
+    more.innerHTML=list.length>show?'<button class="btn btn-o" id="moreb">Show '+Math.min(list.length-show,30)+' more of '+list.length+'</button>':'';var mb=document.getElementById('moreb');if(mb)mb.onclick=function(){show+=30;render()}}
+  var t;q.addEventListener('input',function(){clearTimeout(t);show=30;t=setTimeout(render,120)});cat.onchange=function(){show=30;render()};
+  RX.manifest().then(function(){var u=new URLSearchParams(location.search).get('q');if(u)q.value=u;render()});
+});
+</script>
+</body>
+</html>

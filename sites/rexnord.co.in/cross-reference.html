@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross-Reference — Rexnord in India</title>
+<meta name="description" content="Enter a competitor part number (SKF, Dodge, Timken, NTN and more) and find the Rexnord equivalent — 12,416 verified cross-references.">
+<link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202a">
+<style>
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.cov button{font-size:.8rem;background:var(--surf2);border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;gap:6px;text-align:left}
+.cov button:hover{outline:1px solid var(--brand)}
+.cov b{font-family:var(--mono);color:var(--mute);font-weight:500}
+.rr{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--hair);font-family:var(--mono);font-size:.88rem}
+.rr:first-child{border-top:0}
+.rr .c{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr .x{color:var(--brandt);font-weight:600;flex:1;min-width:0}
+.rr a{font-family:var(--sans);font-size:.84rem;font-weight:600;color:var(--brandt);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="panel">
+<div class="phero"><div class="crumb"><a href="index.html">Home</a> / Cross-Reference</div><span class="eb">Interchange</span><h1>Find the Rexnord equivalent of any competitor part</h1><p>Enter a competitor part number. Matches come from our verified interchange database — no guesses.</p></div>
+<div id="omni"></div>
+<div id="res" style="margin-top:18px" aria-live="polite"></div>
+<h2 class="pid" style="margin-top:28px">Coverage by competitor brand</h2><div class="cov" id="cov"></div>
+<div class="card" style="margin-top:22px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:1rem">Recent lookups</h3><span class="chip" id="rcn">0</span></div><div id="rb" style="margin-top:8px"></div></div>
+</div>
+<script>window.PAGE='xref';</script>
+<script src="app.js?v=20261202a"></script>
+<script>
+document.addEventListener('rx-ready',function(){
+  var res=document.getElementById('res'),rb=document.getElementById('rb'),rcn=document.getElementById('rcn'),e=RX.esc,LS='rx_recent_xref';
+  function load(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(x){return[]}}function save(a){try{localStorage.setItem(LS,JSON.stringify(a.slice(0,10)))}catch(x){}}
+  var rec=load();
+  function draw(){rcn.textContent=rec.length;rb.innerHTML=rec.length?rec.map(function(r){return'<div class="rr"><span class="c">'+e(r.c)+'</span><span class="x">→ '+e(r.x)+'</span><a href="part.html?pn='+encodeURIComponent(r.pn)+'">Open →</a></div>'}).join(''):'<p class="mute" style="font-size:.86rem">Your lookups will appear here.</p>'}
+  function go(v){if(!v)return;RX.remember(v);RX.xref().then(function(){var n=RX.norm(v),h=RX.XREF[n]||RX.XREF[RX.norm(RX.stripBrand(v))];
+    if(h&&h.length){var eq={};h.forEach(function(x){eq[x.rexnordPN]=1});var pns=Object.keys(eq);
+      res.innerHTML='<div class="xpanel" style="margin:0"><div class="xh">⇄ Verified cross-reference</div><div class="xq">'+e(h[0].brand)+' '+e(h[0].competitorPN)+' →</div><div class="xeq">'+pns.slice(0,8).map(function(pn){return'<a href="part.html?pn='+encodeURIComponent(pn)+'">'+e(pn)+'</a>'}).join('')+'</div><div class="xv">'+(h[0].note?e(h[0].note)+' · ':'')+'Open the part for specifications and its source catalog page.</div></div>';
+      var c=h[0].brand+' '+h[0].competitorPN;rec=[{c:c,x:pns[0],pn:pns[0]}].concat(rec.filter(function(r){return r.c!==c}));save(rec);draw()}
+    else res.innerHTML='<div class="empty show" style="text-align:left;padding:18px 0"><h2>No cross-reference found for “'+e(v)+'”</h2><p style="margin-top:6px">We may still stock an equivalent. <a href="search.html?q='+encodeURIComponent(v)+'" class="brandt" style="font-weight:600">Search the catalog</a> or <a href="#" data-quote="" class="brandt" style="font-weight:600">ask our engineers</a>.</p></div>'})}
+  var om=RX.omni(document.getElementById('omni'),{mode:'xref',chips:false,autofocus:false,onSubmit:function(v){go(v)}});
+  var u=new URLSearchParams(location.search).get('q');if(u){om.input.value=u;RX.parts().then(function(){go(u)})}
+  RX.xref().then(function(){var by=RX.XREF_BRANDS||{};document.getElementById('cov').innerHTML=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).map(function(b){return'<button data-b="'+e(b)+'">'+e(b)+'<b>'+RX.fmt(by[b])+'</b></button>'}).join('')});
+  document.getElementById('cov').addEventListener('click',function(ev){var b=ev.target.closest('[data-b]');if(b){om.input.value=b.getAttribute('data-b')+' ';om.input.focus()}});
+  draw();
+});
+</script>
+</body>
+</html>
