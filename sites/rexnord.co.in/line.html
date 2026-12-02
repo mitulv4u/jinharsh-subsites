@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Product Line — Rexnord in India</title>
 <link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202d">
 <style>
 .lh{position:relative;background:linear-gradient(135deg,var(--brand),#0c4a6e);color:#fff;border-radius:var(--rx);padding:clamp(26px,5vw,48px) clamp(20px,4vw,40px);margin-bottom:26px;overflow:hidden;animation:rise .5s var(--ease) both}
 .lh .wm{position:absolute;right:-8px;bottom:-30px;font-family:var(--mono);font-size:10rem;font-weight:800;opacity:.08;letter-spacing:-.05em;pointer-events:none;color:#fff}
@@ -47,7 +47,7 @@
 <div class="panel"><div id="out"><p style="color:var(--mut)">Loading…</p></div></div>
 
 <script>window.PAGE='products';</script>
-<script src="app.js?v=20261202b"></script>
+<script src="app.js?v=20261202d"></script>
 <script>
 document.addEventListener('rx-ready',function(){
   var e=RX.esc,cat=new URLSearchParams(location.search).get('cat')||'Bearings',out=document.getElementById('out');
@@ -70,12 +70,18 @@ document.addEventListener('rx-ready',function(){
       {n:'AC Motor',d:'General-purpose IEC and NEMA three-phase induction motors for industrial drives.',q:'ac motor'},{n:'DC Motor',d:'Permanent-magnet and wound-field DC motors for precision speed control.',q:'dc motor'},{n:'Flameproof Motor',d:'Ex d certified motors for hazardous zones — oil, gas and chemical.',q:'flameproof'},{n:'Gearmotor',d:'Integrated motor-gearbox units for conveyors, mixers and material handling.',q:'gearmotor'},{n:'Industrial Duty',d:'IEEE 841 and premium-efficiency severe-duty motors for continuous operation.',q:'industrial duty'},{n:'HVAC/R Motor',d:'ECM and PSC motors for HVAC blowers, condensers and cold storage.',q:'hvac'},{n:'Brakemotor',d:'Motors with integrated fail-safe electromagnetic brake for cranes and hoists.',q:'brake'}]}};
   var L=LINES[cat]||LINES.Bearings; document.title=L.title+' — Rexnord in India';
   var HC={Bearings:'var(--c-bearings)',Couplings:'var(--c-couplings)',Chains:'var(--c-chains)',Motors:'var(--c-motors)'}[cat]||'var(--navy)';
-  out.innerHTML='<div class="lh" style="--hc:'+HC+'"><div class="crumb phero" style="margin:0 0 8px"><span class="crumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / '+e(cat)+'</span></div><h1>'+e(L.title)+'</h1><p>'+e(L.desc)+'</p><div class="wm">'+({Bearings:'BRG',Couplings:'CPL',Chains:'CHN',Motors:'MTR'}[cat]||'PRT')+'</div><div class="ca"><a class="btn btn-p" href="search.html?cat='+e(cat)+'">Browse all '+e(cat.toLowerCase())+' →</a><a class="btn btn-o" href="library.html?q='+e(cat.toLowerCase().replace(/s$/,''))+'">Catalogs</a></div></div>'+
+  out.innerHTML='<div class="lh" style="--hc:'+HC+'"><div class="crumb phero" style="margin:0 0 8px"><span class="crumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / '+e(cat)+'</span></div><h1>'+e(L.title)+'</h1><p>'+e(L.desc)+'</p><div class="wm">'+({Bearings:'BRG',Couplings:'CPL',Chains:'CHN',Motors:'MTR'}[cat]||'PRT')+'</div><div class="lh3" aria-hidden="true"></div><div class="ca"><a class="btn btn-p" href="search.html?cat='+e(cat)+'">Browse all '+e(cat.toLowerCase())+' →</a><a class="btn btn-o" href="library.html?q='+e(cat.toLowerCase().replace(/s$/,''))+'">Catalogs</a></div></div>'+
     '<div class="g">'+L.items.map(function(it,i){
       var media='<span class="chip blue">'+e(cat)+'</span><span class="idx">'+String(i+1).padStart(2,'0')+' / '+String(L.items.length).padStart(2,'0')+'</span>';
       var pdfs=(it.pdfs||[]).map(function(p){return'<div class="pdf"><span class="n">'+I('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6"/>')+e(p[0])+'</span><span class="a"><a href="'+p[1]+'" target="_blank" rel="noopener" title="Preview" aria-label="Preview '+e(p[0])+'">'+I('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>')+'</a><a href="'+p[1]+'" download title="Download" aria-label="Download '+e(p[0])+'">'+I('<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>')+'</a></span></div>'}).join('');
       var partsHref='search.html?cat='+e(cat)+(it.brand?'&brand='+encodeURIComponent(it.brand):it.q?'&q='+encodeURIComponent(it.q):'');
       return'<article class="bc" style="--i:'+i+'"><div class="im">'+media+'</div><div class="bd"><h2>'+e(it.n)+'</h2><p>'+e(it.d)+'</p>'+(pdfs?'<div class="pdfs">'+pdfs+'</div>':'')+'<div class="acts"><a class="btn btn-o" href="'+partsHref+'">Parts</a>'+(pdfs?'':'<a class="btn btn-o" href="library.html?q='+encodeURIComponent(it.q||it.n)+'">Catalogs</a>')+'</div></div></article>'}).join('')+'</div>';
+  /* 3D model of the line in the banner: it builds itself on arrival, then turns for a few seconds; drag to turn.
+     Loaded after the page has finished loading. */
+  (function(){var host=document.querySelector('.lh3');if(!host||!RX.can3d())return;
+    function go(){RX.load3d().then(function(R3){var m={Bearings:function(){return R3.bearing({d:25,D:52,B:15,kind:'ball',shields:true})},Couplings:R3.coupling,Chains:R3.chain,Motors:R3.motor}[cat];
+      if(m&&R3.turntable(host,{model:m(),env:'brand',intro:'build'}))host.parentNode.classList.add('has3d')}).catch(function(){})}
+    if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true})})();
 });
 </script>
 </body>
