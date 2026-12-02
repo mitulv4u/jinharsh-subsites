@@ -12,13 +12,13 @@
   --r:10px; --rl:17px; --rx:24px; --nav:66px; --maxw:1280px; --ease:cubic-bezier(.2,.8,.2,1); --fast:.16s; --med:.22s;
 }
 :root[data-theme="light"]{
-  --bg:#f5f5f7; --surf:#ffffff; --surf2:#f0f0f2; --line:#e7e7ea; --hair:#f0f0f2; --ink:#1d1d1f; --ink2:#3a3a3f; --mute:#6a6a70; --faint:#9a9aa0;
+  --bg:#f5f5f7; --surf:#ffffff; --surf2:#f0f0f2; --line:#e7e7ea; --hair:#f0f0f2; --ink:#1d1d1f; --ink2:#3a3a3f; --mute:#6a6a70; --faint:#6c6c71;
   --brandt:#0550B8; --ambert:#0550B8; --okt:#1f7a49; --errt:#a3341a;
   --brand-t:rgba(6,101,224,.08); --amber-t:rgba(6,101,224,.08); --ok-t:#e8f5ee; --err-t:#fdecea;
   --shadow:0 24px 70px #17171a0b; --grid:rgba(0,0,0,0); color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#0b0b0c; --surf:#161618; --surf2:#1f1f22; --line:#2a2a2e; --hair:#222226; --ink:#f2f2f4; --ink2:#d4d4d8; --mute:#9a9aa2; --faint:#6f6f76;
+  --bg:#0b0b0c; --surf:#161618; --surf2:#1f1f22; --line:#2a2a2e; --hair:#222226; --ink:#f2f2f4; --ink2:#d4d4d8; --mute:#9a9aa2; --faint:#8e8e94;
   --brandt:#6aa8ff; --ambert:#6aa8ff; --okt:#5fd49a; --errt:#ff8a73;
   --brand-t:rgba(106,168,255,.12); --amber-t:rgba(106,168,255,.12); --ok-t:rgba(95,212,154,.12); --err-t:rgba(255,138,115,.12);
   --shadow:0 24px 70px #0006; --grid:rgba(0,0,0,0); color-scheme:dark;
@@ -696,7 +696,7 @@ body.has-dock .main{padding-bottom:96px}
 .gfoot{border-top:1px solid var(--line);margin-top:60px;color:var(--mute);font-size:12px;padding:30px clamp(14px,2.4vw,30px) 26px}
 .gfoot-in{max-width:var(--maxw);margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .gf-brand{max-width:420px}.gf-brand p{margin:10px 0 0;line-height:1.55}.gf-brand a:hover{color:var(--brandt)}
-.gfoot nav{display:flex;gap:44px;flex-wrap:wrap}.gfoot h4{font-size:12px;color:var(--ink);margin:4px 0 8px}.gfoot nav a{display:block;padding:4px 0;color:var(--mute)}.gfoot nav a:hover{color:var(--brandt)}
+.gfoot nav{display:flex;gap:44px;flex-wrap:wrap}.gfoot h2{font-size:12px;color:var(--ink);margin:4px 0 8px}.gfoot nav a{display:block;padding:4px 0;color:var(--mute)}.gfoot nav a:hover{color:var(--brandt)}
 .gfoot .tm{max-width:var(--maxw);margin:22px auto 0;padding-top:16px;border-top:1px solid var(--hair);font-size:10.5px;line-height:1.55;color:var(--faint)}
 
 @media(hover:hover) and (pointer:fine){

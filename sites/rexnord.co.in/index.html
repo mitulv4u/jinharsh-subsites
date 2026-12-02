@@ -7,9 +7,9 @@
 <meta name="description" content="Authorized Regal Rexnord distributor in India since 1993. Search 30,154+ genuine bearings, couplings, industrial chain and motors, 12,416 competitor cross-references and 321 technical PDF catalogs. Request a quote.">
 <meta name="theme-color" content="#f5f5f7">
 <!-- the intro plays once per visit, only when motion is welcome and the device is not low-end -->
-<script>(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||sessionStorage.getItem("rx_intro"))return;sessionStorage.setItem("rx_intro","1");d.classList.add("intro")}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(matchMedia("(max-width: 760px), (pointer: coarse)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||sessionStorage.getItem("rx_intro"))return;sessionStorage.setItem("rx_intro","1");d.classList.add("intro")}catch(e){}})()</script>
 <link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202a">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jinharsh Industrial Solutions Pvt. Ltd.","alternateName":"Rexnord in India","url":"https://rexnord.co.in/","telephone":"+91 22 40900014","email":"mail@rexnord.co.in","foundingDate":"1993","address":{"@type":"PostalAddress","streetAddress":"76/78 Nagdevi Street, Masjid Bunder","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400003","addressCountry":"IN"},"areaServed":"IN"}</script>
 </head>
 <body>
@@ -19,9 +19,9 @@
   <div class="ghero-copy">
     <div class="eyebrow"><span class="dot"></span> Authorized Regal Rexnord partner · since 1993</div>
     <h1 id="heroTitle">Find your part.<br><em>Get it quoted.</em></h1>
-    <p class="lead">Search <span data-live="parts">30,154</span> genuine bearings, couplings, chain and motors. Check every part against its manufacturer catalogue page, compare, and send one quote request.</p>
+    <p class="lead">Search <span data-live="parts">29,760</span> genuine bearings, couplings, chain and motors. Check every part against its manufacturer catalogue page, compare, and send one quote request.</p>
     <div id="omni"></div>
-    <div class="quick" id="heroStats"><span><b data-live="parts">30,154</b> parts</span><span><b data-live="xref">12,416</b> cross-references</span><span><b data-live="catalogs">321</b> catalogues</span><span><b data-live="pics">8,002</b> with a catalogue picture</span></div>
+    <div class="quick" id="heroStats"><span><b data-live="parts">29,760</b> parts</span><span><b data-live="xref">12,416</b> cross-references</span><span><b data-live="catalogs">321</b> catalogues</span><span><b data-live="pics">7,892</b> with a catalogue picture</span></div>
     <div class="quick-try">Try <button type="button" data-try="6205">6205</button><button type="button" data-try="SKF 6205">SKF 6205</button><button type="button" data-try="Falk 1040T10">Falk 1040T10</button><button type="button" data-try="pillow block">pillow block</button></div>
   </div>
   <div class="ghero-visual" aria-hidden="true">
@@ -76,7 +76,7 @@
 </div>
 
 <script>window.PAGE='home';</script>
-<script src="app.js?v=20261202a"></script>
+<script src="app.js?v=20261202b"></script>
 <script>
 document.addEventListener('rx-ready',function(){
   var e=RX.esc,I=RX.icon,IC=RX.IC;
@@ -86,20 +86,19 @@ document.addEventListener('rx-ready',function(){
   /* category tiles: a real catalogue picture of each line */
   var TILES=[['Bearings','34a8780bb80402','Ball, roller, mounted units and cam followers'],['Couplings','fe31b112ce9d37','Grid, disc, gear, elastomeric and Wrapflex'],['Chains','26187ee1d7d49e','Engineered steel, roller and tabletop chain'],['Motors','c5e36f20203b8e','LEESON and Marathon electric motors']];
   document.getElementById('categoryGrid').innerHTML=TILES.map(function(t){return'<a class="cat" href="#products" data-cat="'+t[0]+'"><div class="cat-art"><img src="images/cat/thumb/'+t[1]+'.webp?u=2" alt="" loading="lazy"></div><p class="cat-name">'+t[0]+'</p><p class="cat-blurb">'+t[2]+'</p><span class="cat-count" data-catn="'+t[0]+'">&nbsp;</span></a>'}).join('');
-  var B=RX.BROWSER=RX.browser(document.getElementById('browser'),{});
+  var B=RX.BROWSER=RX.browser(document.getElementById('browser'),{lazy:true});
   RX.motion.reveal(document.getElementById('categories'));
   document.getElementById('categoryGrid').addEventListener('click',function(ev){var a=ev.target.closest('[data-cat]');if(!a)return;ev.preventDefault();B.cats([a.getAttribute('data-cat')]);document.getElementById('products').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
   document.getElementById('bannerQuote').onclick=function(){RX.rfqOpen()};
   document.querySelector('[data-bom]').onclick=function(){RX.rfqOpen();var t=document.querySelector('.drawer [data-dtab="bulk"]');if(t)t.click()};
-  Promise.all([RX.parts(),RX.xref(),RX.manifest()]).then(function(){var by=RX.countBy();
+  /* counts come from the small catalogue summary (tools/normalize.js also writes them into this page), never the parts */
+  RX.index().then(function(ix){var by={};ix.categories.forEach(function(c){by[c.name]=c.count});
     document.querySelectorAll('[data-catn]').forEach(function(el){var c=by[el.getAttribute('data-catn')];if(c)el.textContent=RX.fmt(c)+' parts →'});
-    var live={parts:RX.PARTS.length,xref:RX.XREF_LIST.length,catalogs:(RX.CATALOGS||[]).length,pics:(RX.INDEX&&RX.INDEX.with_picture)||0};
-    /* the stat line counts up; the sentence just shows the number */
-    document.querySelectorAll('[data-live]').forEach(function(el){var v=live[el.getAttribute('data-live')];if(!v)return;if(el.closest('#heroStats'))RX.countUp(el,v);else el.textContent=RX.fmt(v)});
+    var live={parts:ix.total,xref:ix.xref_count,catalogs:ix.catalogs_count,pics:ix.with_picture};
+    document.querySelectorAll('[data-live]').forEach(function(el){var v=live[el.getAttribute('data-live')];if(v&&el.textContent!==RX.fmt(v))el.textContent=RX.fmt(v)});
     /* catalogues most parts come from, with their covers */
-    var cnt={};RX.PARTS.forEach(function(p){if(p._si!=null)cnt[p._si]=(cnt[p._si]||0)+1});var src=RX.INDEX.sources,cov=RX.INDEX.covers||{};
-    var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,6);
-    document.getElementById('clist').innerHTML=top.map(function(i){var s=src[i],c=cov[s[0]];return'<a class="catalogue-row" href="'+e(s[0])+'" target="_blank" rel="noopener"><span class="cover">'+(c?'<img src="images/cat/cover/'+c+'.webp" alt="" loading="lazy">':'')+'</span><span style="min-width:0"><b>'+e(s[1])+'</b><small>'+RX.fmt(cnt[i])+' parts · PDF</small></span></a>'}).join('');RX.motion.reveal(document.getElementById('catalogues'))});
+    var src=ix.sources,cov=ix.covers||{};
+    document.getElementById('clist').innerHTML=(ix.top_sources||[]).map(function(t){var s=src[t[0]],c=cov[s[0]];return'<a class="catalogue-row" href="'+e(s[0])+'" target="_blank" rel="noopener"><span class="cover">'+(c?'<img src="images/cat/cover/'+c+'.webp" alt="" loading="lazy">':'')+'</span><span style="min-width:0"><b>'+e(s[1])+'</b><small>'+RX.fmt(t[1])+' parts · PDF</small></span></a>'}).join('');RX.motion.reveal(document.getElementById('catalogues'))});
 });
 </script>
 </body>
