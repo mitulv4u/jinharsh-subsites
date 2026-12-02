@@ -100,7 +100,7 @@
     return X=fetch('data/interchange.json').then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}).then(function(list){var idx={},rev={},byT={},brands={};
       list.forEach(function(e){var k=norm(e.competitorPN);(idx[k]=idx[k]||[]).push(e);rev[norm(e.rexnordPN)]=1;(byT[norm(e.rexnordPN)]=byT[norm(e.rexnordPN)]||[]).push(e);if(e.brand){BRANDS[norm(e.brand)]=1;brands[e.brand]=(brands[e.brand]||0)+1}});
       RX.XREF=idx;RX.XREF_REV=rev;RX.XREF_BY_TARGET=byT;RX.XREF_LIST=list;RX.XREF_BRANDS=brands;return idx})};
-  RX.specs=function(){if(S)return S;return S=fetch('data/specs.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(s){RX.SPECS=s;return s})};
+  RX.specs=function(){if(S)return S;return S=fetch('/data/specs.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(s){var o=RX.SPECS||{};for(var k in o)if(!(k in s))s[k]=o[k];RX.SPECS=s;return s})};
   RX.manifest=function(){if(M)return M;return M=fetch('catalogs.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(m){var map={},list=[];
     Object.keys(m).forEach(function(c){(m[c]||[]).forEach(function(it){var o={file:it.file,title:it.title,cat:c,mb:it.sizeMB||0};list.push(o);map[norm(it.file.split('/').pop().replace(/\.pdf$/i,''))]=o})});RX.MAN=map;RX.CATALOGS=list;return map})};
   RX.specEntry=function(pn){if(!RX.SPECS)return null;if(RX.SPECS[pn])return RX.SPECS[pn];var p=RX.find?RX.find(pn):null;return(p&&p._raw&&RX.SPECS[p._raw])||null};
@@ -146,7 +146,13 @@
   RX.source=function(pn){var p0=RX.find?RX.find(pn):null,r0=p0&&RX.src?RX.src(p0):null;if(r0)return r0;var e=RX.specEntry(pn)||{},t=String(e.catalog||'').replace(/\s*\(page\s*\d+\)\s*/i,'').replace(/\.pdf$/i,'').trim();var c=t&&RX.MAN&&RX.MAN[norm(t)];
     if(c)return{title:c.title,file:c.file,url:c.file+(e.page?'#page='+e.page:''),page:e.page||null};var p=RX.find?RX.find(pn):null;
     if(p&&p.catalogPdf)return{title:p.catalogPdf.split('/').pop().replace(/\.pdf$/i,''),file:p.catalogPdf,url:p.catalogPdf,page:null};return null};
-  RX.find=function(pn){var a=RX.PARTS||[];for(var i=0;i<a.length;i++)if(a[i].partNumber===pn)return a[i];var n=norm(pn);if(!n)return null;for(var j=0;j<a.length;j++)if((a[j]._n||norm(a[j].partNumber))===n)return a[j];return null};
+  /* one part without the catalogue: its bundle (tools/normalize.js → data/catalog/p/xx.json) carries the row, specs, related
+     parts and cross-references. Used by the part page; RX.find also looks here. */
+  RX.ONE={};RX.one=function(pn){var k=norm(pn);if(!k)return Promise.resolve(null);var h=2166136261;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}h=((h>>>0)&255).toString(16);if(h.length<2)h='0'+h;
+    return RX.index().then(function(ix){return fetch('/data/catalog/p/'+h+'.json?b='+(ix.build||'')).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(b){var list=b[k];if(!list||!list.length)return null;
+      var rec=list.filter(function(x){return x.row.pn===pn})[0]||list[0],p=fromRow(rec.row);p._n=k;p._c=RX.core(k);p._rel=rec.rel||[];p._x=(rec.x||[]).map(function(x){return{brand:x[0],competitorPN:x[1],rexnordPN:p.partNumber}});
+      RX.ONE[k]=p;RX.SPECS=RX.SPECS||{};if(rec.e){RX.SPECS[p.partNumber]=rec.e;if(p._raw)RX.SPECS[p._raw]=rec.e}if(p._x.length){RX.XREF_REV=RX.XREF_REV||{};RX.XREF_REV[k]=1}return p}).catch(function(){return null})};
+  RX.find=function(pn){var a=RX.PARTS||[];for(var i=0;i<a.length;i++)if(a[i].partNumber===pn)return a[i];var n=norm(pn);if(!n)return null;for(var j=0;j<a.length;j++)if((a[j]._n||norm(a[j].partNumber))===n)return a[j];return RX.ONE[n]||null};
   RX.countBy=function(){var by={};(RX.PARTS||[]).forEach(function(p){by[p.category]=(by[p.category]||0)+1});return by};
   RX.brandCounts=function(){var by={};(RX.PARTS||[]).forEach(function(p){if(p.brand)by[p.brand]=(by[p.brand]||0)+1});return by};
   RX.hasXref=function(p){return!!(RX.XREF_REV&&RX.XREF_REV[p._n||norm(p.partNumber)])};
