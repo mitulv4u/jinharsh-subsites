@@ -9,7 +9,7 @@
 <!-- the intro plays once per visit, only when motion is welcome and the device is not low-end -->
 <script>(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(matchMedia("(max-width: 760px), (pointer: coarse)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||sessionStorage.getItem("rx_intro"))return;sessionStorage.setItem("rx_intro","1");d.classList.add("intro")}catch(e){}})()</script>
 <link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202d">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202g">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jinharsh Industrial Solutions Pvt. Ltd.","alternateName":"Rexnord in India","url":"https://rexnord.co.in/","telephone":"+91 22 40900014","email":"mail@rexnord.co.in","foundingDate":"1993","address":{"@type":"PostalAddress","streetAddress":"76/78 Nagdevi Street, Masjid Bunder","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400003","addressCountry":"IN"},"areaServed":"IN"}</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
         <li data-n="3" data-step><b>The cage</b><span>Keeps every ball evenly spaced, even at high speed.</span></li>
         <li data-n="4" data-step><b>Shields</b><span>Keep the grease in and the dirt out, for a long, quiet life.</span></li>
       </ol>
-      <a class="btn primary" href="search.html?cat=Bearings">Find your bearing</a>
+      <div class="ins-acts"><a class="btn primary" href="search.html?cat=Bearings">Find your bearing</a><button type="button" class="btn soft" data-full3d hidden>Explore in 3D</button></div>
       <p class="ins-note">A deep-groove ball bearing, drawn live in 3D — an illustration, not to scale. Check each part's catalogue for its dimensions.</p>
     </div>
     <div class="ins-stage" aria-hidden="true">
@@ -97,7 +97,7 @@
 </div>
 
 <script>window.PAGE='home';</script>
-<script src="app.js?v=20261202d"></script>
+<script src="app.js?v=20261202g"></script>
 <script>
 document.addEventListener('rx-ready',function(){
   var e=RX.esc,I=RX.icon,IC=RX.IC;
