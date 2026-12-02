@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Line — Rexnord in India</title>
+<link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="app.css?v=20261202a">
+<style>
+.lh{position:relative;background:linear-gradient(135deg,var(--brand),#0c4a6e);color:#fff;border-radius:var(--rx);padding:clamp(26px,5vw,48px) clamp(20px,4vw,40px);margin-bottom:26px;overflow:hidden;animation:rise .5s var(--ease) both}
+.lh .wm{position:absolute;right:-8px;bottom:-30px;font-family:var(--mono);font-size:10rem;font-weight:800;opacity:.08;letter-spacing:-.05em;pointer-events:none;color:#fff}
+.lh>*{position:relative;z-index:1}
+.lh .crumb{color:rgba(255,255,255,.72)}.lh .crumb a{color:rgba(255,255,255,.88)}.lh .crumb a:hover{color:#fff}
+.lh h1{font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;color:#fff}
+.lh .btn-p{background:#fff;color:#0f172a;border-color:#fff}
+.bc{background:var(--fill);border-color:transparent}
+.bc h2{font-weight:700;font-size:1.05rem}
+.bc h2::before{display:none}
+.pdf{background:var(--card)}
+.lh p{color:rgba(255,255,255,.75);margin-top:8px;max-width:600px}
+.lh .ca{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.lh .btn-o{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+.lh .btn-o:hover{background:#fff;color:var(--navy)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.bc{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.bc:hover{border-color:var(--navy);transform:translateY(-2px)}
+.bc{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+.bc .im{padding:16px 18px 0;display:flex;align-items:center;gap:12px}
+.bc .im .idx{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--mut);font-weight:600}
+.bc .bd{padding:12px 18px 18px;flex:1;display:flex;flex-direction:column}
+.bc h2{font-size:1.02rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.bc h2::before{content:"◆";color:var(--navy);font-size:.6rem}
+.bc p{color:var(--ink2);font-size:.85rem;margin:6px 0 12px;line-height:1.5;flex:1}
+.pdfs{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.pdf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;background:var(--fill);border-radius:8px;font-size:.81rem;min-height:40px}
+.pdf .n{display:flex;align-items:center;gap:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.pdf .n .ic{width:14px;color:#B91C1C}
+.pdf .a{display:flex;gap:4px}
+.pdf .a a{width:32px;height:32px;border-radius:6px;display:grid;place-items:center;color:var(--navy);border:1px solid var(--line);background:var(--card)}
+.pdf .a a:hover{background:var(--navy-t)}
+.pdf .a .ic{width:13px}
+.bc .acts{display:flex;gap:8px}
+.bc .acts .btn{flex:1;min-height:40px;padding:8px 12px;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="panel"><div id="out"><p style="color:var(--mut)">Loading…</p></div></div>
+
+<script>window.PAGE='products';</script>
+<script src="app.js?v=20261202a"></script>
+<script>
+document.addEventListener('rx-ready',function(){
+  var e=RX.esc,cat=new URLSearchParams(location.search).get('cat')||'Bearings',out=document.getElementById('out');
+  var I=function(p){return'<svg class="ic" viewBox="0 0 24 24">'+p+'</svg>'};
+  var LINES={
+    Bearings:{title:'Industrial Bearings',desc:'Mounted, unmounted, ball, roller, needle and composite — every Regal Rexnord bearing brand with its technical catalogs.',items:[
+      {n:'Regal Rexnord',d:'Comprehensive portfolio of advanced bearing technologies ensuring ultimate operational efficiency.',pdfs:[['Regal Rexnord Bearings Catalog','catalogs/bearings/regalrexnord-bearings.pdf']],q:'bearing'},
+      {n:'Rollway',d:'Heavy-duty roller and ball bearings optimized for superior loads and continuous duty.',pdfs:[['Rollway Bearings General','catalogs/bearings/rollway-bearings.pdf'],['Sealed Spherical Roller','catalogs/bearings/rollway-mcgill-sealed-spherical-roller-bearings.pdf'],['Electric Motors Ball Bearings','catalogs/bearings/rollway-ball-bearings-electric-motors.pdf'],['Metal Industry Roller Bearings','catalogs/bearings/rollway-roller-bearings-metal-industry.pdf'],['Angular Contact Universal Matching','catalogs/bearings/rollway-universal-matching-angular-contact-ball-bearing.pdf']],brand:'Rollway'},
+      {n:'Link-Belt',d:'Rugged, high-capacity mounted and unmounted roller bearings built for extreme conditions.',pdfs:[['B22400 Series Roller Bearings','catalogs/bearings/linkbelt-b22400-series-roller-bearings.pdf'],['Cylindrical Roller Bearings','catalogs/bearings/linkbelt-cylindrical-roller-bearings.pdf'],['Large-Bore Spherical Roller','catalogs/bearings/linkbelt-large-bore-spherical-roller-bearings-part-numbers.pdf'],['Rex & Link-Belt Mounted Roller','catalogs/bearings/rex-linkbelt-mounted-roller-bearings.pdf'],['Rex & Link-Belt Spherical Roller','catalogs/bearings/rex-linkbelt-spherical-roller-bearings.pdf']],brand:'Link-Belt'},
+      {n:'Rex',d:'Premium spherical roller bearings ensuring maximum dynamic loading capacities.',pdfs:[['ZAF5000 Roller Bearing','catalogs/bearings/rex-zaf5000-roller-bearing.pdf'],['Rex Mounted Roller Bearings','catalogs/bearings/rex-mounted-roller-bearings.pdf']],brand:'Rex'},
+      {n:'McGill',d:'Pioneers of unmounted needle bearings and trusted CAMROL cam follower solutions.',pdfs:[['Cam Follower Bearings','catalogs/bearings/mcgill-cam-follower-bearings.pdf'],['Heavy-Duty CAMROL Bearings','catalogs/bearings/mcgill-heavy-duty-camrol-bearings-brochure.pdf'],['McGill Sealed Bearing Setup','catalogs/bearings/mcgill-sealed-bearing.pdf']],brand:'McGill'},
+      {n:'Browning',d:'Robust roller bearings guaranteeing outstanding reliability in power transmission.',pdfs:[['Browning Roller Bearings','catalogs/bearings/browning-roller-bearings.pdf']],brand:'Browning'},
+      {n:'Sealmaster',d:'Premium mounted ball bearings with exceptional sealing against harsh environments.',pdfs:[['Sealmaster Mounted Ball Bearings','catalogs/bearings/sealmaster-mounted-ball-bearings.pdf'],['Sealmaster Cylindrical OD Bearings','catalogs/bearings/sealmaster-cylindrical-od-bearings.pdf']],brand:'Sealmaster'},
+      {n:'Duralon',d:'Composite materials forming maintenance-free, self-lubricating bearing joints.',pdfs:[['Duralon Composite Bearings','catalogs/bearings/duralon-composite-bearings.pdf'],['Duralon Mounted Bearings','catalogs/bearings/duralon-mounted-bearings.pdf']],brand:'Duralon'}]},
+    Couplings:{title:'Industrial Couplings',desc:'Flexible, rigid, elastomeric and specialty couplings — Falk Steelflex®, Rexnord Thomas® disc, gear, grid and more.',items:[
+      {n:'Falk Steelflex Grid',d:'Grid coupling that damps shock and vibration — the standard for pump and drive shafts.',q:'grid'},{n:'Rexnord Thomas Disc',d:'Zero-backlash flexible disc coupling for high-torque, high-speed applications.',q:'thomas'},{n:'Gear Coupling',d:'Rexnord & Falk gear couplings for heavy industrial drives with high torque density.',q:'gear'},{n:'Omega',d:'Elastomeric ring coupling — no lubrication, dampens vibration, allows misalignment.',q:'omega'},{n:'Viva',d:'Elastomeric drive coupling for pump and fan drives; maintenance-free design.',q:'viva'},{n:'Wrap-Flex',d:'Split-hub elastomeric coupling — no shaft movement to install.',q:'wrap'},{n:'Pin & Bush (Pencoflex)',d:'Rubber bush pin coupling — economical, self-damping, easy replacement.',q:'pencoflex'},{n:'Euroflex',d:'Diaphragm coupling — zero backlash, high torque, for turbo-machinery.',q:'euroflex'},{n:'Samiflex',d:'Rubber-in-shear elastic couplings for high-shock applications.',q:'samiflex'},{n:'Torus',d:'Rubber tyre coupling for high misalignment and torsional flexibility.',q:'torus'},{n:'Carden Shaft',d:'Universal joint drive shafts for angular and offset transmissions.',q:'carden'},{n:'Addax Cooling Tower',d:'Composite-shaft coupling for cooling tower fan drives — corrosion-proof.',q:'addax'},{n:'Airflex Clutch',d:'Pneumatic clutch/brake for heavy industrial drives.',q:'airflex'},{n:'Autogard Autoflex',d:'Torque-limiting overload protection for drivetrains.',q:'autogard'},{n:'Altraflex',d:'High-performance elastomeric coupling — smooth torque transmission.',q:'altraflex'},{n:'Tollok',d:'Keyless locking assemblies — hub-to-shaft with high transmissible torque.',q:'tollok'},{n:'Spidalink',d:'Spider-element flexible couplings for vibration damping.',q:'spidalink'},{n:'Reciprocating Compressor',d:'Purpose-built couplings for reciprocating compressor drives.',q:'reciprocating'}]},
+    Chains:{title:'Industrial Chain & Conveyor',desc:'Rex® conveyor chain, Link-Belt® engineered class, roller chain and specialty chain for mining, food and heavy conveying.',items:[
+      {n:'Roller Chain',d:'Standard ANSI/ISO drive chain — Rex heavy-duty roller for pump, mill and mixer drives.',q:'roller chain'},{n:'Engineered Chain',d:'Purpose-built heavy chain for mining, cement and metals — Rex 700/800 series.',q:'engineered'},{n:'Tabletop Chain',d:'Straight-running and side-flexing tabletop chain for beverage and packaging lines.',q:'tabletop'},{n:'Mattop Chain',d:'Modular plastic belt for high-throughput conveying with easy cleaning.',q:'mattop'},{n:'Kleantop Chain',d:'Rex® KleanTop for food processing — smooth, easy-clean top surface.',q:'kleantop'},{n:'Elevator & Drag Chain',d:'Heavy elevator, drag and forged chain for bulk material handling.',q:'elevator'},{n:'Conveyor Components',d:'Sprockets, guides, wearstrips and idlers — the full conveyor system.',q:'conveyor'}]},
+    Motors:{title:'Electric Motors',desc:'LEESON®, Marathon® and Regal Rexnord motors — general-purpose, HVAC, washdown, brakemotor, gearmotor and flameproof duty.',items:[
+      {n:'AC Motor',d:'General-purpose IEC and NEMA three-phase induction motors for industrial drives.',q:'ac motor'},{n:'DC Motor',d:'Permanent-magnet and wound-field DC motors for precision speed control.',q:'dc motor'},{n:'Flameproof Motor',d:'Ex d certified motors for hazardous zones — oil, gas and chemical.',q:'flameproof'},{n:'Gearmotor',d:'Integrated motor-gearbox units for conveyors, mixers and material handling.',q:'gearmotor'},{n:'Industrial Duty',d:'IEEE 841 and premium-efficiency severe-duty motors for continuous operation.',q:'industrial duty'},{n:'HVAC/R Motor',d:'ECM and PSC motors for HVAC blowers, condensers and cold storage.',q:'hvac'},{n:'Brakemotor',d:'Motors with integrated fail-safe electromagnetic brake for cranes and hoists.',q:'brake'}]}};
+  var L=LINES[cat]||LINES.Bearings; document.title=L.title+' — Rexnord in India';
+  var HC={Bearings:'var(--c-bearings)',Couplings:'var(--c-couplings)',Chains:'var(--c-chains)',Motors:'var(--c-motors)'}[cat]||'var(--navy)';
+  out.innerHTML='<div class="lh" style="--hc:'+HC+'"><div class="crumb phero" style="margin:0 0 8px"><span class="crumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / '+e(cat)+'</span></div><h1>'+e(L.title)+'</h1><p>'+e(L.desc)+'</p><div class="wm">'+({Bearings:'BRG',Couplings:'CPL',Chains:'CHN',Motors:'MTR'}[cat]||'PRT')+'</div><div class="ca"><a class="btn btn-p" href="search.html?cat='+e(cat)+'">Browse all '+e(cat.toLowerCase())+' →</a><a class="btn btn-o" href="library.html?q='+e(cat.toLowerCase().replace(/s$/,''))+'">Catalogs</a></div></div>'+
+    '<div class="g">'+L.items.map(function(it,i){
+      var media='<span class="chip blue">'+e(cat)+'</span><span class="idx">'+String(i+1).padStart(2,'0')+' / '+String(L.items.length).padStart(2,'0')+'</span>';
+      var pdfs=(it.pdfs||[]).map(function(p){return'<div class="pdf"><span class="n">'+I('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6"/>')+e(p[0])+'</span><span class="a"><a href="'+p[1]+'" target="_blank" rel="noopener" title="Preview" aria-label="Preview '+e(p[0])+'">'+I('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>')+'</a><a href="'+p[1]+'" download title="Download" aria-label="Download '+e(p[0])+'">'+I('<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>')+'</a></span></div>'}).join('');
+      var partsHref='search.html?cat='+e(cat)+(it.brand?'&brand='+encodeURIComponent(it.brand):it.q?'&q='+encodeURIComponent(it.q):'');
+      return'<article class="bc" style="--i:'+i+'"><div class="im">'+media+'</div><div class="bd"><h2>'+e(it.n)+'</h2><p>'+e(it.d)+'</p>'+(pdfs?'<div class="pdfs">'+pdfs+'</div>':'')+'<div class="acts"><a class="btn btn-o" href="'+partsHref+'">Parts</a>'+(pdfs?'':'<a class="btn btn-o" href="library.html?q='+encodeURIComponent(it.q||it.n)+'">Catalogs</a>')+'</div></div></article>'}).join('')+'</div>';
+});
+</script>
+</body>
+</html>

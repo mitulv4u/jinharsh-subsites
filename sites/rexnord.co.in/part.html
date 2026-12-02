@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part — Rexnord in India</title>
+<meta name="description" content="Genuine Regal Rexnord part: catalog specifications with the source catalog page, equivalent interchange and related parts. Authorized distributor in India.">
+<link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/app.css?v=20261202a">
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--brandt);font-weight:600;font-size:.88rem;margin-bottom:18px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.hdr .chips{margin-top:10px}
+.hbtns{display:flex;gap:6px}
+.hbtns .btn{min-height:36px;padding:6px 10px;font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="panel"><a class="back" href="search.html">‹ Back to search</a><div id="out">
+  <div class="skwrap" role="status" aria-label="Loading part"><span class="skl" style="height:14px;width:90px"></span><span class="skl" style="height:34px;width:40%;margin:10px 0"></span><span class="skl sm" style="width:60%"></span><div class="skc" style="height:220px;margin-top:20px"></div></div></div></div>
+
+<script>window.PAGE='search';
+/* Old site URLs (/parts/6205.html) are redirected by the host to /part/6205, which is served by this file.
+   Turn that path into the canonical ?pn= form before anything else runs. */
+if(/^\/part\/[^/]+$/.test(location.pathname)){try{var _pn=decodeURIComponent(location.pathname.slice(6));history.replaceState(null,'','/part.html?pn='+encodeURIComponent(_pn)+location.hash)}catch(e){}}
+</script>
+<script src="/app.js?v=20261202a"></script>
+<script type="module">import('/js/cad/rxcad.mjs').catch(function(){});</script>
+<script>
+document.addEventListener('rx-ready',function(){
+  var pn=new URLSearchParams(location.search).get('pn'),out=document.getElementById('out'),e=RX.esc,I=RX.icon,IC=RX.IC;
+  if(!pn){out.innerHTML='<p class="mute">No part specified.</p>';return}
+  /* first frame: the part number straight away, and its picture when we came from a card or the quick look, in the same
+     places the full page uses — so the picture can glide in and nothing jumps when the details arrive */
+  (function(){var st=null;try{st=JSON.parse(sessionStorage.getItem('rx_pic')||'null')}catch(x){}
+    out.innerHTML='<div class="hdr"><div><div class="pid">Part number</div><h1 class="pn">'+e(pn)+'</h1><div class="desc">&nbsp;</div><div class="chips"><span class="chip skl" style="width:74px">&nbsp;</span><span class="chip skl" style="width:84px">&nbsp;</span></div></div>'+
+      '<div class="hbtns np"><button class="heart inline" type="button" tabindex="-1" aria-hidden="true">'+I(IC.heart,18)+'</button><button class="btn btn-o" tabindex="-1" aria-hidden="true">'+(RX.unit()==='mm'?'mm → in':'in → mm')+'</button><button class="btn btn-o" tabindex="-1" aria-hidden="true">'+I(IC.print,15)+'Print</button></div></div>'+
+      '<div class="pgrid"><div><div class="pfig">'+(st&&st.pn===pn?'<img src="'+e(st.src)+'" alt="" decoding="sync">':RX.loader('Loading part'))+'</div></div><div><div class="side skl" style="height:210px"></div></div></div>'})();
+  function xrefs(p){return(RX.XREF_BY_TARGET&&RX.XREF_BY_TARGET[p._n])||[]}
+  /* related parts: real catalog parts of the same family. Series = the letters before the first digit plus the first
+     two digits ("PB224", "22", "VCF-"), so a 6205 suggests 62xx, not an unrelated number. */
+  /* series: leading letters + leading digits minus the last two (the size code): 6206 → "62", 22213 → "222",
+     PB22423 → "PB224", VCF-2 1/2 → "VCF-". Same-series parts are ordered by nearest size number. */
+  function series(pn){var m=String(pn).toUpperCase().match(/^([A-Z\- ]*)(\d*)/);if(!m)return'';var L=m[1],Dg=m[2];if(Dg.length<=2)return L.length>=2?L:'';return L+Dg.slice(0,Dg.length-2)}
+  function sizeNum(pn){var m=String(pn).match(/\d+/);return m?+m[0]:0}
+  function related(p){var o=[],seen={},sr=series(p.partNumber);seen[p.partNumber]=1;function take(f){for(var i=0;i<RX.PARTS.length&&o.length<6;i++){var r=RX.PARTS[i];if(!seen[r.partNumber]&&f(r)){seen[r.partNumber]=1;o.push(r)}}}
+    var bad=/^(rpm|psi|kw|lbs?|kgs?|mm|in)\b/i;
+    if(sr.length>=2){var me=sizeNum(p.partNumber),fam=RX.PARTS.filter(function(r){return r.partNumber!==p.partNumber&&!bad.test(r.partNumber)&&!RX.isArtifactRow(r)&&r.brand===p.brand&&r.type===p.type&&series(r.partNumber)===sr});
+      fam.sort(function(a,b){return Math.abs(sizeNum(a.partNumber)-me)-Math.abs(sizeNum(b.partNumber)-me)||(a.partNumber<b.partNumber?-1:1)});fam.slice(0,6).forEach(function(r){seen[r.partNumber]=1;o.push(r)})}
+    take(function(r){return!bad.test(r.partNumber)&&r.brand===p.brand&&r.type===p.type&&r.category===p.category});take(function(r){return!bad.test(r.partNumber)&&r.type===p.type&&r.category===p.category});return o}
+  function render(p){
+    var pic=RX.pic(p),src0=RX.src(p),fig='<div class="pfig'+(pic?'':' none')+'">'+(pic?'<img src="'+pic.full+'" width="'+pic.w+'" height="'+pic.h+'" alt="Catalogue picture'+(src0?' from '+e(src0.title):'')+'">':RX.art(p))+
+      '<span class="img-tag'+(pic?'':' muted')+'">'+(pic?'Catalogue picture'+(src0&&src0.page?' · p.'+src0.page:'')+' — shows the product family':'Type drawing — the catalogue page has no photo')+'</span></div>';
+    var rows=RX.specRows(p.partNumber),notes=RX.specNotes(p.partNumber),src=RX.source(p.partNumber),xr=xrefs(p),rel=related(p),live=RX.SITE_URL+'/part.html?pn='+encodeURIComponent(p.partNumber),sp=RX.specOf(p.partNumber);
+    out.innerHTML='<div class="hdr"><div><div class="pid">'+(p._label?'Catalogue reference':'Part number')+'</div><h1 class="pn">'+e(p.partNumber)+'</h1><div class="desc">'+e(p.type||p.category||'')+'</div>'+
+      '<div class="chips"><span class="chip">'+e(p.brand||'')+'</span><span class="chip">'+e(p.category||'')+'</span>'+(xr.length?'<span class="chip ok">⇄ Cross-reference available</span>':'')+'</div></div>'+
+      '<div class="hbtns np"><button class="heart inline" type="button" data-save="'+e(p.partNumber)+'">'+I(IC.heart,18)+'</button><button class="btn btn-o" id="unit" title="Toggle mm / inch">'+(RX.unit()==='mm'?'mm → in':'in → mm')+'</button><button class="btn btn-o" id="print" title="Print spec sheet">'+I(IC.print,15)+'Print</button></div></div>'+
+      '<div class="pgrid"><div>'+fig+
+        (rows.length?'<h2 class="pid">Technical specifications</h2><div class="dl">'+rows.map(function(r){return'<div class="sr"><span class="k">'+e(r[0])+'</span><span class="v">'+RX.units(r[0],e(r[1]))+'</span></div>'}).join('')+'</div>':
+          '<div class="dl" style="padding:14px"><p class="mute" style="font-size:.88rem">Structured specifications for this part are not yet available here.'+(src?' The manufacturer catalog page below is the authoritative source.':' Ask our engineers — we check the manufacturer catalog for you.')+'</p></div>')+
+        (src?'<p class="prov">Source <a class="refchip" href="'+e(src.url)+'" target="_blank" rel="noopener" title="Open the manufacturer catalog'+(src.page?' at page '+src.page:'')+'">'+I(IC.file,14)+'<span>'+e(src.title)+(src.page?' · page '+src.page:'')+'</span></a></p>':'')+
+        (notes.length?'<details class="notes"><summary>Catalog notes</summary><p>'+e(notes.join('\n\n')).slice(0,1500)+'</p></details>':'')+
+        '<div class="warn">'+I(IC.warn,16)+'<span>'+(p._label?'<b>Confirm the order code</b> — this exact code is not printed in the catalogue; it names a size or family. We confirm the Regal Rexnord part number with your quote.':'<b>Genuine Regal Rexnord part</b> — verify dimensions against the catalog before ordering.')+'</span></div>'+
+      '</div><div>'+
+        '<div class="side np"><h3>Add to quote</h3><div class="qrow"><input class="field" id="qty" value="1" inputmode="numeric" aria-label="Quantity"><button class="btn btn-a rfq-btn" id="add" data-add="'+e(p.partNumber)+'" data-qty="1" data-label="+ Add to quote" data-label-in="✓ In quote · add more">+ Add to quote</button></div>'+
+          '<div class="tools"><button class="pbtn" data-cmpt="'+e(p.partNumber)+'">'+I(IC.cmp,15)+'Compare</button><button class="pbtn" id="copy">'+I(IC.file,15)+'Copy specs</button><button class="pbtn" id="share">'+I(IC.link,15)+'Share link</button>'+
+          (src?'<a class="pbtn" href="'+e(src.file)+'" target="_blank" rel="noopener">'+I(IC.dl,15)+'Catalog PDF</a>':'')+'<span id="cad"></span></div></div>'+
+        (xr.length?'<div class="xs"><h3>Equivalent interchange</h3><ul>'+xr.slice(0,8).map(function(x){return'<li><span><span class="bn">'+e(x.brand)+'</span><span class="cp">'+e(x.competitorPN)+'</span></span><span class="chip ok">Verified</span></li>'}).join('')+'</ul>'+(xr.length>8?'<p class="mute" style="font-size:.78rem;margin-top:6px">+'+(xr.length-8)+' more in the <a href="cross-reference.html" class="brandt">cross-reference tool</a></p>':'')+'</div>':'')+
+        (rel.length?'<div class="rel np"><h3 class="pid">Related parts</h3><div class="ls">'+rel.map(function(r){return'<a href="part.html?pn='+encodeURIComponent(r.partNumber)+'">'+e(r.partNumber)+'</a>'}).join('')+'</div></div>':'')+
+      '</div></div>';
+    document.title=p.partNumber+' — '+(p.type||'')+' — Rexnord in India';
+    var meta=document.querySelector('meta[name=description]');if(meta)meta.content=p.partNumber+': '+(p.type||'')+' by '+(p.brand||'Regal Rexnord')+'. Catalog specifications'+(src?' from '+src.title:'')+', interchange and quote. Authorized distributor in India.';
+    document.getElementById('unit').onclick=function(){RX.setUnit(RX.unit()==='mm'?'in':'mm');render(p)};
+    document.getElementById('print').onclick=function(){window.print()};
+    document.getElementById('qty').addEventListener('input',function(){document.getElementById('add').setAttribute('data-qty',Math.max(1,parseInt(this.value)||1))});
+    document.getElementById('copy').onclick=function(){var btn=this;RX.copy(p.partNumber+' — '+(p.type||'')+' · '+(p.brand||'')+'\n'+rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+(src?'\nSource: '+src.title+(src.page?' p.'+src.page:'')+' — '+RX.SITE_URL+'/'+src.url:'')+'\n'+live,'Specifications copied',btn)};
+    document.getElementById('share').onclick=function(){if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:p.partNumber+' — Rexnord in India',url:live}).catch(function(){});return}RX.copy(live,'Link copied',this)};
+    out.querySelector('[data-cmpt]').onclick=function(){RX.cmp.toggle(p.partNumber,!RX.cmp.has(p.partNumber))};RX.cmp.sync();RX.rfq.sync();RX.saved.sync();
+    /* CAD only when the engine confirms it can build this part from real dimensions */
+    (function tryCad(left){var slot=document.getElementById('cad');if(!slot)return;if(window.RXCAD){var ok=false;try{ok=RXCAD.capable(sp||{},p)}catch(x){}
+      if(ok){slot.outerHTML='<button class="pbtn" id="cadb">'+I(IC.dl,15)+'CAD (STEP)</button>';document.getElementById('cadb').onclick=function(){try{RXCAD.download(p.partNumber,'step',sp,p)}catch(x){}}}else slot.remove();return}
+      if(left>0)setTimeout(function(){tryCad(left-1)},250);else slot.remove()})(12);
+  }
+  Promise.all([RX.parts(),RX.xref(),RX.specs(),RX.manifest(),RX.motion.settled()]).then(function(){var p=RX.find(pn);if(!p){out.innerHTML='<div class="empty show"><h2>Part “'+e(pn)+'” not found</h2><p><a href="search.html?q='+encodeURIComponent(pn)+'" class="brandt" style="font-weight:600">Search for it →</a> or <a href="rfq.html" class="brandt" style="font-weight:600">ask our engineers</a>.</p></div>';return}render(p)});
+});
+</script>
+</body>
+</html>

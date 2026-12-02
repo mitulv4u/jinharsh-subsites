@@ -1,0 +1,73 @@
+# rexnord.co.in on the aaPanel server (Apache) — written by tools/export_subsite.py into
+# mitulv4u/jinharsh-subsites: sites/rexnord.co.in/.htaccess. Mirrors firebase.json (redirects, rewrites, headers).
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block dotfiles except .well-known
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Block empty User-Agents
+    RewriteCond %{HTTP_USER_AGENT} ^\s*$
+    RewriteRule .* - [F,L]
+
+    # Block AI crawlers, LLM cloners, website copiers, CLI scrapers & spy bots (same list as the other subsites;
+    # Googlebot, Bingbot, DuckDuckBot, Slurp, Applebot, YandexBot are not blocked)
+    RewriteCond %{HTTP_USER_AGENT} (GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|CCBot|Google-Extended|Applebot-Extended|PerplexityBot|Perplexity-User|Bytespider|Diffbot|Firecrawl|JinaBot|Crawl4AI|Cohere-ai|cohere-training|Meta-ExternalAgent|Meta-ExternalFetcher|FacebookBot|Amazonbot|YouBot|PetalBot|ImagesiftBot|omgili|Webzio-Extended|Timpibot|Scrapy|HTTrack|WebCopier|Teleport|WebZIP|SiteSnucker|Wget/|curl/|python-requests|python-httpx|aiohttp|Go-http-client|axios/|node-fetch|undici|libwww-perl|PhpCrawl|AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot) [NC]
+    RewriteRule .* - [F,L]
+
+    # Old website addresses → new pages (permanent)
+    RewriteRule ^parts/(.+)\.html$ /part.html?pn=$1 [B,NE,R=301,L]
+    RewriteRule ^(parts|part-search)\.html$ /search.html [R=301,L]
+    RewriteRule ^catalogs\.html$ /library.html [R=301,L]
+    RewriteRule ^bearings\.html$ /line.html?cat=Bearings [R=301,L]
+    RewriteRule ^couplings\.html$ /line.html?cat=Couplings [R=301,L]
+    RewriteRule ^chains\.html$ /line.html?cat=Chains [R=301,L]
+    RewriteRule ^motors\.html$ /line.html?cat=Motors [R=301,L]
+    RewriteRule ^(beta|v3)(/.*)?$ / [R=301,L]
+
+    # Short part address /part/<pn> → the part page (it reads the number from the address)
+    RewriteRule ^part/[^/]+$ part.html [L]
+
+    # Catalogue PDFs live on the server in Catalogs/ (placed once by hand; the GitHub deploy skips *Catalogs*).
+    # The site links to catalogs/<line>/<file>.pdf, so the lowercase path is served from there.
+    RewriteRule ^catalogs/(.+)$ Catalogs/$1 [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType text/javascript .mjs
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self';"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # pages and the service-worker switch are always re-checked; app.css / app.js carry ?v= in every page
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "^sw\.js$">
+        Header set Cache-Control "no-cache"
+        Header set Service-Worker-Allowed "/"
+    </FilesMatch>
+    <FilesMatch "^app\.(js|css)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+    <FilesMatch "\.json$">
+        Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+    </FilesMatch>
+    <FilesMatch "\.(jpg|jpeg|png|svg|webp|pdf|mjs|woff2)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
