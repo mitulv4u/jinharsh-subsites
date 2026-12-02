@@ -6,7 +6,7 @@
 <title>Part — Rexnord in India</title>
 <meta name="description" content="Genuine Regal Rexnord part: catalog specifications with the source catalog page, equivalent interchange and related parts. Authorized distributor in India.">
 <link rel="preload" href="/fonts/ubuntu-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/app.css?v=20261202d">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/app.css?v=20261202e">
 <style>
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--brandt);font-weight:600;font-size:.88rem;margin-bottom:18px}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -24,7 +24,7 @@
    Turn that path into the canonical ?pn= form before anything else runs. */
 if(/^\/part\/[^/]+$/.test(location.pathname)){try{var _pn=decodeURIComponent(location.pathname.slice(6));history.replaceState(null,'','/part.html?pn='+encodeURIComponent(_pn)+location.hash)}catch(e){}}
 </script>
-<script src="/app.js?v=20261202d"></script>
+<script src="/app.js?v=20261202e"></script>
 <script type="module">import('/js/cad/rxcad.mjs').catch(function(){});</script>
 <script>
 document.addEventListener('rx-ready',function(){
@@ -58,7 +58,7 @@ document.addEventListener('rx-ready',function(){
       var bar=document.createElement('div');bar.className='p3-bar';
       bar.innerHTML=(hasPic?'<div class="segmented p3-seg" role="group" aria-label="Figure"><button type="button" data-v="pic">Picture</button><button type="button" data-v="3d">3D'+(fp.exact?' · true size':'')+'</button></div>':'<span></span>')+
         '<button type="button" class="pbtn p3-x" data-off="Take apart" data-on="Put back together" aria-pressed="false" hidden>Take apart</button>';
-      var stage=document.createElement('div');stage.className='p3-stage';fig.appendChild(stage);fig.appendChild(bar);
+      var stage=document.createElement('div');stage.className='p3-stage';fig.appendChild(stage);fig.appendChild(bar);if(hasPic)fig.classList.add('has3dbar');
       var capEl=document.createElement('p');capEl.className='p3-cap';capEl.textContent=cap;capEl.hidden=true;fig.parentNode.insertBefore(capEl,fig.nextSibling);
       var xb=bar.querySelector('.p3-x'),seg=bar.querySelector('.p3-seg');
       function show(v){if(v&&!cur3d){cur3d=R3.turntable(stage,{model:fp.model,labels:true,explodeBtn:xb,intro:'build'});if(!cur3d){bar.remove();capEl.remove();return}}
