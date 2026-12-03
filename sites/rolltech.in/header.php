@@ -1,98 +1,116 @@
 <?php
+require_once __DIR__ . '/inc/icons.php';
+
 $page = basename($_SERVER['PHP_SELF'], '.php');
 $titles = [
-  'index' => 'Rolltech x Dodge | Authorized Industrial Distributor India',
-  'catalog' => 'Product Catalog – Rolltech Inc.',
+  'index'   => 'Rolltech x Dodge | Authorized Industrial Distributor India',
+  'catalog' => 'Dodge Products – Rolltech Inc.',
+  'tools'   => 'Groz Tools at Official MRP – Rolltech Inc.',
   'library' => 'Technical Library – Rolltech Inc.',
-  'about' => 'About Us – Rolltech Inc.',
-  'contact' => 'Contact – Rolltech Inc.'
+  'about'   => 'About Rolltech Inc. – Surat, since 1985',
+  'contact' => 'Contact & Quote – Rolltech Inc.',
+  'search'  => 'Search – Rolltech Inc.',
+];
+$descriptions = [
+  'index'  => 'Rolltech Inc., Surat: authorized Dodge distributor for genuine mounted bearings, enclosed gearing and couplings, plus Groz tools at official MRP. Serving Indian industry since 1985.',
+  'search'  => 'Search Dodge products, Groz tools and technical documents from Rolltech Inc.',
+  'catalog' => 'Genuine Dodge mounted bearings, enclosed gearing, couplings and OPTIFY condition monitoring from Rolltech Inc., authorized Dodge distributor in Surat.',
+  'tools'   => 'Groz hand tools, lubrication, fluid handling and workshop equipment at official MRP, from Rolltech Inc., Surat.',
+  'library' => 'Free Dodge installation manuals, engineering catalogues and drawings: search and download from the Rolltech technical library.',
+  'about'   => 'Rolltech Inc. has supplied Indian industry from Surat since 1985: authorized Dodge distributor and Groz tools partner.',
+  'contact' => 'Call, email or send a quote request to Rolltech Inc., A-Wing, Industrial Estate, Surat 395010, Gujarat.',
 ];
 $title = $titles[$page] ?? 'Rolltech Inc.';
+$description = $descriptions[$page] ?? 'Rolltech Inc. — authorized Dodge distributor and Groz tools partner in Surat, Gujarat.';
+
+$RT_V = '20261203t4'; // bump when assets/rt.css or assets/rt.js change
+
+$nav = [
+  'catalog' => 'Products',
+  'tools'   => 'Groz Tools',
+  'library' => 'Library',
+  'about'   => 'About',
+  'contact' => 'Contact',
+];
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js" data-v="<?= $RT_V ?>">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title><?php echo $title; ?></title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><?= htmlspecialchars($title) ?></title>
+<meta name="description" content="<?= htmlspecialchars($description) ?>">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="<?= htmlspecialchars($title) ?>">
+<meta property="og:description" content="<?= htmlspecialchars($description) ?>">
+<meta property="og:image" content="images/web/warehouse.webp">
+<link rel="icon" href="images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/rt.css?v=<?= $RT_V ?>">
 <script>
-tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#003F46","primary-dark":"#002e33","secondary":"#FFB81C","surface":"#F4F6F7","border-std":"#E2E8F0","muted":"#5C6B73","text-main":"#1A2022"},fontFamily:{"display":["Oswald","sans-serif"],"body":["Roboto","sans-serif"],"mono":["Roboto Mono","monospace"]},borderRadius:{"DEFAULT":"0","none":"0","sm":"0","md":"0","lg":"0","xl":"0","2xl":"0","full":"9999px"}}}}
+// Turn on the motion styles. If the site script never arrives, show everything plainly after 3 seconds.
+document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+// White is the default look; a visitor who picked dark gets it back before the page paints.
+try { if (localStorage.getItem('rt-theme') === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.querySelector('meta[name="theme-color"]').content = '#0b0c0e'; } } catch (e) {}
+setTimeout(function () { if (!window.RT_READY) document.documentElement.classList.remove('js'); }, 3000);
 </script>
-<style>
-body{font-family:'Roboto',sans-serif;}
-.nav-link{@apply h-full flex items-center px-2 text-sm font-medium uppercase tracking-wide text-primary border-b-4 border-transparent hover:border-secondary hover:bg-surface transition-all;}
-.nav-link.active{border-color:#FFB81C;background:#F4F6F7;}
-</style>
 </head>
-<body class="bg-surface font-body text-text-main antialiased min-h-screen flex flex-col">
-<!-- Top Utility Bar -->
-<div class="bg-primary text-white text-xs py-2 px-6 border-b border-white/10">
- <div class="max-w-7xl mx-auto flex justify-between items-center">
-  <div class="flex items-center gap-6">
-   <span class="flex items-center gap-2">
-    <span class="material-symbols-outlined text-[16px]">call</span>
-    <span class="font-mono tracking-wide">+91 80001 04000</span>
-   </span>
-   <span class="flex items-center gap-2">
-    <span class="material-symbols-outlined text-[16px]">mail</span>
-    <span class="font-mono tracking-wide">crm@rolltech.in</span>
-   </span>
-  </div>
-  <div class="flex items-center gap-4 text-white/80">
-   <a class="hover:text-secondary transition-colors" href="library.php">Technical Library</a>
-   <span class="text-white/20">|</span>
-   <a class="hover:text-secondary transition-colors" href="contact.php">Support Portal</a>
-  </div>
- </div>
-</div>
-<!-- Main Header -->
-<header class="bg-white border-b border-border-std h-20 sticky top-0 z-50 shadow-sm relative">
- <div class="relative max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
-  <!-- Logo Area -->
-  <a href="index.php" class="flex items-center gap-3">
-   <div class="h-10 bg-white flex items-center justify-center">
-    <img src="images/rolltech_logo.png" alt="Rolltech Inc." class="h-full w-auto object-contain mix-blend-multiply"/>
-   </div>
-   <div class="hidden sm:flex flex-col">
-    <h1 class="font-display text-2xl font-bold tracking-tight text-primary uppercase leading-none">Rolltech <span class="text-secondary">Inc.</span></h1>
-    <span class="text-[10px] tracking-widest uppercase text-muted font-bold mt-1">Authorized Dodge Distributor</span>
-   </div>
-  </a>
+<body class="rt rt-p-<?= htmlspecialchars($page) ?>">
+<a class="rt-skip" href="#main">Skip to content</a>
 
-  <!-- Navigation -->
-  <nav class="hidden md:flex items-center gap-8 h-full">   
-   <a class="nav-link <?php echo $page === 'catalog' ? 'active' : ''; ?>" href="catalog.php">Products</a>
-   <a class="nav-link <?php echo $page === 'tools' ? 'active' : ''; ?>" href="tools.php">Groz Tools</a>
-   <a class="nav-link <?php echo $page === 'library' ? 'active' : ''; ?>" href="library.php">Resources</a>
-   <a class="nav-link <?php echo $page === 'about' ? 'active' : ''; ?>" href="about.php">About Us</a>
-  </nav>
-
-  <!-- Quote Cart Button -->
-  <div class="flex items-center">
-   <a href="contact.php" class="flex items-center gap-3 px-5 py-2.5 bg-surface border border-border-std hover:bg-secondary/10 hover:border-secondary transition-all group cursor-pointer">
-    <div class="relative">
-     <span class="material-symbols-outlined text-primary group-hover:text-primary">shopping_cart</span>
-     <span class="absolute -top-2 -right-2 bg-secondary text-primary text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full">0</span>
-    </div>
-    <div class="flex flex-col items-start leading-none">
-     <span class="text-[10px] uppercase font-bold text-muted">Quote Form</span>
-     <span class="text-sm font-bold text-primary">Inquire</span>
-    </div>
-   </a>
+<header class="rt-nav" id="rt-header">
+  <div class="rt-nav__bar">
+    <a class="rt-nav__brand" href="index.php" aria-label="Rolltech Inc. — home">
+      <img src="images/web/rolltech-logo.png" alt="Rolltech Inc." width="94" height="40">
+    </a>
+    <nav class="rt-nav__links" aria-label="Main">
+      <span class="rt-nav__blob" aria-hidden="true"></span>
+      <?php foreach ($nav as $key => $label): ?>
+      <a href="<?= $key ?>.php"<?= $page === $key ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+      <?php endforeach; ?>
+    </nav>
+    <button class="rt-nav__search" type="button" data-palette aria-label="Search parts, tools and manuals">
+      <?= rt_icon('search') ?><span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="rt-nav__theme" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><?= rt_icon('moon', 'rt-i rt-nav__moon') ?><?= rt_icon('sun', 'rt-i rt-nav__sun') ?></button>
+    <a class="rt-btn rt-btn--primary rt-btn--sm rt-nav__cta" href="contact.php#quote" data-quote-link>Get a quote<span class="rt-qn" data-qn hidden></span></a>
+    <button class="rt-nav__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="rt-menu"><?= rt_icon('menu') ?></button>
   </div>
-
-  <!-- Trust Badge (Absolute Positioned) -->
-  <div class="absolute right-0 top-full translate-y-3 lg:right-4 z-50 shadow-sm hidden sm:flex pointer-events-none">
-   <div class="h-28 w-28 rounded-full bg-primary border-4 border-secondary flex flex-col items-center justify-center text-center p-2 shadow-2xl relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
-    <span class="material-symbols-outlined text-secondary text-2xl mb-1">verified_user</span>
-    <span class="text-white font-display font-bold text-xs leading-tight tracking-wider uppercase">Official<br/>Partner</span>
-    <span class="text-[8px] text-white/70 mt-1 font-mono uppercase">Authorized</span>
-   </div>
-  </div>
-
- </div>
 </header>
+
+<div class="rt-menu" id="rt-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="rt-menu__top">
+    <a class="rt-nav__brand" href="index.php"><img src="images/web/rolltech-logo.png" alt="Rolltech Inc." width="94" height="40"></a>
+    <button class="rt-nav__menu rt-menu__close" type="button" aria-label="Close menu"><?= rt_icon('close') ?></button>
+  </div>
+  <nav class="rt-menu__links" aria-label="Menu">
+    <a href="index.php" style="--i:0"<?= $page === 'index' ? ' aria-current="page"' : '' ?>><span>00</span>Home</a>
+    <?php $i = 1; foreach ($nav as $key => $label): ?>
+    <a href="<?= $key ?>.php" style="--i:<?= $i ?>"<?= $page === $key ? ' aria-current="page"' : '' ?>><span><?= sprintf('%02d', $i++) ?></span><?= $label ?></a>
+    <?php endforeach; ?>
+  </nav>
+  <div class="rt-menu__foot">
+    <a class="rt-btn rt-btn--primary" href="contact.php">Get a quote <?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></a>
+    <a class="rt-btn rt-btn--ghost" href="tel:+918000104000"><?= rt_icon('phone') ?> +91 80001 04000</a>
+  </div>
+</div>
+
+<div class="rt-pal" id="rt-pal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="rt-pal__scrim" data-pal-close></div>
+  <div class="rt-pal__box">
+    <form class="rt-pal__form" action="search.php" method="get" role="search">
+      <?= rt_icon('search', 'rt-i rt-pal__icon') ?>
+      <input id="rt-pal-q" name="q" type="search" placeholder="Part number, series, tool or manual" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-label="Search" aria-controls="rt-pal-list" aria-autocomplete="list" role="combobox" aria-expanded="true">
+      <button class="rt-pal__esc" type="button" data-pal-close aria-label="Close search">Esc</button>
+    </form>
+    <div class="rt-pal__list" id="rt-pal-list" role="listbox" aria-label="Results"></div>
+    <div class="rt-pal__foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span>
+      <span class="rt-pal__hint">Press <kbd>/</kbd> anywhere to search</span>
+    </div>
+  </div>
+</div>
+
+<div id="main" tabindex="-1"></div>

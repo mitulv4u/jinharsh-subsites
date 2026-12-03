@@ -1,218 +1,394 @@
-<?php include 'header.php'; ?>
-<section class="relative bg-surface border-b border-border-std overflow-hidden">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 min-h-[520px]">
-    <div class="flex flex-col justify-center px-8 py-16 md:pr-12 relative z-10">
-      <div class="inline-flex items-center gap-2 mb-5">
-        <span class="w-8 h-[2px] bg-secondary"></span>
-        <span class="uppercase tracking-widest text-primary font-bold text-xs font-mono">Since 1985 · Surat, Gujarat</span>
+<?php
+include 'header.php';
+require_once __DIR__ . '/inc/bearing.php';
+require_once __DIR__ . '/inc/india-map.php';
+require_once __DIR__ . '/inc/catalog.php';
+@include_once 'tools_data.php';
+@include_once 'library_data.php';
+@include_once 'products_data.php';
+
+$GROZ_TOOLS = $GROZ_TOOLS ?? [];
+$GROZ_CATEGORIES = $GROZ_CATEGORIES ?? [];
+$LIBRARY_PDFS = $LIBRARY_PDFS ?? [];
+$DODGE_CATALOG = $DODGE_CATALOG ?? [];
+
+$nTools = count($GROZ_TOOLS);
+$libDocs = rt_library_docs($LIBRARY_PDFS); // repeats removed, names tidied: the same list the library page shows
+$nDocs = count($libDocs);
+$nAll = $nTools + $nDocs + count($DODGE_CATALOG);
+
+$grozCount = [];
+foreach ($GROZ_TOOLS as $t) { $grozCount[$t['cat']] = ($grozCount[$t['cat']] ?? 0) + 1; }
+$grozMax = $grozCount ? max($grozCount) : 1;
+
+// Library shortcuts open a shelf of the library page
+$shelfCount = [];
+foreach ($libDocs as $doc) { $shelfCount[$doc['shelf']] = ($shelfCount[$doc['shelf']] ?? 0) + 1; }
+$libLinks = [
+  ['shelf' => 'Mounted Bearings', 'label' => 'Mounted bearings', 'icon' => 'bearing'],
+  ['shelf' => 'Gearing',          'label' => 'Gearing',          'icon' => 'gear'],
+  ['shelf' => 'Couplings',        'label' => 'Couplings',        'icon' => 'coupling'],
+  ['shelf' => 'Industry',         'label' => 'Industry guides',  'icon' => 'file'],
+];
+
+// "Inside the bearing": where each part ends up once the scroll has taken the bearing apart.
+// tx/ty = move as a share of the drawing size, s = final size, a→b = the part of the scroll during which it moves,
+// below = how far the part reaches below its centre (drawing units), for placing its name tag.
+$inParts = [
+  ['id' => 'housing', 'n' => '01', 'name' => 'Housing',      'tx' => -.215, 'ty' => -.14, 's' => .66, 'a' => .08, 'b' => .27, 'below' => 212, 'spin' => ''],
+  ['id' => 'outer',   'n' => '02', 'name' => 'Outer ring',   'tx' => .29,  'ty' => -.14, 's' => .66, 'a' => .25, 'b' => .42, 'below' => 118, 'spin' => ''],
+  ['id' => 'cage',    'n' => '03', 'name' => 'Balls & cage', 'tx' => -.30, 'ty' => .28,  's' => .66, 'a' => .40, 'b' => .57, 'below' => 96,  'spin' => 'rt-spin rt-spin--slow'],
+  ['id' => 'inner',   'n' => '04', 'name' => 'Inner ring',   'tx' => 0,    'ty' => .28,  's' => .66, 'a' => .55, 'b' => .71, 'below' => 72,  'spin' => 'rt-spin'],
+  ['id' => 'shaft',   'n' => '05', 'name' => 'Shaft',        'tx' => .29,  'ty' => .28,  's' => .66, 'a' => .69, 'b' => .84, 'below' => 52,  'spin' => 'rt-spin'],
+];
+$inSteps = [
+  ['from' => 0,   't' => 'Housing',          'd' => 'Cast-iron pillow block bolted to your frame. It keeps the bearing square to the shaft.'],
+  ['from' => .25, 't' => 'Outer ring',       'd' => 'Hardened steel ring seated in the housing. It takes the load.'],
+  ['from' => .40, 't' => 'Rolling elements', 'd' => 'Balls or rollers held in a cage, so the shaft turns with very little friction.'],
+  ['from' => .55, 't' => 'Inner ring',       'd' => 'Locks onto the shaft and turns with it. Set screws or an adapter hold it tight.'],
+  ['from' => .69, 't' => 'Shaft',            'd' => 'Your machine’s shaft. Its diameter (the bore) is how you choose the bearing.'],
+];
+
+// Reach map: Surat head office plus the support hubs. Positions come from real longitude/latitude.
+$places = [
+  'surat'     => ['name' => 'Surat',     'lon' => 72.8311, 'lat' => 21.1702, 'side' => 'l', 'hq' => true],
+  'ahmedabad' => ['name' => 'Ahmedabad', 'lon' => 72.5714, 'lat' => 23.0225, 'side' => 'r'],
+  'mumbai'    => ['name' => 'Mumbai',    'lon' => 72.8777, 'lat' => 19.0760, 'side' => 'l'],
+  'pune'      => ['name' => 'Pune',      'lon' => 73.8567, 'lat' => 18.5204, 'side' => 'r'],
+  'delhi'     => ['name' => 'Delhi NCR', 'lon' => 77.2090, 'lat' => 28.6139, 'side' => 'r'],
+  'chennai'   => ['name' => 'Chennai',   'lon' => 80.2707, 'lat' => 13.0827, 'side' => 'r'],
+];
+$kmFrom = function ($a, $b) {
+  $r = 6371; $p1 = deg2rad($a['lat']); $p2 = deg2rad($b['lat']);
+  $h = sin(($p2 - $p1) / 2) ** 2 + cos($p1) * cos($p2) * sin(deg2rad($b['lon'] - $a['lon']) / 2) ** 2;
+  return (int)round(2 * $r * asin(sqrt($h)) / 10) * 10;
+};
+foreach ($places as $k => &$p) {
+  [$p['x'], $p['y']] = rt_india_xy($p['lon'], $p['lat']);
+  $p['km'] = empty($p['hq']) ? $kmFrom($places['surat'], $p) : 0;
+}
+unset($p);
+$hq = $places['surat'];
+$route = function ($c) use ($hq) {
+  $vx = $c['x'] - $hq['x']; $vy = $c['y'] - $hq['y']; $len = sqrt($vx * $vx + $vy * $vy) ?: 1;
+  $bend = .24 * $len; $mx = ($hq['x'] + $c['x']) / 2 + $vy / $len * $bend; $my = ($hq['y'] + $c['y']) / 2 - $vx / $len * $bend;
+  return sprintf('M%.1f %.1fQ%.1f %.1f %.1f %.1f', $hq['x'], $hq['y'], $mx, $my, $c['x'], $c['y']);
+};
+
+// A looping sensor trace for the condition-monitoring tile (whole waves only, so two copies join seamlessly)
+$wave = function ($parts, $mid = 65) {
+  $d = '';
+  for ($x = 0; $x <= 800; $x += 5) {
+    $y = $mid;
+    foreach ($parts as [$amp, $n, $ph]) { $y += $amp * sin(2 * M_PI * $n * $x / 800 + $ph); }
+    $d .= ($x ? 'L' : 'M') . $x . ' ' . round($y, 1);
+  }
+  return $d;
+};
+$waveMain = $wave([[24, 3, 0], [10, 11, 1.3], [5, 29, .4]]);
+$waveSoft = $wave([[16, 2, 2], [7, 7, 0]]);
+
+$marquee = ['Type E-Xtra', 'S-2000', 'Grip-Tight', 'Torque-Arm II', 'Quantis', 'Raptor', 'Para-Flex', 'Optify', 'Groz Tools'];
+$star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5" stroke="#111" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>';
+?>
+<?= rt_bearing_sprite() ?>
+
+<!-- 01 Hero -->
+<section class="rt-hero rt-dark rt-gridbg" data-live>
+  <div class="rt-wrap rt-hero__grid">
+    <div class="rt-hero__copy">
+      <p class="rt-label rt-rv">Authorized Dodge distributor · Surat · Since 1985</p>
+      <h1 class="rt-display rt-words" data-now><?= rt_words('Keep India’s machines turning.', ['turning.']) ?></h1>
+      <p class="rt-lead rt-rv" style="--d:3">Genuine Dodge bearings, gearing and couplings, plus <?= number_format($nTools) ?> Groz tools at official MRP. Stocked in Surat, shipped across India.</p>
+      <form class="rt-hsearch rt-rv" style="--d:4" action="search.php" method="get" role="search" data-pal-form>
+        <?= rt_icon('search') ?>
+        <input type="search" name="q" placeholder="Search <?= number_format($nAll) ?> parts, tools and manuals" aria-label="Search parts, tools and manuals" autocomplete="off" data-pal-input>
+        <kbd>/</kbd>
+        <button class="rt-btn rt-btn--primary" type="submit"><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?><span class="rt-sr">Search</span></button>
+      </form>
+      <div class="rt-chips rt-rv" style="--d:5">
+        <span class="rt-chips__label">Popular</span>
+        <a class="rt-chip" href="search.php?q=Type+E" data-pal-q="Type E">Type E</a>
+        <a class="rt-chip" href="search.php?q=Torque-Arm" data-pal-q="Torque-Arm">Torque-Arm II</a>
+        <a class="rt-chip" href="search.php?q=Raptor" data-pal-q="Raptor">Raptor</a>
+        <a class="rt-chip" href="search.php?q=grease+gun" data-pal-q="grease gun">Grease guns</a>
       </div>
-      <h2 class="font-display text-5xl md:text-6xl font-bold text-primary leading-[1.1] mb-6 uppercase tracking-tight">
-        India's Official Source for <br/><span class="text-secondary">Dodge</span> Components
-      </h2>
-      <p class="text-lg text-muted mb-8 max-w-lg leading-relaxed">
-        Direct from factory to facility. Eliminate grey-market risks with fully traceable, warranty-backed industrial power transmission solutions.
-      </p>
-      <a href="catalog.php" class="bg-primary text-white font-display font-bold uppercase tracking-wide px-8 py-3 w-fit hover:bg-primary-dark transition-colors flex items-center justify-center gap-2">
-        <span>Search Components</span>
-        <span class="material-symbols-outlined text-secondary">arrow_forward</span>
-      </a>
-      <div class="mt-4 text-xs text-muted flex gap-4">
-        <span>Popular: <a class="underline hover:text-primary" href="catalog.php?cat=mounted">Type-E Bearings</a></span>
-        <span><a class="underline hover:text-primary" href="catalog.php?cat=gear">Torque-Arm II</a></span>
-        <span><a class="underline hover:text-primary" href="catalog.php?cat=coupling">Grid-Lign</a></span>
-      </div>
+      <ul class="rt-ticks rt-rv" style="--d:6">
+        <li><?= rt_icon('check') ?>100% genuine</li>
+        <li><?= rt_icon('shield') ?>Factory warranty</li>
+        <li><?= rt_icon('truck') ?>24-hour dispatch on stocked items</li>
+      </ul>
     </div>
-    <div class="relative bg-primary min-h-[300px] group overflow-hidden flex items-center justify-center">
-      <!-- Stitch Heavy machinery background image -->
-      <img src="images/stitch_hero.jpg" alt="Industrial Dodge Components" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-60 group-hover:scale-105 transition-transform duration-700 z-0"/>
-      <!-- Solid AI-Generated Dodge Logo -->
-      <img src="images/dodge_logo_ai_transparent.png" alt="Dodge Watermark" class="absolute w-3/4 max-w-[400px] h-auto object-contain pointer-events-none z-10 transition-transform duration-700"/>
-      <div class="absolute inset-0 bg-gradient-to-r from-surface via-transparent to-primary/80 md:via-primary/20 md:to-primary/60 z-20"></div>
+
+    <div class="rt-stage" aria-label="Animated drawing of a Dodge mounted bearing">
+      <div class="rt-bear__rig" data-tilt>
+        <div class="rt-part" style="--z:0px"><div class="rt-part__in" style="--k:0"><?= rt_part('housing') ?></div></div>
+        <div class="rt-part" style="--z:18px"><div class="rt-part__in" style="--k:1"><?= rt_part('outer') ?></div></div>
+        <div class="rt-part" style="--z:34px"><div class="rt-part__in" style="--k:2"><div class="rt-spin rt-spin--slow"><?= rt_part('cage') ?></div></div></div>
+        <div class="rt-part" style="--z:48px"><div class="rt-part__in" style="--k:3"><div class="rt-spin"><?= rt_part('inner') ?></div></div></div>
+        <div class="rt-part" style="--z:62px"><div class="rt-part__in" style="--k:4"><div class="rt-spin"><?= rt_part('shaft') ?></div></div></div>
+        <svg class="rt-blue" viewBox="0 0 600 600" aria-hidden="true">
+          <defs><marker id="rt-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5 10 5 0 8.5z" fill="#ff6b00"/></marker></defs>
+          <path class="ln cl" d="M14 280H586M300 60V520"/>
+          <path class="ln" d="M50 500V544M550 500V544M556 492H600"/>
+          <path class="ln dim" d="M52 532H548" marker-start="url(#rt-ar)" marker-end="url(#rt-ar)"/>
+          <path class="ln dim" d="M592 282V490" marker-start="url(#rt-ar)" marker-end="url(#rt-ar)"/>
+          <path class="ln dim" d="M336 244 430 150H520"/>
+          <text x="300" y="524" text-anchor="middle">A</text>
+          <text x="604" y="392">H</text>
+          <text x="474" y="142" text-anchor="middle">Ø d</text>
+        </svg>
+        <div class="rt-spec"><b>Mounted bearings</b><span><em>Bore</em>1-3/16 – 7 in</span><span><em>Housing</em>Cast iron</span><span><em>Seal</em>XTS triple-lip</span></div>
+        <div class="rt-live"><span class="rt-dot"></span>Ready stock · Surat</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Guarantee Bar -->
-<div class="bg-white border-b border-border-std shadow-sm relative z-20">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-std">
-    <div class="flex items-center justify-center gap-4 py-6 px-4 group hover:bg-surface transition-colors cursor-default">
-      <div class="h-12 w-12 bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors">
-        <span class="material-symbols-outlined text-3xl">verified</span>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-lg text-primary uppercase">100% Genuine</h3>
-        <p class="text-sm text-muted">Certificate of Origin included</p>
-      </div>
+<!-- 02 Marquee -->
+<div class="rt-marquee" data-live aria-label="Product lines">
+  <div class="rt-marquee__track">
+    <?php for ($copy = 0; $copy < 2; $copy++): ?>
+    <div class="rt-marquee__set"<?= $copy ? ' aria-hidden="true"' : '' ?>>
+      <?php foreach ($marquee as $m): ?><span class="rt-marquee__it"><?= htmlspecialchars($m) ?><?= $star ?></span><?php endforeach; ?>
     </div>
-    <div class="flex items-center justify-center gap-4 py-6 px-4 group hover:bg-surface transition-colors cursor-default">
-      <div class="h-12 w-12 bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors">
-        <span class="material-symbols-outlined text-3xl">shield</span>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-lg text-primary uppercase">Factory Warranty</h3>
-        <p class="text-sm text-muted">Full manufacturer support</p>
-      </div>
-    </div>
-    <div class="flex items-center justify-center gap-4 py-6 px-4 group hover:bg-surface transition-colors cursor-default">
-      <div class="h-12 w-12 bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors">
-        <span class="material-symbols-outlined text-3xl">local_shipping</span>
-      </div>
-      <div>
-        <h3 class="font-display font-bold text-lg text-primary uppercase">24h Dispatch</h3>
-        <p class="text-sm text-muted">On all stocked items</p>
-      </div>
-    </div>
+    <?php endfor; ?>
   </div>
 </div>
 
-<!-- Facility Showcase -->
-<section class="py-20 bg-surface border-b border-border-std relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-    <div class="relative group">
-       <img src="images/store1.png" alt="Rolltech Facility" class="w-full h-auto object-cover border-4 border-white shadow-xl group-hover:scale-[1.02] transition-transform duration-700">
-       <div class="absolute -bottom-6 -right-6 bg-secondary text-primary p-6 shadow-xl hidden sm:block">
-           <p class="font-display font-bold text-3xl">Surat, Gujarat</p>
-           <p class="text-xs uppercase tracking-widest font-mono opacity-90 mt-1">State-of-the-art Facility</p>
-       </div>
-    </div>
-    <div class="flex flex-col gap-6">
-      <div class="inline-flex items-center gap-2 mb-2">
-        <span class="w-8 h-[2px] bg-secondary"></span>
-        <h2 class="text-primary text-xs font-bold uppercase tracking-widest font-mono">Our Infrastructure</h2>
+<!-- 03 Inside the bearing (scroll takes it apart) -->
+<section class="rt-inside rt-dark" data-inside data-live>
+  <div class="rt-inside__stick">
+    <div class="rt-wrap rt-inside__grid">
+      <div class="rt-inside__copy">
+        <p class="rt-label">Inside the part</p>
+        <h2 class="rt-h2 rt-words"><?= rt_words('What’s inside a mounted bearing.', ['bearing.']) ?></h2>
+        <ol class="rt-steps">
+          <span class="rt-steps__rail" aria-hidden="true"><span class="rt-steps__fill"></span></span>
+          <?php foreach ($inSteps as $i => $s): ?>
+          <li class="rt-step<?= $i === 0 ? ' is-on' : '' ?>" data-from="<?= $s['from'] ?>">
+            <span class="rt-step__n"><?= sprintf('%02d', $i + 1) ?></span>
+            <span class="rt-step__t"><?= $s['t'] ?></span>
+            <span class="rt-step__d"><?= $s['d'] ?></span>
+          </li>
+          <?php endforeach; ?>
+        </ol>
+        <a class="rt-btn rt-btn--primary rt-inside__cta" href="catalog.php?cat=mounted">Browse mounted bearings <?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></a>
       </div>
-      <h3 class="text-text-main text-3xl lg:text-4xl font-bold leading-tight font-display uppercase tracking-tight">Massive Ready Inventory</h3>
-      <p class="text-muted text-lg leading-relaxed">
-        Our state-of-the-art warehousing facility in Surat is fully stocked with authentic Dodge power transmission components. We maintain substantial local inventory to guarantee immediate dispatch and zero downtime for your critical industrial applications.
-      </p>
-      <a href="about.php" class="text-primary font-bold hover:text-secondary uppercase tracking-widest text-sm inline-flex items-center gap-2 mt-4 transition-colors">
-        Read our story <span class="material-symbols-outlined">arrow_forward</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Uptime Insurance Section (From Stitch Template) -->
-<section class="px-6 lg:px-20 py-16 bg-white border-b border-border-std">
-  <div class="max-w-7xl mx-auto flex flex-col gap-12">
-    <div class="flex flex-col gap-4 max-w-3xl">
-      <div class="inline-flex items-center gap-2 mb-2">
-        <span class="w-8 h-[2px] bg-secondary"></span>
-        <h2 class="text-primary text-xs font-bold uppercase tracking-widest font-mono">Why Choose Rolltech</h2>
-      </div>
-      <h3 class="text-text-main text-3xl lg:text-4xl font-bold leading-tight font-display uppercase tracking-tight">Uptime Insurance</h3>
-      <p class="text-muted text-lg leading-relaxed">
-        Leading Indian industries trust Rolltech and Dodge for their mechanical power transmission needs because we provide more than just parts; we provide reliability.
-      </p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="flex flex-col gap-4 p-8 bg-surface border border-border-std hover:border-secondary transition-all group">
-        <div class="h-12 w-12 bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors">
-          <span class="material-symbols-outlined text-2xl">shield</span>
+      <div class="rt-stage" aria-hidden="true">
+        <svg class="rt-stage__cl" viewBox="0 0 600 600"><path d="M14 280H586M300 60V520" stroke="rgba(255,255,255,.25)" stroke-dasharray="18 5 3 5" fill="none"/></svg>
+        <?php foreach ($inParts as $p): ?>
+        <div class="rt-part" data-to="<?= "{$p['tx']},{$p['ty']},{$p['s']},{$p['a']},{$p['b']}" ?>">
+          <?php if ($p['spin']): ?><div class="<?= $p['spin'] ?>"><?= rt_part($p['id']) ?></div><?php else: ?><?= rt_part($p['id']) ?><?php endif; ?>
         </div>
-        <h4 class="text-primary text-xl font-bold font-display uppercase tracking-wide">Proven Reliability</h4>
-        <p class="text-muted leading-relaxed text-sm">Minimize costly downtime with world-class Dodge engineering designed for the most demanding industrial environments.</p>
-      </div>
-      <div class="flex flex-col gap-4 p-8 bg-surface border border-border-std hover:border-secondary transition-all group">
-        <div class="h-12 w-12 bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors">
-          <span class="material-symbols-outlined text-2xl">engineering</span>
-        </div>
-        <h4 class="text-primary text-xl font-bold font-display uppercase tracking-wide">Expert Support</h4>
-        <p class="text-muted leading-relaxed text-sm">Direct on-ground technical assistance and maintenance consultations available across major industrial hubs in India.</p>
-      </div>
-      <div class="flex flex-col gap-4 p-8 bg-surface border border-border-std hover:border-secondary transition-all group">
-        <div class="h-12 w-12 bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary transition-colors">
-          <span class="material-symbols-outlined text-2xl">local_shipping</span>
-        </div>
-        <h4 class="text-primary text-xl font-bold font-display uppercase tracking-wide">Local Availability</h4>
-        <p class="text-muted leading-relaxed text-sm">Fast delivery from our regional warehouses ensures your production line never stops for lack of a critical spare part.</p>
+        <?php endforeach; ?>
+        <?php foreach ($inParts as $p):
+          $x = 50 + $p['tx'] * 100;
+          $y = 46.667 + $p['ty'] * 100 + $p['below'] * $p['s'] / 6 + 3;
+        ?>
+        <span class="rt-tag" data-at="<?= $p['b'] ?>" style="--x:<?= round($x, 2) ?>%;--y:<?= round($y, 2) ?>%"><b><?= $p['n'] ?></b><?= $p['name'] ?></span>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Category Grid -->
-<section class="py-20 px-6 bg-surface">
-  <div class="max-w-7xl mx-auto">
-    <div class="flex justify-between items-end mb-10 border-b border-border-std pb-4">
+<!-- 04 Products -->
+<section class="rt-sec rt-paper">
+  <div class="rt-wrap">
+    <div class="rt-sechead">
       <div>
-        <h2 class="font-display text-3xl font-bold text-primary uppercase">Product Categories</h2>
-        <p class="text-muted mt-1">Browse our complete inventory of Dodge power transmission components.</p>
+        <p class="rt-label rt-rv">Products</p>
+        <h2 class="rt-h2 rt-words"><?= rt_words('Every link in the drive train.', ['drive', 'train.']) ?></h2>
       </div>
-      <a class="hidden md:flex items-center gap-2 font-display font-bold text-primary uppercase text-sm hover:text-secondary transition-colors group" href="catalog.php">
-        View Full Catalog
-        <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
-      </a>
+      <a class="rt-more rt-rv" href="catalog.php">View full catalog <?= rt_icon('arrow') ?></a>
     </div>
-
-    <!-- The 4 customized cards based on actual products -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      
-      <!-- Card 1 -->
-      <a class="relative group overflow-hidden bg-primary border-4 border-transparent hover:border-secondary transition-all aspect-[4/5] flex" href="catalog.php?cat=mounted">
-        <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" alt="Mounted Bearings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAbUXrDnjhy7BPHuc-9NwQRwULUlInCP6qGJ5YO3GTSKNzOOlvtR6OWmZPY2Td6Em6_-TP2NopDROTPRW9_-oYoReUGZrkMPpeOupbFpYCi4QWdCa8ru1ASptiPsYQNQa6UMkJQcsfCQHu_Btg6J8w5U2yirnUabrLDQ26oGK64yuXwd_NQpJP0ApA_gsqgajk1keBXp2a7-QGEDpBch5xsddtxYSRzC9ZUrLDc8wS0u3Nc5pOQoEAUMXCIVYKX6BeshynH-W9UnnV"/>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
-        <div class="absolute bottom-0 left-0 p-6 z-10 w-full">
-          <h4 class="text-white text-xl font-bold font-display uppercase tracking-wide group-hover:text-secondary transition-colors">Mounted Bearings</h4>
-          <p class="text-white/80 text-sm mt-1">Sleevoil, Type-E & Grip-Tight</p>
-        </div>
+    <div class="rt-bento">
+      <a class="rt-tile rt-tile--a rt-tile--photo rt-rv" href="catalog.php?cat=mounted">
+        <span class="rt-tile__img"><img src="images/web/bearing.webp" alt="Dodge mounted bearing" width="640" height="640" loading="lazy" decoding="async"></span>
+        <span class="rt-tile__top"><span>01 · Bearings</span><span class="rt-tile__go"><?= rt_icon('arrow') ?></span></span>
+        <span><span class="rt-tile__title">Mounted bearings</span><span class="rt-tile__sub">Type E-Xtra · S-2000 · Grip-Tight</span></span>
       </a>
-
-      <!-- Card 2 -->
-      <a class="relative group overflow-hidden bg-primary border-4 border-transparent hover:border-secondary transition-all aspect-[4/5] flex" href="catalog.php?cat=gear">
-        <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" alt="Enclosed Gearing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKBG5to0SjKX6goQjQRRPjdjRPsbKqhR12cknkuz25yG_HkX0Eo_bFeetPj3KJx3hN04OdYq-8AApFouok2bMPSaUR9BDWQBnN3hXCmVyHvvs_hWnp-msTp9MIPFcMtZU3kehOMEteCXGbVoHh1UkRxu6KBPUCUvZsxESsq0HyPlTyMRtQ6a5d-6xk91swiVkvBTiTM2ALV3oPo2cuw6gVNcNF2exxbpsArfnyskaWxbhgU7cMgbcp65fkR55LeV1ihKiPgyZAbiTL"/>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
-        <div class="absolute bottom-0 left-0 p-6 z-10 w-full">
-          <h4 class="text-white text-xl font-bold font-display uppercase tracking-wide group-hover:text-secondary transition-colors">Enclosed Gearing</h4>
-          <p class="text-white/80 text-sm mt-1">Legendary Torque-Arm Units</p>
-        </div>
+      <a class="rt-tile rt-tile--b rt-tile--photo rt-rv" style="--d:1" href="catalog.php?cat=gear">
+        <span class="rt-tile__img"><img src="images/web/gearing.webp" alt="Dodge enclosed gear reducers" width="512" height="512" loading="lazy" decoding="async"></span>
+        <span class="rt-tile__top"><span>02 · Gearing</span><span class="rt-tile__go"><?= rt_icon('arrow') ?></span></span>
+        <span><span class="rt-tile__title">Enclosed gearing</span><span class="rt-tile__sub">Torque-Arm II · Quantis</span></span>
       </a>
-
-      <!-- Card 3 -->
-      <a class="relative group overflow-hidden bg-primary border-4 border-transparent hover:border-secondary transition-all aspect-[4/5] flex" href="catalog.php?cat=coupling">
-        <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" alt="Couplings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb7gXDfpsHqwQVgFIAPD-g6zy9FFzaeihPcV4MagN5HWIp4OL4yL_-yT_aRapXjanNjXSvdF2Olvv0xpCaP6gol5JAL1137Y1fabFRovGnKuPR54hBjHulZZRIQeeDj92adeDE9gIJxqN5pYUqrvQto89Ua6oassJY9x_l8_PKvY_ypbEpMZ1HRdg6ZtndhmMQ3JV2Wta3nrxhyAMa7Vwhoi8nXVXZ-JkslQm1p_BQqWnpuA_hGja07PzYzdhb4D5MepPvYffilqvk"/>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
-        <div class="absolute bottom-0 left-0 p-6 z-10 w-full">
-          <h4 class="text-white text-xl font-bold font-display uppercase tracking-wide group-hover:text-secondary transition-colors">Couplings</h4>
-          <p class="text-white/80 text-sm mt-1">Raptor Elastomeric Solutions</p>
-        </div>
+      <a class="rt-tile rt-tile--c rt-tile--photo rt-rv" style="--d:2" href="catalog.php?cat=coupling">
+        <span class="rt-tile__img"><img src="images/web/drive-train.webp" alt="Motor, coupling and gearbox on a test stand" width="1184" height="880" loading="lazy" decoding="async"></span>
+        <span class="rt-tile__top"><span>03 · Couplings</span><span class="rt-tile__go"><?= rt_icon('arrow') ?></span></span>
+        <span><span class="rt-tile__title">Couplings</span><span class="rt-tile__sub">Raptor · Para-Flex</span></span>
       </a>
-
-      <!-- Card 4 -->
-      <a class="relative group overflow-hidden bg-primary border-4 border-transparent hover:border-secondary transition-all aspect-[4/5] flex" href="catalog.php?cat=iiot">
-        <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" alt="IIoT Solutions" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR2-7IqwuqbMt_4-E2aL2fyY91jLTxQygd8psva_FD5B9FEfpYpCF-rTFX_d1FMnoMKGz1V2lazuO92tZOBGsoIGI6hrbW0Ot12qzZcaQBWa02iehd3CUBXGjZrlkZHjt498TwxQpxYNDE2DvkU2wh22SOcdjrakUSAY2c_Wz0DeBpkzegcwnMFdZg6h5j1B-eFV_GlgJDxZJPBuG-jUpLDL_wrOrFM7JvVwBxX-Ek9R-gDxNHjrFyTQ7s-UJvET12a4qEhYKyO0tT"/>
-        <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
-        <div class="absolute bottom-0 left-0 p-6 z-10 w-full">
-          <h4 class="text-white text-xl font-bold font-display uppercase tracking-wide group-hover:text-secondary transition-colors">IIoT Solutions</h4>
-          <p class="text-white/80 text-sm mt-1">Optify Smart Sensors</p>
-        </div>
+      <a class="rt-tile rt-tile--d rt-rv" href="catalog.php?cat=iiot" data-live>
+        <span class="rt-wave" aria-hidden="true"><span class="rt-wave__track">
+          <?php for ($copy = 0; $copy < 2; $copy++): ?>
+          <svg viewBox="0 0 800 130" preserveAspectRatio="none"><path class="g" d="M0 65H800M0 25H800M0 105H800"/><path class="s2" d="<?= $waveSoft ?>"/><path class="s" d="<?= $waveMain ?>"/></svg>
+          <?php endfor; ?>
+        </span></span>
+        <span class="rt-tile__top"><span>04 · Monitoring</span><span class="rt-tile__go"><?= rt_icon('arrow') ?></span></span>
+        <span>
+          <span class="rt-tile__title">Optify sensors</span>
+          <span class="rt-tile__chips"><span>Tri-axial vibration</span><span>Temperature</span><span>Up to 3-year battery</span><span>IP69K</span></span>
+        </span>
       </a>
-
+      <a class="rt-tile rt-tile--e rt-tile--photo rt-rv" style="--d:1" href="tools.php">
+        <span class="rt-tile__img"><img src="images/web/groz-wall.webp" alt="Groz tools on display at Rolltech" width="1024" height="1024" loading="lazy" decoding="async"></span>
+        <span class="rt-tile__top"><span>05 · Groz tools</span><span class="rt-tile__go"><?= rt_icon('arrow') ?></span></span>
+        <span><span class="rt-tile__title"><?= number_format($nTools) ?> Groz tools</span><span class="rt-tile__sub"><?= count($GROZ_CATEGORIES) ?> categories · official MRP</span></span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- Our Reach / Branch Locations (Adapted from Stitch file) -->
-<section class="px-6 lg:px-20 py-20 bg-primary/5 border-t border-border-std">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-    <div class="flex flex-col gap-6">
-      <h2 class="text-primary text-sm font-bold uppercase tracking-widest font-mono">Nationwide Support</h2>
-      <h3 class="text-text-main text-3xl lg:text-4xl font-bold font-display uppercase leading-none">Our Reach Across India</h3>
-      <p class="text-muted text-lg leading-relaxed">
-        Strategically positioned to serve the Indian industrial heartland. With physical locations and a network of technical engineers, Rolltech ensures that factory-backed Dodge support is always nearby.
-      </p>
-      <div class="grid grid-cols-2 gap-4 mt-4 text-sm font-bold font-display uppercase text-primary">
-        <div class="flex items-center gap-3"><div class="h-2 w-2 rounded-full bg-secondary"></div> Surat (HQ)</div>
-        <div class="flex items-center gap-3"><div class="h-2 w-2 rounded-full bg-secondary"></div> Ahmedabad</div>
-        <div class="flex items-center gap-3"><div class="h-2 w-2 rounded-full bg-secondary"></div> Mumbai</div>
-        <div class="flex items-center gap-3"><div class="h-2 w-2 rounded-full bg-secondary"></div> Pune</div>
-        <div class="flex items-center gap-3"><div class="h-2 w-2 rounded-full bg-secondary"></div> Delhi NCR</div>
-        <div class="flex items-center gap-3"><div class="h-2 w-2 rounded-full bg-secondary"></div> Chennai</div>
+<!-- 05 Numbers -->
+<section class="rt-sec rt-dark" style="padding-block:clamp(72px,9vw,130px)">
+  <div class="rt-wrap">
+    <div class="rt-sechead">
+      <div>
+        <p class="rt-label rt-rv">Why Rolltech</p>
+        <h2 class="rt-h2 rt-words"><?= rt_words('Uptime insurance for your plant.', ['plant.']) ?></h2>
       </div>
-      <a href="contact.php" class="mt-4 bg-primary text-white font-display font-bold uppercase tracking-wide px-8 py-3 w-fit hover:bg-primary-dark transition-colors">Contact Nearest Branch</a>
+      <p class="rt-lead rt-rv" style="--d:2">Leading Indian industries trust Rolltech and Dodge because we provide more than parts. We provide reliability.</p>
     </div>
-    <div class="border-4 border-white shadow-xl bg-white min-h-[400px] flex items-center justify-center overflow-hidden p-4">
-      <!-- Minimal geographic map depiction from Stitch -->
-      <img class="w-full h-full object-contain mix-blend-multiply opacity-60 grayscale hover:grayscale-0 transition-all duration-500" alt="India Locations Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ0B7rTA9p3xaGzJHvRzMaQaJuaWoZ8QK0rEJAwHOGmOK5olvtJDPBWHt7PwCSZE7oa3YOjRi0F96Mm7uwerCVR_H2zMR0z7DGTBV6oNRr-M2T-E-SCS2YhXo4t1uSHoYc1btesW7cNhWIFXmSgOWAKWV9bUiEH_MQrvq1Kvm_JlmEXfuXhdKSUmeWYBWbvATaJub4FHS0OPdkO0aoBJ9Uk6byhH2O4XAYh3OFrD_pMbcorSI6GOEMZAWWESpxUsKfQwR6FwLG5uXi"/>
+    <div class="rt-stats rt-rv">
+      <div class="rt-stat"><span class="rt-stat__num" data-odo>1985</span><span class="rt-stat__label">Serving industry since</span></div>
+      <div class="rt-stat"><span class="rt-stat__num"><span data-odo><?= number_format($nTools) ?></span></span><span class="rt-stat__label">Groz tools listed with MRP</span></div>
+      <div class="rt-stat"><span class="rt-stat__num" data-odo><?= $nDocs ?></span><span class="rt-stat__label">Manuals, catalogues and drawings</span></div>
+      <div class="rt-stat"><span class="rt-stat__num" data-odo><?= count($places) ?></span><span class="rt-stat__label">Cities with Rolltech support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Groz -->
+<section class="rt-sec rt-paper">
+  <div class="rt-wrap rt-groz">
+    <div class="rt-groz__media rt-rv">
+      <img src="images/web/groz-wall.webp" alt="Groz tool wall in the Rolltech store" width="1024" height="1024" loading="lazy" decoding="async">
+      <div class="rt-groz__badge"><strong>MRP</strong><span>Official Groz prices</span></div>
+    </div>
+    <div class="rt-groz__copy">
+      <p class="rt-label rt-rv">Groz tools</p>
+      <h2 class="rt-h2 rt-words"><?= rt_words(number_format($nTools) . ' Groz tools. Official MRP.', [number_format($nTools)]) ?></h2>
+      <p class="rt-lead rt-rv">Hand and precision tools, lubrication, fluid handling and workshop equipment, sourced through Rolltech with genuine warranty.</p>
+      <div class="rt-bars" data-reveal>
+        <?php $i = 0; foreach ($GROZ_CATEGORIES as $key => $name): $n = (int)($grozCount[$key] ?? 0); ?>
+        <a class="rt-bar" href="tools.php?cat=<?= urlencode($key) ?>#tools" style="--d:<?= $i++ ?>">
+          <span class="rt-bar__name"><?= htmlspecialchars($name) ?><?= rt_icon('arrow') ?></span>
+          <span class="rt-bar__n"><?= $n ?></span>
+          <span class="rt-bar__track"><span class="rt-bar__fill" style="--v:<?= round(max($n / $grozMax, .02), 3) ?>"></span></span>
+        </a>
+        <?php endforeach; ?>
+      </div>
+      <a class="rt-btn rt-btn--dark rt-rv" href="tools.php">See all Groz tools <?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Reach across India (interactive map) -->
+<section class="rt-sec rt-dark rt-reach" id="reach" data-live>
+  <div class="rt-wrap rt-reach__grid">
+    <div class="rt-reach__copy">
+      <p class="rt-label rt-rv">Nationwide support</p>
+      <h2 class="rt-h2 rt-words"><?= rt_words('Our reach across India.', ['India.']) ?></h2>
+      <p class="rt-lead rt-rv">Head office and warehouse in Surat, with Rolltech engineers in India’s industrial hubs. Move over the map, or tap a city, to see the support nearest your plant.</p>
+      <div class="rt-cities rt-rv">
+        <?php foreach ($places as $key => $p): ?>
+        <button class="rt-cityb<?= !empty($p['hq']) ? ' rt-cityb--hq' : '' ?>" type="button" data-city="<?= $key ?>">
+          <i></i><strong><?= $p['name'] ?></strong>
+          <small><?= !empty($p['hq']) ? 'Head office · warehouse' : '≈ ' . number_format($p['km']) . ' km from Surat' ?></small>
+        </button>
+        <?php endforeach; ?>
+      </div>
+      <div class="rt-hero__actions rt-rv">
+        <a class="rt-btn rt-btn--primary" href="contact.php">Contact nearest branch <?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></a>
+        <a class="rt-btn rt-btn--ghost" href="tel:+918000104000"><?= rt_icon('phone') ?> +91 80001 04000</a>
+      </div>
+    </div>
+
+    <div class="rt-map rt-rv" data-map data-proj="<?= rt_india_proj() ?>">
+      <div class="rt-map__area">
+        <svg class="rt-map__india" viewBox="0 0 <?= RT_INDIA_W ?> <?= RT_INDIA_H ?>" aria-hidden="true">
+          <defs><pattern id="rt-dotpat" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="1.7" fill="rgba(255,255,255,.17)"/></pattern></defs>
+          <path id="rt-in-main" class="rt-map__land" pathLength="1" d="<?= RT_INDIA_MAIN ?>"/>
+          <use href="#rt-in-main" class="rt-map__dotfill"/>
+          <path class="rt-map__isl" d="<?= RT_INDIA_ISLANDS ?>"/>
+          <g class="rt-map__dots"><?= RT_INDIA_DOTS ?></g>
+        </svg>
+        <svg class="rt-map__routes" viewBox="0 0 <?= RT_INDIA_W ?> <?= RT_INDIA_H ?>" aria-hidden="true">
+          <?php foreach ($places as $key => $p): if (!empty($p['hq'])) continue; ?>
+          <path id="rt-r-<?= $key ?>" class="rt-route" data-city="<?= $key ?>" d="<?= $route($p) ?>"/>
+          <?php endforeach; ?>
+          <line class="rt-probe" x1="0" y1="0" x2="0" y2="0"/>
+          <circle class="rt-probe-dot" r="10" cx="-50" cy="-50"/>
+          <?php $j = 0; foreach ($places as $key => $p): if (!empty($p['hq'])) continue; $dur = round(1.5 + $p['km'] / 700, 2); ?>
+          <circle class="rt-parcel" r="7" opacity="0">
+            <animateMotion dur="<?= $dur ?>s" begin="<?= 2.2 + $j * .35 ?>s" repeatCount="indefinite"><mpath href="#rt-r-<?= $key ?>"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.82;1" dur="<?= $dur ?>s" begin="<?= 2.2 + $j++ * .35 ?>s" repeatCount="indefinite"/>
+          </circle>
+          <?php endforeach; ?>
+        </svg>
+        <div class="rt-pins">
+          <?php foreach ($places as $key => $p): $hqp = !empty($p['hq']); ?>
+          <button class="rt-pin<?= $hqp ? ' rt-pin--hq' : '' ?><?= $p['side'] === 'l' ? ' rt-pin--l' : '' ?>" type="button" data-city="<?= $key ?>"
+            data-x="<?= $p['x'] ?>" data-y="<?= $p['y'] ?>" data-lat="<?= $p['lat'] ?>" data-lon="<?= $p['lon'] ?>" data-km="<?= $p['km'] ?>" data-name="<?= $p['name'] ?>"
+            style="--x:<?= round($p['x'] / RT_INDIA_W * 100, 3) ?>%;--y:<?= round($p['y'] / RT_INDIA_H * 100, 3) ?>%"
+            aria-label="<?= $p['name'] ?><?= $hqp ? ', head office and warehouse' : ', support hub' ?>">
+            <span class="rt-pin__ring"></span><span class="rt-pin__dot"></span><span class="rt-pin__label"><?= $p['name'] ?><?= $hqp ? '<b>HQ</b>' : '' ?></span>
+          </button>
+          <?php endforeach; ?>
+        </div>
+        <div class="rt-map__read" aria-hidden="true"><span data-read-a><?= sprintf('%.2f°N · %.2f°E', $hq['lat'], $hq['lon']) ?></span><span data-read-b>Rolltech HQ · <b>Surat</b></span></div>
+      </div>
+      <div class="rt-map__card" aria-live="polite">
+        <div class="in">
+          <span class="k">Head office · Warehouse</span>
+          <span class="n">Surat</span>
+          <span class="m">A-Wing, Industrial Estate, Surat 395010, Gujarat</span>
+          <div class="a"><a class="rt-btn rt-btn--primary" href="tel:+918000104000"><?= rt_icon('phone') ?><span class="t">Call</span></a><a class="rt-btn rt-btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=A-Wing%20Industrial%20Estate%20Surat%20395010" target="_blank" rel="noopener">Directions</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Technical library -->
+<section class="rt-sec rt-paper" style="padding-bottom:clamp(84px,10vw,140px)">
+  <div class="rt-wrap">
+    <div class="rt-lib rt-rv">
+      <div class="rt-lib__copy">
+        <p class="rt-label">Technical library</p>
+        <h2 class="rt-h2">Every manual, one search away.</h2>
+        <p class="rt-lead">Installation manuals, engineering catalogues and drawings for Dodge products, free to download.</p>
+        <form class="rt-lsearch" action="library.php#docs" method="get" role="search">
+          <?= rt_icon('search') ?>
+          <input type="search" name="q" placeholder="e.g. Torque-Arm, S-2000, Raptor" aria-label="Search the technical library">
+          <button class="rt-btn rt-btn--dark" type="submit">Search</button>
+        </form>
+      </div>
+      <div class="rt-docs">
+        <?php foreach ($libLinks as $l): ?>
+        <a class="rt-doc" href="library.php?shelf=<?= urlencode($l['shelf']) ?>#docs">
+          <span class="rt-doc__icon"><?= rt_icon($l['icon']) ?></span>
+          <span><strong><?= $l['label'] ?></strong><span><?= (int)($shelfCount[$l['shelf']] ?? 0) ?> files</span></span>
+        </a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Call to action -->
+<section class="rt-sec rt-final">
+  <div class="rt-wrap rt-final__grid">
+    <div>
+      <p class="rt-label rt-rv">Talk to Rolltech</p>
+      <h2 class="rt-final__h rt-words" style="margin-top:22px"><?= rt_words('Need a part today?') ?></h2>
+      <p class="rt-lead rt-rv">Send us your part list or call the sales desk in Surat. Our engineers help you pick the right Dodge part.</p>
+    </div>
+    <div class="rt-acts rt-rv" style="--d:2">
+      <a class="rt-act" href="tel:+918000104000"><span class="rt-act__icon"><?= rt_icon('phone') ?></span><span><strong>+91 80001 04000</strong><span>Call the sales desk</span></span><?= rt_icon('arrow') ?></a>
+      <a class="rt-act" href="mailto:crm@rolltech.in"><span class="rt-act__icon"><?= rt_icon('mail') ?></span><span><strong>crm@rolltech.in</strong><span>Email your enquiry or part list</span></span><?= rt_icon('arrow') ?></a>
+      <a class="rt-act" href="contact.php"><span class="rt-act__icon"><?= rt_icon('tag') ?></span><span><strong>Request a quote</strong><span>Tell us the parts you need</span></span><?= rt_icon('arrow') ?></a>
     </div>
   </div>
 </section>
