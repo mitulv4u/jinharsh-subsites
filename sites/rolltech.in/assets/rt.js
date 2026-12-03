@@ -18,9 +18,9 @@
   var mk = function (tag, cls, text) { var e = d.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   /* ---------- one scroll handler, one resize handler ---------- */
-  var scrollJobs = [], resizeJobs = [], ticking = false;
-  var runScroll = function () { ticking = false; var y = w.pageYOffset; for (var i = 0; i < scrollJobs.length; i++) scrollJobs[i](y); };
-  w.addEventListener('scroll', function () { if (!ticking) { ticking = true; raf(runScroll); } }, { passive: true });
+  var scrollJobs = [], resizeJobs = [], ticking = false, ranY = -1;
+  var runScroll = function () { ticking = false; var y = w.pageYOffset; ranY = y; for (var i = 0; i < scrollJobs.length; i++) scrollJobs[i](y); };
+  w.addEventListener('scroll', function () { if (!ticking && w.pageYOffset !== ranY) { ticking = true; raf(runScroll); } }, { passive: true });
   var resizeT = 0;
   var runResize = function () { for (var i = 0; i < resizeJobs.length; i++) resizeJobs[i](); runScroll(); };
   w.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(runResize, 100); });
@@ -29,6 +29,47 @@
   /* ---------- overlays (menu, search) lock the page behind them ---------- */
   var overlays = 0;
   var lock = function (on) { overlays = Math.max(0, overlays + (on ? 1 : -1)); root.classList.toggle('rt-lock', overlays > 0); };
+
+  /* ---------- gentle wheel scrolling ----------
+     On a computer one mouse-wheel notch throws the page a long way at once. Here a notch only says where the page
+     should go, and the page glides there and slows down softly, like a phone. Phones and tablets keep their own
+     scrolling (fingers send no wheel events). Off for visitors who ask for less motion, while the menu, search or
+     tool panel is open, and over anything that scrolls by itself (lists, panels, the message box). Keys, the scroll
+     bar, links and the page's own jumps take over at once. */
+  if (!reduce && fine) {
+    var gOn = false, gPos = 0, gTo = 0, gLast = 0, gT = 0, gEase = 4.6;
+    var gMax = function () { return Math.max(0, (d.scrollingElement || root).scrollHeight - w.innerHeight); };
+    var scrollsItself = function (el, dy) {
+      for (; el && el.nodeType === 1 && el !== d.body && el !== root; el = el.parentElement) {
+        if (!(el.scrollHeight > el.clientHeight + 1)) continue;
+        var oy = getComputedStyle(el).overflowY;
+        if (oy !== 'auto' && oy !== 'scroll') continue;
+        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+      }
+      return false;
+    };
+    var glide = function (now) {
+      if (!gOn) return;
+      if (Math.abs(w.pageYOffset - gLast) > 2) { gOn = false; return; } // something else moved the page: let it
+      var dt = gT ? clamp(now - gT, 0, 100) / 1000 : 1 / 60; gT = now;
+      gPos += (gTo - gPos) * (1 - Math.exp(-gEase * dt)); // the same glide at 60, 120 or 240 frames a second
+      if (Math.abs(gTo - gPos) < .4) { gPos = gTo; gOn = false; }
+      w.scrollTo(0, gPos);
+      gLast = w.pageYOffset;
+      runScroll(); // scroll effects move in this same frame, not one frame behind the page
+      if (gOn) raf(glide);
+    };
+    w.addEventListener('wheel', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || overlays || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (scrollsItself(e.target, e.deltaY)) return;
+      e.preventDefault();
+      var notch = e.deltaMode !== 0 || Math.abs(e.deltaY) >= 50; // a mouse wheel; touchpads send many small steps
+      var dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? w.innerHeight * .8 : 1);
+      gEase = notch ? 4.6 : 9;
+      if (!gOn) { gPos = gTo = gLast = w.pageYOffset; gT = 0; gOn = true; raf(glide); }
+      gTo = clamp(gTo + dy * (notch ? .6 : 1), 0, gMax());
+    }, { passive: false });
+  }
 
   /* ---------- header: slides away on the way down, back on the way up ---------- */
   var header = d.getElementById('rt-header');
