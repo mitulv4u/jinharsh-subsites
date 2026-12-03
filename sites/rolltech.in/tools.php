@@ -88,12 +88,12 @@ $nTools = count($all);
 <section class="rt-pagehead rt-dark rt-gridbg rt-tools-head" data-live>
   <div class="rt-wrap rt-pagehead__grid">
     <div class="rt-pagehead__copy">
-      <p class="rt-label rt-rv">Groz tools · official MRP</p>
+      <p class="rt-label rt-now">Groz tools · official MRP</p>
       <h1 class="rt-display rt-display--page rt-words" data-now><?= rt_words(number_format($nTools) . ' Groz tools. Official MRP.', [number_format($nTools)]) ?></h1>
-      <p class="rt-lead rt-rv" style="--d:1">Hand tools, lubrication, fluid handling and workshop equipment. Search by part number or name and add what you need to your quote list.</p>
+      <p class="rt-lead rt-now" style="--d:1">Hand tools, lubrication, fluid handling and workshop equipment. Search by part number or name and add what you need to your quote list.</p>
     </div>
     <div class="rt-pagehead__art rt-gwall" aria-hidden="true">
-      <div class="rt-gwall__photo"><img src="images/web/groz-wall.webp" alt="" width="1024" height="1024" decoding="async"></div>
+      <div class="rt-gwall__photo"><img src="images/web/groz-wall.webp" alt="" width="1024" height="1024" loading="lazy" fetchpriority="low" decoding="async"></div>
       <svg class="rt-stamp" viewBox="0 0 200 200" focusable="false">
         <defs><path id="rt-stamp-c" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
         <circle cx="100" cy="100" r="96" class="rt-stamp__bg"/>
@@ -150,6 +150,7 @@ $nTools = count($all);
 
     <p class="rt-tcount" aria-live="polite" data-tcount><?= $total === $nTools ? 'All ' . number_format($total) . ' tools' : number_format($total) . ' of ' . number_format($nTools) . ' tools' ?></p>
 
+    <h2 class="rt-sr">Tools</h2>
     <div class="rt-tgrid" data-tgrid>
       <?php foreach ($shown as $k => $t) echo $card($t, $k); ?>
     </div>
@@ -186,7 +187,7 @@ $nTools = count($all);
     <form class="rt-ask__form rt-why__ask rt-rv" action="contact.php#quote" method="get">
       <label class="rt-sr" for="rt-ask-groz">Groz part number</label>
       <span class="rt-ask__field"><?= rt_icon('tag') ?><input id="rt-ask-groz" name="part" type="text" placeholder="Not listed? Type any Groz part number" maxlength="80" autocomplete="off" required></span>
-      <button class="rt-btn rt-btn--primary" type="submit"><span>Add to quote</span><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></button>
+      <button class="rt-btn rt-btn--primary" type="submit" aria-label="Add to quote"><span>Add to quote</span><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></button>
     </form>
   </div>
 </section>

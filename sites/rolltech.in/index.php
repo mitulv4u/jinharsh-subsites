@@ -97,30 +97,30 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2
 <section class="rt-hero rt-dark rt-gridbg" data-live>
   <div class="rt-wrap rt-hero__grid">
     <div class="rt-hero__copy">
-      <p class="rt-label rt-rv">Authorized Dodge distributor · Surat · Since 1985</p>
+      <p class="rt-label rt-now">Authorized Dodge distributor · Surat · Since 1985</p>
       <h1 class="rt-display rt-words" data-now><?= rt_words('Keep India’s machines turning.', ['turning.']) ?></h1>
-      <p class="rt-lead rt-rv" style="--d:3">Genuine Dodge bearings, gearing and couplings, plus <?= number_format($nTools) ?> Groz tools at official MRP. Stocked in Surat, shipped across India.</p>
-      <form class="rt-hsearch rt-rv" style="--d:4" action="search.php" method="get" role="search" data-pal-form>
+      <p class="rt-lead rt-now" style="--d:3">Genuine Dodge bearings, gearing and couplings, plus <?= number_format($nTools) ?> Groz tools at official MRP. Stocked in Surat, shipped across India.</p>
+      <form class="rt-hsearch rt-now" style="--d:4" action="search.php" method="get" role="search" data-pal-form>
         <?= rt_icon('search') ?>
         <input type="search" name="q" placeholder="Search <?= number_format($nAll) ?> parts, tools and manuals" aria-label="Search parts, tools and manuals" autocomplete="off" data-pal-input>
         <kbd>/</kbd>
-        <button class="rt-btn rt-btn--primary" type="submit"><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?><span class="rt-sr">Search</span></button>
+        <button class="rt-btn rt-btn--primary" type="submit" aria-label="Search"><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></button>
       </form>
-      <div class="rt-chips rt-rv" style="--d:5">
+      <div class="rt-chips rt-now" style="--d:5">
         <span class="rt-chips__label">Popular</span>
         <a class="rt-chip" href="search.php?q=Type+E" data-pal-q="Type E">Type E</a>
         <a class="rt-chip" href="search.php?q=Torque-Arm" data-pal-q="Torque-Arm">Torque-Arm II</a>
         <a class="rt-chip" href="search.php?q=Raptor" data-pal-q="Raptor">Raptor</a>
         <a class="rt-chip" href="search.php?q=grease+gun" data-pal-q="grease gun">Grease guns</a>
       </div>
-      <ul class="rt-ticks rt-rv" style="--d:6">
+      <ul class="rt-ticks rt-now" style="--d:6">
         <li><?= rt_icon('check') ?>100% genuine</li>
         <li><?= rt_icon('shield') ?>Factory warranty</li>
         <li><?= rt_icon('truck') ?>24-hour dispatch on stocked items</li>
       </ul>
     </div>
 
-    <div class="rt-stage" aria-label="Animated drawing of a Dodge mounted bearing">
+    <div class="rt-stage" role="img" aria-label="Animated drawing of a Dodge mounted bearing">
       <div class="rt-bear__rig" data-tilt>
         <div class="rt-part" style="--z:0px"><div class="rt-part__in" style="--k:0"><?= rt_part('housing') ?></div></div>
         <div class="rt-part" style="--z:18px"><div class="rt-part__in" style="--k:1"><?= rt_part('outer') ?></div></div>
@@ -146,7 +146,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2
 </section>
 
 <!-- 02 Marquee -->
-<div class="rt-marquee" data-live aria-label="Product lines">
+<div class="rt-marquee" role="marquee" data-live aria-label="Product lines">
   <div class="rt-marquee__track">
     <?php for ($copy = 0; $copy < 2; $copy++): ?>
     <div class="rt-marquee__set"<?= $copy ? ' aria-hidden="true"' : '' ?>>
@@ -164,7 +164,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2
         <p class="rt-label">Inside the part</p>
         <h2 class="rt-h2 rt-words"><?= rt_words('What’s inside a mounted bearing.', ['bearing.']) ?></h2>
         <ol class="rt-steps">
-          <span class="rt-steps__rail" aria-hidden="true"><span class="rt-steps__fill"></span></span>
+          <li class="rt-steps__rail" aria-hidden="true"><span class="rt-steps__fill"></span></li>
           <?php foreach ($inSteps as $i => $s): ?>
           <li class="rt-step<?= $i === 0 ? ' is-on' : '' ?>" data-from="<?= $s['from'] ?>">
             <span class="rt-step__n"><?= sprintf('%02d', $i + 1) ?></span>

@@ -300,7 +300,8 @@
   var odos = $$('[data-odo]');
   odos.forEach(function (el) {
     var t = el.textContent.trim(), c = 0;
-    el.setAttribute('aria-label', t); el.textContent = ''; el.classList.add('rt-odo');
+    // screen readers get the number as plain text; the rolling digits are only for the eye
+    el.textContent = ''; el.classList.add('rt-odo'); el.appendChild(mk('span', 'rt-sr', t));
     t.split('').forEach(function (ch) {
       if (/\d/.test(ch)) {
         var col = mk('span', 'rt-odo__col'), strip = mk('span', 'rt-odo__strip');
@@ -693,7 +694,8 @@
     var svg = function (p, c) { return '<svg class="rt-i ' + c + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>'; };
     var plusSvg = svg('<path d="M12 5v14M5 12h14"/>', 'rt-i--plus');
     var okSvg = svg('<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/>', 'rt-i--ok');
-    var fmt = function (n) { return n.toLocaleString('en-IN'); };
+    var nf = w.Intl && Intl.NumberFormat ? new Intl.NumberFormat('en-IN') : null; // one formatter, made once (toLocaleString builds a new one each call)
+    var fmt = function (n) { return nf ? nf.format(n) : String(n); };
 
     var cardHtml = function (t, k, anim) {
       return '<article class="rt-tool' + (anim ? ' is-new' : '') + '" style="--i:' + (k % 12) + '">' +
@@ -745,12 +747,21 @@
         if (more.getBoundingClientRect().top < w.innerHeight + 700) { renderNext(true); fill(); }
       }, 80);
     };
+    // on first load the page already holds the right cards (drawn by the server): keep them instead of drawing them again
+    var keepServer = function () {
+      var have = tGrid.querySelectorAll('[data-tool]');
+      if (!have.length || have.length > list.length) return false;
+      for (var k = 0; k < have.length; k++) if (have[k].getAttribute('data-tool') !== list[k].t.sku) return false;
+      shown = have.length; paintMore(); return true;
+    };
     var apply = function (opt) {
       opt = opt || {};
       compute();
-      tGrid.textContent = '';
-      shown = 0;
-      renderNext(opt.anim !== false);
+      if (!(opt.keep && keepServer())) {
+        tGrid.textContent = '';
+        shown = 0;
+        renderNext(opt.anim !== false);
+      }
       var total = list.length, q = st.q.trim();
       if (countEl) countEl.textContent = total === all.length ? 'All ' + fmt(total) + ' tools' : fmt(total) + ' of ' + fmt(all.length) + ' tools';
       if (empty) {
@@ -804,7 +815,7 @@
     if ('IntersectionObserver' in w && more) {
       new IntersectionObserver(function (es) { if (es[0].isIntersecting) fill(); }, { rootMargin: '0px 0px 700px 0px' }).observe(more);
     }
-    apply({ anim: false });
+    apply({ anim: false, keep: true });
 
     // price ticket in the page head: a different tool every few seconds
     var tk = d.querySelector('[data-ticker]');

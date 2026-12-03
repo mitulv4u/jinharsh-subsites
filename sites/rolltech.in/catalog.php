@@ -61,9 +61,9 @@ $manualFor = function (array $p) use ($libDocs, $shelfFor, $catShort) {
 <section class="rt-pagehead rt-dark rt-gridbg" data-live>
   <div class="rt-wrap rt-pagehead__grid">
     <div class="rt-pagehead__copy">
-      <p class="rt-label rt-rv">Authorized Dodge distributor · Surat</p>
+      <p class="rt-label rt-now">Authorized Dodge distributor · Surat</p>
       <h1 class="rt-display rt-display--page rt-words" data-now><?= rt_words('Genuine Dodge parts.', ['Dodge']) ?></h1>
-      <p class="rt-lead rt-rv" style="--d:1">Mounted bearings, enclosed gearing, couplings and OPTIFY condition monitoring. Pick a family, add parts to your quote list and send it to us in one go.</p>
+      <p class="rt-lead rt-now" style="--d:1">Mounted bearings, enclosed gearing, couplings and OPTIFY condition monitoring. Pick a family, add parts to your quote list and send it to us in one go.</p>
     </div>
     <div class="rt-pagehead__art" aria-hidden="true">
       <div class="rt-xstage">
@@ -103,7 +103,7 @@ $manualFor = function (array $p) use ($libDocs, $shelfFor, $catShort) {
           <?= $kind === 'bear' ? rt_bearing_drawing($variant, $name) : rt_drawing($variant, $name) ?>
           <span class="rt-prod__tag"><?= rt_icon($catIcons[$p['cat']] ?? 'box') ?><?= htmlspecialchars($p['subcat'] ?? ($catShort[$p['cat']] ?? '')) ?></span>
           <?php if ($firstKey !== null): ?><span class="rt-prod__call"><b><?= htmlspecialchars($firstKey) ?></b><?= htmlspecialchars($specs[$firstKey]) ?></span><?php endif; ?>
-          <span class="rt-prod__no" aria-hidden="true"><?= sprintf('%02d', $i + 1) ?></span>
+          <span class="rt-prod__no" aria-hidden="true" data-n="<?= sprintf('%02d', $i + 1) ?>"></span>
         </div>
         <div class="rt-prod__body">
           <p class="rt-sku"><?= htmlspecialchars($p['sku']) ?></p>
@@ -142,7 +142,7 @@ $manualFor = function (array $p) use ($libDocs, $shelfFor, $catShort) {
     <form class="rt-ask__form rt-rv" action="contact.php#quote" method="get" data-ask>
       <label class="rt-sr" for="rt-ask-part">Dodge part number</label>
       <span class="rt-ask__field"><?= rt_icon('tag') ?><input id="rt-ask-part" name="part" type="text" placeholder="Part number, e.g. P2B-SC-108" maxlength="80" autocomplete="off" required></span>
-      <button class="rt-btn rt-btn--primary" type="submit"><span>Add to quote</span><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></button>
+      <button class="rt-btn rt-btn--primary" type="submit" aria-label="Add to quote"><span>Add to quote</span><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></button>
     </form>
   </div>
 </section>

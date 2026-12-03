@@ -23,7 +23,7 @@ $descriptions = [
 $title = $titles[$page] ?? 'Rolltech Inc.';
 $description = $descriptions[$page] ?? 'Rolltech Inc. — authorized Dodge distributor and Groz tools partner in Surat, Gujarat.';
 
-$RT_V = '20261203t4'; // bump when assets/rt.css or assets/rt.js change
+$RT_V = '20261203p2'; // bump when assets/rt.css or assets/rt.js change
 
 $nav = [
   'catalog' => 'Products',
@@ -45,9 +45,8 @@ $nav = [
 <meta property="og:description" content="<?= htmlspecialchars($description) ?>">
 <meta property="og:image" content="images/web/warehouse.webp">
 <link rel="icon" href="images/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/rt.css?v=<?= $RT_V ?>">
 <script>
 // Turn on the motion styles. If the site script never arrives, show everything plainly after 3 seconds.
@@ -113,4 +112,4 @@ setTimeout(function () { if (!window.RT_READY) document.documentElement.classLis
   </div>
 </div>
 
-<div id="main" tabindex="-1"></div>
+<main id="main" tabindex="-1">

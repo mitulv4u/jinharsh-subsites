@@ -40,9 +40,9 @@ $allHits = array_sum($shelfHits);
 <section class="rt-pagehead rt-dark rt-gridbg rt-lib-head" data-live>
   <div class="rt-wrap rt-pagehead__grid">
     <div class="rt-pagehead__copy">
-      <p class="rt-label rt-rv">Technical library · free</p>
+      <p class="rt-label rt-now">Technical library · free</p>
       <h1 class="rt-display rt-display--page rt-words" data-now><?= rt_words($nDocs . ' Dodge manuals and catalogues.', [(string)$nDocs]) ?></h1>
-      <p class="rt-lead rt-rv" style="--d:1">Installation manuals, engineering catalogues, bulletins and application guides. Open them in your browser or download, no sign-up.</p>
+      <p class="rt-lead rt-now" style="--d:1">Installation manuals, engineering catalogues, bulletins and application guides. Open them in your browser or download, no sign-up.</p>
     </div>
     <div class="rt-pagehead__art rt-sheets" aria-hidden="true">
       <div class="rt-sheet rt-sheet--3"></div>

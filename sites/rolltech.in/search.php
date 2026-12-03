@@ -85,7 +85,7 @@ $suggest = ['Type E', 'Torque-Arm', 'Raptor', 'Grip-Tight', 'grease gun', 'torqu
     <form class="rt-hsearch" action="search.php" method="get" role="search">
       <?= rt_icon('search') ?>
       <input type="search" name="q" value="<?= htmlspecialchars($q) ?>" placeholder="Part number, series, tool or manual" aria-label="Search" maxlength="80" <?= $q === '' ? 'autofocus' : '' ?>>
-      <button class="rt-btn rt-btn--primary" type="submit"><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?><span class="rt-sr">Search</span></button>
+      <button class="rt-btn rt-btn--primary" type="submit" aria-label="Search"><?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></button>
     </form>
     <?php if ($total): ?>
     <div class="rt-chips">
