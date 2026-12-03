@@ -1,4 +1,6 @@
 
+</main>
+
 <footer class="rt-foot">
   <div class="rt-wrap">
     <div class="rt-foot__grid">
@@ -35,7 +37,7 @@
       </div>
     </div>
   </div>
-  <p class="rt-foot__word" aria-hidden="true">ROLLTECH</p>
+  <p class="rt-foot__word" aria-hidden="true" data-word="ROLLTECH"></p>
   <div class="rt-wrap">
     <div class="rt-foot__bottom">
       <span>© <?= date('Y') ?> Rolltech Inc. All rights reserved.</span>

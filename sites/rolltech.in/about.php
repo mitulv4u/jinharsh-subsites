@@ -34,9 +34,9 @@ $initials = function ($n) { return implode('', array_map(function ($w) { return 
 <section class="rt-pagehead rt-dark rt-gridbg rt-about-head" data-live>
   <div class="rt-wrap rt-pagehead__grid">
     <div class="rt-pagehead__copy">
-      <p class="rt-label rt-rv">About Rolltech · Surat</p>
+      <p class="rt-label rt-now">About Rolltech · Surat</p>
       <h1 class="rt-display rt-display--page rt-words" data-now><?= rt_words('Keeping India’s machines turning since 1985.', ['turning']) ?></h1>
-      <p class="rt-lead rt-rv" style="--d:1">Authorized channel partner for Dodge Industrial and Groz Tools in India. Stock in Surat, engineers on the phone, parts shipped across the country.</p>
+      <p class="rt-lead rt-now" style="--d:1">Authorized channel partner for Dodge Industrial and Groz Tools in India. Stock in Surat, engineers on the phone, parts shipped across the country.</p>
     </div>
     <div class="rt-pagehead__art rt-dial" aria-hidden="true" data-reveal>
       <svg class="rt-dial__svg" viewBox="0 0 200 200" focusable="false">
@@ -54,7 +54,7 @@ $initials = function ($n) { return implode('', array_map(function ($w) { return 
   </div>
 </section>
 
-<div class="rt-marquee" data-live aria-label="Brands we supply">
+<div class="rt-marquee" role="marquee" data-live aria-label="Brands we supply">
   <div class="rt-marquee__track">
     <?php for ($copy = 0; $copy < 2; $copy++): ?>
     <div class="rt-marquee__set"<?= $copy ? ' aria-hidden="true"' : '' ?>>
@@ -74,9 +74,9 @@ $initials = function ($n) { return implode('', array_map(function ($w) { return 
       <p class="rt-lead rt-rv" style="--d:2">A plant that stops costs money every hour. We keep genuine parts on the shelf and help you choose them, so the machine runs again quickly.</p>
     </div>
     <ol class="rt-pillars">
-      <li class="rt-rv"><span class="rt-pillars__n">01</span><?= rt_icon('box', 'rt-i rt-i--lg') ?><strong>Stock in Surat</strong><span>Dodge pillow blocks, MagnaGear drives, Raptor couplings and Groz tools on our shelves, ready to ship across India.</span></li>
-      <li class="rt-rv" style="--d:1"><span class="rt-pillars__n">02</span><?= rt_icon('wrench', 'rt-i rt-i--lg') ?><strong>Engineering help</strong><span>We check the application, load and shaft size with you, so the part fits and lasts.</span></li>
-      <li class="rt-rv" style="--d:2"><span class="rt-pillars__n">03</span><?= rt_icon('shield', 'rt-i rt-i--lg') ?><strong>Genuine parts only</strong><span>Authorized channel partner for Dodge Industrial and Groz Tools in India: no grey-market stock.</span></li>
+      <li class="rt-rv"><span class="rt-pillars__n" aria-hidden="true" data-n="01"></span><?= rt_icon('box', 'rt-i rt-i--lg') ?><strong>Stock in Surat</strong><span>Dodge pillow blocks, MagnaGear drives, Raptor couplings and Groz tools on our shelves, ready to ship across India.</span></li>
+      <li class="rt-rv" style="--d:1"><span class="rt-pillars__n" aria-hidden="true" data-n="02"></span><?= rt_icon('wrench', 'rt-i rt-i--lg') ?><strong>Engineering help</strong><span>We check the application, load and shaft size with you, so the part fits and lasts.</span></li>
+      <li class="rt-rv" style="--d:2"><span class="rt-pillars__n" aria-hidden="true" data-n="03"></span><?= rt_icon('shield', 'rt-i rt-i--lg') ?><strong>Genuine parts only</strong><span>Authorized channel partner for Dodge Industrial and Groz Tools in India: no grey-market stock.</span></li>
     </ol>
   </div>
 </section>

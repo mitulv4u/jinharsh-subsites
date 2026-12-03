@@ -11,9 +11,9 @@ $msg  = $doc !== '' ? 'Please send the manual or drawing for: ' . $doc : ($part 
 <section class="rt-pagehead rt-dark rt-gridbg rt-contact-head" data-live>
   <div class="rt-wrap rt-pagehead__grid">
     <div class="rt-pagehead__copy">
-      <p class="rt-label rt-rv">Contact · Surat</p>
+      <p class="rt-label rt-now">Contact · Surat</p>
       <h1 class="rt-display rt-display--page rt-words" data-now><?= rt_words('Tell us the part. We’ll do the rest.', ['rest.']) ?></h1>
-      <p class="rt-lead rt-rv" style="--d:1">Call the sales desk, email your part list, or send the quote list you built on this site. One message is enough.</p>
+      <p class="rt-lead rt-now" style="--d:1">Call the sales desk, email your part list, or send the quote list you built on this site. One message is enough.</p>
     </div>
     <ul class="rt-cways">
       <li class="rt-rv" style="--d:1">
