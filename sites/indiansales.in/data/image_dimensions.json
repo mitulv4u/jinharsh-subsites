@@ -1,0 +1,446 @@
+{
+  "assets/bearingnet_logo.png": {
+    "width": 552,
+    "height": 300
+  },
+  "assets/bearingnet_logo.webp": {
+    "width": 552,
+    "height": 300
+  },
+  "assets/media__1776164310085.png": {
+    "width": 600,
+    "height": 366
+  },
+  "assets/media__1776164310085.webp": {
+    "width": 600,
+    "height": 366
+  },
+  "assets/industry_mining_1777100668687.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_mining_1777100668687.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/gamet_bearing.png": {
+    "width": 500,
+    "height": 331
+  },
+  "assets/gamet_bearing.webp": {
+    "width": 500,
+    "height": 331
+  },
+  "assets/hero_industrial_bearing.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/hero_industrial_bearing.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/industry_marine_1777100618930.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_marine_1777100618930.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_pharma_1777100685715.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_pharma_1777100685715.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/timken_cylindrical_bearing.png": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/timken_cylindrical_bearing.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/timken_tapered_bearing.png": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/timken_tapered_bearing.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/industry_manufacturing_1777100703902.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_manufacturing_1777100703902.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_textile_1777100647362.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_textile_1777100647362.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_power_1777100597790.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_power_1777100597790.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/hero_bearings_ai.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/hero_bearings_ai.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/hero_bg.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/hero_bg.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/timken_oil_seal.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/timken_oil_seal.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/timken_brand_logo.png": {
+    "width": 240,
+    "height": 80
+  },
+  "assets/timken_brand_logo.webp": {
+    "width": 240,
+    "height": 80
+  },
+  "assets/regal_rexnord_logo.png": {
+    "width": 223,
+    "height": 106
+  },
+  "assets/regal_rexnord_logo.webp": {
+    "width": 223,
+    "height": 106
+  },
+  "assets/industry_steel_1777100579915.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_steel_1777100579915.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/gamet_bearings_logo.png": {
+    "width": 234,
+    "height": 79
+  },
+  "assets/gamet_bearings_logo.webp": {
+    "width": 234,
+    "height": 79
+  },
+  "assets/industry_cement_1777100566227.png": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/industry_cement_1777100566227.webp": {
+    "width": 720,
+    "height": 720
+  },
+  "assets/dodge_brand_logo.png": {
+    "width": 282,
+    "height": 116
+  },
+  "assets/dodge_brand_logo.webp": {
+    "width": 282,
+    "height": 116
+  },
+  "assets/dodge_mounted_bearing.png": {
+    "width": 500,
+    "height": 472
+  },
+  "assets/dodge_mounted_bearing.webp": {
+    "width": 500,
+    "height": 472
+  },
+  "assets/timken_ball_bearing.png": {
+    "width": 554,
+    "height": 360
+  },
+  "assets/timken_ball_bearing.webp": {
+    "width": 554,
+    "height": 360
+  },
+  "assets/timken_spherical_bearing.png": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/timken_spherical_bearing.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/timken_adapt_bearing.png": {
+    "width": 340,
+    "height": 257
+  },
+  "assets/timken_adapt_bearing.webp": {
+    "width": 340,
+    "height": 257
+  },
+  "assets/timken_ap_bearing.png": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/timken_ap_bearing.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/timken_thrust_bearing.png": {
+    "width": 491,
+    "height": 508
+  },
+  "assets/timken_thrust_bearing.webp": {
+    "width": 491,
+    "height": 508
+  },
+  "assets/industrial_hero_bg.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/industrial_hero_bg.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "assets/product img/rexnord_cylindrical_bearing.png": {
+    "width": 318,
+    "height": 377
+  },
+  "assets/product img/rexnord_cylindrical_bearing.webp": {
+    "width": 318,
+    "height": 377
+  },
+  "assets/product img/P_type_gamet.png": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/product img/P_type_gamet.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/product img/double_row_H gamet.png": {
+    "width": 447,
+    "height": 447
+  },
+  "assets/product img/double_row_H gamet.webp": {
+    "width": 447,
+    "height": 447
+  },
+  "assets/product img/spherical roller bearing.png": {
+    "width": 487,
+    "height": 512
+  },
+  "assets/product img/spherical roller bearing.webp": {
+    "width": 487,
+    "height": 512
+  },
+  "assets/product img/rexnord_ball_bearing.png": {
+    "width": 332,
+    "height": 306
+  },
+  "assets/product img/rexnord_ball_bearing.webp": {
+    "width": 332,
+    "height": 306
+  },
+  "assets/product img/rexnord_filament_bearing.png": {
+    "width": 516,
+    "height": 387
+  },
+  "assets/product img/rexnord_filament_bearing.webp": {
+    "width": 516,
+    "height": 387
+  },
+  "assets/product img/Cylindrical roller bearing rexnord.png": {
+    "width": 318,
+    "height": 377
+  },
+  "assets/product img/Cylindrical roller bearing rexnord.webp": {
+    "width": 318,
+    "height": 377
+  },
+  "assets/product img/ball bearing rexnord.png": {
+    "width": 332,
+    "height": 306
+  },
+  "assets/product img/ball bearing rexnord.webp": {
+    "width": 332,
+    "height": 306
+  },
+  "assets/product img/rexnord_couplings.png": {
+    "width": 407,
+    "height": 283
+  },
+  "assets/product img/rexnord_couplings.webp": {
+    "width": 407,
+    "height": 283
+  },
+  "assets/product img/Couplings Rexnord.png": {
+    "width": 407,
+    "height": 283
+  },
+  "assets/product img/Couplings Rexnord.webp": {
+    "width": 407,
+    "height": 283
+  },
+  "assets/product img/rexnord_sleeve_bearing.png": {
+    "width": 645,
+    "height": 387
+  },
+  "assets/product img/rexnord_sleeve_bearing.webp": {
+    "width": 645,
+    "height": 387
+  },
+  "assets/product img/rexnord_spherical_bearing.png": {
+    "width": 487,
+    "height": 512
+  },
+  "assets/product img/rexnord_spherical_bearing.webp": {
+    "width": 487,
+    "height": 512
+  },
+  "assets/product img/double_row_G gamet.png": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/product img/double_row_G gamet.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/product img/dodge_IP_bearing.png": {
+    "width": 553,
+    "height": 451
+  },
+  "assets/product img/dodge_IP_bearing.webp": {
+    "width": 553,
+    "height": 451
+  },
+  "assets/product img/Sleeve bearing.png": {
+    "width": 645,
+    "height": 387
+  },
+  "assets/product img/Sleeve bearing.webp": {
+    "width": 645,
+    "height": 387
+  },
+  "assets/product img/dodge_couplings.png": {
+    "width": 412,
+    "height": 485
+  },
+  "assets/product img/dodge_couplings.webp": {
+    "width": 412,
+    "height": 485
+  },
+  "assets/product img/Filament bearing.png": {
+    "width": 516,
+    "height": 387
+  },
+  "assets/product img/Filament bearing.webp": {
+    "width": 516,
+    "height": 387
+  },
+  "assets/product img/single_row_gamet.png": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/product img/single_row_gamet.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "assets/product img/dodge-mounted-ball-bearings.png": {
+    "width": 600,
+    "height": 416
+  },
+  "assets/product img/dodge-mounted-ball-bearings.webp": {
+    "width": 600,
+    "height": 416
+  },
+  "assets/product img/Dodge_S2000_bering.png": {
+    "width": 514,
+    "height": 485
+  },
+  "assets/product img/Dodge_S2000_bering.webp": {
+    "width": 514,
+    "height": 485
+  },
+  "assets/product img/PRODUCT IMG/spherical roller bearing.png": {
+    "width": 487,
+    "height": 512
+  },
+  "assets/product img/PRODUCT IMG/spherical roller bearing.webp": {
+    "width": 487,
+    "height": 512
+  },
+  "assets/product img/PRODUCT IMG/Cylindrical roller bearing rexnord.png": {
+    "width": 318,
+    "height": 377
+  },
+  "assets/product img/PRODUCT IMG/Cylindrical roller bearing rexnord.webp": {
+    "width": 318,
+    "height": 377
+  },
+  "assets/product img/PRODUCT IMG/ball bearing rexnord.png": {
+    "width": 332,
+    "height": 306
+  },
+  "assets/product img/PRODUCT IMG/ball bearing rexnord.webp": {
+    "width": 332,
+    "height": 306
+  },
+  "assets/product img/PRODUCT IMG/Couplings Rexnord.png": {
+    "width": 407,
+    "height": 283
+  },
+  "assets/product img/PRODUCT IMG/Couplings Rexnord.webp": {
+    "width": 407,
+    "height": 283
+  },
+  "assets/product img/PRODUCT IMG/Sleeve bearing.png": {
+    "width": 645,
+    "height": 387
+  },
+  "assets/product img/PRODUCT IMG/Sleeve bearing.webp": {
+    "width": 645,
+    "height": 387
+  },
+  "assets/product img/PRODUCT IMG/Filament bearing.png": {
+    "width": 516,
+    "height": 387
+  },
+  "assets/product img/PRODUCT IMG/Filament bearing.webp": {
+    "width": 516,
+    "height": 387
+  },
+  "assets/timken_ball_bearing.jpg": {
+    "width": 554,
+    "height": 360
+  },
+  "logo.png": {
+    "width": 700,
+    "height": 427
+  },
+  "logo.webp": {
+    "width": 700,
+    "height": 427
+  }
+}

@@ -1,0 +1,9 @@
+# robots.txt for Indian Sales
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /scratch/
+Disallow: /data/
+
+# Sitemaps
+Sitemap: https://www.indiansales.in/sitemap.xml
