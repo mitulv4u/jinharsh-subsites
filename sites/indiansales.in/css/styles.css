@@ -587,9 +587,9 @@ input:checked+.glass-slider:before {
 }
 
 .btn-gold {
-    background-color: var(--color-gold);
+    background-color: var(--color-orange-text);
     color: var(--color-white);
-    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.2);
+    box-shadow: 0 4px 14px rgba(194, 65, 12, 0.24);
 }
 
 .btn-full {
@@ -767,10 +767,12 @@ body.glass-mode .card {
     margin-bottom: 3rem;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-title {
     color: var(--color-white);
     margin-bottom: 1.5rem;
     font-size: 16px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -792,7 +794,7 @@ body.glass-mode .card {
     margin-bottom: 12px;
     font-size: 14px;
     transition: opacity 0.2s;
-    opacity: 0.85;
+    opacity: 0.94;
 }
 
 .footer-link:hover {
@@ -816,7 +818,7 @@ body.glass-mode .card {
 
 .footer-bottom p {
     color: var(--color-white);
-    opacity: 0.7;
+    opacity: 0.9;
     margin-bottom: 0;
 }
 
@@ -923,6 +925,7 @@ body.glass-mode .card {
     flex: 1 1 auto;
 }
 
+.contact-info-text h3,
 .contact-info-text h4 {
     font-size: 15px;
     margin-bottom: 3px;
@@ -1088,6 +1091,7 @@ body.glass-mode .card {
         font-size: 15px !important;
     }
 
+    .contact-info-text h3,
     .contact-info-text h4 {
         font-size: 12.5px !important;
         margin-bottom: 2px !important;
@@ -1396,9 +1400,9 @@ body.glass-mode .card {
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: var(--color-orange);
+    color: var(--color-orange-text);
     background: var(--color-peach-light);
-    border: 1px solid rgba(234, 88, 12, 0.2);
+    border: 1px solid rgba(234, 88, 12, 0.25);
     padding: 4px 12px;
     border-radius: var(--radius-pill);
 }
@@ -1478,9 +1482,18 @@ body.glass-mode .card {
     }
 }
 
+/* Performance: defer paint work on below-the-fold sections */
+.export-section-container,
+.process-steps-section,
+.final-cta-section,
+.footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+}
+
 /* --- Screenshot UI Alignment Styles --- */
 .hero-section {
-    background: linear-gradient(135deg, rgba(0, 80, 143, 0.82) 0%, rgba(0, 56, 101, 0.88) 100%), url('../assets/industrial_hero_bg.png') center center / cover no-repeat;
+    background: linear-gradient(135deg, rgba(0, 80, 143, 0.84) 0%, rgba(0, 56, 101, 0.90) 100%), url('../assets/industrial_hero_bg.webp') center center / cover no-repeat;
     color: var(--color-white);
     padding-top: 3.5rem;
     padding-bottom: 3.5rem;
@@ -1816,7 +1829,7 @@ button:active,
 
     .mobile-top-contact-btn.active {
         background: rgba(234, 88, 12, 0.12);
-        color: var(--color-orange);
+        color: var(--color-orange-text);
         border-color: var(--border-orange-hover);
         box-shadow: 0 2px 10px rgba(234, 88, 12, 0.14);
     }
@@ -1942,7 +1955,7 @@ button:active,
 
     .mobile-bottom-tab.active {
         background: rgba(234, 88, 12, 0.11);
-        color: var(--color-orange);
+        color: var(--color-orange-text);
         box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.22);
     }
 
@@ -2323,11 +2336,17 @@ button:active,
     }
 
     .footer-col h4,
-    .footer-grid h4 {
+    .footer-grid h4,
+    .footer-col .footer-title {
         font-size: 12px !important;
         font-weight: 700 !important;
         letter-spacing: 0.08em !important;
         margin-bottom: 8px !important;
+    }
+
+    .footer-col:nth-child(4) h4,
+    .footer-col:nth-child(4) .footer-title {
+        margin-bottom: 0 !important;
     }
 
     .footer-col p,
