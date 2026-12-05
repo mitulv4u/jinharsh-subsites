@@ -6,7 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Indian Sales | Authorized Timken, Dodge, Gamet & Rexnord Bearing Distributor India</title>
-    <link rel="icon" href="https://www.indiansales.in/logo-48x48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/logo-48x48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="/favicon-192x192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta name="description"
         content="Authorized distributor of Timken, Dodge, Gamet &amp; Rexnord bearings, couplings, and oil seals in India. Over 60,000 genuine parts in stock. Request a quote.">
     <link rel="canonical" href="https://www.indiansales.in/">
@@ -31,16 +36,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        as="style">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    </noscript>
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style"
         onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </noscript>
-    <link rel="stylesheet" href="./css/variables.css?v=1.3">
-    <link rel="stylesheet" href="./css/styles.css?v=1.6">
-    <script src="./js/security.js" defer></script>
+    <link rel="stylesheet" href="./css/variables.css?v=1.4">
+    <link rel="stylesheet" href="./css/styles.css?v=1.7">
     <script src="./js/animations.js?v=1.2" defer></script>
 
     <!-- Structured Data (JSON-LD) -->
@@ -53,7 +59,12 @@
           "@id": "https://www.indiansales.in/#organization",
           "name": "Indian Sales",
           "url": "https://www.indiansales.in/",
-          "logo": "https://www.indiansales.in/logo.webp",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.indiansales.in/favicon-512x512.png",
+            "width": 512,
+            "height": 512
+          },
           "description": "Authorized distributor of Timken, Dodge, Gamet, and Rexnord industrial bearings, couplings, and power transmission products in India.",
           "email": "internationalteam@indiansales.in",
           "foundingDate": "1991",
@@ -106,18 +117,18 @@
 <body class="glass-mode">
     <!-- Honeypot link/trap -->
     <a href="/admin/login" class="honey-link" style="display: none; position: absolute; left: -9999px;"
-        aria-hidden="true">Admin Login</a>
+        aria-hidden="true" tabindex="-1">Admin Login</a>
 
     <!-- Header -->
     <header class="header">
         <div class="container nav-container">
-            <a href="index.html" class="logo">
+            <a href="index.html" class="logo" aria-label="Indian Sales Home">
                 <div class="logo-chip">
-                    <img src="./logo.png" alt="Indian Sales" class="logo-img">
+                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img" fetchpriority="high" decoding="async">
                 </div>
             </a>
 
-            <nav class="desktop-nav">
+            <nav class="desktop-nav" aria-label="Main Navigation">
                 <ul class="nav-links">
                     <li><a href="index.html" class="nav-link active">Home</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
@@ -131,26 +142,26 @@
             <div class="header-contact">
 
                 <a href="mailto:internationalteam@indiansales.in" class="header-contact-item">
-                    <i class="fa-solid fa-envelope"></i>
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                     <span>Email Us</span>
                 </a>
             </div>
 
-            <button class="mobile-menu-btn">
-                <i class="fa-solid fa-bars"></i>
+            <button class="mobile-menu-btn" aria-label="Open Navigation Menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 <span>MENU</span>
             </button>
         </div>
     </header>
 
     <!-- Mobile Nav Drawer -->
-    <div class="nav-drawer">
+    <div class="nav-drawer" aria-hidden="true">
         <div class="drawer-header">
             <div class="logo-chip">
-                <img src="./logo.png" alt="Indian Sales" class="logo-img">
+                <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img" loading="lazy" decoding="async">
             </div>
-            <button class="close-menu-btn">
-                <i class="fa-solid fa-xmark"></i>
+            <button class="close-menu-btn" aria-label="Close Navigation Menu">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 <span>CLOSE</span>
             </button>
         </div>
@@ -165,9 +176,9 @@
         <div class="drawer-contact">
 
             <a href="mailto:internationalteam@indiansales.in" class="drawer-contact-item"><i
-                    class="fa-solid fa-envelope"></i> internationalteam@indiansales.in</a>
-            <a href="https://www.linkedin.com/company/indian-sales/" class="drawer-contact-item" target="_blank"><i
-                    class="fa-brands fa-linkedin"></i> Follow us on LinkedIn</a>
+                    class="fa-solid fa-envelope" aria-hidden="true"></i> internationalteam@indiansales.in</a>
+            <a href="https://www.linkedin.com/company/indian-sales/" class="drawer-contact-item" target="_blank" rel="noopener noreferrer"><i
+                    class="fa-brands fa-linkedin" aria-hidden="true"></i> Follow us on LinkedIn</a>
         </div>
     </div>
 
@@ -193,7 +204,8 @@
                 style="margin-bottom: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 4px;">
                 <div class="bearingnet-logo-wrap"
                     style="display: inline-flex; align-items: center; justify-content: center; height: 60px;">
-                    <img src="./assets/bearingnet_logo.png" alt="BearingNet Logo"
+                    <img src="./assets/bearingnet_logo.png" width="552" height="300" alt="BearingNet Logo"
+                        loading="lazy" decoding="async"
                         style="height: 100%; width: auto; object-fit: contain;">
                 </div>
                 <h2 class="bearingnet-title" style="color: #003865; font-size: 24px; font-weight: 800; margin: 0;">
@@ -367,30 +379,31 @@
                             <i class="fa-solid fa-circle-check"
                                 style="color: var(--color-gold); font-size: 24px; margin-top: 4px;"></i>
                             <div>
-                                <h4 style="margin-bottom: 4px;">35 Years of Reliability</h4>
+                                <h3 style="font-size: 1.05rem; margin-bottom: 4px;">35 Years of Reliability</h3>
                                 <p style="margin: 0;">A trusted name in industrial supply since 1991.</p>
                             </div>
                         </li>
                         <li style="display: flex; gap: 16px;">
-                            <i class="fa-solid fa-circle-check"
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"
                                 style="color: var(--color-gold); font-size: 24px; margin-top: 4px;"></i>
                             <div>
-                                <h4 style="margin-bottom: 4px;">Technical Expertise</h4>
+                                <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Technical Expertise</h3>
                                 <p style="margin: 0;">In-depth support for cross-referencing and application needs.</p>
                             </div>
                         </li>
                         <li style="display: flex; gap: 16px;">
-                            <i class="fa-solid fa-circle-check"
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"
                                 style="color: var(--color-gold); font-size: 24px; margin-top: 4px;"></i>
                             <div>
-                                <h4 style="margin-bottom: 4px;">Competitive Pricing</h4>
+                                <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Competitive Pricing</h3>
                                 <p style="margin: 0;">Direct distribution advantages passed on to our clients.</p>
                             </div>
                         </li>
                     </ul>
                 </div>
                 <div style="width: 100%;">
-                    <img src="./assets/industrial_hero_bg.png" alt="Industrial Facility" class="why-choose-img"
+                    <img src="./assets/industrial_hero_bg.webp" width="960" height="960" alt="Industrial Facility"
+                        class="why-choose-img" loading="lazy" decoding="async"
                         style="border-radius: 12px; box-shadow: var(--shadow-md); width: 100%; height: 320px; object-fit: cover; display: block;">
                 </div>
             </div>
@@ -403,24 +416,28 @@
             <h2 class="text-center" style="margin-bottom: 2rem;">Industries We Serve</h2>
             <div class="home-industries-grid">
                 <a href="industries.html" class="card" style="text-decoration: none; text-align: center;">
-                    <img src="./assets/industry_cement_1777100566227.png" alt="Cement" class="industry-card-img"
+                    <img src="./assets/industry_cement_1777100566227.webp" width="560" height="560" alt="Cement"
+                        class="industry-card-img" loading="lazy" decoding="async"
                         style="margin-bottom: 1rem; border-radius: 8px; width: 100%; height: 160px; object-fit: cover;">
-                    <h4 style="margin: 0;">Cement</h4>
+                    <h3 style="font-size: 1.05rem; margin: 0;">Cement</h3>
                 </a>
                 <a href="industries.html" class="card" style="text-decoration: none; text-align: center;">
-                    <img src="./assets/industry_steel_1777100579915.png" alt="Steel" class="industry-card-img"
+                    <img src="./assets/industry_steel_1777100579915.webp" width="560" height="560" alt="Steel"
+                        class="industry-card-img" loading="lazy" decoding="async"
                         style="margin-bottom: 1rem; border-radius: 8px; width: 100%; height: 160px; object-fit: cover;">
-                    <h4 style="margin: 0;">Steel</h4>
+                    <h3 style="font-size: 1.05rem; margin: 0;">Steel</h3>
                 </a>
                 <a href="industries.html" class="card" style="text-decoration: none; text-align: center;">
-                    <img src="./assets/industry_marine_1777100618930.png" alt="Marine" class="industry-card-img"
+                    <img src="./assets/industry_marine_1777100618930.webp" width="560" height="560" alt="Marine"
+                        class="industry-card-img" loading="lazy" decoding="async"
                         style="margin-bottom: 1rem; border-radius: 8px; width: 100%; height: 160px; object-fit: cover;">
-                    <h4 style="margin: 0;">Marine</h4>
+                    <h3 style="font-size: 1.05rem; margin: 0;">Marine</h3>
                 </a>
                 <a href="industries.html" class="card" style="text-decoration: none; text-align: center;">
-                    <img src="./assets/industry_mining_1777100668687.png" alt="Mining" class="industry-card-img"
+                    <img src="./assets/industry_mining_1777100668687.webp" width="560" height="560" alt="Mining"
+                        class="industry-card-img" loading="lazy" decoding="async"
                         style="margin-bottom: 1rem; border-radius: 8px; width: 100%; height: 160px; object-fit: cover;">
-                    <h4 style="margin: 0;">Mining</h4>
+                    <h3 style="font-size: 1.05rem; margin: 0;">Mining</h3>
                 </a>
             </div>
         </div>
@@ -434,26 +451,26 @@
                 <div class="card testimonial-card" style="border-left: 4px solid var(--color-gold);">
                     <p style="font-size: 18px; line-height: 1.6;">"Indian Sales has been our go-to partner for premium
                         bearings. Their technical support and fast delivery are unmatched."</p>
-                    <h4 style="font-size: 17px; color: var(--color-text-muted); margin: 0;">— Purchase Manager, Steel
-                        Manufacturing</h4>
+                    <h3 style="font-size: 17px; color: var(--color-text-muted); margin: 0;">— Purchase Manager, Steel
+                        Manufacturing</h3>
                 </div>
                 <div class="card testimonial-card" style="border-left: 4px solid var(--color-gold);">
                     <p style="font-size: 18px; line-height: 1.6;">"Finding genuine Timken and Dodge products was a
                         challenge until we partnered with Indian Sales. Highly recommended."</p>
-                    <h4 style="font-size: 17px; color: var(--color-text-muted); margin: 0;">— Maintenance Head, Power
-                        Plant</h4>
+                    <h3 style="font-size: 17px; color: var(--color-text-muted); margin: 0;">— Maintenance Head, Power
+                        Plant</h3>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Final CTA -->
-    <section class="section final-cta-section" style="background-color: var(--color-gold); text-align: center;">
+    <section class="section final-cta-section" style="background: var(--color-navy-gradient); text-align: center;">
         <div class="container">
-            <h2 style="color: var(--color-navy); font-size: 32px;">Ready to Optimize Your Operations?</h2>
-            <p style="color: var(--color-navy); font-weight: 600; margin-bottom: 1.5rem; font-size: 18px;">Get a quote
+            <h2 style="color: var(--color-white); font-size: 32px;">Ready to Optimize Your Operations?</h2>
+            <p style="color: rgba(255, 255, 255, 0.92); font-weight: 500; margin-bottom: 1.5rem; font-size: 18px;">Get a quote
                 on premium bearings and couplings today.</p>
-            <a href="contact.html" class="btn btn-primary" style="min-width: 280px;">Send Inquiry</a>
+            <a href="contact.html" class="btn btn-gold" style="min-width: 280px;">Send Inquiry</a>
         </div>
     </section>
 
@@ -462,13 +479,13 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <img src="./logo.png" alt="Indian Sales Logo"
-                        style="max-width: 120px; margin-bottom: 1rem; filter: brightness(0) invert(1);">
+                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales Logo" loading="lazy" decoding="async"
+                        style="max-width: 120px; height: auto; margin-bottom: 1rem; filter: brightness(0) invert(1);">
                     <p style="font-size: 16px;">Your reliable partner for top-quality bearings and power transmission
                         solutions. Empowering industries globally with 35+ years of excellence.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <p class="footer-title">Quick Links</p>
                     <ul class="footer-links">
                         <li><a href="about.html" class="footer-link">About Us</a></li>
                         <li><a href="products.html" class="footer-link">Products</a></li>
@@ -478,14 +495,14 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Contact</h4>
+                    <p class="footer-title">Contact</p>
                     <div class="footer-contact-item">34, Nagdevi Street, 2nd Floor, Mumbai 400003</div>
 
                     <div class="footer-contact-item">✉️ internationalteam@indiansales.in</div>
                 </div>
                 <div class="footer-col">
-                    <h4>Connect</h4>
-                    <a href="https://www.linkedin.com/company/indian-sales/" class="footer-link" target="_blank">Follow
+                    <p class="footer-title">Connect</p>
+                    <a href="https://www.linkedin.com/company/indian-sales/" class="footer-link" target="_blank" rel="noopener noreferrer">Follow
                         us on LinkedIn</a>
                 </div>
             </div>
@@ -495,7 +512,7 @@
         </div>
     </footer>
 
-    <script src="./js/script.js?v=1.3"></script>
+    <script src="./js/script.js?v=1.3" defer></script>
 </body>
 
 </html>

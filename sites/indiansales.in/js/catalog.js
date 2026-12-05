@@ -869,28 +869,28 @@ document.addEventListener('DOMContentLoaded', () => {
             const isRexnordCoupling = b.brand === 'Rexnord' && (catLower.includes('coupling') || typeLower.includes('coupling'));
             
             if (isTimkenBall) {
-                productImg.src = getAssetUrl('assets/timken_ball_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenAP) {
-                productImg.src = getAssetUrl('assets/timken_ap_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_ap_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenAdapt) {
-                productImg.src = getAssetUrl('assets/timken_adapt_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_adapt_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenSpherical) {
-                productImg.src = getAssetUrl('assets/timken_spherical_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_spherical_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenCylindrical) {
-                productImg.src = getAssetUrl('assets/timken_cylindrical_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_cylindrical_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenThrust) {
-                productImg.src = getAssetUrl('assets/timken_thrust_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_thrust_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenTapered) {
-                productImg.src = getAssetUrl('assets/timken_tapered_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_tapered_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenOil) {
-                productImg.src = getAssetUrl('assets/timken_oil_seal.png');
+                productImg.src = getAssetUrl('assets/timken_oil_seal.webp');
                 imgContainer.style.display = 'flex';
             } else if (isDodgeS2000) {
                 productImg.src = getAssetUrl('assets/product img/Dodge_S2000_bering.png');
@@ -917,34 +917,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 productImg.src = getAssetUrl('assets/product img/single_row_gamet.png');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordBall) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/ball bearing rexnord.png');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/ball bearing rexnord.webp');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordCylindrical) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Cylindrical roller bearing rexnord.png');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Cylindrical roller bearing rexnord.webp');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordSleeve) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Sleeve bearing.png');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Sleeve bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordFilament) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Filament bearing.png');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Filament bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordSpherical) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/spherical roller bearing.png');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/spherical roller bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordCoupling) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Couplings Rexnord.png');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Couplings Rexnord.webp');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Timken') {
-                productImg.src = getAssetUrl('assets/timken_ball_bearing.png');
+                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Dodge') {
-                productImg.src = getAssetUrl('assets/dodge_mounted_bearing.png');
+                productImg.src = getAssetUrl('assets/dodge_mounted_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Gamet') {
-                productImg.src = getAssetUrl('assets/gamet_bearing.png');
+                productImg.src = getAssetUrl('assets/gamet_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Rexnord') {
-                productImg.src = getAssetUrl('assets/regal_rexnord_logo.png');
+                productImg.src = getAssetUrl('assets/regal_rexnord_logo.webp');
                 imgContainer.style.display = 'flex';
             } else {
                 imgContainer.style.display = 'none';

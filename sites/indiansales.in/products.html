@@ -7,7 +7,12 @@
         <title>Search Bearings Catalog | Over 60,000 Timken, Dodge, Gamet & Rexnord Parts | Indian Sales</title>
     <meta name="description" content="Search over 60,000 industrial bearings, couplings, and oil seals by part number, dimensions, brand, or category. Instant quotes and fast shipping across India.">
     <link rel="canonical" href="https://www.indiansales.in/products.html">
-    <link rel="icon" href="https://www.indiansales.in/logo-48x48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/logo-48x48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="/favicon-192x192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -25,14 +30,13 @@
     <!-- Fonts Preload -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="./css/variables.css?v=1.3">
-    <link rel="stylesheet" href="./css/styles.css?v=1.6">
+    <link rel="stylesheet" href="./css/variables.css?v=1.4">
+    <link rel="stylesheet" href="./css/styles.css?v=1.7">
     <link rel="stylesheet" href="./css/catalog.css?v=1.9">
-    <script src="./js/security.js" defer></script>
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -56,19 +60,17 @@
 <body class="glass-mode">
     <!-- Honeypot link/trap -->
     <a href="/admin/login" class="honey-link" style="display: none; position: absolute; left: -9999px;"
-        aria-hidden="true">Admin Login</a>
-    
-
+        aria-hidden="true" tabindex="-1">Admin Login</a>
 
     <!-- Header -->
     <header class="header">
         <div class="container nav-container">
-            <a href="index.html" class="logo">
+            <a href="index.html" class="logo" aria-label="Indian Sales Home">
                 <div class="logo-chip">
-                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img">
+                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img" fetchpriority="high" decoding="async">
                 </div>
             </a>
-            <nav class="desktop-nav">
+            <nav class="desktop-nav" aria-label="Main Navigation">
                 <ul class="nav-links">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
@@ -80,9 +82,9 @@
             </nav>
 
             <div class="header-contact header-actions">
-                <a target="_blank" href="https://mail.google.com/mail/?view=cm&fs=1&to=internationalteam@indiansales.in"
+                <a target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=internationalteam@indiansales.in"
                     class="header-contact-item">
-                    <i class="fa-solid fa-envelope"></i>
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                     <span>Email Us</span>
                 </a>
             </div>
@@ -91,10 +93,10 @@
     </header>
 
     <!-- Mobile Nav Drawer -->
-    <div class="nav-drawer">
+    <div class="nav-drawer" aria-hidden="true">
         <div class="drawer-header">
             <div class="logo-chip">
-                <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img">
+                <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img" loading="lazy" decoding="async">
             </div>
             <button class="close-menu-btn" aria-label="Close Navigation Menu">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -113,10 +115,10 @@
 
         <div class="drawer-contact">
 
-            <a target="_blank" href="https://mail.google.com/mail/?view=cm&fs=1&to=internationalteam@indiansales.in"
-                class="drawer-contact-item"><i class="fa-solid fa-envelope"></i> internationalteam@indiansales.in</a>
-            <a href="https://www.linkedin.com/company/indian-sales/" class="drawer-contact-item" target="_blank"><i
-                    class="fa-brands fa-linkedin"></i> Follow us on LinkedIn</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=internationalteam@indiansales.in"
+                class="drawer-contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i> internationalteam@indiansales.in</a>
+            <a href="https://www.linkedin.com/company/indian-sales/" class="drawer-contact-item" target="_blank" rel="noopener noreferrer"><i
+                    class="fa-brands fa-linkedin" aria-hidden="true"></i> Follow us on LinkedIn</a>
         </div>
     </div>
 
@@ -125,7 +127,7 @@
     <section class="section page-header-banner"
         style="background-color: #004b8d; color: #ffffff; text-align: center; padding: 40px 0;">
         <div class="container">
-            <h1 style="color: var(--color-gold); margin-bottom: 0.5rem;">Product Catalog</h1>
+            <h1 style="color: #ffffff; margin-bottom: 0.5rem;">Product Catalog</h1>
             <p style="font-size: 16px; opacity: 0.9; color: #ffffff;">Search across 60,000+ premium technical Products.
             </p>
         </div>
@@ -387,13 +389,13 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales Logo"
-                        style="max-width: 120px; margin-bottom: 1rem; filter: brightness(0) invert(1);">
+                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales Logo" loading="lazy" decoding="async"
+                        style="max-width: 120px; height: auto; margin-bottom: 1rem; filter: brightness(0) invert(1);">
                     <p style="font-size: 16px;">Your reliable partner for top-quality bearings and power transmission
                         solutions. Empowering industries globally with 35+ years of excellence.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <p class="footer-title">Quick Links</p>
                     <ul class="footer-links">
                         <li><a href="about.html" class="footer-link">About Us</a></li>
                         <li><a href="products.html" class="footer-link">Products</a></li>
@@ -403,14 +405,14 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Contact</h4>
+                    <p class="footer-title">Contact</p>
                     <div class="footer-contact-item">34, Nagdevi Street, 2nd Floor, Mumbai 400003</div>
                     <div class="footer-contact-item">✉️ internationalteam@indiansales.in</div>
                     <div class="footer-contact-item">✉️ indiansales@gmail.com</div>
                 </div>
                 <div class="footer-col">
-                    <h4>Connect</h4>
-                    <a href="https://www.linkedin.com/company/indian-sales/" class="footer-link" target="_blank">Follow
+                    <p class="footer-title">Connect</p>
+                    <a href="https://www.linkedin.com/company/indian-sales/" class="footer-link" target="_blank" rel="noopener noreferrer">Follow
                         us on LinkedIn</a>
                 </div>
             </div>
@@ -422,7 +424,7 @@
 
     <script src="./js/script.js?v=1.3" defer></script>
     <script src="./js/animations.js?v=1.2" defer></script>
-    <script src="./js/catalog.js?v=1.9" defer></script>
+    <script src="./js/catalog.js?v=2.0" defer></script>
 </body>
 
 </html>

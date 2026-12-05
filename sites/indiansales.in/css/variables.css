@@ -9,8 +9,9 @@
     --color-secondary: #ea580c;
     /* Apple-tuned warm precision orange */
     --color-orange: #ea580c;
-    --color-orange-pill: #ea580c;
+    --color-orange-pill: #c2410c;
     --color-orange-hover: #c2410c;
+    --color-orange-text: #c2410c;
     --color-orange-glow: rgba(234, 88, 12, 0.16);
     --color-gold: var(--color-orange);
     --color-gold-light: rgba(234, 88, 12, 0.08);
@@ -35,8 +36,8 @@
     /* Slate 900 - High legibility, no harsh pure black */
     --color-text-body: #334155;
     /* Slate 700 - Balanced, natural reading contrast */
-    --color-text-muted: #64748b;
-    /* Slate 500 - Secondary captions & badges */
+    --color-text-muted: #475569;
+    /* Slate 600 - Accessible contrast across white and neutral surfaces */
     --color-error: #ef4444;
     --color-success: #10b981;
 
