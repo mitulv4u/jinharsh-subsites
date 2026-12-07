@@ -7,7 +7,7 @@ function rt_clean($s) { return trim(preg_replace('/\s+/', ' ', (string)$s)); }
 // Make a file path safe for a link (each folder name is encoded, the slashes stay).
 function rt_url_path($p) { return implode('/', array_map('rawurlencode', explode('/', $p))); }
 
-// 188 Groz items carry "Hsn Code" as their name in the data; show "Groz <category>" until the real names are filled in.
+// The price list once named 188 Groz items "Hsn Code" (fixed in tools_data.php, 7 Dec 2026); should one come back, show "Groz <category>".
 function rt_tool_name(array $p, array $cats): string
 {
     return preg_match('/^\s*hsn code\s*$/i', (string)$p['name']) ? 'Groz ' . ($cats[$p['cat']] ?? 'item') : rt_clean($p['name']);

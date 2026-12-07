@@ -141,7 +141,7 @@ $suggest = ['Type E', 'Torque-Arm', 'Raptor', 'Grip-Tight', 'grease gun', 'torqu
         $name = rt_tool_name($p, $GROZ_CATEGORIES);
       ?>
       <a class="rt-row" href="tools.php?tool=<?= urlencode(rt_clean($p['sku'])) ?>#tools">
-        <span class="rt-row__thumb"><img src="<?= htmlspecialchars($p['image']) ?>" alt="" loading="lazy" decoding="async"></span>
+        <span class="rt-row__thumb"><?php if ((string)$p['image'] !== ''): ?><img src="<?= htmlspecialchars($p['image']) ?>" alt="" loading="lazy" decoding="async"><?php else: ?><?= rt_icon('wrench') ?><?php endif; ?></span>
         <span>
           <span class="rt-row__title"><?= rt_hl($name, $tokens) ?></span>
           <span class="rt-row__meta"><span class="rt-sku"><?= rt_hl($p['sku'], $tokens) ?></span><?= rt_hl(rt_clean($p['desc']), $tokens) ?></span>

@@ -28,6 +28,7 @@ foreach ($GROZ_TOOLS as $i => $p) {
         'desc' => preg_replace('/\s*:\s*/', ': ', rt_clean($p['desc'] ?? '')),
         'mrp'  => rt_clean($p['mrp'] ?? ''),
         'img'  => (string)($p['image'] ?? ''),
+        'big'  => (string)($p['big'] ?? ''), // a larger copy for the details panel, when there is one
     ];
 }
 
@@ -67,7 +68,7 @@ $card = function (array $t, int $k) {
     $name = htmlspecialchars($t['name']); $sku = htmlspecialchars($t['sku']);
     ob_start(); ?>
       <article class="rt-tool" style="--i:<?= $k % 12 ?>">
-        <div class="rt-tool__img"><?php if ($t['img'] !== ''): ?><img src="<?= htmlspecialchars($t['img']) ?>" alt="" loading="lazy" decoding="async" width="300" height="300"><?php endif; ?></div>
+        <div class="rt-tool__img"><?php if ($t['img'] !== ''): ?><img src="<?= htmlspecialchars($t['img']) ?>" alt="" loading="lazy" decoding="async" width="300" height="300"><?php else: ?><?= rt_icon('wrench', 'rt-i rt-tool__none') ?><?php endif; ?></div>
         <div class="rt-tool__body">
           <p class="rt-tool__sku"><?= $sku ?></p>
           <h3 class="rt-tool__name"><a class="rt-tool__open" href="tools.php?tool=<?= urlencode($t['sku']) ?>#tools" data-tool="<?= $sku ?>"><?= $name ?></a></h3>
@@ -82,7 +83,7 @@ $card = function (array $t, int $k) {
 };
 
 // everything the script needs to search, sort and draw the cards without asking the server again
-$data = ['c' => $GROZ_CATEGORIES, 't' => array_map(function ($t) { return [$t['sku'], $t['name'], $t['cat'], $t['desc'], $t['mrp'], $t['img']]; }, $all), 'per' => $PER];
+$data = ['c' => $GROZ_CATEGORIES, 't' => array_map(function ($t) { return [$t['sku'], $t['name'], $t['cat'], $t['desc'], $t['mrp'], $t['img'], $t['big']]; }, $all), 'per' => $PER];
 $nTools = count($all);
 ?>
 <section class="rt-pagehead rt-dark rt-gridbg rt-tools-head" data-live>
@@ -200,6 +201,7 @@ $nTools = count($all);
     <div class="rt-tsheet__art" data-ts-art>
       <span class="rt-tsheet__grab" aria-hidden="true"></span>
       <img data-ts-img alt="" width="600" height="600" decoding="async">
+      <?= rt_icon('wrench', 'rt-i rt-tsheet__none') ?>
       <button class="rt-tsheet__nav is-prev" type="button" data-ts-step="-1" aria-label="Previous tool"><?= rt_icon('chevron-l') ?></button>
       <button class="rt-tsheet__nav is-next" type="button" data-ts-step="1" aria-label="Next tool"><?= rt_icon('chevron') ?></button>
       <span class="rt-tsheet__pos" data-ts-pos></span>
