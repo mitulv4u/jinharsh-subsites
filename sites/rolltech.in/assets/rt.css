@@ -1083,6 +1083,10 @@ body.rt [hidden] { display: none !important; }
   opacity: 0; transform: translate3d(0, -6px, 0); transition: opacity .25s var(--ease), transform .45s var(--ease);
 }
 @media (hover: hover) { .rt-tool:hover .rt-tool__img::after { opacity: 1; transform: none; } }
+/* a tool with no picture yet: a quiet wrench instead of an empty box */
+.rt-tool__none, .rt-tsheet__none { position: absolute; inset: 0; margin: auto; width: 30%; height: 30%; color: #b8bdc4; stroke-width: 1.2; }
+.rt-tsheet__none { display: none; width: 22%; height: 22%; }
+.rt-tsheet__art img[hidden] ~ .rt-tsheet__none { display: block; }
 .rt-tool.is-seen { animation: rt-seen 1.6s var(--ease); }
 @keyframes rt-seen { 0%, 35% { box-shadow: 0 0 0 3px var(--or); } 100% { box-shadow: 0 0 0 3px rgba(255, 107, 0, 0); } }
 

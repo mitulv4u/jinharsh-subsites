@@ -268,7 +268,7 @@
       }
       if (r.t.items.length) {
         group('Groz tools', r.t.total);
-        r.t.items.forEach(function (it) { addItem({ href: it.href, img: it.img, title: hl(it.name, r.toks), sku: hl(it.sku, r.toks), meta: hl(it.desc || it.catName, r.toks), price: it.mrp }); });
+        r.t.items.forEach(function (it) { addItem({ href: it.href, img: it.img, icon: 'wrench', title: hl(it.name, r.toks), sku: hl(it.sku, r.toks), meta: hl(it.desc || it.catName, r.toks), price: it.mrp }); });
       }
       if (r.l.items.length) {
         group('Technical library', r.l.total);
@@ -719,7 +719,7 @@
     var sqT = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
     var all = (T.t || []).map(function (r, i) {
       var hay = r[0] + ' ' + r[1] + ' ' + r[3] + ' ' + (cats[r[2]] || '');
-      return { i: i, sku: r[0], name: r[1], cat: r[2], desc: r[3], mrp: r[4], img: r[5], p: parseFloat(String(r[4]).replace(/,/g, '')) || 0, f: foldT(hay), s: sqT(hay), k: sqT(r[0]) };
+      return { i: i, sku: r[0], name: r[1], cat: r[2], desc: r[3], mrp: r[4], img: r[5], big: r[6] || '', p: parseFloat(String(r[4]).replace(/,/g, '')) || 0, f: foldT(hay), s: sqT(hay), k: sqT(r[0]) };
     });
     var form = d.querySelector('[data-tbar]');
     var qIn = form && form.querySelector('input[name="q"]');
@@ -735,12 +735,13 @@
     var svg = function (p, c) { return '<svg class="rt-i ' + c + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>'; };
     var plusSvg = svg('<path d="M12 5v14M5 12h14"/>', 'rt-i--plus');
     var okSvg = svg('<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/>', 'rt-i--ok');
+    var noPic = svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>', 'rt-tool__none'); // a tool with no picture yet
     var nf = w.Intl && Intl.NumberFormat ? new Intl.NumberFormat('en-IN') : null; // one formatter, made once (toLocaleString builds a new one each call)
     var fmt = function (n) { return nf ? nf.format(n) : String(n); };
 
     var cardHtml = function (t, k, anim) {
       return '<article class="rt-tool' + (anim ? ' is-new' : '') + '" style="--i:' + (k % 12) + '">' +
-        '<div class="rt-tool__img">' + (t.img ? '<img src="' + esc(t.img) + '" alt="" loading="lazy" decoding="async" width="300" height="300">' : '') + '</div>' +
+        '<div class="rt-tool__img">' + (t.img ? '<img src="' + esc(t.img) + '" alt="" loading="lazy" decoding="async" width="300" height="300">' : noPic) + '</div>' +
         '<div class="rt-tool__body"><p class="rt-tool__sku">' + esc(t.sku) + '</p><h3 class="rt-tool__name"><a class="rt-tool__open" href="tools.php?tool=' + encodeURIComponent(t.sku) + '#tools" data-tool="' + esc(t.sku) + '">' + esc(t.name) + '</a></h3>' +
         (t.desc ? '<p class="rt-tool__desc">' + esc(t.desc) + '</p>' : '') +
         '<div class="rt-tool__foot"><span class="rt-tool__mrp"><small>MRP</small>₹' + esc(t.mrp) + '</span>' +
@@ -946,7 +947,8 @@
         dEl.textContent = t.desc || '';
         dEl.hidden = !t.desc;
         mEl.textContent = t.mrp ? '₹' + t.mrp : 'On request';
-        if (t.img) { img.src = t.img; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+        var pic = t.big || t.img; // the larger copy when there is one
+        if (pic) { img.src = pic; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
         img.alt = t.name + ', ' + t.sku;
         var it = qItem(t);
         qtyIn.value = String(it ? it.q || 1 : 1);
