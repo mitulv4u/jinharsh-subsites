@@ -291,9 +291,9 @@ var ICON_FULL='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" strok
 
 /* ---------- home: scroll-driven "Inside a ball bearing" ---------- */
 RX3D.mount=function(sec){var cv=sec.querySelector('canvas'),stage=sec.querySelector('.ins-stage'),steps=[].slice.call(sec.querySelectorAll('[data-step]'));
-  var model=RX3D.bearing({d:25,D:52,B:15,kind:'ball',shields:true}),eng=cv&&Engine(cv,model);if(!eng){sec.classList.add('no3d');return}
+  var model=RX3D.bearing({d:60,D:110,B:28,kind:'spherical'}),eng=cv&&Engine(cv,model);if(!eng){sec.classList.add('no3d');return}
   var labels=mkLabels(stage,model),reduce=reduceQ.matches,lt=lite();
-  var fb=sec.querySelector('[data-full3d]');if(fb){fb.hidden=false;fb.onclick=function(){RX3D.full(RX3D.bearing({d:25,D:52,B:15,kind:'ball',shields:true}),{title:'Deep-groove ball bearing',caption:'An illustration of the type — not to scale.'})}}
+  var fb=sec.querySelector('[data-full3d]');if(fb){fb.hidden=false;fb.onclick=function(){RX3D.full(RX3D.bearing({d:60,D:110,B:28,kind:'spherical'}),{title:'Spherical roller bearing',caption:'An illustration of the type — not to scale.'})}}
   var secTop=0,secRun=1;function measure(){var r=sec.getBoundingClientRect();secTop=r.top+W.scrollY;secRun=r.height-W.innerHeight}
   function progress(){return secRun>0?Math.max(0,Math.min(1,(W.scrollY-secTop)/secRun)):.5}
   var S={e:0,spin:0,travel:0},t0=performance.now(),sway=0,last=t0,lastInput=t0,on=false,raf=0,pS=-1,lastStep=-1;

@@ -77,7 +77,7 @@
   RX.load3d=function(){return L3||(L3=new Promise(function(ok,no){if(W.RX3D)return ok(W.RX3D);var s=D.createElement('script');s.src='/js/rx3d.js?v='+AV;s.onload=function(){ok(W.RX3D)};s.onerror=function(){L3=null;no()};D.head.appendChild(s)}))};
   /* quote sent: a small bearing assembles itself above the tick (a 3D flourish only; the tick and text carry the message) */
   RX.doneBearing=function(box){if(!box||!RX.can3d())return;var holder=box.closest('[data-rfq-panel]')||box;RX.load3d().then(function(R3){if(box.hidden)return;var h=box.querySelector('.done3d');if(!h){h=D.createElement('div');h.className='done3d';box.insertBefore(h,box.firstChild)}
-    if(holder._d3)holder._d3.destroy();holder._d3=R3.turntable(h,{model:R3.bearing({d:25,D:52,B:15,kind:'ball',shields:true}),intro:'build',view:[-.7,-.4]})}).catch(function(){})};
+    if(holder._d3)holder._d3.destroy();holder._d3=R3.turntable(h,{model:R3.bearing({d:60,D:110,B:28,kind:'spherical'}),intro:'build',view:[-.7,-.4]})}).catch(function(){})};
   RX.can3d=function(){try{var c=D.createElement('canvas');return!!(W.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
   /* a bearing's own catalogue sizes for a true-size model: bore and outside diameter from the normalized catalogue (unit already
      decided there), width only from a width line whose unit is stated ("Width B (mm)", "15 mm", inch + mm pairs). Anything
