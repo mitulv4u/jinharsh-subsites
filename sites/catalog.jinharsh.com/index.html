@@ -22,6 +22,19 @@
       function add(rel, href, as) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) { l.as = as; l.setAttribute('fetchpriority', 'high'); } h.appendChild(l); }
       if (m) add('preload', '/hub/covers/' + m[1] + '.webp', 'image');
       (m ? ["/hub/js/boot.js","/hub/js/view.js","/hub/js/site.js","/hub/js/magnify.js","/hub/js/markup.js","/hub/js/backend.js","/hub/js/motion.js","/hub/js/particles.js","/hub/js/qr.js","/hub/js/copy.js","/hub/js/pdfkit.js","/hub/vendor/qrcode.js","/hub/vendor/icons.js?v=3","/hub/js/visitor.js","/hub/js/media.js","/hub/js/live.js","/hub/js/lookup.js","/hub/js/goodbye.js","/hub/js/jini.js"] : ["/hub/js/boot.js","/hub/js/hub.js","/hub/js/site.js","/hub/js/magnify.js","/hub/js/markup.js","/hub/js/backend.js","/hub/js/motion.js","/hub/js/particles.js","/hub/js/qr.js","/hub/js/copy.js","/hub/js/pdfkit.js","/hub/vendor/qrcode.js","/hub/vendor/icons.js?v=3","/hub/js/visitor.js","/hub/js/handoff.js","/hub/js/cardfx.js","/hub/js/peek.js","/hub/js/live.js","/hub/js/finder.js","/hub/js/lookup.js","/hub/js/goodbye.js","/hub/js/jini.js"]).forEach(function (p) { add('modulepreload', p); });
+      // a scanned QR code (a phone or tablet that came with no referrer, the first time in this visit) gets a short
+      // welcome (js/scanintro.js). Not for speed tests or search engines, nor with "reduce motion"; ?intro=1 always.
+      var ua = navigator.userAgent || '', q = location.search, scan = false;
+      try {
+        scan = !!m && !document.referrer && (/Mobi|iPhone|iPad|Android|Tablet/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)))
+          && !navigator.webdriver && !/bot[/;) ]|crawl|spider|Lighthouse|HeadlessChrome|Inspection/i.test(ua) && !/[?&](preview|page|ask)(=|&|$)/.test(q)
+          && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('jh_intro');
+      } catch (e) { scan = false; }
+      if (m && /[?&]intro=1(&|$)/.test(q)) scan = true;
+      window.__SCAN = scan;
+      if (scan) add('modulepreload', '/hub/js/scanintro.js');
+      // (the welcome is the page's arrival: no page-change animation on top of it)
+      if (scan) addEventListener('pagereveal', function (e) { try { if (e.viewTransition) e.viewTransition.skipTransition(); } catch (x) {} });
     })();
   </script>
   <link rel="stylesheet" href="/hub/vendor/jinharsh-ui.css">
@@ -87,6 +100,15 @@
     b.insertBefore(document.getElementById('t-' + kind).content.cloneNode(true), document.currentScript);
     if (m) document.getElementById('app').innerHTML = '<section class="v-hero"><div class="v-cover"><img src="/hub/covers/' + m[1] +
       '.webp" alt="" width="720" height="1018" fetchpriority="high" onerror="var s=this.closest(\'.v-hero\');if(s)s.remove()"></div></section>';
+    // a scanned QR code's welcome starts with the Jinharsh mark, on screen before anything else (js/scanintro.js
+    // plays the rest; if the page never gets that far, it goes by itself)
+    if (m && window.__SCAN) {
+      var o = document.createElement('div');
+      o.id = 'scanIntro'; o.className = 'si'; o.setAttribute('aria-hidden', 'true');
+      o.innerHTML = '<div class="si-bg"></div><img class="si-mark" src="/hub/assets/mark-96.png" alt="" width="64" height="64">';
+      b.appendChild(o);
+      setTimeout(function () { var x = document.getElementById('scanIntro'); if (x && !x.dataset.on) x.remove(); }, 4000);
+    }
   })();
 </script>
 <script type="module" src="/hub/js/boot.js"></script>
