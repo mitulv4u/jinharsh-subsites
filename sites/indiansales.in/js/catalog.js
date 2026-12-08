@@ -515,7 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function getExtraSpecs(b) {
-        const excluded = ['partNo', 'brand', 'subBrand', 'Brand Line', 'bore', 'od', 'width', 'cLoad', 'c0Load', 'weight', 'category', 'type', 'slug', 'oldSlug', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
+        const excluded = ['partNo', 'brand', 'subBrand', 'Brand Line', 'bore', 'od', 'width', 'cLoad', 'c0Load', 'weight', 'category', 'type', 'slug', 'oldSlug', 'img', 'title', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
         const specs = [];
         
         const priorityKeys = [
@@ -814,6 +814,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const rexnordSpecCache = new Map();
+
+    function getRexnordSpecBucket(partNo) {
+        let h = 2166136261;
+        const s = String(partNo || '').trim().toUpperCase();
+        for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return ((h >>> 0) & 0xff).toString(16).padStart(2, '0');
+    }
+
+    async function fetchRexnordSpecs(partNo) {
+        const key = String(partNo || '').trim();
+        if (!key) return null;
+        const bucket = getRexnordSpecBucket(key);
+        if (!rexnordSpecCache.has(bucket)) {
+            const p = fetch(getAssetUrl(`data/rexnord_specs/${bucket}.json`))
+                .then(res => (res.ok ? res.json() : {}))
+                .catch(() => ({}));
+            rexnordSpecCache.set(bucket, p);
+        }
+        const map = await rexnordSpecCache.get(bucket);
+        if (!map) return null;
+        return map[key] || map[key.toUpperCase()] || null;
+    }
+
     function openModal(b) {
         if (!modal) return;
         
@@ -868,7 +895,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const isRexnordSpherical = b.brand === 'Rexnord' && (catLower.includes('spherical') || typeLower.includes('spherical'));
             const isRexnordCoupling = b.brand === 'Rexnord' && (catLower.includes('coupling') || typeLower.includes('coupling'));
             
-            if (isTimkenBall) {
+            if (b.brand === 'Rexnord' && b.img) {
+                productImg.onerror = () => {
+                    productImg.onerror = null;
+                    productImg.src = getAssetUrl('assets/regal_rexnord_logo.webp');
+                };
+                productImg.src = getAssetUrl(b.img);
+                imgContainer.style.display = 'flex';
+            } else if (isTimkenBall) {
                 productImg.src = getAssetUrl('assets/timken_ball_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenAP) {
@@ -996,19 +1030,58 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             
             // Add any other attributes dynamically
-            const excludedKeys = ['partNo', 'type', 'bore', 'od', 'width', 'weight', 'cLoad', 'c0Load', 'brand', 'subBrand', 'category', 'slug', 'oldSlug', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
+            const excludedKeys = ['partNo', 'type', 'bore', 'od', 'width', 'weight', 'cLoad', 'c0Load', 'brand', 'subBrand', 'category', 'slug', 'oldSlug', 'img', 'title', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
             
             Object.keys(b).forEach(key => {
                 if (!excludedKeys.includes(key) && b[key] && b[key] !== '-' && b[key] !== 'None' && typeof b[key] !== 'object') {
                     const row = document.createElement('div');
                     row.className = 'spec-row';
-                    row.innerHTML = `
-                        <span class="spec-label">${key}</span>
-                        <span class="spec-value">${b[key]}</span>
-                    `;
+                    const lbl = document.createElement('span');
+                    lbl.className = 'spec-label';
+                    lbl.textContent = key;
+                    const val = document.createElement('span');
+                    val.className = 'spec-value';
+                    val.textContent = b[key];
+                    row.appendChild(lbl);
+                    row.appendChild(val);
                     specList.appendChild(row);
                 }
             });
+
+            // Lazy-load complete Rexnord specifications from data/rexnord_specs/<bucket>.json
+            if (b.brand && b.brand.toLowerCase() === 'rexnord') {
+                const currentPn = b.partNo;
+                fetchRexnordSpecs(currentPn).then(detail => {
+                    const activePnEl = document.getElementById('modalPartNo');
+                    if (!detail || !activePnEl || activePnEl.textContent !== currentPn) return;
+
+                    if (detail.img) {
+                        productImg.src = getAssetUrl(detail.img);
+                        imgContainer.style.display = 'flex';
+                    }
+                    if (detail.specs && typeof detail.specs === 'object') {
+                        const existingLabels = new Set(
+                            Array.from(specList.querySelectorAll('.spec-label')).map(el => el.textContent.trim().toLowerCase())
+                        );
+                        Object.entries(detail.specs).forEach(([specKey, specVal]) => {
+                            if (!specVal || specVal === '-' || specVal === 'None') return;
+                            if (existingLabels.has(specKey.trim().toLowerCase())) return;
+                            existingLabels.add(specKey.trim().toLowerCase());
+                            const row = document.createElement('div');
+                            row.className = 'spec-row';
+                            const lbl = document.createElement('span');
+                            lbl.className = 'spec-label';
+                            lbl.textContent = specKey;
+                            const val = document.createElement('span');
+                            val.className = 'spec-value';
+                            val.textContent = specVal;
+                            row.appendChild(lbl);
+                            row.appendChild(val);
+                            specList.appendChild(row);
+                        });
+                    }
+                });
+            }
         }
 
         // --- Reset Modal Views ---
