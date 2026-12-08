@@ -24,12 +24,12 @@
     --color-bg-light: #f4f5f8;
     /* Subtle neutral section contrast */
     --color-surface-card: #ffffff;
-    --color-border: rgba(15, 23, 42, 0.08);
+    --color-border: rgba(15, 23, 42, 0.06);
     /* Hairline optical border */
-    --color-border-subtle: #e2e8f0;
-    --color-border-active: rgba(234, 88, 12, 0.55);
-    --border-orange-thin: rgba(234, 88, 12, 0.45);
-    --border-orange-hover: rgba(234, 88, 12, 0.78);
+    --color-border-subtle: rgba(15, 23, 42, 0.08);
+    --color-border-active: rgba(234, 88, 12, 0.45);
+    --border-orange-thin: rgba(15, 23, 42, 0.06);
+    --border-orange-hover: rgba(234, 88, 12, 0.30);
 
     /* Text Hierarchy with WCAG AAA Contrast */
     --color-text-main: #0f172a;
@@ -80,12 +80,12 @@
     --radius-xl: 30px;
     --radius-pill: 9999px;
 
-    /* --- Apple Ambient Diffusion Shadows --- */
-    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.04);
-    --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-    --shadow-hover: 0 14px 36px -4px rgba(0, 75, 141, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
-    --shadow-focus: 0 0 0 4px rgba(234, 88, 12, 0.18);
+    /* --- 3D Layered Elevation Shadows --- */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 22px -6px rgba(0, 56, 101, 0.09), 0 3px 6px -2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --shadow-hover: 0 4px 10px -2px rgba(15, 23, 42, 0.06), 0 18px 36px -8px rgba(0, 56, 101, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+    --shadow-focus: 0 0 0 3px rgba(234, 88, 12, 0.14);
 
     /* --- Glassmorphism Surfaces --- */
     --glass-bg: rgba(255, 255, 255, 0.72);

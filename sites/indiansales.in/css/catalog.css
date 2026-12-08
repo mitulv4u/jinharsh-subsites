@@ -33,25 +33,25 @@
 #searchInput {
     width: 100%;
     padding: 12px 14px;
-    border: 1.5px solid var(--color-gold);
+    border: 1px solid rgba(15, 23, 42, 0.08);
     background: var(--color-white);
     border-radius: 12px;
     font-size: 15px;
     color: var(--color-text-main);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.08);
+    box-shadow: var(--shadow-sm);
 }
 
 #searchInput:hover {
-    border-color: var(--color-orange-hover);
-    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.14);
+    border-color: rgba(15, 23, 42, 0.16);
+    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 #searchInput:focus {
     outline: none;
     background: var(--color-white);
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
+    border-color: rgba(234, 88, 12, 0.55);
+    box-shadow: var(--shadow-focus);
 }
 
 .search-helper {
@@ -83,7 +83,9 @@
     font-size: 14px;
     font-weight: 700;
     color: var(--color-navy);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     position: relative;
     overflow: hidden;
@@ -129,7 +131,7 @@
 .brand-filter-btn.active:not([data-brand="All"]) {
     background-color: #fffaf5;
     border: 1.5px solid #e65100;
-    box-shadow: 0 4px 12px rgba(230, 81, 0, 0.14);
+    box-shadow: 0 6px 16px -4px rgba(230, 81, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Category Dropdown (Apple HIG Floating Pop-up) */
@@ -149,8 +151,8 @@
 .dropdown-btn {
     width: 100%;
     background-color: var(--color-white);
-    border: 1.5px solid var(--color-gold);
-    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: var(--shadow-sm);
     border-radius: 12px;
     padding: 12px 14px;
     text-align: left;
@@ -165,14 +167,14 @@
 }
 
 .dropdown-btn:hover {
-    border-color: var(--color-orange-hover);
-    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.14);
+    border-color: rgba(15, 23, 42, 0.16);
+    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .custom-dropdown.open .dropdown-btn {
-    border-color: var(--color-gold);
+    border-color: rgba(234, 88, 12, 0.55);
     border-radius: 12px;
-    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    box-shadow: var(--shadow-focus);
 }
 
 .dropdown-content {
@@ -290,17 +292,18 @@
     top: 72px;
     /* Offset to clear the main header */
     z-index: 100;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     height: 54px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 20px;
-    border-radius: 12px;
-    margin-bottom: 0px;
-    border: 1px solid var(--border-orange-thin);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    border-radius: 14px;
+    margin-bottom: 4px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: var(--shadow-card);
 }
 
 .results-count {
@@ -358,15 +361,16 @@
 /* --- Playable Table Styles --- */
 .table-container {
     width: 100%;
-    height: 630px;
-    /* Fixed height to show exactly 7 products */
+    height: 646px;
+    /* Padded to prevent 3D card shadow clipping */
+    padding: 4px 8px 14px;
     overflow-y: auto;
 }
 
 .catalog-table {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0 6px;
+    border-spacing: 0 10px;
     background-color: transparent;
     table-layout: fixed;
 }
@@ -401,23 +405,27 @@
 }
 
 .catalog-table td {
-    padding: 12px 24px;
+    padding: 13px 24px;
     background: var(--color-white);
     vertical-align: middle;
     font-size: 16px;
-    transition: all 0.25s ease;
-    border-top: 1px solid var(--border-orange-thin);
-    border-bottom: 1px solid var(--border-orange-thin);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    border-top: 1px solid rgba(15, 23, 42, 0.05);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    box-shadow: 0 2px 5px -1px rgba(15, 23, 42, 0.05), 0 8px 20px -6px rgba(0, 56, 101, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    clip-path: inset(-10px 0px -18px 0px);
 }
 
 .catalog-table td:first-child {
-    border-left: 1px solid var(--border-orange-thin);
+    border-left: 1px solid rgba(15, 23, 42, 0.06);
     border-radius: 16px 0 0 16px;
+    clip-path: inset(-10px 0px -18px -14px);
 }
 
 .catalog-table td:last-child {
-    border-right: 1px solid var(--border-orange-thin);
+    border-right: 1px solid rgba(15, 23, 42, 0.06);
     border-radius: 0 16px 16px 0;
+    clip-path: inset(-10px -14px -18px 0px);
 }
 
 /* Staggered Row Animation */
@@ -488,6 +496,10 @@
 /* Group the rest */
 
 /* Interactive Hover Effects (GPU Accelerated, Smooth as Butter) */
+#catalogTbody tr {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 #catalogTbody tr:hover {
     transform: translateY(-2px);
     z-index: 2;
@@ -495,8 +507,8 @@
 
 #catalogTbody tr:hover td {
     background: var(--color-white);
-    border-color: #94a3b8;
-    box-shadow: 0 4px 16px rgba(0, 75, 141, 0.08);
+    border-color: rgba(0, 75, 141, 0.14);
+    box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.07), 0 14px 28px -8px rgba(0, 75, 141, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 /* Action Button Micro-interaction */
@@ -854,11 +866,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
+    padding: 9px 14px;
     background: var(--color-bg-light);
-    border: 1px solid rgba(234, 88, 12, 0.28);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: var(--shadow-xs);
     border-radius: 12px;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .spec-row:hover {
@@ -1091,15 +1104,15 @@
         height: 44px !important;
         font-size: 14px !important;
         padding: 10px 14px !important;
-        border-radius: 10px !important;
-        border: 1.5px solid var(--color-gold) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
         background-color: #ffffff !important;
-        box-shadow: 0 2px 6px rgba(234, 88, 12, 0.08) !important;
+        box-shadow: var(--shadow-sm) !important;
     }
 
     #searchInput:focus {
-        border-color: var(--color-orange-hover) !important;
-        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16) !important;
+        border-color: rgba(234, 88, 12, 0.55) !important;
+        box-shadow: var(--shadow-focus) !important;
         transform: none !important;
     }
 
@@ -1128,15 +1141,15 @@
         min-height: 44px !important;
         max-height: 44px !important;
         width: 100% !important;
-        border-radius: 10px !important;
+        border-radius: 12px !important;
         box-sizing: border-box !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         cursor: pointer !important;
         background: #ffffff !important;
-        border: 1px solid var(--border-orange-thin) !important;
-        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+        border: 1px solid rgba(15, 23, 42, 0.06) !important;
+        box-shadow: var(--shadow-sm) !important;
         transform: none !important;
     }
 
@@ -1185,16 +1198,16 @@
         height: 44px !important;
         padding: 10px 14px !important;
         font-size: 13.5px !important;
-        border-radius: 10px !important;
-        border: 1.5px solid var(--color-gold) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
         background: #ffffff !important;
-        box-shadow: 0 2px 6px rgba(234, 88, 12, 0.08) !important;
+        box-shadow: var(--shadow-sm) !important;
     }
 
     .custom-dropdown.open .dropdown-btn {
-        border-color: var(--color-gold) !important;
-        border-radius: 10px !important;
-        box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14) !important;
+        border-color: rgba(234, 88, 12, 0.55) !important;
+        border-radius: 12px !important;
+        box-shadow: var(--shadow-focus) !important;
     }
 
     #categoryDropdownText {
@@ -1280,9 +1293,9 @@
         background: rgba(255, 255, 255, 0.96) !important;
         backdrop-filter: blur(12px) !important;
         -webkit-backdrop-filter: blur(12px) !important;
-        border-radius: 12px !important;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
-        border: 1px solid var(--border-orange-thin) !important;
+        border-radius: 14px !important;
+        box-shadow: var(--shadow-card) !important;
+        border: 1px solid rgba(15, 23, 42, 0.06) !important;
     }
 
     .results-count {
@@ -1351,9 +1364,9 @@
         padding: 16px !important;
         box-sizing: border-box !important;
         background: #ffffff !important;
-        border: 1px solid var(--border-orange-thin) !important;
-        border-radius: 14px !important;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        border: 1px solid rgba(15, 23, 42, 0.06) !important;
+        border-radius: 16px !important;
+        box-shadow: var(--shadow-card) !important;
         margin: 0 !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
     }
@@ -1474,7 +1487,8 @@
         height: auto !important;
         max-height: 92vh !important;
         border-radius: 18px !important;
-        border: 1px solid var(--border-orange-thin) !important;
+        border: 1px solid rgba(15, 23, 42, 0.06) !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
         padding: 14px !important;
         transform: translateY(14px) scale(0.98) !important;
         overflow-y: auto !important;

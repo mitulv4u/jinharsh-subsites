@@ -620,16 +620,16 @@ input:checked+.glass-slider:before {
     padding: 0 16px;
     font-size: 16px;
     font-family: inherit;
-    border: 1px solid var(--border-orange-thin);
+    border: 1px solid rgba(15, 23, 42, 0.08);
     border-radius: 12px;
     background-color: var(--color-white);
     color: var(--color-text-main);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 1px 3px rgba(234, 88, 12, 0.06);
+    box-shadow: var(--shadow-xs);
 }
 
 .form-control:hover {
-    border-color: var(--border-orange-hover);
+    border-color: rgba(15, 23, 42, 0.16);
 }
 
 .form-control:focus {
@@ -725,7 +725,7 @@ select.form-control {
 .card:hover {
     transform: translate3d(0, -3px, 0);
     box-shadow: var(--shadow-hover);
-    border-color: var(--border-orange-hover);
+    border-color: rgba(0, 75, 141, 0.14);
 }
 
 .card:active,
@@ -894,14 +894,14 @@ body.glass-mode .card {
     background: var(--color-white);
     border: 1px solid var(--border-orange-thin);
     border-radius: 14px;
-    box-shadow: var(--shadow-xs);
+    box-shadow: var(--shadow-card);
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .contact-info-item:hover {
     transform: translate3d(0, -2px, 0);
-    border-color: var(--border-orange-hover);
-    box-shadow: var(--shadow-sm);
+    border-color: rgba(0, 75, 141, 0.14);
+    box-shadow: var(--shadow-hover);
 }
 
 .contact-icon-box {
