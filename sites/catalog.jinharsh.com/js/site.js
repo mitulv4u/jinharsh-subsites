@@ -10,6 +10,7 @@ export const idle = (fn, wait = 1500) => { try { setTimeout(() => (window.reques
 export const warmModule = (href) => { try { if (document.querySelector(`link[rel="modulepreload"][href="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = href; document.head.appendChild(l); } catch {} };
 idle(() => warmModule('/hub/js/card.js'), 2500);
 import { copyText, showCopied, flashLink } from './copy.js';
+import { VERSION } from './version.js';
 import { querySheet, setSite, track } from './visitor.js';
 import { enableMagnifier } from './magnify.js';
 import { esc, byName, brandHue, blankCover, coverImg } from './markup.js';
@@ -149,7 +150,7 @@ export function contactHtml(SITE, title, code = '') {
     <div class="c-grid">${items.join('')}</div>
     <p class="addr">${C.address ? esc(C.address) + '<br>' : ''}${phones}</p>
   </section>
-  <footer class="v-foot">© ${new Date().getFullYear()} ${esc(SITE.company?.name || '')}${isAdmin() ? ` · <a class="team-link" href="${esc(teamPath)}">${icon('upload')}Team: upload catalogues</a>` : ''}${(SITE.links || []).map((l) => ` · <a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</footer>`;
+  <footer class="v-foot">© ${new Date().getFullYear()} ${esc(SITE.company?.name || '')}${isAdmin() ? ` · <a class="team-link" href="${esc(teamPath)}">${icon('upload')}Team: upload catalogues</a>` : ''}${(SITE.links || []).map((l) => ` · <a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')} · <span class="v-ver">Version ${esc(VERSION)}</span></footer>`;
 }
 
 export async function share(title, url) {

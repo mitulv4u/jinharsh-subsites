@@ -6,7 +6,7 @@
 
 export const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 
-// The first page of a visit to the site (not a move from one of its pages to another): the burst of blocks
+// The first page of a visit to the site (not a move from one of its pages to another): the glowing QR dots
 // (launchfx.js). Never with "reduce motion", for speed tests or search engines, or on the team's preview pages;
 // ?sparkle=1 always shows it. Asking counts as the visit's one time.
 export function firstArrival() {
