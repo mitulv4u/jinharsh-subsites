@@ -3,7 +3,7 @@
 import { icon } from '/hub/vendor/icons.js?v=3';
 import { pdfjs, PDF_OPTS, fmtSize } from './pdfkit.js';
 import * as M from './motion.js';
-import { esc, ui, contactHtml, shareSheet, qrSheet, blankCover, idle, warmModule, wireNav } from './site.js';
+import { esc, ui, contactHtml, shareSheet, qrSheet, blankCover, coverImg, idle, warmModule, wireNav } from './site.js';
 import { swallow, perf } from './particles.js';
 import { track, needsDetails, beforeDownload } from './visitor.js';
 import { mediaHtml as renderMedia, wireMedia } from './media.js';
@@ -57,7 +57,7 @@ function othersHtml() {
   return `<section class="more-cats">
     <div class="mc-head"><h2>More catalogues</h2><a class="ju-btn sm ghost" href="/">${icon('book-open')}See all</a></div>
     <div class="mc-grid">${list.map((o) => `<a class="mc-card" href="${esc(catPath(o.code))}">
-      <div class="mc-cover">${o.cover ? `<img src="${esc(o.thumb || o.cover)}" alt="" width="${o.coverW || 720}" height="${o.coverH || 1018}" loading="lazy" decoding="async" style="view-transition-name:cover-${esc(o.code)}">` : blankCover(o)}</div>
+      <div class="mc-cover">${o.cover ? coverImg(o, ' loading="lazy" decoding="async"') : blankCover(o)}</div>
       <div class="mc-text">${o.brand ? `<span class="mc-brand">${esc(o.brand)}</span>` : ''}<b>${esc(o.title)}</b></div>
     </a>`).join('')}</div>
   </section>`;
@@ -126,7 +126,7 @@ function showDoc() {
   const updated = longDate(D.updatedAt);
   const ratio = D.coverW && D.coverH ? D.coverW / D.coverH : 210 / 297;
   const cover = D.cover
-    ? `<img src="${esc(D.cover)}" alt="Cover of ${esc(D.title)}" width="${D.coverW || 720}" height="${D.coverH || 1018}" fetchpriority="high" style="view-transition-name:cover-${esc(D.code)}">`
+    ? `<img src="${esc(D.card ? D.card.src : D.cover)}" alt="Cover of ${esc(D.title)}" width="${D.card ? D.card.w : D.coverW || 720}" height="${D.card ? D.card.h : D.coverH || 1018}" fetchpriority="high" style="view-transition-name:cover-${esc(D.code)}">`
     : blankCover(D, 'big');
   const dl = D.download || D.file + '?dl=1';
   const arrived = app.querySelector('.v-cover img'); // the cover the page came with (already on screen)

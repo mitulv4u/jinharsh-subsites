@@ -17,6 +17,14 @@ export function brandHue(name) {
   let h = 0; for (const ch of String(name || 'Jinharsh')) h = (h * 31 + ch.charCodeAt(0)) % 360;
   return h;
 }
+// The picture on a catalogue card: the hub's own card picture when it has one (doc.card), else page 1. Ordinary
+// screens load the small picture and sharp screens (most phones and laptops) the big one, so covers stay crisp.
+export function coverImg(d, attrs = '') {
+  const c = d.card, sm = c ? c.thumb : d.thumb || d.cover, big = c ? c.src : d.cover;
+  const w = c ? c.w : d.coverW || 720, h = c ? c.h : d.coverH || 1018;
+  const set = sm && big && sm !== big ? ` srcset="${esc(sm)} ${Math.round(w / 2)}w, ${esc(big)} ${w}w" sizes="(max-width: 640px) 70vw, 360px"` : '';
+  return `<img src="${esc(sm)}"${set} alt="" width="${w}" height="${h}"${attrs} style="view-transition-name:cover-${esc(d.code)}">`;
+}
 export function blankCover(doc, extraClass = '') {
   const b = doc.brand || 'Jinharsh';
   return `<div class="blank-cover ${extraClass}" style="--h:${brandHue(b)}"><span class="bc-brand">${esc(b)}</span><span class="bc-title">${esc(doc.title)}</span></div>`;
@@ -40,7 +48,7 @@ export function cardHtml(d, i = 99) {
     : [d.pages ? `${d.pages} ${d.pages === 1 ? 'page' : 'pages'}` : null, fmtSize(d.size)].filter(Boolean).join(' · ');
   return `<article class="cat-card${d.waiting ? ' is-waiting' : ''}" data-key="${esc(d.code)}">
     <a class="cc-link" href="${esc(catPath(d.code))}">
-      <div class="cc-cover">${d.cover ? `<img src="${esc(d.thumb || d.cover)}" alt="" width="${d.coverW || 720}" height="${d.coverH || 1018}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"${i < 2 ? ' fetchpriority="high"' : ''} style="view-transition-name:cover-${esc(d.code)}">` : blankCover(d)}</div>
+      <div class="cc-cover">${d.cover ? coverImg(d, ` loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"${i < 2 ? ' fetchpriority="high"' : ''}`) : blankCover(d)}</div>
       <div class="cc-body">
         <div class="cc-top">${d.brand ? `<span class="brand-pill">${esc(d.brand)}</span>` : ''}${d.category ? `<span class="cc-cat">${esc(d.category)}</span>` : ''}</div>
         <h2>${esc(d.title)}</h2>
