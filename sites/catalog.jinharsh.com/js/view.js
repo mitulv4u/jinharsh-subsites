@@ -164,8 +164,8 @@ function showDoc() {
   if (INTRO && D.cover) import('./scanintro.js').then((m) => m.playIntro({ doc: D, link: linkOf(D.code), hero: $('.v-cover img') })).catch(dropIntro);
   else {
     dropIntro();
-    // the first page of a visit: little 3D blocks burst out of the cover towards you (a scanned code: in its welcome)
-    if (M.firstArrival()) import('./launchfx.js').then((m) => m.burst($('.v-cover'))).catch(() => {});
+    // the first page of a visit: the page's QR code forms over the cover, and its dots fly towards you, glowing (a scanned code: in its welcome)
+    if (M.firstArrival()) import('./launchfx.js').then((m) => m.burst($('.v-cover'), { link: linkOf(D.code) })).catch(() => {});
   }
 
   // "Read now" (or the cover) opens the reader over the page

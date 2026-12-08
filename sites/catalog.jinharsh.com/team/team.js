@@ -7,6 +7,7 @@ import * as M from '/hub/js/motion.js';
 import { qrSvg, qrPng, saveBlob } from '/hub/js/qr.js';
 import { copyText, showCopied } from '/hub/js/copy.js';
 import { depthSwitch } from '/hub/js/depth.js';
+import { VERSION } from '/hub/js/version.js';
 
 const API = '/hub/api.php';
 const CLIENT_ID = '232694715908-2575cktv96o2l83tsi5oo4u3cs5g0anc.apps.googleusercontent.com';
@@ -222,7 +223,8 @@ function openAcct() {
   el.innerHTML = `<div class="acct-who"><span class="av">${esc((email[0] || '?').toUpperCase())}</span>
       <span style="min-width:0"><b>${esc(email)}</b><span class="ju-pill ${isAdmin() ? 'ok' : 'blue'}">${isAdmin() ? 'Admin' : 'Upload only'}</span></span></div>
     <a href="/" role="menuitem">${icon('globe')}Catalogue site</a>
-    <button type="button" class="out" role="menuitem" data-out>${icon('arrow-left')}Sign out</button>`;
+    <button type="button" class="out" role="menuitem" data-out>${icon('arrow-left')}Sign out</button>
+    <p class="acct-ver">Catalogue site · Version ${esc(VERSION)}</p>`;
   document.body.appendChild(el);
   M.play(el, [{ opacity: 0, transform: 'scale(.92) translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
   el.querySelector('[data-out]').addEventListener('click', () => { closeAcct(); signOut(); });

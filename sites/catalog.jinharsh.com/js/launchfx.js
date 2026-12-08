@@ -1,119 +1,163 @@
-// The site's arrival: a burst of little 3D blocks, like the bits that fly off a broken block in Minecraft. They start
-// tiny and far away at the cover (or the page's title), tumble towards you, grow as they come close, and fly past the
-// edges of the screen, falling a little as they go. For a scanned code they are the QR code's own black and white
-// squares (with a few orange ones), bursting out as the code turns over.
+// The site's arrival: the page's own QR code, made of its little square dots, comes together where the eye is
+// (the page's title, or the catalogue's cover), then the dots light up, warm orange and gold, and fly out towards
+// you, growing as they come close, until they fill the screen and fade. For a scanned code it is the code on the
+// card itself: as the card turns over to the cover, its dots lift off it and fly at you, glowing.
 // Once, on the first page of a visit (motion.js firstArrival), and from the QR card in the scan welcome (scanintro.js).
-// About a second and a half on a see-through layer over the page: it can't be clicked, nothing waits for it, and it
-// is taken away afterwards. Slower phones get half the blocks.
+// About two seconds on a see-through layer over the page: it can't be clicked, nothing waits for it, and it is taken
+// away afterwards. Slower phones get about half the dots.
 import { perf } from './particles.js';
+import { makeQR } from './qr.js';
 
-// block colours: JIS orange, warm ambers and golds, with a few ink and white ones; for a QR code, its own black and white
-const BRAND = [[234, 88, 12], [249, 115, 22], [245, 158, 11], [251, 191, 36], [253, 224, 71], [194, 65, 12], [20, 20, 22], [245, 245, 247]];
-const QR = [[20, 20, 22], [20, 20, 22], [20, 20, 22], [250, 250, 250], [250, 250, 250], [234, 88, 12], [245, 158, 11]];
+// the glow colours: JIS orange, amber, gold and a few white-hot ones
+const HOT = [[249, 115, 22], [249, 115, 22], [234, 88, 12], [245, 158, 11], [251, 191, 36], [253, 224, 71], [255, 240, 214]];
+const MARGIN = 4;          // the white border of a QR code, in squares (the dots sit inside it)
+const FORM_MS = 420;       // the code comes together...
+const HOLD_MS = 160;       // ...is seen for a moment...
+const RIPPLE_MS = 380;     // ...and lifts off from the middle outwards
+const END_MS = 2500;
 
-// the six faces of a cube: the corners (of -1..1) each face uses, and which way it faces
-const C8 = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
-const FACES = [
-  { v: [0, 1, 2, 3], n: [0, 0, -1] }, { v: [5, 4, 7, 6], n: [0, 0, 1] },
-  { v: [4, 0, 3, 7], n: [-1, 0, 0] }, { v: [1, 5, 6, 2], n: [1, 0, 0] },
-  { v: [4, 5, 1, 0], n: [0, -1, 0] }, { v: [3, 2, 6, 7], n: [0, 1, 0] },
-];
-// light from the top left, in front (the way it travels): the top of a block is brightest, its underside darkest
-const LIGHT = (() => { const l = [0.45, 0.8, 0.4], m = Math.hypot(...l); return l.map((x) => x / m); })();
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const easeIn = (t) => t * t * t;
 
-function rotate(p, ax, ay) {
-  const [x, y, z] = p;
-  const cy = Math.cos(ay), sy = Math.sin(ay), x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
-  const cx = Math.cos(ax), sx = Math.sin(ax);
-  return [x1, y * cx - z1 * sx, y * sx + z1 * cx];
+// a soft round glow in one colour, drawn once and then stamped under every dot of that colour
+function glowOf([r, g, b]) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const x = c.getContext('2d');
+  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, `rgba(${r},${g},${b},0.95)`);
+  gr.addColorStop(0.22, `rgba(${r},${g},${b},0.5)`);
+  gr.addColorStop(0.55, `rgba(${r},${g},${b},0.14)`);
+  gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  x.fillStyle = gr;
+  x.fillRect(0, 0, 64, 64);
+  return c;
 }
 
-export function burst(from, { qr = false } = {}) {
+// from: the element the code appears over (title or cover); opts.link: what the code says (the page's own link);
+// opts.svg: a QR code already on screen (the scan welcome's card) to lift the dots off, instead of making one
+export function burst(from, { link = '', svg = null } = {}) {
   try {
-    const w = innerWidth, h = innerHeight;
-    if (!w || !h) return;
-    let ox = w / 2, oy = h / 2;
-    const r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
-    if (r && r.width && r.bottom > 0 && r.top < h) { ox = r.left + r.width / 2; oy = r.top + r.height / 2; }
-    const pal = qr ? QR : BRAND;
+    const W = innerWidth, H = innerHeight;
+    if (!W || !H) return;
+    const dark = document.documentElement.classList.contains('dark');
+    const q = makeQR(link || location.origin + '/', true);
+
+    // where the code sits and how big one square is
+    let cx = W / 2, cy = H / 2, k, onCard = false;
+    const sr = svg && svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+    if (sr && sr.width) {
+      onCard = true;
+      k = sr.width / (q.n + MARGIN * 2);
+      cx = sr.left + sr.width / 2; cy = sr.top + sr.height / 2;
+    } else {
+      const r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+      let size = Math.min(260, Math.min(W, H) * 0.6);
+      if (r && r.width && r.bottom > 0 && r.top < H) {
+        cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+        if (r.height > 120) size = Math.min(size, r.width * 0.78, r.height * 0.78);   // (a cover: stay inside it)
+      }
+      k = size / q.n;
+    }
+    // the code on the card is black on white; a code made on the page takes the page's ink (light in dark mode)
+    const ink = onCard || !dark ? [17, 17, 19] : [236, 236, 240];
+
+    // the dots: one per dark square, in 3D around the code's middle (z = 1 is the screen; smaller is nearer to you)
+    const keep = perf.lite ? 0.55 : 1;
+    const half = q.n / 2, maxD = Math.hypot(half, half);
+    const dots = [];
+    for (let y = 0; y < q.n; y++) for (let x = 0; x < q.n; x++) {
+      if (!q.dark(y, x) || (keep < 1 && Math.random() > keep)) continue;
+      const X = (x + 0.5 - half) * k, Y = (y + 0.5 - half) * k;
+      const d = Math.hypot(x + 0.5 - half, y + 0.5 - half) / maxD;
+      const a = Math.random() * Math.PI * 2, drift = (0.15 + Math.random() * 0.55) * q.n * k;
+      dots.push({
+        X, Y,
+        // a little way out from its place, so the flight is a burst and not just the code growing
+        dx: Math.cos(a) * drift + X * (0.4 + Math.random() * 0.6), dy: Math.sin(a) * drift + Y * (0.4 + Math.random() * 0.6) - k * 6,
+        z0: 2.2 + Math.random() * 2.2,                               // how far back it comes from while the code forms
+        formAt: Math.random() * 140,
+        go: (onCard ? 0 : FORM_MS + HOLD_MS) + d * RIPPLE_MS + Math.random() * 140,
+        dur: 1000 + Math.random() * 450,
+        zEnd: 0.07 + Math.random() * 0.12,
+        hot: Math.floor(Math.random() * HOT.length),
+      });
+    }
+    if (!dots.length) return;
+
     const dpr = Math.min(window.devicePixelRatio || 1, perf.lite ? 1 : 1.5);
     const cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    Object.assign(cv.style, { position: 'fixed', left: '0', top: '0', width: w + 'px', height: h + 'px', pointerEvents: 'none', zIndex: '2147483600' });
-    const g = cv.getContext('2d');
-    if (!g) return;
-    g.scale(dpr, dpr);
-    g.lineJoin = 'round';
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    Object.assign(cv.style, { position: 'fixed', inset: '0', width: '100vw', height: '100vh', zIndex: '2147483600', pointerEvents: 'none' });
     document.body.appendChild(cv);
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const glows = HOT.map(glowOf);
+    // on a dark page light adds up, like real glow; on a light page the glow is laid on softly
+    const blend = dark ? 'lighter' : 'source-over';
 
-    // each block: a direction out of the middle, how far away it starts (far = small, near the middle), its own size,
-    // speed towards you and tumble; they set off over the first 0.35 s, so it is one burst
-    const F = Math.max(w, h) * 0.55;
-    const n = perf.lite ? 60 : 120;
-    const B = Array.from({ length: n }, () => {
-      const a = Math.random() * Math.PI * 2, d = 0.05 + Math.pow(Math.random(), 0.75) * 0.9;
-      const z0 = 2.2 + Math.random() * 2.4, dur = 1000 + Math.random() * 650;
-      return {
-        x: Math.cos(a) * d, y: Math.sin(a) * d - 0.12, z0, v: (z0 - 0.22) / dur, born: Math.random() * 350, dur,
-        s: 0.022 + Math.random() * 0.03, c: pal[(Math.random() * pal.length) | 0],
-        ax: Math.random() * 6.3, ay: Math.random() * 6.3, sx: (Math.random() - 0.5) * 9, sy: (Math.random() - 0.5) * 9,
-      };
-    });
-    const t0 = performance.now(), END = 350 + 1650;
-    let gone = false;
-    const stop = () => { if (gone) return; gone = true; cv.remove(); };
-    setTimeout(stop, END + 900);   // (the safety timer: a paused tab still ends clean)
+    // the code on the card hands over to the dots the moment they take off
+    const path = onCard ? svg.querySelector('path') : null;
+    if (path) path.style.visibility = 'hidden';
+
+    const t0 = performance.now();
+    let raf = 0, ended = false;
+    const end = () => {
+      if (ended) return; ended = true;
+      cancelAnimationFrame(raf); clearTimeout(safety);
+      cv.remove();
+    };
+    const safety = setTimeout(end, END_MS + 900);
 
     const frame = (now) => {
-      if (gone) return;
-      const t = now - t0;
-      g.clearRect(0, 0, w, h);
-      const fadeAll = t > END - 300 ? Math.max(0, (END - t) / 300) : 1;
-      const draw = [];
-      let live = 0;
-      for (const b of B) {
-        const age = t - b.born;
-        if (age < 0) { live++; continue; }
-        if (age > b.dur) continue;
-        const z = b.z0 - b.v * age;
-        const sec = age / 1000;
-        const y = b.y + 0.32 * sec * sec;   // a little gravity
-        const px = ox + (b.x / z) * F, py = oy + (y / z) * F, half = (b.s / z) * F;
-        if (px < -half * 2 || px > w + half * 2 || py < -half * 2 || py > h + half * 2) continue;
-        live++;
-        const al = Math.min(1, age / 120) * fadeAll * (z < 0.5 ? Math.max(0, (z - 0.22) / 0.28) : 1);
-        if (al > 0.02) draw.push({ b, x: b.x, y, z, al, ax: b.ax + b.sx * sec, ay: b.ay + b.sy * sec });
-      }
-      // far blocks first, so the near ones cover them
-      draw.sort((p, q) => q.z - p.z);
-      for (const d of draw) {
-        const { b } = d, s = b.s;
-        const pts = C8.map((c) => {
-          const [rx, ry, rz] = rotate([c[0] * s, c[1] * s, c[2] * s], d.ax, d.ay);
-          const zz = Math.max(0.05, d.z + rz);
-          return [ox + ((d.x + rx) / zz) * F, oy + ((d.y + ry) / zz) * F];
-        });
-        for (const f of FACES) {
-          const nn = rotate(f.n, d.ax, d.ay);
-          // only the faces turned towards you (the face's direction against the line from your eye to the block)
-          if (nn[0] * d.x + nn[1] * d.y + nn[2] * d.z >= 0) continue;
-          const lit = 0.55 + 0.45 * Math.max(0, -(nn[0] * LIGHT[0] + nn[1] * LIGHT[1] + nn[2] * LIGHT[2]));
-          const [cr, cg, cb] = b.c;
-          g.fillStyle = `rgba(${(cr * lit) | 0},${(cg * lit) | 0},${(cb * lit) | 0},${d.al.toFixed(3)})`;
-          g.beginPath();
-          const v = f.v;
-          g.moveTo(pts[v[0]][0], pts[v[0]][1]);
-          g.lineTo(pts[v[1]][0], pts[v[1]][1]);
-          g.lineTo(pts[v[2]][0], pts[v[2]][1]);
-          g.lineTo(pts[v[3]][0], pts[v[3]][1]);
-          g.closePath();
-          g.fill();
+      if (ended) return;
+      const age = now - t0;
+      g.clearRect(0, 0, W, H);
+      let alive = false;
+      for (const p of dots) {
+        let z, ox = 0, oy = 0, heat = 0, alpha = 1;
+        if (age < p.go) {
+          // coming together (from further back) and waiting
+          const u = onCard ? 1 : easeOut(clamp01((age - p.formAt) / (FORM_MS - 60)));
+          z = 1 + (p.z0 - 1) * (1 - u);
+          alpha = u;
+          heat = onCard ? 0 : clamp01((age - FORM_MS) / (HOLD_MS + 200)) * 0.35;   // a first warm shimmer
+        } else {
+          const u = clamp01((age - p.go) / p.dur);
+          if (u >= 1) continue;
+          const e = easeIn(u);
+          z = 1 - (1 - p.zEnd) * (0.15 * u + 0.85 * e);
+          ox = p.dx * u; oy = p.dy * u + 30 * u * u;
+          heat = Math.max(0.35, clamp01((age - p.go) / 220));
+          alpha = u > 0.55 ? 1 - (u - 0.55) / 0.45 : 1;
         }
+        alive = true;
+        if (alpha <= 0.01) continue;
+        const sx = cx + (p.X + ox) / z, sy = cy + (p.Y + oy) / z;
+        const s = Math.min(64, (k * 0.92) / z);
+        if (sx < -s * 3 || sx > W + s * 3 || sy < -s * 3 || sy > H + s * 3) continue;
+        const c = HOT[p.hot];
+        // the glow around it
+        if (heat > 0) {
+          const gs = s * (3 + heat * 2.2);
+          g.globalCompositeOperation = blend;
+          g.globalAlpha = alpha * heat * (dark ? 0.9 : 0.75);
+          g.drawImage(glows[p.hot], sx - gs / 2, sy - gs / 2, gs, gs);
+        }
+        // the dot itself: QR ink while it is part of the code, then glowing from inside (lighter in the middle)
+        const mix = (i) => Math.round(ink[i] + ((c[i] + (255 - c[i]) * 0.45) - ink[i]) * heat);
+        g.globalCompositeOperation = heat > 0.5 ? blend : 'source-over';
+        g.globalAlpha = alpha;
+        g.fillStyle = `rgb(${mix(0)},${mix(1)},${mix(2)})`;
+        g.fillRect(sx - s / 2, sy - s / 2, s, s);
       }
-      if (!live || t > END) { stop(); return; }
-      requestAnimationFrame(frame);
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      if (alive && age < END_MS) raf = requestAnimationFrame(frame);
+      else end();
     };
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   } catch {}
 }

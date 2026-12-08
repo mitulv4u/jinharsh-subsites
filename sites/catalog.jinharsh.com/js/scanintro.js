@@ -21,7 +21,7 @@ export async function playIntro({ doc, link, hero }) {
   if (!ov || ov.dataset.on) return;
   ov.dataset.on = '1';
   try { sessionStorage.setItem('jh_intro', '1'); sessionStorage.setItem('jh_launch', '1'); } catch {}
-  const fx = import('./launchfx.js').catch(() => null);   // (the blocks, ready for the moment the card turns over)
+  const fx = import('./launchfx.js').catch(() => null);   // (the glowing dots, ready for the moment the card turns over)
   let done = false;
   const finish = () => {
     if (done) return;
@@ -81,8 +81,8 @@ export async function playIntro({ doc, link, hero }) {
     card.style.transform = 'rotateY(180deg)';
     const turn = play(card, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: SPRING.gentle.duration, easing: SPRING.gentle.easing });
     play(fly, [{ transform: 'none' }, { transform: 'scale(1.08)', offset: 0.4 }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.4,0,.2,1)' });
-    // ...and as it turns, the code bursts into its own black and white squares, little blocks flying towards you
-    fx.then((m) => { if (m && !done) m.burst(card, { qr: true }); });
+    // ...and as it turns, the code's own dots lift off the card and fly towards you, glowing
+    fx.then((m) => { if (m && !done) m.burst(card, { svg, link }); });
     await wait(420);
     text.style.opacity = '';
     rise(text.children, { step: 80 });
