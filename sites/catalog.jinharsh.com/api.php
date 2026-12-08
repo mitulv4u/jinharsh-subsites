@@ -360,6 +360,11 @@ function presence_counts(string $dataDir): array {
 $config = load_config($CONFIG_FILE);
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
 
+// visitors sign in to read whole catalogues and download them (visitors.inc.php: its own actions are answered there)
+define('HUB_API', true);
+require_once __DIR__ . '/visitors.inc.php';
+if (visitor_action((string)$action, $config, $DATA_DIR, $BASE_DIR, $PDF_DIR, $CUSTOM_CATS, $CONFIG_FILE)) exit;
+
 switch ($action) {
     case 'catalogs': {
         $base = [];
@@ -369,6 +374,15 @@ switch ($action) {
             if (is_array($decoded)) $base = $decoded;
         }
         $custom = load_custom_catalogs($CUSTOM_CATS);
+        // while visitors sign in to read (Settings), a team upload's PDF is locked and opens through action=pdf
+        $gate = gate_on($config);
+        pdf_lock($BASE_DIR, $gate);
+        if ($gate) {
+            foreach ($custom as $k => $c) {
+                if (upload_pdf_path($c, $BASE_DIR, $PDF_DIR) === '') continue;
+                $custom[$k]['pdfUrl'] = '/hub/api.php?action=pdf&id=' . rawurlencode((string)$c['id']) . '&f=' . rawurlencode((string)$c['id']) . '.pdf';
+            }
+        }
         echo json_encode(array_merge(array_reverse($custom), $base), JSON_UNESCAPED_SLASHES);
         break;
     }
@@ -378,6 +392,15 @@ switch ($action) {
         $ip    = get_client_ip();
         $geo   = lookup_geo($ip, $GEO_CACHE);
         $phase = get_exhibition_phase($config);
+
+        // a visitor who has signed in: who they are comes from their sign-in, not from what the page says
+        $member = visitor_from_request($config);
+        $mv = $member ? visitor_get($DATA_DIR, (string)$member['email']) : null;
+        if ($mv) {
+            $body['email'] = $mv['email'];
+            $body['name'] = $mv['name'] ?? ($body['name'] ?? '');
+            $body['company'] = $mv['company'] ?? ($body['company'] ?? '');
+        }
 
         $event = [
             'id'            => bin2hex(random_bytes(6)),
@@ -404,6 +427,14 @@ switch ($action) {
         ];
         append_jsonl($EVENTS_FILE, $event);
         echo json_encode(['ok' => true, 'phase' => $phase, 'city' => $geo['city']]);
+        if ($mv && $event['catalog_id'] !== '' && in_array($event['type'], ['visit', 'view', 'download'], true)) {
+            visitor_count($DATA_DIR, $mv['email'], $event['type'], ['title' => $event['catalog_title']]);
+            // the catalogue by email when they download it, or open it from a scanned QR code
+            if ($event['type'] === 'download' || ($event['type'] === 'visit' && $event['source'] === 'qr-direct')) {
+                $cat = find_catalog($event['catalog_id'], $CUSTOM_CATS, $BASE_DIR);
+                if ($cat) maybe_mail_catalog($config, $DATA_DIR, $mv['email'], $cat);
+            }
+        }
         break;
     }
 
@@ -565,7 +596,10 @@ switch ($action) {
         arsort($cities);
 
         $safeConfig = $config;
-        unset($safeConfig['passcode'], $safeConfig['hmac_secret']);
+        unset($safeConfig['passcode'], $safeConfig['hmac_secret'], $safeConfig['mail_pass']);
+        $safeConfig['visitor_gate'] = gate_on($config);
+        $safeConfig['free_pages'] = free_pages($config);
+        $safeConfig['mail_ready'] = mail_settings($config) !== null;
 
         echo json_encode([
             'ok'            => true,
@@ -596,9 +630,26 @@ switch ($action) {
         if (!empty($body['exhibition_name'])) $config['exhibition_name'] = trim((string)$body['exhibition_name']);
         if (!empty($body['start_date']))      $config['start_date'] = trim((string)$body['start_date']);
         if (!empty($body['end_date']))        $config['end_date'] = trim((string)$body['end_date']);
+        // visitors sign in to read whole catalogues (on/off, free pages) and the mailbox their emails come from
+        if (array_key_exists('visitor_gate', $body)) $config['visitor_gate'] = !empty($body['visitor_gate']);
+        if (array_key_exists('free_pages', $body)) $config['free_pages'] = max(1, min(5, (int)$body['free_pages']));
+        if (array_key_exists('mail_from', $body)) {
+            $from = strtolower(trim((string)$body['mail_from']));
+            if ($from !== '' && !filter_var($from, FILTER_VALIDATE_EMAIL)) {
+                http_response_code(400);
+                echo json_encode(['ok' => false, 'error' => 'The mailbox address does not look right.']);
+                exit;
+            }
+            $config['mail_from'] = $from;
+        }
+        if (array_key_exists('mail_name', $body)) $config['mail_name'] = substr(trim(preg_replace('/[\r\n]+/', ' ', (string)$body['mail_name'])), 0, 80);
+        $pass = preg_replace('/\s+/', '', (string)($body['mail_pass'] ?? ''));   // (Google shows app passwords in groups of 4)
+        if ($pass !== '') $config['mail_pass'] = substr($pass, 0, 200);
+        if (!empty($body['mail_clear'])) unset($config['mail_pass']);
         unset($config['passcode']);   // the old shared passcode is gone; drop it from the saved settings too
         @file_put_contents($CONFIG_FILE, json_encode($config, JSON_PRETTY_PRINT), LOCK_EX);
-        echo json_encode(['ok' => true, 'current_phase' => get_exhibition_phase($config)]);
+        pdf_lock($BASE_DIR, gate_on($config));
+        echo json_encode(['ok' => true, 'current_phase' => get_exhibition_phase($config), 'mail_ready' => mail_settings($config) !== null]);
         break;
     }
 
@@ -705,8 +756,8 @@ switch ($action) {
                     if (is_file($pdfPath)) @unlink($pdfPath);
                     // and its cover pictures
                     [$dir, $pub] = cover_store($url, $BASE_DIR, $PDF_DIR);
-                    foreach (['cover', 'thumb'] as $k) {
-                        $pic = strtok((string)($item[$k] ?? ''), '?');
+                    foreach (array_merge([$item['cover'] ?? '', $item['thumb'] ?? ''], (array)($item['peek'] ?? [])) as $u) {
+                        $pic = strtok((string)$u, '?');
                         if ($pic && strpos($pic, $pub . '/') === 0 && is_file($dir . '/' . basename($pic))) @unlink($dir . '/' . basename($pic));
                     }
                     continue;
@@ -725,7 +776,8 @@ switch ($action) {
         // the body is the WebP (or JPEG) picture. Kept next to the PDF; the catalogue's entry gets its address and size.
         require_auth($config, 'uploader');
         $id    = (string)($_GET['id'] ?? '');
-        $kind  = ($_GET['kind'] ?? '') === 'thumb' ? 'thumb' : 'cover';
+        $kind  = (string)($_GET['kind'] ?? '');
+        $kind  = $kind === 'thumb' || preg_match('/^p[2-5]$/', $kind) ? $kind : 'cover';
         $w     = (int)($_GET['w'] ?? 0);
         $h     = (int)($_GET['h'] ?? 0);
         $pages = (int)($_GET['pages'] ?? 0);
@@ -744,14 +796,20 @@ switch ($action) {
                 [$dir, $pub] = cover_store((string)($c['pdfUrl'] ?? ''), $BASE_DIR, $PDF_DIR);
                 if (!is_dir($dir)) @mkdir($dir, 0755, true);
                 if (!@is_file($dir . '/index.html')) @file_put_contents($dir . '/index.html', '');   // keeps the file list private
-                $stem = $id . ($kind === 'thumb' ? '-t' : '');
+                $stem = $id . ($kind === 'thumb' ? '-t' : ($kind === 'cover' ? '' : '-' . $kind));
                 @unlink($dir . '/' . $stem . ($webp ? '.jpg' : '.webp'));                               // an older picture of the other type
                 if (@file_put_contents($dir . '/' . $stem . ($webp ? '.webp' : '.jpg'), $pic, LOCK_EX) === false) {
                     return [null, [500, ['ok' => false, 'error' => 'Could not save the picture']]];
                 }
                 $url = $pub . '/' . $stem . ($webp ? '.webp' : '.jpg') . '?v=' . time();
                 if ($kind === 'thumb') $c['thumb'] = $url;
-                else { $c['cover'] = $url; $c['coverW'] = $w; $c['coverH'] = $h; }
+                elseif ($kind === 'cover') { $c['cover'] = $url; $c['coverW'] = $w; $c['coverH'] = $h; }
+                else {   // pages 2-5, in order: peek[0] is page 2
+                    $peek = array_values(array_filter((array)($c['peek'] ?? []), fn($u) => is_string($u) && strpos($u, '/' . $id . '-' . $kind . '.') === false));
+                    $peek[] = $url;
+                    usort($peek, fn($a, $b) => strcmp((string)preg_replace('/^.*-p(\d)\..*$/', '$1', $a), (string)preg_replace('/^.*-p(\d)\..*$/', '$1', $b)));
+                    $c['peek'] = $peek;
+                }
                 if ($pages > 0 && $pages < 100000) $c['pageCount'] = $pages;
                 $custom[$k] = $c;
                 return [$custom, [200, ['ok' => true, 'url' => $url]]];
@@ -1116,6 +1174,8 @@ switch ($action) {
             'place'      => basename(dirname($DATA_DIR)) . '/' . basename($DATA_DIR),
             'pdf_saving' => @is_writable($pdfSave),                                   // can uploaded PDFs be saved?
             'pdf_place'  => basename(dirname($pdfSave)) . '/' . basename($pdfSave),
+            'visitor_signin' => gate_on($config),                                    // visitors sign in to read whole catalogues
+            'mail_ready' => mail_settings($config) !== null,                         // a mailbox is set for their emails
         ]);
         break;
     }

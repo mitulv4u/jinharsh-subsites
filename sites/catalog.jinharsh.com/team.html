@@ -82,6 +82,9 @@
         <div class="kpis" id="kpis"></div>
         <div class="ju-card cities"><span class="cities-h"><span class="ti" data-i="map-pin"></span>Where visitors are</span><div class="cities-list" id="cities"></div></div>
 
+        <!-- visitors who signed in to read whole catalogues (team/members.js) -->
+        <div class="ju-card panel" id="members" hidden></div>
+
         <div class="ju-card panel">
           <div class="panel-head">
             <div><h2>Visitor activity</h2><p class="ju-muted">Who opened, read and downloaded which catalogue: when, where from and how.</p></div>
@@ -173,6 +176,8 @@
 
       <!-- settings (admins) -->
       <div class="tab" id="tab-settings" hidden>
+        <!-- visitor sign-in: on/off, free pages, the mailbox for their emails (team/members.js) -->
+        <form class="ju-card panel set-form" id="signinSet" novalidate hidden></form>
         <form class="ju-card panel set-form" id="setForm">
           <div class="panel-head"><div><h2>Exhibition</h2><p class="ju-muted">Visits after the end date count as "after the exhibition", so follow-up interest stands out.</p></div></div>
           <label class="field"><span>Name</span><input class="ju-inp" id="setName" required></label>

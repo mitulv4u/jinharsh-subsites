@@ -67,7 +67,8 @@ export function startHelper({ site = {}, current = null } = {}) {
     : ['Type a part number in the search box: I will find the page for you.', 'Tap the 👁 on a card for a quick look inside.', 'Need a price? Tap me and tell me the part.', 'Not sure which catalogue? Tell me what you need.'];
   try {
     jini = startJini({ onOpen: () => (ui.panel.hidden ? open() : close()), tips,
-      hello: HERE ? `Hi! I'm Jini from Jinharsh 👋 Need a price for this one? Tap me.` : `Hi! I'm Jini from Jinharsh 👋 Looking for a part? Tap me.` });
+      // (no emoji here: the first emoji on a page makes the phone load its emoji font, a noticeable pause; she waves anyway)
+      hello: HERE ? `Hi! I'm Jini from Jinharsh. Need a price for this one? Tap me.` : `Hi! I'm Jini from Jinharsh. Looking for a part? Tap me.` });
   } catch { box.classList.remove('has-jini'); }   // (the round button stays, if she could not appear)
   if (state.open) open(false);
   else if (!state.greeted && !jini) nudge();

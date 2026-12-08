@@ -350,6 +350,7 @@ async function load(live = false) {
   if (!prev || freshQ.length || JSON.stringify(prev.query_status || {}) !== JSON.stringify(DATA.query_status || {})) paintQueries(new Set(freshQ.map(qKey)));
   if (!prev || JSON.stringify(prev.custom_catalogs) !== JSON.stringify(DATA.custom_catalogs)) paintUploads();
   paintSettings();
+  if (MEMBERS) MEMBERS.refresh();
   paintNow();
   liveState('on');
   if (prev) announce(fresh, freshQ);
@@ -1076,8 +1077,18 @@ function showTab(tab, animate) {
   for (const t of ['dashboard', 'analytics', 'queries', 'upload', 'settings']) $(`#tab-${t}`).hidden = t !== tab;
   dashTab(tab === 'dashboard');
   if (tab === 'upload') fillCovers();
+  if (tab === 'analytics' || tab === 'settings') membersMod().then((m) => m.shown(tab)).catch(() => {});
   try { history.replaceState(null, '', `#${tab === 'analytics' ? 'visitors' : tab}`); } catch {}   // (a link can open a tab: …/team.html#queries)
   if (animate) M.play($(`#tab-${tab}`), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+}
+
+// ---------- visitors who signed in, and the sign-in settings (team/members.js, fetched the first time) ----------
+let MEMBERS = null;
+function membersMod() {
+  return MEMBERS ? Promise.resolve(MEMBERS) : import('/hub/team/members.js?v=1').then((m) => {
+    m.initMembers({ api: API, token: () => TOKEN, toast, signOut, isAdmin, config: () => (DATA && DATA.config) || {}, reload: () => load(), when, ago, setStatus });
+    return (MEMBERS = m);
+  });
 }
 
 // ---------- the Dashboard (team/dash.js, fetched the first time it is opened) ----------
@@ -1170,13 +1181,49 @@ async function coverFor(blob, id) {
     };
     if (!look.cover || !(await send('cover', look.cover, look.coverW, look.coverH))) return false;
     const t = await kit.makeThumb(look.canvas, 360);
-    return await send('thumb', t.blob, t.w, t.h);
+    if (!(await send('thumb', t.blob, t.w, t.h))) return false;
+    if (look.pages > 1) await peekFor(blob, id);
+    return true;
   } catch { return false; }
 }
-// team uploads from before covers were made get one, one at a time, while the Upload tab is open
+// Pictures of pages 2-5: what visitors read for free before they sign in (and Quick look on the front page).
+// Wide enough to read on a phone. Best effort, like the cover. Returns how many were made.
+async function peekFor(blob, id) {
+  let made = 0, task = null;
+  try {
+    const kit = PDFKIT || (PDFKIT = await import('/hub/js/pdfkit.js'));
+    const L = await kit.pdfjs();
+    task = L.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), ...kit.PDF_OPTS });
+    const doc = await task.promise;
+    for (let n = 2; n <= Math.min(5, doc.numPages); n++) {
+      const page = await doc.getPage(n);
+      const base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: Math.min(1100 / base.width, 3) });
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      const g = cv.getContext('2d', { alpha: false });
+      g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+      await page.render({ canvasContext: g, canvas: cv, viewport: vp, background: '#ffffff' }).promise;
+      let pic = await new Promise((ok) => cv.toBlob(ok, 'image/webp', 0.8));
+      if (!pic || pic.type !== 'image/webp') pic = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.82));
+      const w = cv.width, h = cv.height;
+      cv.width = cv.height = 0;
+      page.cleanup();
+      if (!pic || pic.size > 3 * 1048576) continue;
+      const r = await fetch(`${API}?action=upload_cover&id=${encodeURIComponent(id)}&kind=p${n}&w=${w}&h=${h}`,
+        { method: 'POST', headers: { 'X-Team-Token': TOKEN, 'Content-Type': pic.type }, body: pic }).catch(() => null);
+      if (r && r.ok) made++;
+    }
+  } catch {}
+  try { if (task) task.destroy(); } catch {}
+  return made;
+}
+// team uploads from before covers (or the free-page pictures) were made get them, one at a time, while the Upload tab
+// is open. The PDF comes through api.php, which lets the team have it even while visitors must sign in to read.
 async function fillCovers() {
   if (filling || !DATA || $('#tab-upload').hidden) return;
-  const todo = (DATA.custom_catalogs || []).filter((c) => !c.cover && c.id && !COVER_TRIED.has(c.id) && /^\/(?!\/).*\.pdf$/i.test(String(c.pdfUrl || '')));
+  const noPeek = (c) => !(Array.isArray(c.peek) && c.peek.length) && +(c.pageCount || 0) > 1;
+  const todo = (DATA.custom_catalogs || []).filter((c) => (!c.cover || noPeek(c)) && c.id && !COVER_TRIED.has(c.id) && /^\/(?!\/).*\.pdf$/i.test(String(c.pdfUrl || '')));
   if (!todo.length) return;
   filling = true;
   let made = 0;
@@ -1184,9 +1231,10 @@ async function fillCovers() {
     for (const c of todo) {
       if ($('#tab-upload').hidden || !TOKEN) break;
       COVER_TRIED.add(c.id);
-      const r = await fetch(c.pdfUrl).catch(() => null);
+      const r = await fetch(`${API}?action=pdf&id=${encodeURIComponent(c.id)}`, { headers: { 'X-Team-Token': TOKEN } }).catch(() => null);
       if (!r || !r.ok || +(r.headers.get('content-length') || 0) > 80 * 1048576) continue;
-      if (await coverFor(await r.blob(), c.id)) made++;
+      const blob = await r.blob();
+      if (!c.cover ? await coverFor(blob, c.id) : await peekFor(blob, c.id)) made++;
     }
   } finally { filling = false; }
   if (made) load();

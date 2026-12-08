@@ -18,7 +18,7 @@ let SITE = {};
 export const setSite = (s) => { SITE = s || {}; };
 
 export const visitor = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch { return {}; } };
-function remember(v) {
+export function remember(v) {
   try {
     const keep = Object.fromEntries(Object.entries(v).filter(([, x]) => x));
     localStorage.setItem(KEY, JSON.stringify({ ...visitor(), ...keep }));
@@ -55,8 +55,8 @@ export function track(type, code = '') {
   } catch {}
 }
 
-// ---------- a small window (used by both forms) ----------
-function openSheet(inner, { from = null, onTop = false, label = '' } = {}) {
+// ---------- a small window (used by both forms, and by the hub's sign-in) ----------
+export function openSheet(inner, { from = null, onTop = false, label = '', onClose = null } = {}) {
   const ov = document.createElement('div');
   ov.className = 'ju-overlay';
   if (onTop) ov.style.zIndex = '130'; // above the reader
@@ -70,6 +70,7 @@ function openSheet(inner, { from = null, onTop = false, label = '' } = {}) {
   const close = (at) => {
     if (closed) return Promise.resolve(); closed = true;
     document.removeEventListener('keydown', onKey);
+    if (onClose) { try { onClose(); } catch {} }
     swallow(sheet, { at });
     return M.play(ov, [{ opacity: 1 }, { opacity: 0 }], { duration: 460, easing: 'ease-in' }).then(() => { ov.remove(); document.body.style.overflow = wasOverflow; });
   };

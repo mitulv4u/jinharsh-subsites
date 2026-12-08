@@ -1,0 +1,53 @@
+/* Visitors sign in once to read whole catalogues (js/member.js, the catalogue hub only): the line under a
+   catalogue's buttons, the sign-in window, and the card after the free pages in the reader. Plain and calm. */
+
+/* the line under the buttons: "Welcome back, Rakesh" or "The first 3 pages are free" */
+.member-line { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.member-line > .i { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--accent); }
+.member-line b { color: var(--text); font-weight: 650; }
+.member-line .m-link[data-out] { margin-left: auto; flex: none; color: var(--muted); font-weight: 600; }
+@media (max-width: 720px) { .member-line { max-width: 440px; margin-left: auto; margin-right: auto; text-align: left; } }
+
+.m-link { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-weight: 650; color: var(--accent); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.m-link:hover { text-decoration-thickness: 2px; }
+.m-link:disabled { opacity: .5; cursor: default; text-decoration: none; }
+
+/* the sign-in window */
+.m-sheet .m-eyebrow { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
+.m-sheet .m-eyebrow .i { width: 15px; height: 15px; }
+.m-google { position: relative; min-height: 44px; display: flex; justify-content: center; align-items: center; margin: 2px 0; }
+.m-gbtn { width: 100%; max-width: 400px; min-height: 44px; display: flex; justify-content: center; align-items: center; }
+.m-gwait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; pointer-events: none; }
+.m-gwait .i { width: 16px; height: 16px; }
+.m-google:not([aria-busy]) .m-gwait { display: none; }
+.m-google.busy { opacity: .5; pointer-events: none; }
+.m-or { display: flex; align-items: center; gap: 12px; margin: 16px 0 14px; font-size: 12.5px; color: var(--muted); }
+.m-or::before, .m-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.m-form .field i { font-style: normal; font-weight: 500; }
+.ju .m-sheet .m-go { width: 100%; margin-top: 2px; }
+.m-spin { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: m-spin .7s linear infinite; }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+.ju .m-pin { width: 100%; height: 62px; margin-bottom: 12px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: .38em; padding: 0 0 0 .38em;
+  font-variant-numeric: tabular-nums; border-radius: 16px; }
+.ju .m-pin::placeholder { color: var(--line); }
+.m-links { margin: 14px 0 0; line-height: 1.7; text-align: center; }
+.m-done .m-mailed { display: flex; gap: 8px; align-items: flex-start; justify-content: center; text-align: left; font-size: 14px; margin: 0 auto 4px; max-width: 400px; }
+.m-done .m-mailed .i { width: 16px; height: 16px; flex: none; margin-top: 3px; color: var(--accent); }
+.m-more { text-align: left; margin: 12px 0 0; padding: 14px 14px 12px; border-radius: 16px; background: var(--hover); }
+.m-more-h { margin: 0 0 10px; font-weight: 650; font-size: 14px; }
+.m-more .field { margin-bottom: 8px; }
+.m-more .ju-small { margin: 0; }
+
+/* the reader before sign-in: the free pages, then this card */
+.taste-card { width: min(100%, 520px); margin: 6px auto 48px; padding: 28px 24px 24px; text-align: center; background: var(--card); color: var(--text);
+  border-radius: 22px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 20px 50px -14px rgba(0, 0, 0, .8); }
+.taste-art { width: 56px; height: 56px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+.taste-art .i { width: 26px; height: 26px; }
+.taste-card h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.02em; }
+.taste-card p { margin: 0 auto 18px; max-width: 400px; line-height: 1.5; color: var(--muted); }
+.ju .taste-card .ju-btn { min-width: 220px; }
+.taste-card .ju-small { margin: 12px auto 0; }
+.reader-ov.taste #pos { cursor: default; }
+.reader-ov.taste #pos:hover { background: none; }

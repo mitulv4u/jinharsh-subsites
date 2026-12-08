@@ -43,11 +43,14 @@ function toDoc(c, covers) {
     cover: m.w ? `/hub/covers/${c.id}.webp` : up ? up.cover : null, thumb: m.w ? `/hub/covers/${c.id}-t.webp` : up ? up.thumb : null,
     coverW: m.w || (up && up.w) || null, coverH: m.h || (up && up.h) || null,
     pages: m.pages || (+c.pageCount > 0 ? +c.pageCount : null), size: m.size || bytesOf(c.pages),
-    // pictures of pages 2-5 (tools/php-hub/make-extras.mjs), for Quick look and the cards' turning pages
-    peek: pdf && m.peek ? Array.from({ length: m.peek }, (_, i) => `/hub/covers/${c.id}-p${i + 2}.webp`) : [],
+    // pictures of pages 2-5 (tools/php-hub/make-extras.mjs, or made by the Team Portal for its uploads), for Quick
+    // look, the cards' turning pages, and the free pages visitors read before they sign in
+    peek: pdf && m.peek ? Array.from({ length: m.peek }, (_, i) => `/hub/covers/${c.id}-p${i + 2}.webp`)
+      : pdf && Array.isArray(c.peek) ? c.peek.map(String).filter((u) => /^\/(?!\/)/.test(u)).slice(0, 4) : [],
     // a small picture of every page, for the reader to show at once (make-extras.mjs)
     previews: pdf && m.prev ? `/hub/previews/${c.id}/` : '',
-    file: pdf ? here || url : '', download: pdf ? here || url : '', name: `${c.id}.pdf`,
+    // (a locked team upload, while visitors sign in to read, comes from api.php?action=pdf: &dl=1 saves it as a file)
+    file: pdf ? here || url : '', download: pdf ? (here || url).replace(/([?&]action=pdf)&/, '$1&dl=1&') : '', name: `${c.id}.pdf`,
     // a PDF on another website with no copy here cannot be read from here: Google's viewer shows it (as the hub did)
     frame: pdf && !here ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(abs)}` : '', frameLabel: 'Google viewer',
     updatedAt: c.uploaded_at ? String(c.uploaded_at).replace(' ', 'T') + '+05:30' : '',

@@ -1,12 +1,4 @@
 {
- "jinharsh-master-catalog": {
-  "w": 720,
-  "h": 1018,
-  "pages": 19,
-  "size": 4611917,
-  "peek": 4,
-  "prev": 19
- },
  "timken-srb": {
   "w": 720,
   "h": 932,
@@ -85,5 +77,13 @@
   "size": 3025370,
   "peek": 0,
   "prev": 1
+ },
+ "2025-11-08-catalog-p": {
+  "w": 720,
+  "h": 1018,
+  "pages": 18,
+  "size": 14833543,
+  "peek": 4,
+  "prev": 18
  }
 }
