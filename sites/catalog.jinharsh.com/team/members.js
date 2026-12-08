@@ -1,5 +1,5 @@
 // The Team Portal's side of visitor sign-in. The catalogue pages let anyone read the first pages; to read the rest or
-// download, visitors sign in once (Google, or their email and a code): the hub's js/member.js and visitors.inc.php.
+// download, visitors sign in once (their name and email, checked with a code once a mailbox is set): the hub's js/member.js and visitors.inc.php.
 // Here, loaded the first time it is needed:
 //   the "Signed-in visitors" list on the Visitors tab (who they are, how to reach them, what they opened; CSV too)
 //   the "Visitor sign-in" settings (admins): on or off, how many pages are free, and the mailbox the emails come from
@@ -109,7 +109,7 @@ function settings() {
   if (!X.isAdmin()) { host.hidden = true; return; }
   host.hidden = false;
   host.innerHTML = `
-    <div class="panel-head"><div><h2>Visitor sign-in</h2><p class="ju-muted">Anyone can read the first pages of a catalogue. To read the rest or download it, visitors sign in once: one tap with Google, or their email and a code. You see who they are under Visitors.</p></div></div>
+    <div class="panel-head"><div><h2>Visitor sign-in</h2><p class="ju-muted">Anyone can read the first pages of a catalogue. To read the rest or download it, visitors sign in once with their name and email (checked with an emailed code once a mailbox is set below). You see who they are under Visitors.</p></div></div>
     <label class="m-switch"><input type="checkbox" id="sgOn"><span class="m-track" aria-hidden="true"><span class="m-knob"></span></span>
       <span><b>Ask visitors to sign in</b><small id="sgOnNote"></small></span></label>
     <label class="field"><span>Free pages before signing in</span><select class="ju-inp" id="sgFree">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}">${n} ${n === 1 ? 'page' : 'pages'}</option>`).join('')}</select></label>
