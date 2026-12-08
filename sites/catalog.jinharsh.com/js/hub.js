@@ -2,7 +2,7 @@
 // Links from the old catalog.jinharsh.com hub keep working: /?cat=<name> opens that catalogue.
 import { icon } from '/hub/vendor/icons.js?v=3';
 import * as M from './motion.js';
-import { esc, ui, contactHtml, shareSheet, qrSheet, toast, wireNav } from './site.js';
+import { esc, ui, contactHtml, shareSheet, qrSheet, toast, wireNav, idle } from './site.js';
 import { cardHtml as card, sortCatalogs, brandsOf, hubEyebrow, chipsHtml } from './markup.js';
 import { saveFiles } from './handoff.js';
 import { track } from './visitor.js';
@@ -13,7 +13,6 @@ import { peekSheet } from './peek.js';
 import { watchLive } from './live.js';
 import { finder } from './finder.js';
 import { configure } from './lookup.js';
-import { startHelper } from './assistant.js';
 import { watchGoodbye } from './goodbye.js';
 import { querySheet } from './visitor.js';
 
@@ -102,7 +101,8 @@ async function load() {
   configure({ catalogs: S.all, search: S.searchUrl });
   ui(() => finder({ input: $('#q'), onAsk: (t) => querySheet({ message: t, from: $('#q') }) }));
   // the helper in the corner, and a warm goodbye when someone is leaving
-  ui(() => startHelper({ site: S.site }));
+  // (she walks in once the page has settled: her code is fetched then, so it never holds up the page appearing)
+  idle(() => import('./assistant.js').then((m) => m.startHelper({ site: S.site })).catch(() => {}), 2500);
   ui(() => watchGoodbye({ onQuery: () => querySheet({}) }));
   ui(() => watchLive(''));   // (only the team sees who is looking, in the Team Portal)
   // catalog.jinharsh.com/?qr=1 opens QR Studio straight away (the address the team was given for it)

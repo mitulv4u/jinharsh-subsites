@@ -11,6 +11,7 @@ const ZOOM = 1.15;       // how much bigger things look in the middle of the bar
 const SIDE = 26;         // px: the most anything is moved sideways
 
 let svg = null, made = '', bars = [];
+const sizes = new Map();  // bar -> [width, height], from the browser's own size reports (never measured by hand)
 const COLS = 96;          // columns in the map picture (stretched across the bar; exact, as it changes evenly across)
 const maps = new Map();
 
@@ -90,16 +91,17 @@ function apply() {
     const clear = H.dataset.juGlass !== 'solid' && H.dataset.juGlass !== 'frosted';
     const on = chrome && clear && !perf.lite;
     if (!on) { bars.forEach((b) => { b.style.backdropFilter = ''; b.style.webkitBackdropFilter = ''; b.classList.remove('mag-on'); }); return; }
+    const wh = bars.map((b) => sizes.get(b) || [0, 0]);
+    if (!wh.some(([w, h]) => w && h)) return;   // (sizes not known yet: the size report calls this again)
     if (!svg) {
       svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
       svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
       document.body.appendChild(svg);
     }
-    const key = bars.map((b) => Math.round(b.offsetWidth) + 'x' + Math.round(b.offsetHeight)).join('|');
+    const key = wh.map(([w, h]) => w + 'x' + h).join('|');
     if (key !== made) {
-      svg.innerHTML = '<defs>' + bars.map((b, i) => {
-        const w = Math.round(b.offsetWidth), h = Math.round(b.offsetHeight);
+      svg.innerHTML = '<defs>' + wh.map(([w, h], i) => {
         if (!w || !h) return '';
         const m = mapOf(w, h);
         return `<filter id="jdMag${i}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">` +
@@ -119,13 +121,28 @@ function apply() {
 export function enableMagnifier(selector = '.ju-top') {
   bars = [...document.querySelectorAll(selector)];
   if (!bars.length) return;
+  let started = false, t = 0;
+  // The bars' sizes come from the browser's own size reports, made after it has laid the page out anyway, so the
+  // lens never makes a phone lay out the whole page early (that froze a page that was still arriving for about a
+  // fifth of a second). A new size (turning the phone, a wider window) draws the lens again.
+  try {
+    const ro = new ResizeObserver((entries) => {
+      for (const e of entries) {
+        const bs = e.borderBoxSize && e.borderBoxSize[0];
+        sizes.set(e.target, bs ? [Math.round(bs.inlineSize), Math.round(bs.blockSize)] : [Math.round(e.target.offsetWidth), Math.round(e.target.offsetHeight)]);
+      }
+      if (started) { clearTimeout(t); t = setTimeout(apply, 180); }
+    });
+    bars.forEach((b) => ro.observe(b, { box: 'border-box' }));
+  } catch { bars.forEach((b) => sizes.set(b, [Math.round(b.offsetWidth), Math.round(b.offsetHeight)])); }
   // put on just after the first paint (nothing is under the bar yet), so it never holds up the page appearing
-  let started = false;
   const start = () => { if (!started) { started = true; apply(); } };
   try { requestAnimationFrame(() => setTimeout(start, 0)); } catch {}
   setTimeout(start, 1000); // (a page opened in the background gets no frames until it is shown)
-  let t = 0;
-  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(apply, 180); }, { passive: true });
-  // the Glass setting (Solid / Frosted / Clear) and the slower-phone mode switch it off and on
-  new MutationObserver(() => apply()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ju-glass', 'class'] });
+  // the Glass setting (Solid / Frosted / Clear) and the slower-phone mode switch it off and on (the page's other
+  // class changes, which happen a few times while it arrives, are left alone)
+  const H = document.documentElement;
+  const sig = () => (H.dataset.juGlass || '') + '|' + H.classList.contains('lite');
+  let was = sig();
+  new MutationObserver(() => { const s = sig(); if (s === was) return; was = s; if (started) apply(); }).observe(H, { attributes: true, attributeFilter: ['data-ju-glass', 'class'] });
 }

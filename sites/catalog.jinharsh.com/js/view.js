@@ -4,13 +4,12 @@ import { icon } from '/hub/vendor/icons.js?v=3';
 import { pdfjs, PDF_OPTS, fmtSize } from './pdfkit.js';
 import * as M from './motion.js';
 import { esc, ui, contactHtml, shareSheet, qrSheet, blankCover, idle, warmModule, wireNav } from './site.js';
-import { bindImage, swallow, formPage, perf } from './particles.js';
+import { swallow, perf } from './particles.js';
 import { track, needsDetails, beforeDownload } from './visitor.js';
 import { mediaHtml as renderMedia, wireMedia } from './media.js';
 import { catPath, gate } from './backend.js';
 import { watchLive } from './live.js';
 import { configure } from './lookup.js';
-import { startHelper } from './assistant.js';
 import { watchGoodbye } from './goodbye.js';
 import { querySheet } from './visitor.js';
 import { depthSwitch } from './depth.js';
@@ -178,7 +177,8 @@ function showDoc() {
   countVisit();
   // the helper in the corner (it knows which catalogue this is), and a warm goodbye when someone is leaving
   configure({ catalogs: (BOOT.menu || []).map((m) => ({ ...m, thumb: m.thumb })), search: BOOT.search || '' });
-  ui(() => startHelper({ site: SITE, current: { code: D.code, title: D.title } }));
+  // (she walks in once the page has settled: her code is fetched then, so it never holds up the page appearing)
+  idle(() => import('./assistant.js').then((m) => m.startHelper({ site: SITE, current: { code: D.code, title: D.title } })).catch(() => {}), 2500);
   ui(() => watchGoodbye({ onQuery: () => querySheet({ code: D.code, title: D.title }) }));
   if (START > 1) setTimeout(() => openReader(START), 700);   // (after the page has finished arriving)
   ui(() => watchLive(D.code));   // (where this visitor is; only the team sees it, in the Team Portal)
@@ -233,7 +233,8 @@ function freePics(n) {
 const previewImg = (i) => (D && D.previews ? `<img class="pv" data-src="${esc(D.previews)}${i}.webp" alt="" decoding="async">` : '');   // (src set when it is near)
 
 // ---------- the reader: a full-screen window over the page ----------
-// The cover breaks into coloured grains that bind together as page 1, then the real pages are drawn as you scroll.
+// The pages rise and settle with a soft spring (page 1 is the cover picture, so it shows at once), then the sharp
+// pages are drawn as you scroll, straight onto their page: no effects while scrolling.
 // Closes with the X, the Esc key or the phone's Back button.
 let pdfDoc = null;            // the PDF stays loaded after the first open, so opening again is instant
 let reader = null;
@@ -335,16 +336,14 @@ function openReader(startAt = 1) {
   });
 
   M.play($('.rbar', ov), [{ transform: 'translateY(-24px)' }, { transform: 'none' }], { duration: M.SPRING.gentle.duration, easing: M.SPRING.gentle.easing });
-  // the cover dissolves into grains that bind together as page 1 (or, opened at another page, it goes straight there)
-  const from = $('.v-cover img') || $('.v-cover .blank-cover');
-  const first = pagesEl.firstElementChild;
+  // the pages rise and settle with a soft, squishy spring (page 1 is the cover picture, so it is there at once)
+  M.play($('#rScroll', ov), [{ transform: 'translateY(34px) scale(.96, .92)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: M.SPRING.gentle.duration, easing: M.SPRING.gentle.easing });
 
   if (taste) {
     zoomBits(false);
     const card = pagesEl.querySelector('.taste-card');
     if (startAt > 1 && startAt > pics.length) requestAnimationFrame(() => card.scrollIntoView({ block: 'center' }));
     else if (startAt > 1) requestAnimationFrame(() => pagesEl.children[startAt - 1].scrollIntoView({ block: 'start' }));
-    else if (first && first.classList.contains('page')) bindImage(from, first).then(() => M.bump(first, 1.015));
     card.querySelector('[data-unlock]').addEventListener('click', async (e) => {
       const ok = await G.ask({ from: e.currentTarget, onTop: true, code: D.code, title: D.title, why: 'read', pages: D.pages });
       if (!ok || reader !== self) return;
@@ -362,7 +361,6 @@ function openReader(startAt = 1) {
   if (D.frame) { showFrame(); return; }
   const target = startAt > 1 && pagesEl.children[startAt - 1];
   if (target) requestAnimationFrame(() => { target.scrollIntoView({ block: 'start' }); M.roll($('#posN', ov), startAt); });
-  else bindImage(from, first).then(() => M.bump(first, 1.015));
   run();
 }
 
@@ -422,17 +420,9 @@ async function startReader(pagesEl, scroller, box) {
 
   const state = new Map(); // page number -> { canvas, width, task }
   const near = new Set();
-  // each page forms out of its own grains the first time it comes into view (page 1 comes from the cover instead);
-  // a page drawn ahead of time stays hidden until then, so it never shows before its grains arrive
-  const formed = new Set([1]), seen = new Set();
-  const form = (el) => {
-    const num = Number(el.dataset.n), cv = el.querySelector('canvas');
-    if (!cv || formed.has(num)) return;
-    if (el.querySelector('img.pv')) { formed.add(num); M.play(cv, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); return; }
-    if (!seen.has(num)) { cv.style.visibility = 'hidden'; el.classList.add('forming'); return; }
-    formed.add(num);
-    formPage(el, cv);
-  };
+  // a sharp page that arrives while you are looking at it fades in softly over its picture; pages drawn ahead of
+  // time are simply there when you get to them
+  const onScreen = (el) => { const b = el.getBoundingClientRect(), s = scroller.getBoundingClientRect(); return b.bottom > s.top && b.top < s.bottom; };
   let busy = false;
   // sharper than the screen for crisp text; on slower phones just sharp enough (half the memory per page)
   const quality = () => (perf.lite ? Math.min(2, (window.devicePixelRatio || 1) * 1.1) : Math.min(3, (window.devicePixelRatio || 1) * 1.35));
@@ -454,10 +444,11 @@ async function startReader(pagesEl, scroller, box) {
     state.set(num, { canvas: null, width: w, task });
     try { await task.promise; } catch { state.delete(num); return; }
     if (!near.has(num)) { cv.width = cv.height = 0; state.delete(num); return; }
-    const old = el.querySelector('canvas'); if (old) { old.width = old.height = 0; old.remove(); }
+    const old = el.querySelector('canvas');
     el.insertBefore(cv, el.querySelector('.pno'));
-    form(el);
-    const ph = el.querySelector('img.ph'); if (ph) ph.remove();
+    if (old) { old.width = old.height = 0; old.remove(); }   // (drawn again sharper: swapped straight over)
+    const shown = !old && onScreen(el) ? M.play(cv, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }) : null;
+    const ph = el.querySelector('img.ph'); if (ph) { if (shown) shown.then(() => ph.remove()); else ph.remove(); }
     state.set(num, { canvas: cv, width: w, task: null });
     page.cleanup();
   }
@@ -535,14 +526,7 @@ async function startReader(pagesEl, scroller, box) {
   const posObs = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) M.roll($$('#posN'), e.target.dataset.n);
   }, { root: scroller, rootMargin: '-45% 0px -45% 0px' });
-  // which pages are on screen (or about to be)
-  const showObs = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const num = Number(e.target.dataset.n);
-      if (e.isIntersecting) { seen.add(num); form(e.target); } else seen.delete(num);
-    }
-  }, { root: scroller, rootMargin: '0px 0px 60px 0px' });
-  for (const el of pagesEl.children) { nearObs.observe(el); posObs.observe(el); showObs.observe(el); }
+  for (const el of pagesEl.children) { nearObs.observe(el); posObs.observe(el); }
 
   // zoom: wider pages (sideways scroll), redrawn sharp
   const steps = [1, 1.25, 1.5, 2, 2.5];
@@ -562,7 +546,7 @@ async function startReader(pagesEl, scroller, box) {
   window.addEventListener('resize', onResize, { passive: true });
   // closing the reader lets go of everything it drew
   return () => {
-    nearObs.disconnect(); posObs.disconnect(); showObs.disconnect();
+    nearObs.disconnect(); posObs.disconnect();
     window.removeEventListener('resize', onResize);
     for (const num of [...state.keys()]) release(num);
     near.clear();
