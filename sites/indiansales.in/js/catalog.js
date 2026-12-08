@@ -898,7 +898,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (b.brand === 'Rexnord' && b.img) {
                 productImg.onerror = () => {
                     productImg.onerror = null;
-                    productImg.src = getAssetUrl('assets/regal_rexnord_logo.webp');
+                    productImg.src = getAssetUrl('assets/rexnord/rexnord_default_product.webp');
                 };
                 productImg.src = getAssetUrl(b.img);
                 imgContainer.style.display = 'flex';
@@ -978,7 +978,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 productImg.src = getAssetUrl('assets/gamet_bearing.webp');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Rexnord') {
-                productImg.src = getAssetUrl('assets/regal_rexnord_logo.webp');
+                productImg.src = getAssetUrl('assets/rexnord/rexnord_default_product.webp');
                 imgContainer.style.display = 'flex';
             } else {
                 imgContainer.style.display = 'none';
