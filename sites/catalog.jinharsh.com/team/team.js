@@ -288,8 +288,7 @@ async function onGoogle(response) {
     if (r.ok && j.ok) {
       TOKEN = j.token; USER = j.user;
       sessionStorage.setItem('jh_team_token', TOKEN);
-      // (this device now belongs to the team: the catalogue pages show it the Team Portal link, which customers never see)
-      try { localStorage.setItem('jh_team', '1'); } catch {}
+      markAdmin();
       gateMsg('');
       openDash();
     } else gateMsg(j.error || 'Google sign-in did not work. Please try again.', true);
@@ -327,6 +326,11 @@ async function openDash() {
   liveTimer = setTimeout(tick, LIVE_MS);
 }
 const isAdmin = () => !!(USER && USER.role === 'admin');
+// (the catalogue pages show the Team Portal link only on a device where an admin is signed in here; a sign-in by
+// anyone else takes it away again, so customers and upload-only team members never see it)
+function markAdmin() {
+  try { if (isAdmin()) localStorage.setItem('jh_admin', '1'); else localStorage.removeItem('jh_admin'); localStorage.removeItem('jh_team'); } catch {}
+}
 
 // returns how many new things came in (-1 when it could not look)
 async function load(live = false) {
@@ -340,6 +344,7 @@ async function load(live = false) {
   const prev = DATA;
   DATA = next;
   USER = DATA.user || USER;
+  markAdmin();
   // what came in since the last look (nothing is "new" on the very first look)
   const seen = prev && new Set((prev.events || []).map(evKey));
   const fresh = seen ? (DATA.events || []).filter((e) => !seen.has(evKey(e))) : [];
