@@ -121,15 +121,18 @@
 
       <!-- upload a catalogue -->
       <div class="tab" id="tab-upload" hidden>
+        <div class="ju-card panel bulk" id="bulk" hidden></div>
         <div class="up-grid">
           <form class="ju-card panel up-form" id="upForm" novalidate>
-            <div class="panel-head"><div><h2>Upload a catalogue</h2><p class="ju-muted">Choose the PDF: the title, brand and category are filled in from its name. It goes live at once with its own page and QR code.</p></div></div>
+            <div class="panel-head"><div><h2>Upload a catalogue</h2><p class="ju-muted">Choose the PDF: the title, brand and category are filled in from its name. It goes live at once with its own page and QR code. Many PDFs, or a whole folder, can go up together.</p></div></div>
             <label class="drop" id="drop">
-              <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+              <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
               <span class="drop-ic ti" data-i="file-text"></span>
               <span class="drop-t" id="dropT">Drop a PDF here, or choose one</span>
               <span class="drop-s ju-small ju-muted" id="dropS">Up to 128 MB</span>
             </label>
+            <p class="many-hint ju-small ju-muted"><span class="ti" data-i="layout-grid"></span><span>Many catalogues? Drop a whole folder above, or <button class="lk" type="button" id="pickFolder">choose a folder</button>: each folder name becomes the brand.</span></p>
+            <input type="file" id="folder" webkitdirectory multiple hidden>
             <div class="two">
               <label class="field"><span>Title</span><input class="ju-inp" id="upTitle" required placeholder="e.g. Rexnord Omega Elastomer Couplings"></label>
               <label class="field"><span>Brand</span><input class="ju-inp" id="upBrand" required list="brands" placeholder="e.g. Regal Rexnord"></label>
@@ -161,6 +164,7 @@
             </div>
             <div class="ju-card panel">
               <div class="panel-head"><div><h2>Team uploads</h2><p class="ju-muted" id="uploadsSub">Catalogues added from this portal.</p></div></div>
+              <input class="ju-inp up-find" id="upFind" type="search" placeholder="Find an upload" aria-label="Find an upload" hidden>
               <div class="uploads" id="uploads"></div>
             </div>
           </div>

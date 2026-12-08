@@ -29,6 +29,9 @@ function toDoc(c, covers) {
   const own = pdf && /^\/(?!\/)/.test(url);
   const abs = /^https?:/i.test(url) ? url : location.origin + url;
   const m = covers[c.id] || {};
+  // a team upload's own cover picture (page 1, made when it was uploaded), when the hub has none made for it
+  const up = !m.w && /^\/(?!\/)/.test(String(c.cover || '')) && +c.coverW > 0 && +c.coverH > 0
+    ? { cover: c.cover, thumb: /^\/(?!\/)/.test(String(c.thumb || '')) ? c.thumb : c.cover, w: +c.coverW, h: +c.coverH } : null;
   // a PDF from another website that has a copy here (tools/php-hub/make-mirror.mjs) opens in the hub's own reader
   const here = own ? url : m.file || '';
   return {
@@ -37,8 +40,9 @@ function toDoc(c, covers) {
     status: 'live', media: [],
     // a link to an interactive portal (not a PDF) is shown like our "on the maker's website" catalogues
     waiting: !pdf, sourceUrl: pdf ? '' : url,
-    cover: m.w ? `/hub/covers/${c.id}.webp` : null, thumb: m.w ? `/hub/covers/${c.id}-t.webp` : null, coverW: m.w || null, coverH: m.h || null,
-    pages: m.pages || null, size: m.size || bytesOf(c.pages),
+    cover: m.w ? `/hub/covers/${c.id}.webp` : up ? up.cover : null, thumb: m.w ? `/hub/covers/${c.id}-t.webp` : up ? up.thumb : null,
+    coverW: m.w || (up && up.w) || null, coverH: m.h || (up && up.h) || null,
+    pages: m.pages || (+c.pageCount > 0 ? +c.pageCount : null), size: m.size || bytesOf(c.pages),
     // pictures of pages 2-5 (tools/php-hub/make-extras.mjs), for Quick look and the cards' turning pages
     peek: pdf && m.peek ? Array.from({ length: m.peek }, (_, i) => `/hub/covers/${c.id}-p${i + 2}.webp`) : [],
     // a small picture of every page, for the reader to show at once (make-extras.mjs)

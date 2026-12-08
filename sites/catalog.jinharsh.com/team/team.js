@@ -20,6 +20,8 @@ const toast = (t) => ui(() => window.JUI.toast(t));
 let TOKEN = sessionStorage.getItem('jh_team_token') || '';
 let USER = null, DATA = null, LAST = null;
 let shown = { kpi: {} };
+let MANY = null, PDFKIT = null, filling = false;   // Upload many at once, the PDF reader, cover pictures being made
+const COVER_TRIED = new Set();
 
 // the catalogue's brand and category, guessed from the PDF's file name (the portal's own rules, unchanged)
 const BRAND_RULES = [
@@ -36,10 +38,63 @@ const BRAND_RULES = [
   { match: /pidilite|zorrik|m-seal/i, brand: 'Pidilite', cat: 'Adhesives & Coatings' },
   { match: /dodge/i, brand: 'Dodge', cat: 'Bearings & Housed Units' },
 ];
-const BRANDS = ['Timken', 'Regal Rexnord', 'Timken Lovejoy', 'SKF', 'Dodge', 'ABB & Baldor', 'Shell', 'Lubrilog', 'Groz', 'Dräger', 'Flexco', 'Ador Fontech', 'Pidilite', 'Jinharsh'];
-const CATEGORIES = [['Bearings & Housed Units', 'Bearings & Housed Units'], ['Couplings', 'Couplings & Power Transmission'], ['Motors & Drives', 'Motors & Drives'],
-  ['Lubrication & Tools', 'Lubrication & Tools'], ['Industrial Lubricants', 'Industrial Lubricants'], ['Safety & Gas Detection', 'Safety & Gas Detection'],
-  ['Conveying Equipment', 'Conveying Equipment'], ['Welding & Wear', 'Welding & Wear'], ['Adhesives & Coatings', 'Adhesives & Coatings'], ['Application Hub', 'Application Hub']];
+const BRANDS = ['Timken', 'Regal Rexnord', 'Timken Lovejoy', 'SKF', 'Gamet', 'Dodge', 'ABB & Baldor', 'Marathon', 'Shell', 'Lubrilog', 'BEKA', 'Groz', 'Sigma Tooling',
+  'Dräger', 'Flexco', 'Ador Fontech', 'Pidilite', 'PRS Permacel', 'Kärcher', 'Finishol', 'Wattera', 'Jinharsh'];
+const CATEGORIES = [['Bearings & Housed Units', 'Bearings & Housed Units'], ['Couplings', 'Couplings & Power Transmission'], ['Power Transmission', 'Gearboxes, Chains & Power Transmission'],
+  ['Motors & Drives', 'Motors & Drives'], ['Lubrication & Tools', 'Lubrication & Tools'], ['Lubrication Systems', 'Lubrication Systems'], ['Industrial Lubricants', 'Industrial Lubricants'],
+  ['Safety & Gas Detection', 'Safety & Gas Detection'], ['Conveying Equipment', 'Conveying Equipment'], ['Welding & Wear', 'Welding & Wear'], ['Tools & Tooling', 'Tools & Tooling'],
+  ['Lighting & Electricals', 'Lighting & Electricals'], ['Seals', 'Seals'], ['Adhesives & Coatings', 'Adhesives & Coatings'], ['Tapes & Insulation', 'Tapes & Insulation'],
+  ['Cleaning & Hygiene', 'Cleaning & Hygiene'], ['Master Catalog', 'Master Catalogue'], ['Application Hub', 'Application Hub'], ['Industrial Catalog', 'Other']];
+
+// ---------- a title, brand, category and label from a PDF's name and folder ----------
+// (for one upload and for many at once: in a folder of catalogues, the folder a PDF is in is its brand)
+const nameKey = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const BRAND_ALIASES = { ...Object.fromEntries(BRANDS.map((b) => [nameKey(b), b])), regalrexnord: 'Regal Rexnord', rexnord: 'Regal Rexnord', draeger: 'Dräger',
+  abb: 'ABB & Baldor', abbmotors: 'ABB & Baldor', baldor: 'ABB & Baldor', lovejoy: 'Timken Lovejoy', prs: 'PRS Permacel', permacel: 'PRS Permacel',
+  prspermacel: 'PRS Permacel', gametbearings: 'Gamet', sigmatoolings: 'Sigma Tooling', groztools: 'Groz' };
+// first rule whose brand and title both fit; otherwise the brand's usual category
+const CAT_RULES = [
+  { b: /timken|rexnord|regal|dodge|skf|gamet/i, t: /bearing|plummer|housed unit|sealmaster|browning|mcgill|rollway|link-?belt|\b(srb|crb)\b/i, cat: 'Bearings & Housed Units' },
+  { b: /timken/i, t: /chain/i, cat: 'Power Transmission' },
+  { b: /timken/i, t: /\bseals?\b/i, cat: 'Seals' },
+  { b: /timken/i, t: /lubricant/i, cat: 'Industrial Lubricants' },
+  { b: /timken|rexnord|regal|lovejoy|dodge/i, t: /coupling|quick-?flex/i, cat: 'Couplings' },
+  { b: /rexnord|regal|dodge/i, t: /tollok|locking|cardan|carden|gearing|gear ?box|reducer|torque.?arm/i, cat: 'Power Transmission' },
+  { b: /shell|skf|groz/i, t: /tactic|single point|auto.?lub|progressive|centrali[sz]ed/i, cat: 'Lubrication Systems' },
+  { b: /groz|watt/i, t: /\bled\b|light/i, cat: 'Lighting & Electricals' },
+  { b: /groz/i, t: /fluid|lubric|grease|\boil/i, cat: 'Lubrication & Tools' },
+];
+const BRAND_CATS = [[/timken|gamet|skf|nsk|fag|\bina\b|nachi/i, 'Bearings & Housed Units'], [/lovejoy|rexnord|regal/i, 'Couplings'], [/dodge/i, 'Power Transmission'],
+  [/abb|baldor|marathon|weg|siemens|crompton|kirloskar/i, 'Motors & Drives'], [/shell|lubrilog|castrol|mobil/i, 'Industrial Lubricants'], [/beka|lincoln/i, 'Lubrication Systems'],
+  [/groz|sigma/i, 'Tools & Tooling'], [/dr(a|ä|ae)ger|honeywell|\b3m\b/i, 'Safety & Gas Detection'], [/flexco/i, 'Conveying Equipment'], [/ador|fontech|hypertherm|esab/i, 'Welding & Wear'],
+  [/pidilite|loctite|henkel/i, 'Adhesives & Coatings'], [/permacel|\bprs\b/i, 'Tapes & Insulation'], [/k(a|ä|ae)rcher|finishol/i, 'Cleaning & Hygiene'], [/watt/i, 'Lighting & Electricals'],
+  [/jinharsh/i, 'Master Catalog']];
+// the label shown on its card: what kind of document it is, from words in its title
+const KINDS = [[/case stud/i, 'Case Study'], [/safety data|\bmsds\b/i, 'Safety Data Sheet'], [/data ?sheet|\btds\b/i, 'Data Sheet'], [/part numbers?/i, 'Part Numbers'],
+  [/handbook/i, 'Handbook'], [/manual/i, 'Manual'], [/guide/i, 'Guide'], [/presentation/i, 'Presentation'], [/profile/i, 'Company Profile'], [/product note/i, 'Product Note'],
+  [/leaflet/i, 'Leaflet'], [/flyer/i, 'Flyer'], [/brochure/i, 'Brochure']];
+function titleFrom(name) {   // "Timken Ball Bearings Catalogue.pdf" stays as written; "speed-gl_2.pdf" -> "Speed Gl 2"
+  const base = String(name || '').replace(/\.pdf$/i, '').replace(/\s+/g, ' ').trim();
+  if (/ /.test(base) && /[a-z]/.test(base)) return base;
+  return base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\b\w/g, (m) => m.toUpperCase());
+}
+function brandFrom(path, name) {   // the nearest folder that is a brand we know, else the file name's rule, else the first folder in the drop
+  const dirs = String(path || '').split('/').slice(0, -1);
+  for (let i = dirs.length - 1; i >= 0; i--) { const b = BRAND_ALIASES[nameKey(dirs[i])]; if (b) return b; }
+  const rule = BRAND_RULES.find((r) => r.match.test(name));
+  if (rule) return rule.brand;
+  return dirs.length > 1 ? dirs[1].replace(/\s+/g, ' ').trim() : '';
+}
+function guessMeta(path, name) {
+  const title = titleFrom(name), brand = brandFrom(path, name);
+  const rule = CAT_RULES.find((r) => r.b.test(brand) && r.t.test(title));
+  const byBrand = BRAND_CATS.find(([re]) => re.test(brand));
+  const byName = BRAND_RULES.find((r) => r.match.test(name));
+  const category = rule ? rule.cat : byBrand ? byBrand[1] : byName ? byName.cat : 'Industrial Catalog';
+  const badge = (KINDS.find(([re]) => re.test(title)) || [null, 'Catalogue'])[1];
+  const description = `${title}. Read it online or download it; for prices, stock and technical help, ask Jinharsh Industrial Solutions.`;
+  return { title, brand, category, badge, description };
+}
 
 // what each kind of visitor action looks like
 const ACTIONS = {
@@ -1020,6 +1075,7 @@ function showTab(tab, animate) {
   $$('.tabs [data-tab]').forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   for (const t of ['dashboard', 'analytics', 'queries', 'upload', 'settings']) $(`#tab-${t}`).hidden = t !== tab;
   dashTab(tab === 'dashboard');
+  if (tab === 'upload') fillCovers();
   try { history.replaceState(null, '', `#${tab === 'analytics' ? 'visitors' : tab}`); } catch {}   // (a link can open a tab: …/team.html#queries)
   if (animate) M.play($(`#tab-${tab}`), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }
@@ -1047,10 +1103,94 @@ $('#brands').innerHTML = BRANDS.map((b) => `<option value="${esc(b)}"></option>`
 $('#upCat').innerHTML = CATEGORIES.map(([v, label]) => `<option value="${esc(v)}">${esc(label)}</option>`).join('');
 let FILE = null;
 const drop = $('#drop'), fileInput = $('#file');
-fileInput.addEventListener('change', (e) => takeFile(e.target.files[0]));
+// one PDF fills the form below; several PDFs, or a folder, open "Upload many at once"
+fileInput.addEventListener('change', (e) => {
+  const files = [...e.target.files];
+  if (files.length > 1) { openMany(files.map((f) => ({ file: f, path: f.name }))); fileInput.value = ''; } else takeFile(files[0]);
+});
+$('#folder').addEventListener('change', (e) => {
+  const files = [...e.target.files];
+  if (files.length) openMany(files.map((f) => ({ file: f, path: f.webkitRelativePath || f.name })));
+  e.target.value = '';
+});
+$('#pickFolder').addEventListener('click', () => $('#folder').click());
 ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', (e) => takeFile(e.dataTransfer.files[0]));
+drop.addEventListener('drop', (e) => {
+  const dt = e.dataTransfer;
+  // (the folder entries must be taken now, while the drop is going on; reading them can wait)
+  const entries = [...(dt.items || [])].map((it) => (it.kind === 'file' && it.webkitGetAsEntry ? it.webkitGetAsEntry() : null)).filter(Boolean);
+  if (entries.some((en) => en.isDirectory) || dt.files.length > 1) {
+    readDropped(entries.length ? entries : null, dt.files).then((list) => openMany(list)).catch(() => toast('Could not read that folder. Please choose it with “choose a folder”.'));
+    return;
+  }
+  takeFile(dt.files[0]);
+});
+// every file in what was dropped (folders opened all the way down): [{ file, path: "Folder/Brand/Title.pdf" }]
+async function readDropped(entries, files) {
+  if (!entries) return [...files].map((f) => ({ file: f, path: f.name }));
+  const out = [];
+  const walk = async (en, path) => {
+    if (en.isFile) { const f = await new Promise((ok, bad) => en.file(ok, bad)); out.push({ file: f, path: path + f.name }); return; }
+    if (!en.isDirectory) return;
+    const reader = en.createReader();
+    for (;;) {   // a folder answers in batches (about 100 at a time) until an empty one
+      const batch = await new Promise((ok, bad) => reader.readEntries(ok, bad));
+      if (!batch.length) break;
+      for (const child of batch) await walk(child, path + en.name + '/');
+    }
+  };
+  for (const en of entries) await walk(en, '');
+  return out;
+}
+// "Upload many at once" lives in its own file, loaded the first time it is needed
+function openMany(list) {
+  (MANY ? Promise.resolve(MANY) : import('/hub/team/bulk.js?v=1')).then((m) => {
+    MANY = m;
+    m.openBulk({
+      api: API, token: () => TOKEN, signOut, toast, uploadInPieces, coverFor, guess: guessMeta, categories: CATEGORIES,
+      known: () => [...(DATA && DATA.custom_catalogs) || []],
+      reload: () => load(),
+      shown: (on) => { $('.up-grid').hidden = on; },
+    }, $('#bulk'), list);
+  }).catch(() => toast('Could not open “Upload many at once”. Please refresh the page.'));
+}
+
+// ---------- the cover picture of an upload ----------
+// Page 1 is drawn here (the same PDF reader the site uses) and sent with its small copy for lists; the site shows it on
+// the catalogue's card and page. Best effort: an upload without a cover still works (it gets a plain coloured cover).
+async function coverFor(blob, id) {
+  try {
+    const kit = PDFKIT || (PDFKIT = await import('/hub/js/pdfkit.js'));
+    const look = await kit.inspectPdf(blob, 720);
+    const send = async (kind, pic, w, h) => {
+      const r = await fetch(`${API}?action=upload_cover&id=${encodeURIComponent(id)}&kind=${kind}&w=${w}&h=${h}&pages=${look.pages || 0}`,
+        { method: 'POST', headers: { 'X-Team-Token': TOKEN, 'Content-Type': pic.type || 'image/webp' }, body: pic });
+      return r.ok;
+    };
+    if (!look.cover || !(await send('cover', look.cover, look.coverW, look.coverH))) return false;
+    const t = await kit.makeThumb(look.canvas, 360);
+    return await send('thumb', t.blob, t.w, t.h);
+  } catch { return false; }
+}
+// team uploads from before covers were made get one, one at a time, while the Upload tab is open
+async function fillCovers() {
+  if (filling || !DATA || $('#tab-upload').hidden) return;
+  const todo = (DATA.custom_catalogs || []).filter((c) => !c.cover && c.id && !COVER_TRIED.has(c.id) && /^\/(?!\/).*\.pdf$/i.test(String(c.pdfUrl || '')));
+  if (!todo.length) return;
+  filling = true;
+  let made = 0;
+  try {
+    for (const c of todo) {
+      if ($('#tab-upload').hidden || !TOKEN) break;
+      COVER_TRIED.add(c.id);
+      const r = await fetch(c.pdfUrl).catch(() => null);
+      if (!r || !r.ok || +(r.headers.get('content-length') || 0) > 80 * 1048576) continue;
+      if (await coverFor(await r.blob(), c.id)) made++;
+    }
+  } finally { filling = false; }
+  if (made) load();
+}
 
 function takeFile(file) {
   if (!file) return;
@@ -1063,11 +1203,9 @@ function takeFile(file) {
   $('.drop-ic', drop).innerHTML = icon('circle-check');
   M.bump($('.drop-ic', drop), 1.12);
   // a title, brand and category from the file name (only where nothing is typed yet)
-  const raw = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const title = raw.replace(/\b\w/g, (m) => m.toUpperCase());
+  const g = guessMeta('', file.name), title = g.title;
   if (!$('#upTitle').value) $('#upTitle').value = title;
-  const rule = BRAND_RULES.find((r) => r.match.test(file.name));
-  if (rule) { $('#upBrand').value = rule.brand; $('#upCat').value = rule.cat; }
+  if (g.brand) { $('#upBrand').value = g.brand; $('#upCat').value = g.category; }
   if (!$('#upDesc').value) $('#upDesc').value = `Official ${$('#upBrand').value || 'Jinharsh'} catalog (${title}) with technical specifications, selection charts, and direct inquiry support from Jinharsh Industrial Solutions.`;
 }
 
@@ -1084,7 +1222,7 @@ $('#upForm').addEventListener('submit', (e) => {
   fd.append('badge', $('#upBadge').value.trim());
   fd.append('uploaded_by', $('#upBy').value.trim());
   fd.append('description', $('#upDesc').value.trim());
-  const btn = $('#upBtn'), bar = $('#bar');
+  const btn = $('#upBtn'), bar = $('#bar'), sending = FILE;
   btn.disabled = true;
   $('#progress').hidden = false; bar.style.width = '0';
   setStatus(st, '', 'Uploading… 0%');
@@ -1097,6 +1235,8 @@ $('#upForm').addEventListener('submit', (e) => {
       setStatus(st, 'ok', 'Live now: anyone can open it, download it and scan its code.');
       resetForm();
       load();
+      COVER_TRIED.add(j.catalog.id);   // its cover picture follows (the list shows it once it is there)
+      coverFor(sending, j.catalog.id).then((ok) => { if (ok) load(); });
     } else setStatus(st, 'bad', j.error || 'The upload did not work. Please try again.');
   };
   // in pieces, several at once (fast over a long distance); if this server cannot take pieces, in one go as before
@@ -1214,18 +1354,25 @@ $('#doneCopy').addEventListener('click', async (e) => { if (LAST && await copyTe
 $('#doneQrPng').addEventListener('click', async () => { if (LAST) saveBlob(await qrPng(LAST.url, true, 2000), `qr-${LAST.id}.png`); });
 
 function paintUploads() {
-  const list = DATA.custom_catalogs || [];
-  const box = $('#uploads');
-  $('#uploadsSub').textContent = list.length ? `${list.length} catalogue${list.length === 1 ? '' : 's'} added from this portal.` : 'Catalogues added from this portal.';
+  const all = DATA.custom_catalogs || [];   // newest first (as the server sends it)
+  const box = $('#uploads'), find = $('#upFind');
+  $('#uploadsSub').textContent = all.length ? `${all.length} catalogue${all.length === 1 ? '' : 's'} added from this portal.` : 'Catalogues added from this portal.';
+  find.hidden = all.length < 8;
+  const q = find.hidden ? '' : find.value.trim().toLowerCase();
+  const list = q ? all.filter((c) => [c.title, c.brand, c.category].join(' ').toLowerCase().includes(q)) : all;
   box.innerHTML = list.length ? list.map((c) => `<div class="up-item">
-      <span class="mini" style="--h:${hue(c.brand)}">${esc((c.brand || 'J').slice(0, 2).toUpperCase())}</span>
-      <span style="min-width:0"><b>${esc(c.title)}</b><small>${esc([c.brand, c.category, c.pages].filter(Boolean).join(' · '))}</small></span>
+      ${/^\/(?!\/)/.test(String(c.thumb || '')) ? `<span class="mini pic"><img src="${esc(c.thumb)}" alt="" loading="lazy" decoding="async"></span>`
+        : `<span class="mini" style="--h:${hue(c.brand)}">${esc((c.brand || 'J').slice(0, 2).toUpperCase())}</span>`}
+      <span style="min-width:0"><b>${esc(c.title)}</b><small>${esc([c.brand, c.category, c.pageCount ? `${c.pageCount} page${c.pageCount === 1 ? '' : 's'}` : '', c.pages].filter(Boolean).join(' · '))}</small></span>
       <span class="acts">
         <a class="ju-icon" href="/?cat=${encodeURIComponent(c.id)}" target="_blank" rel="noopener" title="Open its page" aria-label="Open its page">${icon('external-link')}</a>
         ${isAdmin() ? `<button class="ju-icon del" type="button" data-del="${esc(c.id)}" data-title="${esc(c.title)}" title="Remove" aria-label="Remove">${icon('trash-2')}</button>` : ''}
       </span></div>`).join('')
+    : q ? `<div class="empty">No upload matches “${esc(find.value.trim())}”.</div>`
     : `<div class="empty"><span class="ti">${icon('upload')}</span>Nothing uploaded from here yet.</div>`;
+  fillCovers();
 }
+$('#upFind').addEventListener('input', () => { if (DATA) paintUploads(); });
 $('#uploads').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-del]'); if (!b) return;
   const ok = await confirmSheet({ title: `Remove “${b.dataset.title}”?`, text: 'Its page, PDF and QR code stop working. This cannot be undone.', yes: 'Remove' });
