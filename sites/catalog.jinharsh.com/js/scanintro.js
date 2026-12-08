@@ -32,7 +32,7 @@ export async function playIntro({ doc, link, hero }) {
     window.__jhFx = 0;
   };
   const safety = setTimeout(finish, 7000);
-  window.__jhFx = performance.now() + 4500;   // (other work waits for the welcome: site.js idle, magnify.js)
+  window.__jhFx = performance.now() + 4500;   // (other work waits for the welcome: site.js idle)
   // a tap anywhere: the welcome fades away and the page is there
   const skip = () => { if (!done) play(ov, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }).then(finish); };
   ov.addEventListener('pointerdown', skip, { once: true });

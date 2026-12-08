@@ -132,7 +132,7 @@ export function burst(from, { link = '', svg = null } = {}) {
     if (path) path.style.visibility = 'hidden';
 
     const t0 = performance.now();
-    // (other work waits until the dots have flown: site.js idle, magnify.js)
+    // (other work waits until the dots have flown: site.js idle)
     window.__jhFx = Math.max(window.__jhFx || 0, t0 + END_MS + 150);
     let raf = 0, ended = false;
     const end = () => {

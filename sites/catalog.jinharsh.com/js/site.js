@@ -23,12 +23,9 @@ idle(() => warmModule('/hub/js/card.js'), 2500);
 import { copyText, showCopied, flashLink } from './copy.js';
 import { VERSION } from './version.js';
 import { querySheet, setSite, track } from './visitor.js';
-import { enableMagnifier } from './magnify.js';
 import { esc, byName, brandHue, blankCover, coverImg } from './markup.js';
 import { teamPath } from './backend.js';
 export { esc, byName, brandHue, blankCover, coverImg };   // (made in markup.js, which the server uses too)
-// the top bar is a clear magnifying glass over the page (magnify.js; Chrome and Edge - other browsers get clear glass)
-try { enableMagnifier('.ju-top'); } catch { /* cosmetic */ }
 
 enableHoverScatter();    // big QR codes: the grains scatter away from the mouse or finger
 
