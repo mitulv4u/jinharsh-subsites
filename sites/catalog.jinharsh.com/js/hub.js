@@ -105,6 +105,8 @@ async function load() {
   idle(() => import('./assistant.js').then((m) => m.startHelper({ site: S.site })).catch(() => {}), 2500);
   ui(() => watchGoodbye({ onQuery: () => querySheet({}) }));
   ui(() => watchLive(''));   // (only the team sees who is looking, in the Team Portal)
+  // the first page of a visit: little 3D blocks burst out of the title towards you
+  if (M.firstArrival()) import('./launchfx.js').then((m) => m.burst($('.hub-hero h1'))).catch(() => {});
   // catalog.jinharsh.com/?qr=1 opens QR Studio straight away (the address the team was given for it)
   if (new URLSearchParams(location.search).get('qr') === '1') studio();
 }
