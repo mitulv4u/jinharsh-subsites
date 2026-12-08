@@ -226,6 +226,28 @@ function load_custom_catalogs(string $file): array {
     return is_array($data) ? $data : [];
 }
 
+// The team's list of uploads is read, changed and written back. With many uploads side by side (Upload many at once) two
+// could do that at the same moment and one entry would be lost, so this happens one at a time (a lock file next to the
+// list). $change gets the list and returns [the new list, or null for no change; the answer], and the answer is returned.
+function change_custom_catalogs(string $file, callable $change) {
+    $lock = @fopen($file . '.lock', 'c');
+    if ($lock) @flock($lock, LOCK_EX);
+    try {
+        [$list, $answer] = $change(load_custom_catalogs($file));
+        if (is_array($list)) @file_put_contents($file, json_encode(array_values($list), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
+        return $answer;
+    } finally {
+        if ($lock) { @flock($lock, LOCK_UN); @fclose($lock); }
+    }
+}
+
+// A team upload's cover pictures (page 1, made in the browser when it was uploaded) live next to its PDF, in covers/:
+// [folder, public address], from the address of its PDF.
+function cover_store(string $pdfUrl, string $base, string $pdfDir): array {
+    if (strpos($pdfUrl, '/hub-pdfs/') === 0) return [dirname($base) . '/hub-pdfs/covers', '/hub-pdfs/covers'];
+    return [$pdfDir . '/covers', '/hub/pdfs/covers'];
+}
+
 // Where uploaded PDFs go: [folder, public address]. hub/pdfs when the website may write there. On this server hub/ (and
 // pdfs/ in it) belongs to the deploy account, so the website cannot, and every team upload ended in "Failed to save PDF
 // on server": then a public folder next to hub/ (hub-pdfs, like hub-data, which the website could create). Deploys only
@@ -263,38 +285,40 @@ function publish_pdf(string $tmp, string $origName, int $size, array $fields, ar
     }
 
     $baseSlug = trim((string)preg_replace('/[^a-z0-9]+/', '-', strtolower($title)), '-') ?: ('catalog-' . time());
-    $custom = load_custom_catalogs($customFile);
-    $existingIds = array_column($custom, 'id');
-    $slug = $baseSlug;
-    $i = 2;
-    while (in_array($slug, $existingIds, true) || file_exists($pdfDir . '/' . $slug . '.pdf')) {
-        $slug = $baseSlug . '-' . $i++;
-    }
 
-    $destPath = $pdfDir . '/' . $slug . '.pdf';
-    $moved = $wasUploaded ? move_uploaded_file($tmp, $destPath)
-                          : (@rename($tmp, $destPath) || (@copy($tmp, $destPath) && @unlink($tmp)));
-    if (!$moved) {
-        return [500, ['ok' => false, 'error' => 'Failed to save PDF on server.']];
-    }
+    // the free name, the move and the new entry happen while no other upload changes the list (change_custom_catalogs)
+    return change_custom_catalogs($customFile, function (array $custom) use ($baseSlug, $pdfDir, $urlBase, $tmp, $wasUploaded, $size, $fields, $user, $title, $brand, $category, $badge, $description) {
+        $existingIds = array_column($custom, 'id');
+        $slug = $baseSlug;
+        $i = 2;
+        while (in_array($slug, $existingIds, true) || file_exists($pdfDir . '/' . $slug . '.pdf')) {
+            $slug = $baseSlug . '-' . $i++;
+        }
 
-    $entry = [
-        'id'          => $slug,
-        'brand'       => $brand ?: 'Jinharsh',
-        'category'    => $category ?: 'Industrial Catalog',
-        'title'       => $title,
-        'description' => $description ?: "Official {$brand} technical catalog & product specifications supplied by Jinharsh Industrial Solutions.",
-        'pdfUrl'      => "{$urlBase}/{$slug}.pdf",
-        'badge'       => $badge ?: 'New 2026',
-        'pages'       => format_bytes($size),
-        'uploaded_at' => date('Y-m-d H:i:s'),
-        'uploaded_by' => trim((string)($fields['uploaded_by'] ?? '')) ?: ($user['email'] ?? 'Team'),
-        'is_custom'   => true,
-    ];
+        $destPath = $pdfDir . '/' . $slug . '.pdf';
+        $moved = $wasUploaded ? move_uploaded_file($tmp, $destPath)
+                              : (@rename($tmp, $destPath) || (@copy($tmp, $destPath) && @unlink($tmp)));
+        if (!$moved) {
+            return [null, [500, ['ok' => false, 'error' => 'Failed to save PDF on server.']]];
+        }
 
-    $custom[] = $entry;
-    @file_put_contents($customFile, json_encode($custom, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
-    return [200, ['ok' => true, 'catalog' => $entry]];
+        $entry = [
+            'id'          => $slug,
+            'brand'       => $brand ?: 'Jinharsh',
+            'category'    => $category ?: 'Industrial Catalog',
+            'title'       => $title,
+            'description' => $description ?: "Official {$brand} technical catalog & product specifications supplied by Jinharsh Industrial Solutions.",
+            'pdfUrl'      => "{$urlBase}/{$slug}.pdf",
+            'badge'       => $badge ?: 'New 2026',
+            'pages'       => format_bytes($size),
+            'uploaded_at' => date('Y-m-d H:i:s'),
+            'uploaded_by' => trim((string)($fields['uploaded_by'] ?? '')) ?: ($user['email'] ?? 'Team'),
+            'is_custom'   => true,
+        ];
+
+        $custom[] = $entry;
+        return [$custom, [200, ['ok' => true, 'catalog' => $entry]]];
+    });
 }
 
 // pieces of one upload (upload_part / upload_done) live in <records>/uploads/<id>/
@@ -672,19 +696,70 @@ switch ($action) {
         require_auth($config, 'admin');
         $body = read_json_body();
         $id = (string)($body['id'] ?? '');
-        $custom = load_custom_catalogs($CUSTOM_CATS);
-        $updated = [];
-        foreach ($custom as $item) {
-            if (($item['id'] ?? '') === $id) {
-                $url = (string)($item['pdfUrl'] ?? '');
-                $pdfPath = (strpos($url, '/hub-pdfs/') === 0 ? dirname($BASE_DIR) . '/hub-pdfs' : $PDF_DIR) . '/' . basename($url);
-                if (is_file($pdfPath)) @unlink($pdfPath);
-                continue;
+        change_custom_catalogs($CUSTOM_CATS, function (array $custom) use ($id, $BASE_DIR, $PDF_DIR) {
+            $updated = [];
+            foreach ($custom as $item) {
+                if (($item['id'] ?? '') === $id) {
+                    $url = (string)($item['pdfUrl'] ?? '');
+                    $pdfPath = (strpos($url, '/hub-pdfs/') === 0 ? dirname($BASE_DIR) . '/hub-pdfs' : $PDF_DIR) . '/' . basename($url);
+                    if (is_file($pdfPath)) @unlink($pdfPath);
+                    // and its cover pictures
+                    [$dir, $pub] = cover_store($url, $BASE_DIR, $PDF_DIR);
+                    foreach (['cover', 'thumb'] as $k) {
+                        $pic = strtok((string)($item[$k] ?? ''), '?');
+                        if ($pic && strpos($pic, $pub . '/') === 0 && is_file($dir . '/' . basename($pic))) @unlink($dir . '/' . basename($pic));
+                    }
+                    continue;
+                }
+                $updated[] = $item;
             }
-            $updated[] = $item;
-        }
-        @file_put_contents($CUSTOM_CATS, json_encode($updated, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX);
+            return [$updated, null];
+        });
         echo json_encode(['ok' => true]);
+        break;
+    }
+
+    case 'upload_cover': {
+        // the cover picture of a team upload, made in the browser from its first page and sent right after the PDF
+        // (or later, for an upload that has none yet): ?id=<catalogue>&kind=cover|thumb&w=&h=&pages=<page count>,
+        // the body is the WebP (or JPEG) picture. Kept next to the PDF; the catalogue's entry gets its address and size.
+        require_auth($config, 'uploader');
+        $id    = (string)($_GET['id'] ?? '');
+        $kind  = ($_GET['kind'] ?? '') === 'thumb' ? 'thumb' : 'cover';
+        $w     = (int)($_GET['w'] ?? 0);
+        $h     = (int)($_GET['h'] ?? 0);
+        $pages = (int)($_GET['pages'] ?? 0);
+        $pic   = (string)@file_get_contents('php://input', false, null, 0, 3 * 1048576 + 1);
+        $webp  = substr($pic, 0, 4) === 'RIFF' && substr($pic, 8, 4) === 'WEBP';
+        $jpeg  = substr($pic, 0, 3) === "\xFF\xD8\xFF";
+        if (!preg_match('/^[a-z0-9][a-z0-9-]{0,150}$/', $id) || $w < 16 || $h < 16 || $w > 4000 || $h > 6000
+            || strlen($pic) > 3 * 1048576 || (!$webp && !$jpeg)) {
+            http_response_code(400);
+            echo json_encode(['ok' => false, 'error' => 'Bad picture']);
+            break;
+        }
+        [$code, $res] = change_custom_catalogs($CUSTOM_CATS, function (array $custom) use ($id, $kind, $w, $h, $pages, $pic, $webp, $BASE_DIR, $PDF_DIR) {
+            foreach ($custom as $k => $c) {
+                if (($c['id'] ?? '') !== $id) continue;
+                [$dir, $pub] = cover_store((string)($c['pdfUrl'] ?? ''), $BASE_DIR, $PDF_DIR);
+                if (!is_dir($dir)) @mkdir($dir, 0755, true);
+                if (!@is_file($dir . '/index.html')) @file_put_contents($dir . '/index.html', '');   // keeps the file list private
+                $stem = $id . ($kind === 'thumb' ? '-t' : '');
+                @unlink($dir . '/' . $stem . ($webp ? '.jpg' : '.webp'));                               // an older picture of the other type
+                if (@file_put_contents($dir . '/' . $stem . ($webp ? '.webp' : '.jpg'), $pic, LOCK_EX) === false) {
+                    return [null, [500, ['ok' => false, 'error' => 'Could not save the picture']]];
+                }
+                $url = $pub . '/' . $stem . ($webp ? '.webp' : '.jpg') . '?v=' . time();
+                if ($kind === 'thumb') $c['thumb'] = $url;
+                else { $c['cover'] = $url; $c['coverW'] = $w; $c['coverH'] = $h; }
+                if ($pages > 0 && $pages < 100000) $c['pageCount'] = $pages;
+                $custom[$k] = $c;
+                return [$custom, [200, ['ok' => true, 'url' => $url]]];
+            }
+            return [null, [404, ['ok' => false, 'error' => 'No such team upload']]];
+        });
+        http_response_code($code);
+        echo json_encode($res, JSON_UNESCAPED_SLASHES);
         break;
     }
 

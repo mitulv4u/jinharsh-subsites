@@ -37,7 +37,7 @@ export const chipsHtml = (brands, current = '') =>
 
 export function cardHtml(d, i = 99) {
   const meta = d.waiting ? (d.sourceUrl ? 'On the maker’s website' : 'Coming soon')
-    : [d.pages ? `${d.pages} pages` : null, fmtSize(d.size)].filter(Boolean).join(' · ');
+    : [d.pages ? `${d.pages} ${d.pages === 1 ? 'page' : 'pages'}` : null, fmtSize(d.size)].filter(Boolean).join(' · ');
   return `<article class="cat-card${d.waiting ? ' is-waiting' : ''}" data-key="${esc(d.code)}">
     <a class="cc-link" href="${esc(catPath(d.code))}">
       <div class="cc-cover">${d.cover ? `<img src="${esc(d.thumb || d.cover)}" alt="" width="${d.coverW || 720}" height="${d.coverH || 1018}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"${i < 2 ? ' fetchpriority="high"' : ''} style="view-transition-name:cover-${esc(d.code)}">` : blankCover(d)}</div>
