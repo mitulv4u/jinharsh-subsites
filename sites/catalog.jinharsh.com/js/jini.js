@@ -45,13 +45,22 @@ export function startJini({ onOpen = () => {}, tips = [], hello = '', name = 'Ji
   el.setAttribute('role', 'button');
   el.tabIndex = 0;
   el.setAttribute('aria-label', `Chat with ${name}, the Jinharsh helper`);
-  el.innerHTML = `<div class="jini-say" aria-hidden="true" hidden></div><div class="jini-body">${jiniSvg()}</div>`;
+  el.innerHTML = `<div class="jini-say" aria-hidden="true" hidden></div><div class="jini-body"><div class="jini-breath">${jiniSvg()}</div></div>`;
   document.body.appendChild(el);
   const bubble = el.querySelector('.jini-say');
-  const W0 = () => el.offsetWidth || 76, H0 = () => el.offsetHeight || 106;   // (smaller on phones)
+  // her size (smaller on phones), measured once and again only when the window changes size, so working out where
+  // she can stand never makes the phone lay the whole page out again in the middle of something
+  let size = null;
+  const measure = () => (size = [el.offsetWidth || 76, el.offsetHeight || 106]);
+  const W0 = () => (size || measure())[0], H0 = () => (size || measure())[1];
   let x = 0, y = 0, hidden = false, manualUntil = 0, wanderT = 0, sayT = 0, tipsShown = 0, moving = false;
   const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch {} return null; };
   const phone = () => innerWidth < 760;
+  // while the page is being scrolled she keeps still, so the phone spends every frame on the scrolling
+  let lastScroll = 0;
+  const scrolling = () => Date.now() - lastScroll < 1200;
+  const slow = () => document.documentElement.classList.contains('lite');   // (slower phones: particles.js)
+  const whenStill = (fn) => { if (scrolling()) setTimeout(() => whenStill(fn), 500); else fn(); };   // (after the scrolling)
 
   // where she may stand: the bottom corners, a bit in from the right, and (on wide screens) halfway up either side
   const spots = () => {
@@ -78,7 +87,11 @@ export function startJini({ onOpen = () => {}, tips = [], hello = '', name = 'Ji
     clearTimeout(walkTo.t);
     walkTo.t = setTimeout(() => { moving = false; el.classList.remove('walk'); store('jd_jini_pos', JSON.stringify([x / innerWidth, y / innerHeight])); if (then) then(); }, ms);
   }
-  function wave(n = 2) { el.classList.remove('wave'); void el.offsetWidth; el.style.setProperty('--waves', n); el.classList.add('wave'); clearTimeout(wave.t); wave.t = setTimeout(() => el.classList.remove('wave'), 1100 * n); }
+  // (the wave starts again on the next frame instead of forcing the page to be laid out at once)
+  function wave(n = 2) {
+    el.classList.remove('wave'); el.style.setProperty('--waves', n); clearTimeout(wave.t);
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('wave'); wave.t = setTimeout(() => el.classList.remove('wave'), 1100 * n); }));
+  }
   function say(text, ms = 6500) {
     if (hidden || !text) return;
     bubble.innerHTML = text;
@@ -101,7 +114,7 @@ export function startJini({ onOpen = () => {}, tips = [], hello = '', name = 'Ji
   function wander() {
     clearTimeout(wanderT);
     wanderT = setTimeout(() => {
-      if (hidden || moving || document.hidden || Date.now() < manualUntil || calmNow()) { wander(); return; }
+      if (hidden || moving || document.hidden || Date.now() < manualUntil || calmNow() || scrolling() || slow()) { wander(); return; }
       const options = spots().filter(([sx, sy]) => Math.hypot(sx - x, sy - y) > 60);
       const [tx, ty] = options[Math.floor(Math.random() * options.length)] || spots()[0];
       walkTo(tx, ty, () => {
@@ -124,7 +137,8 @@ export function startJini({ onOpen = () => {}, tips = [], hello = '', name = 'Ji
     store('jd_jini_hi', '1');
     x = innerWidth + 10; y = hy; place();
     el.classList.add('to-left');
-    setTimeout(() => walkTo(hx, hy, () => { el.classList.remove('to-left'); wave(3); say(hello || `Hi! I'm ${name} from Jinharsh 👋 Looking for a part? Tap me.`, 7500); wander(); }), 900);
+    // (she walks in and says hello when the page is not being scrolled, so the scrolling never stutters for it)
+    setTimeout(() => whenStill(() => walkTo(hx, hy, () => whenStill(() => { el.classList.remove('to-left'); wave(3); say(hello || `Hi! I'm ${name} from Jinharsh 👋 Looking for a part? Tap me.`, 7500); wander(); }))), 900);
   } else {
     if (saved) { x = saved[0] * innerWidth; y = saved[1] * innerHeight; } else { x = hx; y = hy; }
     clamp(); place();
@@ -169,10 +183,23 @@ export function startJini({ onOpen = () => {}, tips = [], hello = '', name = 'Ji
     say('You shook the phone! 😊 What are you looking for? Tap me and tell me.', 7000);
   });
 
-  // she glances up when the page scrolls
+  // she blinks now and then: a short moment every few seconds (not an animation that runs all the time)
+  (function blink() {
+    setTimeout(() => {
+      if (!hidden && !document.hidden && !scrolling()) { el.classList.add('blink'); setTimeout(() => el.classList.remove('blink'), 240); }
+      blink();
+    }, 3500 + Math.random() * 3000);
+  })();
+
+  // with a mouse, she glances up when the page scrolls (on phones she keeps still: the scrolling comes first)
   let scrollT = 0;
-  addEventListener('scroll', () => { el.classList.add('look'); clearTimeout(scrollT); scrollT = setTimeout(() => el.classList.remove('look'), 600); }, { passive: true });
-  addEventListener('resize', () => { clamp(); place(); });
+  const glance = (() => { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch { return false; } })();
+  addEventListener('scroll', () => {
+    lastScroll = Date.now();
+    if (!glance) return;
+    el.classList.add('look'); clearTimeout(scrollT); scrollT = setTimeout(() => el.classList.remove('look'), 600);
+  }, { passive: true });
+  addEventListener('resize', () => { size = null; clamp(); place(); });
 
   return {
     say, wave,

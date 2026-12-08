@@ -5,7 +5,18 @@ import * as M from './motion.js';
 import { assemble, enableHoverScatter, swallow, sparkle } from './particles.js';
 // the visiting card code is only needed when someone opens a card: fetched quietly once the page is idle
 const loadCard = () => import('./card.js');
-export const idle = (fn, wait = 1500) => { try { setTimeout(() => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => { try { fn(); } catch {} }, { timeout: 4000 }), wait); } catch {} };
+// (while the opening effect plays, launchfx.js / scanintro.js set window.__jhFx to when it ends: waiting work waits
+// for it, so the effect never stutters on a phone)
+export const idle = (fn, wait = 1500) => {
+  try {
+    const go = () => {
+      const left = (window.__jhFx || 0) - performance.now();
+      if (left > 0) { setTimeout(go, left + 250); return; }
+      (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => { try { fn(); } catch {} }, { timeout: 4000 });
+    };
+    setTimeout(go, wait);
+  } catch {}
+};
 // fetch a script ahead of time without running it (it runs only when it is first used)
 export const warmModule = (href) => { try { if (document.querySelector(`link[rel="modulepreload"][href="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = href; document.head.appendChild(l); } catch {} };
 idle(() => warmModule('/hub/js/card.js'), 2500);

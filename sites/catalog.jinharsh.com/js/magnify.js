@@ -3,8 +3,9 @@
 // hard line where the bar meets the page. Things are moved sideways only a little (at most SIDE px), so a wide
 // screen never sees pictures jump across. It replaces the kit's "liquid glass" bend for this site's bars.
 //
-// Only Chrome and Edge can bend what is behind an element; other browsers, slower phones and the Solid / Frosted
-// glass settings keep the kit's plain glass. The kit file itself is not changed.
+// Only Chrome and Edge can bend what is behind an element; other browsers, phones and tablets (the bend is redrawn
+// on every frame of a scroll, too much for a phone's graphics chip: they keep the plain glass, like an iPhone) and
+// the Solid / Frosted glass settings keep the kit's plain glass. The kit file itself is not changed.
 import { perf } from './particles.js';
 
 const ZOOM = 1.15;       // how much bigger things look in the middle of the bar
@@ -87,9 +88,11 @@ function mapOf(w, h) {
 function apply() {
   try {
     const H = document.documentElement;
-    const chrome = /Chrome\/\d+/.test(navigator.userAgent || '');
+    const ua = navigator.userAgent || '';
+    const chrome = /Chrome\/\d+/.test(ua);
+    const touch = /Android|Mobi/i.test(ua) || matchMedia('(pointer: coarse)').matches;
     const clear = H.dataset.juGlass !== 'solid' && H.dataset.juGlass !== 'frosted';
-    const on = chrome && clear && !perf.lite;
+    const on = chrome && clear && !perf.lite && !touch;
     if (!on) { bars.forEach((b) => { b.style.backdropFilter = ''; b.style.webkitBackdropFilter = ''; b.classList.remove('mag-on'); }); return; }
     const wh = bars.map((b) => sizes.get(b) || [0, 0]);
     if (!wh.some(([w, h]) => w && h)) return;   // (sizes not known yet: the size report calls this again)
@@ -135,10 +138,16 @@ export function enableMagnifier(selector = '.ju-top') {
     });
     bars.forEach((b) => ro.observe(b, { box: 'border-box' }));
   } catch { bars.forEach((b) => sizes.set(b, [Math.round(b.offsetWidth), Math.round(b.offsetHeight)])); }
-  // put on just after the first paint (nothing is under the bar yet), so it never holds up the page appearing
-  const start = () => { if (!started) { started = true; apply(); } };
-  try { requestAnimationFrame(() => setTimeout(start, 0)); } catch {}
-  setTimeout(start, 1000); // (a page opened in the background gets no frames until it is shown)
+  // put on once the page has arrived and its opening effect (launchfx.js) has played, while nothing is under the
+  // bar yet, so it never holds up the page appearing or makes the effect stutter
+  const start = () => {
+    if (started) return;
+    const left = (window.__jhFx || 0) - performance.now();
+    if (left > 0) { setTimeout(start, left + 200); return; }
+    started = true; apply();
+  };
+  try { requestAnimationFrame(() => setTimeout(start, 400)); } catch {}
+  setTimeout(start, 1400); // (a page opened in the background gets no frames until it is shown)
   // the Glass setting (Solid / Frosted / Clear) and the slower-phone mode switch it off and on (the page's other
   // class changes, which happen a few times while it arrives, are left alone)
   const H = document.documentElement;

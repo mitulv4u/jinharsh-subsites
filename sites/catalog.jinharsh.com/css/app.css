@@ -652,6 +652,9 @@ body:has(.ju-overlay) .as, body:has(.reader-ov) .as, body:has(.bye-ov) .as { dis
 .jini.gone { opacity: 0; pointer-events: none; }
 .jini-body { width: 100%; height: 100%; transition: transform .28s var(--ease); }
 .jini.to-left .jini-body { transform: scaleX(-1); }
+/* her breathing moves the whole drawing as one picture on its own layer, so the phone never has to draw her again
+   for it (an animation inside the drawing made the phone redraw her on every frame, even while scrolling) */
+.jini-breath { width: 100%; height: 100%; transform-origin: 50% 95%; animation: j-breathe 3.4s ease-in-out infinite; will-change: transform; }
 .jini-svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 10px rgba(20,22,28,.18)); }
 .j-shadow { fill: rgba(20,22,28,.16); }
 /* waiting: she breathes and blinks */
@@ -659,6 +662,14 @@ body:has(.ju-overlay) .as, body:has(.reader-ov) .as, body:has(.bye-ov) .as { dis
 @keyframes j-breathe { 50% { transform: translateY(-1.2px) scaleY(1.012); } }
 .j-eyes { transform-box: fill-box; transform-origin: center; animation: j-blink 5s infinite; }
 @keyframes j-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+/* the one in the corner: breathing is on .jini-breath; she blinks now and then (jini.js adds .blink for a moment,
+   never while the page is scrolling) instead of an animation that runs all the time */
+.jini .j-all, .jini .j-eyes { animation: none; }
+.jini.blink .j-eyes { animation: j-blink-once .2s ease-in-out; }
+@keyframes j-blink-once { 45%, 55% { transform: scaleY(.1); } }
+/* slower phones: she stands still (no breathing, no soft shadow to redraw); she still blinks, waves and talks */
+html.lite .jini-breath { animation: none; will-change: auto; }
+html.lite .jini .jini-svg { filter: none; }
 .j-head { transform-origin: 40px 40px; transition: transform .4s var(--ease); }
 .jini.look .j-head { transform: rotate(-7deg) translateY(-1px); }
 .jini:hover .j-head { transform: rotate(5deg); }
@@ -705,7 +716,7 @@ body:has(.ju-overlay) .jini, body:has(.reader-ov) .jini, body:has(.bye-ov) .jini
 .bye-jini .jini-svg { filter: none; }
 @media (max-width: 760px) { .jini { width: 62px; height: 86px; } }
 @media (prefers-reduced-motion: reduce) {
-  .j-all, .jini.walk .j-leg-l, .jini.walk .j-leg-r, .jini.walk .j-arm-l, .jini.walk .j-arm-r, .jini.held .jini-svg { animation: none !important; }
+  .j-all, .jini-breath, .jini.walk .j-leg-l, .jini.walk .j-leg-r, .jini.walk .j-arm-l, .jini.walk .j-arm-r, .jini.held .jini-svg { animation: none !important; }
 }
 
 /* the query window: Jini says what happens; quantity and "needed" are small and optional */
