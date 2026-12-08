@@ -48,7 +48,7 @@ async function call(action, body) {
 function setMe(me) {
   S.me = me && (me.email || me.phone) ? me : null;   // (signed in with their email, or with their mobile number)
   // (so a query, or anything else that asks, already has their details)
-  if (S.me) remember({ name: S.me.name, company: S.me.company, email: S.me.email, phone: S.me.phone });
+  if (S.me) remember({ name: S.me.name, company: S.me.company, email: /•/.test(S.me.email || '') ? '' : S.me.email, phone: S.me.phone });
   try { window.dispatchEvent(new CustomEvent('jh-member', { detail: S.me })); } catch {}
 }
 
@@ -126,7 +126,8 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
     const signedIn = (me) => { fresh = true; setMe(me); };   // (signed in just now: "Welcome", not "Welcome back")
     let who = { ...visitor() };
 
-    // 1. Google, or their name and mobile number (no mailbox yet) / their name and email (codes by email)
+    // 1. Google, or their name and mobile number + their email if they like (no mailbox for codes: a thank-you email
+    //    comes from contact@ instead) / their name and email (codes by email)
     function startView() {
       const byMobile = !S.codes;
       step.innerHTML = `
@@ -136,7 +137,8 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
           ${byMobile ? `<div class="two">
             <label class="field"><span>Your name</span><input class="ju-inp" name="name" autocomplete="name" maxlength="80" value="${esc(who.name)}" placeholder="e.g. Rakesh Shah"></label>
             <label class="field"><span>Mobile number</span><input class="ju-inp" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(who.phone)}" placeholder="98765 43210"></label>
-          </div>` : `<div class="two">
+          </div>
+          <label class="field"><span>Email <i>(optional)</i></span><input class="ju-inp" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(/•/.test(who.email || '') ? '' : who.email)}" placeholder="you@company.com"></label>` : `<div class="two">
             <label class="field"><span>Your name</span><input class="ju-inp" name="name" autocomplete="name" maxlength="80" value="${esc(who.name)}" placeholder="e.g. Rakesh Shah"></label>
             <label class="field"><span>Email</span><input class="ju-inp" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(who.email)}" placeholder="you@company.com"></label>
           </div>
@@ -155,13 +157,14 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
         const f = Object.fromEntries(['name', 'email', 'company', 'phone', 'website'].filter((k) => form.elements[k]).map((k) => [k, (form.elements[k].value || '').trim()]));
         if (!f.name) return fail(form.elements.name, 'Please add your name, so we know who you are.');
         if (byMobile && !okMobile(f.phone)) return fail(form.elements.phone, 'Please check your mobile number.');
+        if (byMobile && f.email && !okEmail(f.email)) return fail(form.elements.email, 'Please check your email address (or leave it empty).');
         if (!byMobile && !okEmail(f.email)) return fail(form.elements.email, 'Please check your email address.');
         who = { ...who, ...f };
         remember({ name: f.name, company: f.company, email: f.email, phone: f.phone });
         busy(btn, true, S.codes ? 'Sending your code…' : 'Opening…');
         try {
           const j = await call('visitor_start', { ...f, code });
-          if (j.me) { signedIn(j.me); return doneView(); }   // (the website cannot email yet: straight in)
+          if (j.me) { signedIn(j.me); return doneView({ thanks: j.thanks ? f.email : '' }); }   // (no codes: straight in)
           codeView(j.email || f.email);
         } catch (ex) { busy(btn, false); fail(form.elements[ex.field] || null, ex.message); }
       });
@@ -237,7 +240,7 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
     }
 
     // 3. in: a warm welcome, then on to what they wanted (after Google, one optional line: their company)
-    function doneView({ more = false } = {}) {
+    function doneView({ more = false, thanks = '' } = {}) {
       const me = S.me || {};
       const mailed = !!(S.codes && code && me.checked);
       const goLabel = why === 'download' ? `${icon('arrow-down-to-line')}Download now` : why === 'read' ? `${icon('book-open')}Keep reading` : `${icon('check')}Done`;
@@ -249,6 +252,7 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
           <div class="sent m-done">
             <div class="sent-tick">${icon('circle-check', 'i-draw')}</div>
             ${mailed ? `<p class="m-mailed">${icon('mail')}<span>We have also emailed you ${title ? `<b>${esc(title)}</b>` : 'this catalogue'}, so it is always one tap away.</span></p>` : ''}
+            ${thanks && !mailed ? `<p class="m-mailed">${icon('mail')}<span>A little thank-you is on its way to <b>${esc(thanks)}</b>. It arrives in about a minute.</span></p>` : ''}
             ${more ? `<form novalidate class="m-more">
               <p class="m-more-h">One small thing, if you like: where do you work?</p>
               <div class="two">

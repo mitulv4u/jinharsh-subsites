@@ -3,15 +3,17 @@
 // Here, loaded the first time it is needed:
 //   the "Signed-in visitors" list on the Visitors tab (who they are, how to reach them, what they opened; CSV too)
 //   the "Visitor sign-in" settings (admins): on or off, how many pages are free, and the mailbox the emails come from
+//   the thank-you emails: sent by the script in contact@jinharsh.com, which collects them from the hub every minute
 import { icon } from '/hub/vendor/icons.js?v=3';
 import * as M from '/hub/js/motion.js';
 
 let X = null;   // from team.js: api, token(), toast, isAdmin(), signOut, config(), reload(), when, ago, setStatus
-let LIST = null, FIND = '', SHOW = 40, fetched = 0, fetching = false;
+let LIST = null, FIND = '', SHOW = 40, fetched = 0, fetching = false, MAILER = null;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hue = (s) => { let h = 0; for (const c of String(s || 'J')) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const istAgo = (ts) => { const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(String(ts || '')); return m ? (Date.now() - Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+05:30`)) / 1000 : Infinity; };
 const dayOf = (ts) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(ts || '')); return m ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : ''; };
 
 export function initMembers(ctx) {
@@ -23,7 +25,7 @@ export function initMembers(ctx) {
 // a tab was opened ('analytics' = Visitors, or 'settings')
 export function shown(tab) {
   if (tab === 'analytics') getList(Date.now() - fetched > 15000);
-  if (tab === 'settings') paintSettings();
+  if (tab === 'settings') { paintSettings(); getList(Date.now() - fetched > 15000); }
 }
 // the portal looked again (every few seconds): the settings follow, the list now and then
 export function refresh() {
@@ -65,8 +67,10 @@ async function getList(force) {
     const before = LIST ? LIST.length : -1;
     LIST = j.members || [];
     LIST.gate = !!j.gate;
+    MAILER = j.mailer || null;
     fetched = Date.now();
     paintList();
+    paintMailer();
     if (before >= 0 && LIST.length > before) X.toast(LIST.length - before === 1 ? 'A visitor just signed in' : `${LIST.length - before} visitors just signed in`);
   } catch {
     if (!LIST) $('#mRows').innerHTML = `<div class="empty"><span class="ti">${icon('circle-alert')}</span>Could not load the list. It will try again in a moment.</div>`;
@@ -90,10 +94,13 @@ function paintList() {
     // (a visitor who signed in with their mobile number has no email: the mobile is how to reach them)
     const tel = (p) => `<a class="lk" href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p)}</a>`;
     const name = v.name || (v.email ? v.email.split('@')[0] : v.phone);
+    // (the thank-you email, for visitors who typed their email: sent, or still waiting for the contact@ script)
+    const ty = v.thanks_sent ? `<span class="m-ty ok" title="Thank-you email sent ${esc(dayOf(v.thanks_sent))}">${icon('check')}Thanked</span>`
+      : v.thanked ? `<span class="m-ty" title="The thank-you email goes out within a minute or two">${icon('mail')}Thank-you on its way</span>` : '';
     const how = v.via === 'google' ? 'Signed in with Google' : v.via === 'mobile' ? 'Signed in with their mobile number' : v.checked ? 'Email checked with a code' : 'Email not checked';
     return `<div class="row">
       <span class="m-av" style="--h:${hue(v.email || v.phone)}" title="${esc(how)}">${esc(name.trim().charAt(0).toUpperCase() || '?')}${v.checked ? `<i class="m-tick">${icon('check')}</i>` : ''}</span>
-      <div><span class="main">${esc(name)}</span><span class="sub">${v.email ? `<a class="lk" href="mailto:${esc(v.email)}">${esc(v.email)}</a>` : tel(v.phone)}</span></div>
+      <div><span class="main">${esc(name)}${ty}</span><span class="sub">${v.email ? `<a class="lk" href="mailto:${esc(v.email)}">${esc(v.email)}</a>` : tel(v.phone)}</span></div>
       <div><span class="main${v.company ? '' : ' m-none'}">${esc(v.company || 'No company given')}</span><span class="sub">${v.phone && v.email ? tel(v.phone) : esc(how)}</span></div>
       <div><span class="main">${v.opened} opened${v.downloads ? ` · ${v.downloads} downloaded` : ''}</span><span class="sub" title="${esc(v.lastCat)}">${esc(v.lastCat || '')}</span></div>
       <div class="m-when"><span class="main">${X.ago(v.last)}</span><span class="sub">${v.signins > 1 ? `${v.signins} sign-ins · ` : ''}since ${esc(dayOf(v.first))}${v.no_mail ? ' · no emails' : ''}</span></div>
@@ -127,7 +134,10 @@ function settings() {
     <div class="m-btns">
       <button class="ju-btn primary" type="submit" id="sgSave"><span class="ti">${icon('check')}</span>Save</button>
       <button class="ju-btn" type="button" id="sgTest"><span class="ti">${icon('send')}</span>Send a test email</button>
-    </div>`;
+    </div>
+    <h3 class="m-h3">Thank-you emails</h3>
+    <p class="ju-small ju-muted m-help">When a visitor types their email while signing in, they get one happy thank-you email (with the catalogue they opened, and our WhatsApp, phone and sales.gujarat@jinharsh.com). It goes out from <b>contact@jinharsh.com</b>, by a small script in that account that collects the waiting emails every minute. Each address gets it at most once a month.</p>
+    <div class="m-state" id="sgThanks"><span class="ti">${icon('mail')}</span><span>Checking…</span></div>`;
   const onNote = () => { $('#sgOnNote').textContent = $('#sgOn').checked ? 'On: the first pages are free, then one sign-in opens everything.' : 'Off: every catalogue is open to everyone, with no sign-in.'; };
   $('#sgOn').addEventListener('change', onNote);
   host.addEventListener('submit', (e) => { e.preventDefault(); save(); });
@@ -153,6 +163,23 @@ function paintSettings(first = false) {
     ? `<span class="ti">${icon('circle-check')}</span><span>Emails are on: codes and catalogues go out from <b>${esc(c.mail_from)}</b>. Press "Send a test email" to make sure it works.</span>`
     : `<span class="ti">${icon('mail')}</span><span>Emails are off until a mailbox and its app password are saved. Until then visitors get in with just their name and mobile number (nothing is checked), and no catalogue emails go out.</span>`;
   $('#sgTest').disabled = !c.mail_ready;
+}
+
+function paintMailer() {
+  const el = $('#sgThanks');
+  if (!el) return;
+  const m = MAILER;
+  if (!m) return;
+  const quiet = m.on && istAgo(m.seen) > 15 * 60;
+  el.className = 'm-state' + (m.on && !quiet && !m.error ? ' on' : '');
+  const counts = `${m.sent} sent so far${m.waiting ? `, ${m.waiting} waiting` : ''}.`;
+  el.innerHTML = !m.on
+    ? `<span class="ti">${icon('mail')}</span><span>Not connected yet. Sign in to Google as <b>${esc(m.email)}</b>, open the script "Jinharsh thank-you mailer", pick <b>setup</b> at the top and press <b>Run</b> once (then <b>Allow</b>). A sample thank-you lands in that inbox when it works. Until then no thank-you emails go out.</span>`
+    : quiet
+      ? `<span class="ti">${icon('circle-alert')}</span><span>The script in <b>${esc(m.email)}</b> has not checked in since ${esc(m.seen ? X.ago(m.seen) : 'it was set up')}. Open it and run <b>setup</b> once more. ${esc(counts)}</span>`
+      : m.error
+        ? `<span class="ti">${icon('circle-alert')}</span><span>On, from <b>${esc(m.email)}</b>, but the last email had a problem: ${esc(m.error)}. ${esc(counts)}</span>`
+        : `<span class="ti">${icon('circle-check')}</span><span>On: thank-you emails go out from <b>${esc(m.email)}</b> (last checked ${esc(X.ago(m.seen).replace('Just now', 'just now'))}). ${esc(counts)}</span>`;
 }
 
 async function save({ clear = false } = {}) {
