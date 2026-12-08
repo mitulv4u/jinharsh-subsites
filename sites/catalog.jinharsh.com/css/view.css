@@ -176,6 +176,12 @@
 /* slower phones: the reader backdrop is solid instead of blurred */
 html.lite .reader-ov { background: rgba(12, 12, 14, .97); }
 html.lite:not(.dark) .reader-ov { background: rgba(238, 238, 242, .98); }
+/* ...and on every phone and tablet too: the pages cover almost all of it, and a blur of the whole screen redrawn on
+   every frame while the pages scroll is the heaviest thing a phone can be asked to draw */
+@media (pointer: coarse) {
+  .reader-ov { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(12, 12, 14, .97); }
+  .ju:not(.dark) .reader-ov { background: rgba(238, 238, 242, .98); }
+}
 
 /* contact buttons: on hover the button lifts, its round icon turns orange, the icon moves in its own way
    (the phone rings, the chat bubble pops, the letter flies off and comes back, the globe turns) and a chevron

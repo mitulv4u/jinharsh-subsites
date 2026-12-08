@@ -4,7 +4,8 @@
 // card itself: as the card turns over to the cover, its dots lift off it and fly at you, glowing.
 // Once, on the first page of a visit (motion.js firstArrival), and from the QR card in the scan welcome (scanintro.js).
 // About two seconds on a see-through layer over the page: it can't be clicked, nothing waits for it, and it is taken
-// away afterwards. Slower phones get about half the dots.
+// away afterwards. Slower phones get about half the dots. Each glowing dot is one ready-made little picture (its glow
+// and its square together, made once per colour and warmth), so a frame is one stamp per dot: smooth on cheap phones.
 import { perf } from './particles.js';
 import { makeQR } from './qr.js';
 
@@ -20,18 +21,41 @@ const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const easeIn = (t) => t * t * t;
 
-// a soft round glow in one colour, drawn once and then stamped under every dot of that colour
-function glowOf([r, g, b]) {
+const LEVELS = 8;           // how many steps of warmth the ready-made dots come in
+const SPRITE = 96;          // px: one ready-made dot (glow included)
+const COLOURS = [...new Set(HOT.map((c) => c.join()))].map((k) => k.split(',').map(Number));   // (each colour once)
+
+// one glowing dot, ready-made: a soft round glow in its colour with the square in the middle, glowing from inside.
+// `heat` (0..1) sets how big and bright the glow is and how far the square has turned from ink to its colour; the
+// square is 1 / (3 + 2.2 heat) of the picture, so stamping the picture (3 + 2.2 heat) times a square's size puts
+// the square at its size.
+// All of them on one sheet (a row per colour, a column per warmth step), drawn once in a few milliseconds: one
+// gradient per colour, then each step is that glow stamped fainter with its square on top.
+function sheetOf(ink, glowK) {
   const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const x = c.getContext('2d');
-  const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0, `rgba(${r},${g},${b},0.95)`);
-  gr.addColorStop(0.22, `rgba(${r},${g},${b},0.5)`);
-  gr.addColorStop(0.55, `rgba(${r},${g},${b},0.14)`);
-  gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
-  x.fillStyle = gr;
-  x.fillRect(0, 0, 64, 64);
+  c.width = SPRITE * LEVELS; c.height = SPRITE * COLOURS.length;
+  const x = c.getContext('2d'), h = SPRITE / 2;
+  COLOURS.forEach((col, row) => {
+    const [r, g, b] = col, y0 = row * SPRITE;
+    const gr = x.createRadialGradient(h, y0 + h, 0, h, y0 + h, h);
+    gr.addColorStop(0, `rgba(${r},${g},${b},0.95)`);
+    gr.addColorStop(0.22, `rgba(${r},${g},${b},0.5)`);
+    gr.addColorStop(0.55, `rgba(${r},${g},${b},0.14)`);
+    gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    for (let q = 1; q <= LEVELS; q++) {
+      const heat = q / LEVELS, x0 = (q - 1) * SPRITE;
+      x.save();
+      x.translate(x0, 0);                // (the gradient is placed for the first column; move it along)
+      x.globalAlpha = Math.min(1, heat * glowK);
+      x.fillStyle = gr;
+      x.fillRect(0, y0, SPRITE, SPRITE);
+      x.restore();
+      const mix = (i) => Math.round(ink[i] + ((col[i] + (255 - col[i]) * 0.45) - ink[i]) * heat);
+      const sq = SPRITE / (3 + heat * 2.2);
+      x.fillStyle = `rgb(${mix(0)},${mix(1)},${mix(2)})`;
+      x.fillRect(x0 + h - sq / 2, y0 + h - sq / 2, sq, sq);
+    }
+  });
   return c;
 }
 
@@ -86,6 +110,14 @@ export function burst(from, { link = '', svg = null } = {}) {
     }
     if (!dots.length) return;
 
+    // on a dark page light adds up, like real glow; on a light page the glow is laid on softly
+    const blend = dark ? 'lighter' : 'source-over';
+    const glowK = dark ? 0.9 : 0.75;
+    // every glowing dot there can be, on one sheet made before the layer goes on screen, so no frame waits
+    const sheet = sheetOf(ink, glowK);
+    const rowOf = HOT.map((c) => COLOURS.findIndex((k) => k.join() === c.join()));
+    const inkFill = `rgb(${ink[0]},${ink[1]},${ink[2]})`;
+
     const dpr = Math.min(window.devicePixelRatio || 1, perf.lite ? 1 : 1.5);
     const cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
@@ -94,20 +126,20 @@ export function burst(from, { link = '', svg = null } = {}) {
     document.body.appendChild(cv);
     const g = cv.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const glows = HOT.map(glowOf);
-    // on a dark page light adds up, like real glow; on a light page the glow is laid on softly
-    const blend = dark ? 'lighter' : 'source-over';
 
     // the code on the card hands over to the dots the moment they take off
     const path = onCard ? svg.querySelector('path') : null;
     if (path) path.style.visibility = 'hidden';
 
     const t0 = performance.now();
+    // (other work waits until the dots have flown: site.js idle)
+    window.__jhFx = Math.max(window.__jhFx || 0, t0 + END_MS + 150);
     let raf = 0, ended = false;
     const end = () => {
       if (ended) return; ended = true;
       cancelAnimationFrame(raf); clearTimeout(safety);
       cv.remove();
+      if ((window.__jhFx || 0) <= performance.now() + 400) window.__jhFx = 0;
     };
     const safety = setTimeout(end, END_MS + 900);
 
@@ -115,7 +147,7 @@ export function burst(from, { link = '', svg = null } = {}) {
       if (ended) return;
       const age = now - t0;
       g.clearRect(0, 0, W, H);
-      let alive = false;
+      let alive = false, mode = 0;   // (mode: what the canvas is set up for, so it is changed only when needed)
       for (const p of dots) {
         let z, ox = 0, oy = 0, heat = 0, alpha = 1;
         if (age < p.go) {
@@ -138,20 +170,18 @@ export function burst(from, { link = '', svg = null } = {}) {
         const sx = cx + (p.X + ox) / z, sy = cy + (p.Y + oy) / z;
         const s = Math.min(64, (k * 0.92) / z);
         if (sx < -s * 3 || sx > W + s * 3 || sy < -s * 3 || sy > H + s * 3) continue;
-        const c = HOT[p.hot];
-        // the glow around it
-        if (heat > 0) {
-          const gs = s * (3 + heat * 2.2);
-          g.globalCompositeOperation = blend;
-          g.globalAlpha = alpha * heat * (dark ? 0.9 : 0.75);
-          g.drawImage(glows[p.hot], sx - gs / 2, sy - gs / 2, gs, gs);
-        }
-        // the dot itself: QR ink while it is part of the code, then glowing from inside (lighter in the middle)
-        const mix = (i) => Math.round(ink[i] + ((c[i] + (255 - c[i]) * 0.45) - ink[i]) * heat);
-        g.globalCompositeOperation = heat > 0.5 ? blend : 'source-over';
         g.globalAlpha = alpha;
-        g.fillStyle = `rgb(${mix(0)},${mix(1)},${mix(2)})`;
-        g.fillRect(sx - s / 2, sy - s / 2, s, s);
+        const q = Math.round(heat * LEVELS);
+        if (q === 0) {
+          // still part of the code: a plain square of QR ink
+          if (mode !== 1) { g.globalCompositeOperation = 'source-over'; g.fillStyle = inkFill; mode = 1; }
+          g.fillRect(sx - s / 2, sy - s / 2, s, s);
+        } else {
+          // glowing: its ready-made picture, the glow around it and the square glowing from inside
+          if (mode !== 2) { g.globalCompositeOperation = blend; mode = 2; }
+          const gs = s * (3 + (q / LEVELS) * 2.2);
+          g.drawImage(sheet, (q - 1) * SPRITE, rowOf[p.hot] * SPRITE, SPRITE, SPRITE, sx - gs / 2, sy - gs / 2, gs, gs);
+        }
       }
       g.globalAlpha = 1;
       g.globalCompositeOperation = 'source-over';
