@@ -29,6 +29,11 @@ function toDoc(c, covers) {
   const own = pdf && /^\/(?!\/)/.test(url);
   const abs = /^https?:/i.test(url) ? url : location.origin + url;
   const m = covers[c.id] || {};
+  // a card picture the hub made for it (covers.json "card": [width, height]): the front of a two-page spread, a better
+  // page, or a clean cover with a picture from the catalogue, when page 1 is a table or a list. The cards and the
+  // catalogue's own page show it; the reader still starts on the real page 1.
+  const card = Array.isArray(m.card) && +m.card[0] > 0 && +m.card[1] > 0
+    ? { src: `/hub/covers/${c.id}-card.webp`, thumb: `/hub/covers/${c.id}-card-t.webp`, w: +m.card[0], h: +m.card[1] } : null;
   // a team upload's own cover picture (page 1, made when it was uploaded), when the hub has none made for it
   const up = !m.w && /^\/(?!\/)/.test(String(c.cover || '')) && +c.coverW > 0 && +c.coverH > 0
     ? { cover: c.cover, thumb: /^\/(?!\/)/.test(String(c.thumb || '')) ? c.thumb : c.cover, w: +c.coverW, h: +c.coverH } : null;
@@ -41,7 +46,7 @@ function toDoc(c, covers) {
     // a link to an interactive portal (not a PDF) is shown like our "on the maker's website" catalogues
     waiting: !pdf, sourceUrl: pdf ? '' : url,
     cover: m.w ? `/hub/covers/${c.id}.webp` : up ? up.cover : null, thumb: m.w ? `/hub/covers/${c.id}-t.webp` : up ? up.thumb : null,
-    coverW: m.w || (up && up.w) || null, coverH: m.h || (up && up.h) || null,
+    coverW: m.w || (up && up.w) || null, coverH: m.h || (up && up.h) || null, card,
     pages: m.pages || (+c.pageCount > 0 ? +c.pageCount : null), size: m.size || bytesOf(c.pages),
     // pictures of pages 2-5 (tools/php-hub/make-extras.mjs, or made by the Team Portal for its uploads), for Quick
     // look, the cards' turning pages, and the free pages visitors read before they sign in
