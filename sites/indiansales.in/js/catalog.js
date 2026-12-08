@@ -903,7 +903,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 productImg.src = getAssetUrl(b.img);
                 imgContainer.style.display = 'flex';
             } else if (isTimkenBall) {
-                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp?v=1.1');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenAP) {
                 productImg.src = getAssetUrl('assets/timken_ap_bearing.webp');
@@ -969,7 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Couplings Rexnord.webp');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Timken') {
-                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp?v=1.1');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Dodge') {
                 productImg.src = getAssetUrl('assets/dodge_mounted_bearing.webp');
