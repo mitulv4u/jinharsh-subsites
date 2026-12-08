@@ -6,6 +6,22 @@
 
 export const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 
+// The first page of a visit to the site (not a move from one of its pages to another): the burst of blocks
+// (launchfx.js). Never with "reduce motion", for speed tests or search engines, or on the team's preview pages;
+// ?sparkle=1 always shows it. Asking counts as the visit's one time.
+export function firstArrival() {
+  try {
+    const q = location.search;
+    if (/[?&]sparkle=1(&|$)/.test(q)) return true;
+    if (calm() || navigator.webdriver || /bot[/;) ]|crawl|spider|Lighthouse|HeadlessChrome|Inspection/i.test(navigator.userAgent || '') || /[?&]preview(=|&|$)/.test(q)) return false;
+    if (sessionStorage.getItem('jh_launch')) return false;
+    sessionStorage.setItem('jh_launch', '1');
+    let inside = false;
+    try { inside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch {}
+    return !inside;
+  } catch { return false; }
+}
+
 // ---------- real springs ----------
 // A spring is simulated once (stiffness, damping, mass) and turned into a CSS linear() curve,
 // so things settle like real objects instead of following a fixed curve. Older browsers get a close curve.
