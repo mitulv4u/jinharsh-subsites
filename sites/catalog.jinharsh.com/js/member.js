@@ -1,7 +1,9 @@
 // Visitors sign in once to read whole catalogues (the catalogue hub only: tools/php-hub/member.js in the Jinharsh
 // Catalogues app, copied in by build.mjs; the server side is the hub's visitors.inc.php). The first pages of every
-// catalogue are free to read; one sign-in (one tap with Google, or their email and a 6-digit code we email them)
-// opens every page, the download, and a copy of the catalogue in their email. Loaded by backend.js when needed.
+// catalogue are free to read; one sign-in opens every page and the download. While the site has no mailbox it is just
+// their name and mobile number (quick, for a busy exhibition stand); with a mailbox, their email and a 6-digit code we
+// email them (and a copy of the catalogue in their email); or one tap with Google when that is set. Loaded by
+// backend.js when needed.
 //   info()                                   { gate, free, google, codes, me } (me: who is signed in here, or null)
 //   ask({ from, code, title, why, pages, onTop })   the sign-in window; resolves true once they are in
 //   line(el, { pages, code, title })         "Welcome back, Rakesh" or "The first 3 pages are free" under the buttons
@@ -24,6 +26,12 @@ const toast = (t) => { try { JUI.toast(t); } catch {} };
 const first = (n) => String(n || '').trim().split(/\s+/)[0] || 'there';
 const centre = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 const okEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+// a mobile number as people type it: 10 digits (India), or with 0 / 91 / +91 in front, or + and a country code
+const okMobile = (s) => {
+  const d = String(s || '').replace(/\D/g, ''), plus = String(s || '').trim().startsWith('+');
+  if (!plus && /^(0|91)?[6-9]\d{9}$/.test(d)) return true;
+  return plus && (d.startsWith('91') ? /^91[6-9]\d{9}$/.test(d) : d.length >= 8 && d.length <= 15);
+};
 
 // what the page knows: is sign-in on, how many pages are free, and who is signed in on this device
 const S = { gate: false, free: 3, google: '', codes: false, me: null };
@@ -38,9 +46,9 @@ async function call(action, body) {
   return j;
 }
 function setMe(me) {
-  S.me = me && me.email ? me : null;
+  S.me = me && (me.email || me.phone) ? me : null;   // (signed in with their email, or with their mobile number)
   // (so a query, or anything else that asks, already has their details)
-  if (S.me) remember({ name: S.me.name, company: S.me.company, email: S.me.email, phone: S.me.phone });
+  if (S.me) remember({ name: S.me.name, company: S.me.company, email: /•/.test(S.me.email || '') ? '' : S.me.email, phone: S.me.phone });
   try { window.dispatchEvent(new CustomEvent('jh-member', { detail: S.me })); } catch {}
 }
 
@@ -118,20 +126,26 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
     const signedIn = (me) => { fresh = true; setMe(me); };   // (signed in just now: "Welcome", not "Welcome back")
     let who = { ...visitor() };
 
-    // 1. Google, or their name and email
+    // 1. Google, or their name and mobile number + their email if they like (no mailbox for codes: a thank-you email
+    //    comes from contact@ instead) / their name and email (codes by email)
     function startView() {
+      const byMobile = !S.codes;
       step.innerHTML = `
         ${S.google ? `<div class="m-google" aria-busy="true"><div class="m-gbtn"></div><span class="m-gwait">${icon('globe')}Loading Google sign-in…</span></div>
-        <div class="m-or"><span>or use your email</span></div>` : ''}
+        <div class="m-or"><span>or use your ${byMobile ? 'mobile number' : 'email'}</span></div>` : ''}
         <form novalidate class="m-form">
-          <div class="two">
+          ${byMobile ? `<div class="two">
+            <label class="field"><span>Your name</span><input class="ju-inp" name="name" autocomplete="name" maxlength="80" value="${esc(who.name)}" placeholder="e.g. Rakesh Shah"></label>
+            <label class="field"><span>Mobile number</span><input class="ju-inp" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(who.phone)}" placeholder="98765 43210"></label>
+          </div>
+          <label class="field"><span>Email <i>(optional)</i></span><input class="ju-inp" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(/•/.test(who.email || '') ? '' : who.email)}" placeholder="you@company.com"></label>` : `<div class="two">
             <label class="field"><span>Your name</span><input class="ju-inp" name="name" autocomplete="name" maxlength="80" value="${esc(who.name)}" placeholder="e.g. Rakesh Shah"></label>
             <label class="field"><span>Email</span><input class="ju-inp" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(who.email)}" placeholder="you@company.com"></label>
           </div>
           <div class="two">
             <label class="field"><span>Company</span><input class="ju-inp" name="company" autocomplete="organization" maxlength="120" value="${esc(who.company)}" placeholder="e.g. Tata Steel"></label>
             <label class="field"><span>Phone / WhatsApp <i>(if you like)</i></span><input class="ju-inp" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" value="${esc(who.phone)}"></label>
-          </div>
+          </div>`}
           <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
           <p class="form-err" hidden></p>
           <button class="ju-btn accent m-go" type="submit">${S.codes ? `${icon('mail')}Email me a code` : `${icon('book-open')}Continue`}</button>
@@ -140,15 +154,17 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
       const form = step.querySelector('form'), btn = form.querySelector('.m-go');
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const f = Object.fromEntries(['name', 'email', 'company', 'phone', 'website'].map((k) => [k, (form.elements[k].value || '').trim()]));
+        const f = Object.fromEntries(['name', 'email', 'company', 'phone', 'website'].filter((k) => form.elements[k]).map((k) => [k, (form.elements[k].value || '').trim()]));
         if (!f.name) return fail(form.elements.name, 'Please add your name, so we know who you are.');
-        if (!okEmail(f.email)) return fail(form.elements.email, 'Please check your email address.');
-        who = f;
+        if (byMobile && !okMobile(f.phone)) return fail(form.elements.phone, 'Please check your mobile number.');
+        if (byMobile && f.email && !okEmail(f.email)) return fail(form.elements.email, 'Please check your email address (or leave it empty).');
+        if (!byMobile && !okEmail(f.email)) return fail(form.elements.email, 'Please check your email address.');
+        who = { ...who, ...f };
         remember({ name: f.name, company: f.company, email: f.email, phone: f.phone });
         busy(btn, true, S.codes ? 'Sending your code…' : 'Opening…');
         try {
           const j = await call('visitor_start', { ...f, code });
-          if (j.me) { signedIn(j.me); return doneView(); }   // (the website cannot email yet: straight in)
+          if (j.me) { signedIn(j.me); return doneView({ thanks: j.thanks ? f.email : '' }); }   // (no codes: straight in)
           codeView(j.email || f.email);
         } catch (ex) { busy(btn, false); fail(form.elements[ex.field] || null, ex.message); }
       });
@@ -224,7 +240,7 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
     }
 
     // 3. in: a warm welcome, then on to what they wanted (after Google, one optional line: their company)
-    function doneView({ more = false } = {}) {
+    function doneView({ more = false, thanks = '' } = {}) {
       const me = S.me || {};
       const mailed = !!(S.codes && code && me.checked);
       const goLabel = why === 'download' ? `${icon('arrow-down-to-line')}Download now` : why === 'read' ? `${icon('book-open')}Keep reading` : `${icon('check')}Done`;
@@ -236,6 +252,7 @@ export async function ask({ from = null, code = '', title = '', why = 'read', pa
           <div class="sent m-done">
             <div class="sent-tick">${icon('circle-check', 'i-draw')}</div>
             ${mailed ? `<p class="m-mailed">${icon('mail')}<span>We have also emailed you ${title ? `<b>${esc(title)}</b>` : 'this catalogue'}, so it is always one tap away.</span></p>` : ''}
+            ${thanks && !mailed ? `<p class="m-mailed">${icon('mail')}<span>A little thank-you is on its way to <b>${esc(thanks)}</b>. It arrives in about a minute.</span></p>` : ''}
             ${more ? `<form novalidate class="m-more">
               <p class="m-more-h">One small thing, if you like: where do you work?</p>
               <div class="two">

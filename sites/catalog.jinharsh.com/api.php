@@ -396,6 +396,7 @@ switch ($action) {
         // a visitor who has signed in: who they are comes from their sign-in, not from what the page says
         $member = visitor_from_request($config);
         $mv = $member ? visitor_get($DATA_DIR, (string)$member['email']) : null;
+        $mkey = $mv ? visitor_key_of($mv) : '';
         if ($mv) {
             $body['email'] = $mv['email'];
             $body['name'] = $mv['name'] ?? ($body['name'] ?? '');
@@ -415,6 +416,7 @@ switch ($action) {
             'email'         => substr((string)($body['email'] ?? ''), 0, 160),
             'name'          => substr((string)($body['name'] ?? ''), 0, 120),
             'company'       => substr((string)($body['company'] ?? ''), 0, 160),
+            'phone'         => $mv ? substr((string)($mv['phone'] ?? ''), 0, 30) : '',   // (only from a sign-in, never from the page)
             'source'        => substr((string)($body['source'] ?? ''), 0, 250),
             'referrer'      => substr((string)($body['referrer'] ?? ''), 0, 300),
             'page_url'      => substr((string)($body['page_url'] ?? ''), 0, 300),
@@ -428,11 +430,11 @@ switch ($action) {
         append_jsonl($EVENTS_FILE, $event);
         echo json_encode(['ok' => true, 'phase' => $phase, 'city' => $geo['city']]);
         if ($mv && $event['catalog_id'] !== '' && in_array($event['type'], ['visit', 'view', 'download'], true)) {
-            visitor_count($DATA_DIR, $mv['email'], $event['type'], ['title' => $event['catalog_title']]);
+            visitor_count($DATA_DIR, $mkey, $event['type'], ['title' => $event['catalog_title']]);
             // the catalogue by email when they download it, or open it from a scanned QR code
             if ($event['type'] === 'download' || ($event['type'] === 'visit' && $event['source'] === 'qr-direct')) {
                 $cat = find_catalog($event['catalog_id'], $CUSTOM_CATS, $BASE_DIR);
-                if ($cat) maybe_mail_catalog($config, $DATA_DIR, $mv['email'], $cat);
+                if ($cat) maybe_mail_catalog($config, $DATA_DIR, $mkey, $cat);
             }
         }
         break;
@@ -590,7 +592,7 @@ switch ($action) {
             }
             $c = trim((string)($ev['city'] ?? ''));
             if ($c && $c !== 'Unknown' && $c !== 'Local/Private') $cities[$c] = ($cities[$c] ?? 0) + 1;
-            $em = trim((string)($ev['email'] ?? ''));
+            $em = trim((string)($ev['email'] ?? '')) ?: trim((string)($ev['phone'] ?? ''));   // (people who gave an email or a mobile)
             if ($em) $emails[$em] = true;
         }
         arsort($cities);
