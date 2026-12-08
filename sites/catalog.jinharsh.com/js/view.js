@@ -38,6 +38,11 @@ let GI = G ? null : { gate: false, me: null };   // what the server said (null u
 const gateReady = G ? G.info().then((i) => (GI = i), () => (GI = { gate: false, me: null })) : Promise.resolve(GI);
 const locked = () => !!(GI && GI.gate && !GI.me);
 
+// A scanned QR code's welcome: the page put it on screen before anything else had loaded (only for a phone that
+// arrived from a scanned code, once per visit); js/scanintro.js plays it. Taken away at once if there is no cover.
+const INTRO = !!document.getElementById('scanIntro');
+const dropIntro = () => { const o = document.getElementById('scanIntro'); if (o && !o.dataset.on) o.remove(); };
+
 ui(() => { $('#brand b').textContent = SITE.company?.short || 'Jinharsh'; $('#brand small').textContent = 'Catalogues'; });
 ui(() => wireNav(SITE, D ? { code: D.code, title: D.title } : {}));   // a site's extra top-bar buttons, if it has any
 // the menu of every catalogue, from the top bar
@@ -77,6 +82,7 @@ if (!D || (BOOT.status !== 'live' && BOOT.status !== 'waiting')) {
     retired: ['This catalogue is no longer available', 'It may have been replaced by a newer one. Contact us and we will send you the latest.'],
     missing: ['Nothing is linked to this code', 'Please check the link, or have a look at all our catalogues.'],
   }[BOOT.status] || ['Something went wrong', 'Please try again in a moment.'];
+  dropIntro();
   app.innerHTML = `<div class="ju-enter"><section class="ju-card gone"><div class="art">${icon('circle-alert')}</div><h1>${t[0]}</h1><p>${t[1]}</p>
     <p style="margin-top:18px"><a class="ju-btn primary" href="/">${icon('book-open')}See all catalogues</a></p></section>${othersHtml()}${contactHtml(SITE, BOOT.doc?.title, BOOT.doc?.code)}</div>`;
 } else if (BOOT.status === 'waiting') {
@@ -87,6 +93,7 @@ if (!D || (BOOT.status !== 'live' && BOOT.status !== 'waiting')) {
 
 // ---------- a catalogue whose PDF is not uploaded yet ----------
 function showWaiting() {
+  dropIntro();
   let host = '';
   try { host = D.sourceUrl ? new URL(D.sourceUrl).hostname.replace(/^www\./, '') : ''; } catch {}
   // a link to an interactive guide (a website, not a PDF), like the colour-coating line or the borewell rig guides
@@ -154,6 +161,8 @@ function showDoc() {
   // keep that same picture rather than a new copy of it: no second decode, no flicker
   const fresh = $('.v-cover img');
   if (arrived && fresh && arrived.getAttribute('src') === fresh.getAttribute('src')) fresh.replaceWith(arrived);
+  if (INTRO && D.cover) import('./scanintro.js').then((m) => m.playIntro({ doc: D, link: linkOf(D.code), hero: $('.v-cover img') })).catch(dropIntro);
+  else dropIntro();
 
   // "Read now" (or the cover) opens the reader over the page
   const read = () => openReader();
@@ -178,7 +187,7 @@ function showDoc() {
   // the helper in the corner (it knows which catalogue this is), and a warm goodbye when someone is leaving
   configure({ catalogs: (BOOT.menu || []).map((m) => ({ ...m, thumb: m.thumb })), search: BOOT.search || '' });
   // (she walks in once the page has settled: her code is fetched then, so it never holds up the page appearing)
-  idle(() => import('./assistant.js').then((m) => m.startHelper({ site: SITE, current: { code: D.code, title: D.title } })).catch(() => {}), 2500);
+  idle(() => import('./assistant.js').then((m) => m.startHelper({ site: SITE, current: { code: D.code, title: D.title } })).catch(() => {}), INTRO ? 5000 : 2500);
   ui(() => watchGoodbye({ onQuery: () => querySheet({ code: D.code, title: D.title }) }));
   if (START > 1) setTimeout(() => openReader(START), 700);   // (after the page has finished arriving)
   ui(() => watchLive(D.code));   // (where this visitor is; only the team sees it, in the Team Portal)
