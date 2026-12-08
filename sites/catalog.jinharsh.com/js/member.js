@@ -91,9 +91,9 @@ const HEADS = {
   read: (pages) => ['Enjoying it? Read every page',
     `Sign in once (it is free) and ${pages ? `all ${pages} pages open up` : 'the whole catalogue opens up'}, with the download and every other Jinharsh catalogue. It takes about ten seconds.`],
   download: () => ['Your copy is one step away',
-    'Sign in once (it is free) and the download starts straight away. We will also email you a copy, so it is always easy to find.'],
+    `Sign in once (it is free) and the download starts straight away.${S.codes ? ' We will also email you a copy, so it is always easy to find.' : ''}`],
   join: (pages) => ['Welcome to Jinharsh catalogues',
-    `Sign in once (it is free) to read ${pages ? `all ${pages} pages of this one` : 'every catalogue'}, download them, and get copies in your email.`],
+    `Sign in once (it is free) to read ${pages ? `all ${pages} pages of this one` : 'every catalogue'}${S.codes ? ', download them, and get copies in your email' : ' and download them'}.`],
 };
 
 export async function ask({ from = null, code = '', title = '', why = 'read', pages = 0, onTop = false } = {}) {

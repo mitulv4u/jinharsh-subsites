@@ -23,6 +23,10 @@ function public_url(array $config): string {
     $u = rtrim((string)($config['public_url'] ?? ''), '/');
     return preg_match('#^https?://[a-z0-9.:-]+$#i', $u) ? $u : 'https://catalog.jinharsh.com';
 }
+// "Continue with Google" for visitors: only when a Google sign-in for everyone is set (config visitor_google_client:
+// an OAuth client whose consent screen is "External"). The Team Portal's own Google sign-in lets in @jinharsh.com
+// accounts only, so every other visitor got "Access denied" from Google. Without it, visitors give their name and email.
+function visitor_google_client(array $config): string { return trim((string)($config['visitor_google_client'] ?? '')); }
 function mail_settings(array $config): ?array {
     $from = trim((string)($config['mail_from'] ?? ''));
     $pass = (string)($config['mail_pass'] ?? '');
@@ -369,7 +373,7 @@ function visitor_action(string $action, array $config, string $dataDir, string $
         $v = $s ? visitor_get($dataDir, (string)$s['email']) : null;
         if ($s && !$v) visitor_cookie(null);   // (their record is gone: signed out)
         return $json(200, ['ok' => true, 'gate' => gate_on($config), 'free' => free_pages($config),
-            'google' => (string)($config['visitor_google_client'] ?? '') ?: GOOGLE_CLIENT_ID,
+            'google' => visitor_google_client($config),
             'codes' => mail_settings($config) !== null, 'me' => $v ? visitor_public($v) : null]);
     }
 
@@ -381,7 +385,8 @@ function visitor_action(string $action, array $config, string $dataDir, string $
         $ctx = stream_context_create(['http' => ['timeout' => 6, 'ignore_errors' => true]]);
         $resp = @file_get_contents('https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode($idToken), false, $ctx);
         $info = $resp ? json_decode($resp, true) : null;
-        $client = (string)($config['visitor_google_client'] ?? '') ?: GOOGLE_CLIENT_ID;
+        $client = visitor_google_client($config);
+        if ($client === '') return $json(400, ['ok' => false, 'error' => 'Please sign in with your name and email.']);
         $email = strtolower(trim((string)($info['email'] ?? '')));
         $checked = ($info['email_verified'] ?? '') === 'true' || ($info['email_verified'] ?? false) === true;
         if (!is_array($info) || ($info['aud'] ?? '') !== $client || !$checked || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -413,15 +418,16 @@ function visitor_action(string $action, array $config, string $dataDir, string $
         }
         $ip = get_client_ip();
         $pin = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-        $why = change_json($dataDir . '/visitor-codes.json', function (array $all) use ($email, $ip, $pin, $who, $body) {
+        $orGoogle = visitor_google_client($config) !== '' ? ', or continue with Google.' : '.';
+        $why = change_json($dataDir . '/visitor-codes.json', function (array $all) use ($email, $ip, $pin, $who, $body, $orGoogle) {
             $now = time();
             foreach ($all as $k => $c) if ($k !== '_ip' && (!is_array($c) || $now - (int)($c['at'] ?? 0) > 3600 * 2)) unset($all[$k]);
             $ips = (array)($all['_ip'] ?? []);
             foreach ($ips as $k => $list) { $ips[$k] = array_values(array_filter((array)$list, fn($t) => $now - (int)$t < 3600)); if (!$ips[$k]) unset($ips[$k]); }
             $mine = array_values(array_filter((array)($all[$email]['sends'] ?? []), fn($t) => $now - (int)$t < 3600));
-            if (count($mine) >= 4) return [null, 'Too many codes for this email. Please try again in an hour, or continue with Google.'];
+            if (count($mine) >= 4) return [null, 'Too many codes for this email. Please try again in an hour' . $orGoogle];
             if ($mine && $now - max($mine) < 25) return [null, 'A code is already on its way. Please check your inbox (and the spam folder).'];
-            if (count($ips[$ip] ?? []) >= 15) return [null, 'Too many tries from here. Please try again later, or continue with Google.'];
+            if (count($ips[$ip] ?? []) >= 15) return [null, 'Too many tries from here. Please try again later' . $orGoogle];
             $mine[] = $now;
             $ips[$ip] = array_merge($ips[$ip] ?? [], [$now]);
             $all['_ip'] = $ips;
