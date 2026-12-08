@@ -1,0 +1,575 @@
+<?php
+// Visitors sign in once to read whole catalogues and to download them (included by api.php; opened on its own it is
+// a 404). The first pages stay open to everyone, as pictures. Then "Continue with Google", or their email and a 6-digit
+// code we email them. A visitor stays signed in on that phone or computer for a year (a cookie only the server reads).
+// They get the catalogue by email when they sign in, scan one or download one. The team sees who they are in the Team
+// Portal (action=members), and an admin can switch all of this off in Settings (visitor_gate).
+//
+// Emails go through a real mailbox (Gmail / Google Workspace by default): config mail_from + mail_pass (a Google "app
+// password"), set in the Team Portal's Settings and never sent back to the page. config.json is in the locked records
+// folder.
+if (!defined('HUB_API')) { http_response_code(404); exit; }
+
+const VISITOR_DAYS   = 365;    // how long a sign-in lasts on one device
+const CODE_MINUTES   = 15;     // how long an emailed code works
+const MAIL_GAP_HOURS = 20;     // the same catalogue is emailed to the same person at most once in this time
+const MAIL_PER_DAY   = 12;     // and at most this many catalogue emails a day to one person
+
+// ---------- settings ----------
+function gate_on(array $config): bool { return !array_key_exists('visitor_gate', $config) || !empty($config['visitor_gate']); }
+function free_pages(array $config): int { return max(1, min(5, (int)($config['free_pages'] ?? 3))); }
+function public_url(array $config): string {
+    // fixed, never from the request's Host header: links in emails must always point at the real site
+    $u = rtrim((string)($config['public_url'] ?? ''), '/');
+    return preg_match('#^https?://[a-z0-9.:-]+$#i', $u) ? $u : 'https://catalog.jinharsh.com';
+}
+function mail_settings(array $config): ?array {
+    $from = trim((string)($config['mail_from'] ?? ''));
+    $pass = (string)($config['mail_pass'] ?? '');
+    if ($from === '' || $pass === '' || !filter_var($from, FILTER_VALIDATE_EMAIL)) return null;
+    return [
+        'from'   => $from,
+        'user'   => trim((string)($config['mail_user'] ?? '')) ?: $from,
+        'pass'   => $pass,
+        'name'   => trim((string)($config['mail_name'] ?? '')) ?: 'Jinharsh Industrial Solutions',
+        'host'   => trim((string)($config['mail_host'] ?? '')) ?: 'smtp.gmail.com',
+        'port'   => (int)($config['mail_port'] ?? 465) ?: 465,
+        'secure' => in_array($config['mail_secure'] ?? 'ssl', ['ssl', 'tls', 'none'], true) ? ($config['mail_secure'] ?? 'ssl') : 'ssl',
+    ];
+}
+
+// ---------- who is this visitor (their sign-in) ----------
+// Visitor sign-ins are signed with their own key (made from the hub's secret), so one can never pass as a team sign-in.
+function visitor_key(array $config): string { return hash_hmac('sha256', 'visitor-sign-in', (string)$config['hmac_secret']); }
+function visitor_token(array $config, array $v): string {
+    return sign_session(['vid' => $v['id'], 'email' => $v['email'], 'role' => 'visitor', 'exp' => time() + 86400 * VISITOR_DAYS], visitor_key($config));
+}
+function visitor_from_request(array $config): ?array {
+    $t = (string)($_COOKIE['jh_v'] ?? '');
+    if ($t === '') $t = (string)($_SERVER['HTTP_X_VISITOR'] ?? '');
+    if ($t === '' || strlen($t) > 2000) return null;
+    $s = verify_session($t, visitor_key($config));
+    return ($s && ($s['role'] ?? '') === 'visitor' && !empty($s['email'])) ? $s : null;
+}
+function request_is_https(): bool {
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https'
+        || (int)($_SERVER['SERVER_PORT'] ?? 0) === 443;
+}
+function visitor_cookie(?string $token): void {
+    setcookie('jh_v', $token ?? '', [
+        'expires' => $token ? time() + 86400 * VISITOR_DAYS : time() - 3600, 'path' => '/',
+        'secure' => request_is_https(), 'httponly' => true, 'samesite' => 'Lax',
+    ]);
+}
+// a short signed note for a link in an email: sign-in from that email ('in', 30 days) or "stop these emails" ('stop')
+function visitor_ticket(array $config, string $kind, string $email, int $days): string {
+    return sign_session(['t' => $kind, 'email' => $email, 'exp' => time() + 86400 * $days], visitor_key($config));
+}
+function visitor_ticket_ok(array $config, string $ticket, string $kind): ?string {
+    if ($ticket === '' || strlen($ticket) > 2000) return null;
+    $s = verify_session($ticket, visitor_key($config));
+    return ($s && ($s['t'] ?? '') === $kind && filter_var($s['email'] ?? '', FILTER_VALIDATE_EMAIL)) ? strtolower((string)$s['email']) : null;
+}
+
+// ---------- the visitor records (visitors.json, keyed by email) ----------
+// read, changed and written back one at a time (a lock file next to it); $change returns [new data or null, answer]
+function change_json(string $file, callable $change) {
+    $lock = @fopen($file . '.lock', 'c');
+    if ($lock) @flock($lock, LOCK_EX);
+    try {
+        $data = json_decode((string)@file_get_contents($file), true);
+        [$new, $answer] = $change(is_array($data) ? $data : []);
+        if (is_array($new)) {
+            $tmp = $file . '.' . bin2hex(random_bytes(4)) . '.tmp';
+            if (@file_put_contents($tmp, json_encode((object)$new, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) !== false) @rename($tmp, $file);
+            else @unlink($tmp);
+        }
+        return $answer;
+    } finally {
+        if ($lock) { @flock($lock, LOCK_UN); @fclose($lock); }
+    }
+}
+// the first $max letters (UTF-8 safe, without needing PHP's mbstring)
+function cut($s, int $start, int $max): string {
+    $s = (string)$s;
+    if (preg_match('/^.{0,' . $max . '}/su', $s, $m)) return $m[0];
+    return substr($s, 0, $max);
+}
+function clean_text($s, int $max): string { return cut(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$s) ?? ''), 0, $max); }
+function visitor_public(array $v): array {
+    return ['name' => $v['name'] ?? '', 'email' => $v['email'] ?? '', 'company' => $v['company'] ?? '', 'phone' => $v['phone'] ?? '',
+            'checked' => !empty($v['checked'])];
+}
+// adds or updates a visitor; $in: email (required), name, company, phone, via ('google'|'email'), checked, signin (count it)
+function visitor_save(string $dataDir, array $in): array {
+    return change_json($dataDir . '/visitors.json', function (array $all) use ($in) {
+        $em  = strtolower(trim((string)$in['email']));
+        $now = date('Y-m-d H:i:s');
+        $v   = $all[$em] ?? ['id' => bin2hex(random_bytes(6)), 'email' => $em, 'first' => $now, 'signins' => 0, 'opened' => 0, 'downloads' => 0];
+        foreach (['name' => 80, 'company' => 120, 'phone' => 30] as $k => $max) {
+            $val = clean_text($in[$k] ?? '', $max);
+            if ($val !== '') $v[$k] = $val;
+        }
+        if (!empty($in['via']) && ($v['via'] ?? '') !== 'google') $v['via'] = $in['via'];   // once Google-checked, it stays so
+        if (!empty($in['checked'])) $v['checked'] = true;
+        if (!empty($in['signin'])) { $v['signins'] = (int)($v['signins'] ?? 0) + 1; $v['ip'] = get_client_ip(); }
+        $v['last'] = $now;
+        $all[$em] = $v;
+        return [$all, $v];
+    });
+}
+function visitor_get(string $dataDir, string $email): ?array {
+    $all = json_decode((string)@file_get_contents($dataDir . '/visitors.json'), true);
+    $v = is_array($all) ? ($all[strtolower($email)] ?? null) : null;
+    return is_array($v) ? $v : null;
+}
+// what they did, counted on their record (the full story is in events.jsonl, with their email on every line)
+function visitor_count(string $dataDir, string $email, string $type, array $cat): void {
+    change_json($dataDir . '/visitors.json', function (array $all) use ($email, $type, $cat) {
+        if (!isset($all[$email])) return [null, null];
+        $v = $all[$email];
+        if ($type === 'download') $v['downloads'] = (int)($v['downloads'] ?? 0) + 1;
+        else $v['opened'] = (int)($v['opened'] ?? 0) + 1;
+        if (!empty($cat['title'])) $v['lastCat'] = cut((string)$cat['title'], 0, 200);
+        $v['last'] = date('Y-m-d H:i:s');
+        $all[$email] = $v;
+        return [$all, null];
+    });
+}
+
+// ---------- a catalogue by its id (the team's uploads first, then the hub's own list) ----------
+function find_catalog(string $id, string $customFile, string $baseDir): ?array {
+    if ($id === '') return null;
+    foreach (load_custom_catalogs($customFile) as $c) if (($c['id'] ?? '') === $id) return $c;
+    $base = json_decode((string)@file_get_contents($baseDir . '/catalogs.json'), true);
+    if (is_array($base)) foreach ($base as $c) if (is_array($c) && ($c['id'] ?? '') === $id) return $c;
+    return null;
+}
+
+// ---------- sending an email (SMTP, straight to the mailbox's own mail server) ----------
+function mime_words(string $s): string { return preg_match('/[^\x20-\x7E]/', $s) ? '=?UTF-8?B?' . base64_encode($s) . '?=' : $s; }
+// [ok, a plain-words reason when it failed]
+function smtp_send(array $m, string $to, string $subject, string $html, string $text, array $headers = []): array {
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $to . $subject)) return [false, 'Not a valid email address'];
+    $remote = ($m['secure'] === 'ssl' ? 'ssl://' : 'tcp://') . $m['host'] . ':' . $m['port'];
+    $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $m['host'], 'SNI_enabled' => true]]);
+    $fp = @stream_socket_client($remote, $errno, $errstr, 12, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$fp) return [false, 'connect'];
+    stream_set_timeout($fp, 20);
+    $answer = function () use ($fp): string {
+        $all = '';
+        while (($line = fgets($fp, 2048)) !== false) { $all .= $line; if (strlen($line) < 4 || $line[3] !== '-') break; }
+        return $all;
+    };
+    $say = function (string $line, array $want) use ($fp, $answer): string {
+        if ($line !== '') fwrite($fp, $line . "\r\n");
+        $r = $answer();
+        if (!in_array((int)substr($r, 0, 3), $want, true)) throw new RuntimeException(trim($r) !== '' ? trim($r) : 'no answer');
+        return $r;
+    };
+    try {
+        $say('', [220]);
+        $me = 'catalog.jinharsh.com';
+        $say('EHLO ' . $me, [250]);
+        if ($m['secure'] === 'tls') {
+            $say('STARTTLS', [220]);
+            if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) throw new RuntimeException('tls');
+            $say('EHLO ' . $me, [250]);
+        }
+        $say('AUTH LOGIN', [334]);
+        $say(base64_encode($m['user']), [334]);
+        $say(base64_encode($m['pass']), [235]);
+        $say('MAIL FROM:<' . $m['from'] . '>', [250]);
+        $say('RCPT TO:<' . $to . '>', [250, 251]);
+        $say('DATA', [354]);
+        $b = 'b' . bin2hex(random_bytes(8));
+        $head = array_merge([
+            'Date: ' . date('r'),
+            'From: ' . mime_words($m['name']) . ' <' . $m['from'] . '>',
+            'To: <' . $to . '>',
+            'Reply-To: ' . $m['from'],
+            'Subject: ' . mime_words($subject),
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . (substr(strrchr($m['from'], '@') ?: '@jinharsh.com', 1)) . '>',
+            'MIME-Version: 1.0',
+        ], $headers, ['Content-Type: multipart/alternative; boundary="' . $b . '"']);
+        $body = implode("\r\n", $head) . "\r\n\r\n"
+            . "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($text))
+            . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
+            . "--$b--\r\n";
+        fwrite($fp, $body . ".\r\n");   // (base64 lines never start with a dot)
+        $say('', [250]);
+        try { $say('QUIT', [221]); } catch (Throwable $e) { /* sent already */ }
+        return [true, ''];
+    } catch (Throwable $e) {
+        return [false, $e->getMessage()];
+    } finally {
+        @fclose($fp);
+    }
+}
+// what went wrong, in words the team can act on (Settings → Send a test email)
+function mail_problem(string $raw): string {
+    if ($raw === 'connect') return "This website's server could not reach the mail server. The hosting company may block sending email from it: then use an email service instead (ask us).";
+    if (preg_match('/^53[45]/', $raw)) return 'The mail server refused the sign-in. Check the mailbox address and the 16-letter app password (made in that Google account under Security → App passwords).';
+    if (preg_match('/^55[0-4]/', $raw)) return 'The mail server would not take this email: ' . cut($raw, 0, 160);
+    return 'Could not send the email (' . cut($raw, 0, 160) . ').';
+}
+
+// ---------- the emails ----------
+function mail_page(string $title, string $inner, string $foot): string {
+    $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+    return '<!doctype html><html><body style="margin:0;background:#f4f4f2;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d1d1f">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f2;padding:24px 12px"><tr><td align="center">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:28px">'
+        . '<tr><td style="font-size:13px;color:#6e6e73;padding-bottom:14px">Jinharsh Industrial Solutions</td></tr>'
+        . '<tr><td style="font-size:22px;font-weight:600;line-height:1.3;padding-bottom:14px">' . $e($title) . '</td></tr>'
+        . '<tr><td style="font-size:15px;line-height:1.6">' . $inner . '</td></tr></table>'
+        . '<p style="max-width:520px;font-size:12px;line-height:1.5;color:#86868b;margin:16px auto 0">' . $foot . '</p>'
+        . '</td></tr></table></body></html>';
+}
+function mail_button(string $href, string $label, bool $main = true): string {
+    $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+    return '<a href="' . $e($href) . '" style="display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;'
+        . ($main ? 'background:#e8590c;color:#ffffff' : 'background:#f2f2f2;color:#1d1d1f') . '">' . $e($label) . '</a>';
+}
+function first_name(string $name): string { $p = preg_split('/\s+/', trim($name)); return $p && $p[0] !== '' ? $p[0] : 'there'; }
+
+function send_code_mail(array $m, string $email, string $name, string $pin): array {
+    $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+    $shown = substr($pin, 0, 3) . ' ' . substr($pin, 3);
+    $html = mail_page('Your code: ' . $shown,
+        '<p style="margin:0 0 14px">Hello ' . $e(first_name($name)) . ', welcome to Jinharsh. Type this code on the catalogue page and every catalogue opens for you:</p>'
+        . '<p style="margin:0 0 14px;font-size:32px;font-weight:700;letter-spacing:6px">' . $e($shown) . '</p>'
+        . '<p style="margin:0;color:#6e6e73">It works for ' . CODE_MINUTES . ' minutes. If you did not ask for it, you can ignore this email.</p>',
+        'You asked for this code on catalog.jinharsh.com.');
+    $text = "Hello " . first_name($name) . ",\n\nYour Jinharsh code is $shown. Type it on the catalogue page and every catalogue opens for you.\nIt works for " . CODE_MINUTES . " minutes. If you did not ask for it, you can ignore this email.\n\nJinharsh Industrial Solutions";
+    return smtp_send($m, $email, "$shown is your Jinharsh code", $html, $text);
+}
+function send_catalog_mail(array $config, array $m, array $v, array $cat): array {
+    $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+    $site = public_url($config);
+    $open = $site . '/?cat=' . rawurlencode((string)$cat['id']) . '&src=email&v=' . rawurlencode(visitor_ticket($config, 'in', $v['email'], 30));
+    $ask  = $site . '/?cat=' . rawurlencode((string)$cat['id']) . '&src=email&ask=1';
+    $stop = $site . '/hub/api.php?action=visitor_stop&t=' . rawurlencode(visitor_ticket($config, 'stop', $v['email'], 3650));
+    $title = (string)$cat['title'];
+    $html = mail_page('Here is your catalogue, ' . first_name($v['name'] ?? ''),
+        '<p style="margin:0 0 6px">Thank you for your interest in</p>'
+        . '<p style="margin:0 0 16px;font-size:17px;font-weight:600">' . $e($title) . (!empty($cat['brand']) ? ' <span style="color:#6e6e73;font-weight:400">· ' . $e($cat['brand']) . '</span>' : '') . '</p>'
+        . '<p style="margin:0 0 10px">Keep this email: the button opens it any time, on any phone or computer.</p>'
+        . mail_button($open, 'Open the catalogue') . mail_button($ask, 'Ask for price or stock', false)
+        . '<p style="margin:16px 0 0;color:#6e6e73">Need prices, stock or delivery times? Just reply to this email and our team will help.</p>',
+        'You got this because you opened this catalogue on catalog.jinharsh.com. <a href="' . $e($stop) . '" style="color:#86868b">Stop these emails</a>.');
+    $text = "Hello " . first_name($v['name'] ?? '') . ",\n\nThank you for your interest in $title.\nOpen it any time: $open\n\nNeed prices, stock or delivery times? Just reply to this email.\n\nJinharsh Industrial Solutions\n\nStop these emails: $stop";
+    return smtp_send($m, $v['email'], 'Your catalogue: ' . $title, $html, $text,
+        ['List-Unsubscribe: <' . $stop . '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click']);
+}
+// the catalogue they are looking at, by email: once per catalogue per MAIL_GAP_HOURS, at most MAIL_PER_DAY a day, never
+// after "stop these emails". Sent after the page has had its answer, so nobody waits for the mail server.
+function maybe_mail_catalog(array $config, string $dataDir, string $email, array $cat): void {
+    $m = mail_settings($config);
+    if (!$m || empty($cat['id']) || empty($cat['title'])) return;
+    $id = (string)$cat['id'];
+    $v = change_json($dataDir . '/visitors.json', function (array $all) use ($email, $id) {
+        $v = $all[$email] ?? null;
+        if (!$v || !empty($v['no_mail']) || empty($v['checked'])) return [null, null];
+        $now = time();
+        $sent = array_filter((array)($v['mailed'] ?? []), fn($t) => $now - (int)$t < 86400 * 2);
+        if (isset($sent[$id]) && $now - (int)$sent[$id] < 3600 * MAIL_GAP_HOURS) return [null, null];
+        if (count(array_filter($sent, fn($t) => $now - (int)$t < 86400)) >= MAIL_PER_DAY) return [null, null];
+        $sent[$id] = $now;
+        $v['mailed'] = $sent;
+        $all[$email] = $v;
+        return [$all, $v];
+    });
+    if (!$v) return;
+    finish_response();
+    [$ok, $why] = send_catalog_mail($config, $m, $v, $cat);
+    if (!$ok) @file_put_contents($dataDir . '/mail-errors.log', date('Y-m-d H:i:s') . " catalogue to {$email}: " . cut($why, 0, 300) . "\n", FILE_APPEND | LOCK_EX);
+}
+function finish_response(): void {
+    if (function_exists('fastcgi_finish_request')) { @fastcgi_finish_request(); return; }
+    ignore_user_abort(true);
+    @ob_end_flush();
+    @flush();
+}
+
+// ---------- the PDFs of team uploads: locked while visitors sign in, given out by action=pdf ----------
+function pdf_lock_file(string $baseDir): string { return dirname($baseDir) . '/hub-pdfs/.htaccess'; }
+function pdf_lock(string $baseDir, bool $on): void {
+    $f = pdf_lock_file($baseDir);
+    if (!@is_dir(dirname($f))) return;
+    if ($on && !@is_file($f)) {
+        @file_put_contents($f, "# written by hub/api.php: while visitors sign in to read catalogues, these PDFs open only through api.php (action=pdf)\n"
+            . "<FilesMatch \"\\.(pdf|PDF)$\">\nOrder allow,deny\nDeny from all\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n</FilesMatch>\n");
+    } elseif (!$on && @is_file($f)) {
+        @unlink($f);
+    }
+}
+// where a team upload's PDF is on disk, or ''
+function upload_pdf_path(array $c, string $baseDir, string $pdfDir): string {
+    $url = strtok((string)($c['pdfUrl'] ?? ''), '?');
+    if (strpos($url, '/hub-pdfs/') === 0) $p = dirname($baseDir) . '/hub-pdfs/' . basename($url);
+    elseif (strpos($url, '/hub/pdfs/') === 0) $p = $pdfDir . '/' . basename($url);
+    else return '';
+    return (substr($p, -4) === '.pdf' && @is_file($p)) ? $p : '';
+}
+// sends a file, or the piece of it asked for (Range: bytes=a-b), the way a plain web server would
+function send_pdf_file(string $path, string $name, bool $download): void {
+    $size = (int)@filesize($path);
+    $mtime = (int)@filemtime($path);
+    $etag = '"' . dechex($mtime) . '-' . dechex($size) . '"';
+    if (function_exists('apache_setenv')) @apache_setenv('no-gzip', '1');
+    @ini_set('zlib.output_compression', 'Off');
+    while (ob_get_level() > 0) @ob_end_clean();
+    header('Content-Type: application/pdf');
+    header('Accept-Ranges: bytes');
+    header('ETag: ' . $etag);
+    header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
+    header('Cache-Control: private, max-age=3600');
+    header('Content-Disposition: ' . ($download ? 'attachment' : 'inline') . '; filename="' . preg_replace('/[^a-z0-9._-]/i', '', $name) . '"');
+    $start = 0; $end = $size - 1;
+    $range = (string)($_SERVER['HTTP_RANGE'] ?? '');
+    $ifRange = (string)($_SERVER['HTTP_IF_RANGE'] ?? '');
+    if ($range !== '' && ($ifRange === '' || $ifRange === $etag) && preg_match('/^bytes=(\d*)-(\d*)$/', trim($range), $r) && ($r[1] !== '' || $r[2] !== '')) {
+        if ($r[1] === '') { $start = max(0, $size - (int)$r[2]); }
+        else { $start = (int)$r[1]; if ($r[2] !== '') $end = min($size - 1, (int)$r[2]); }
+        if ($start > $end || $start >= $size) {
+            http_response_code(416);
+            header('Content-Range: bytes */' . $size);
+            return;
+        }
+        http_response_code(206);
+        header("Content-Range: bytes $start-$end/$size");
+    }
+    $len = $end - $start + 1;
+    header('Content-Length: ' . $len);
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'HEAD') return;
+    $fh = @fopen($path, 'rb');
+    if (!$fh) return;
+    fseek($fh, $start);
+    while ($len > 0 && !connection_aborted()) {
+        $chunk = fread($fh, (int)min(1048576, $len));
+        if ($chunk === false || $chunk === '') break;
+        echo $chunk;
+        $len -= strlen($chunk);
+        flush();
+    }
+    fclose($fh);
+}
+
+// ---------- the actions ----------
+// returns true when it answered the request (api.php then stops)
+function visitor_action(string $action, array $config, string $dataDir, string $baseDir, string $pdfDir, string $customFile, string $configFile): bool {
+    $json = function (int $code, array $out): bool { http_response_code($code); echo json_encode($out, JSON_UNESCAPED_SLASHES); return true; };
+    switch ($action) {
+
+    case 'visitor_me': {
+        // the page asks once when it opens: is sign-in on, how many pages are free, and who this is (if signed in)
+        header('Cache-Control: no-store');
+        $s = visitor_from_request($config);
+        $v = $s ? visitor_get($dataDir, (string)$s['email']) : null;
+        if ($s && !$v) visitor_cookie(null);   // (their record is gone: signed out)
+        return $json(200, ['ok' => true, 'gate' => gate_on($config), 'free' => free_pages($config),
+            'google' => (string)($config['visitor_google_client'] ?? '') ?: GOOGLE_CLIENT_ID,
+            'codes' => mail_settings($config) !== null, 'me' => $v ? visitor_public($v) : null]);
+    }
+
+    case 'visitor_google': {
+        // "Continue with Google": Google tells us their name and (checked) email
+        $body = read_json_body();
+        $idToken = trim((string)($body['credential'] ?? ''));
+        if ($idToken === '' || strlen($idToken) > 4096) return $json(400, ['ok' => false, 'error' => 'Google did not send a sign-in. Please try again.']);
+        $ctx = stream_context_create(['http' => ['timeout' => 6, 'ignore_errors' => true]]);
+        $resp = @file_get_contents('https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode($idToken), false, $ctx);
+        $info = $resp ? json_decode($resp, true) : null;
+        $client = (string)($config['visitor_google_client'] ?? '') ?: GOOGLE_CLIENT_ID;
+        $email = strtolower(trim((string)($info['email'] ?? '')));
+        $checked = ($info['email_verified'] ?? '') === 'true' || ($info['email_verified'] ?? false) === true;
+        if (!is_array($info) || ($info['aud'] ?? '') !== $client || !$checked || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return $json(401, ['ok' => false, 'error' => 'Google sign-in did not work. Please try again, or use your email.']);
+        }
+        $v = visitor_save($dataDir, ['email' => $email, 'name' => (string)($info['name'] ?? ''), 'via' => 'google', 'checked' => true, 'signin' => true]);
+        visitor_cookie(visitor_token($config, $v));
+        $json(200, ['ok' => true, 'me' => visitor_public($v), 'ask_company' => empty($v['company'])]);
+        $cat = find_catalog(substr((string)($body['code'] ?? ''), 0, 120), $customFile, $baseDir);
+        if ($cat) maybe_mail_catalog($config, $dataDir, $email, $cat);
+        return true;
+    }
+
+    case 'visitor_start': {
+        // "Use my email": name, email, company, phone. We email a 6-digit code (or, when the website cannot send email
+        // yet, they are let straight in, marked "email not checked", so nobody is ever stuck because of us).
+        $body  = read_json_body();
+        if (!empty($body['website'])) return $json(200, ['ok' => true, 'sent' => true]);   // (the hidden field only robots fill in)
+        $email = strtolower(trim((string)($body['email'] ?? '')));
+        $name  = clean_text($body['name'] ?? '', 80);
+        if ($name === '') return $json(400, ['ok' => false, 'error' => 'Please add your name.', 'field' => 'name']);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) return $json(400, ['ok' => false, 'error' => 'Please check your email address.', 'field' => 'email']);
+        $who = ['email' => $email, 'name' => $name, 'company' => clean_text($body['company'] ?? '', 120), 'phone' => clean_text($body['phone'] ?? '', 30)];
+        $m = mail_settings($config);
+        if (!$m) {
+            $v = visitor_save($dataDir, $who + ['via' => 'email', 'signin' => true]);
+            visitor_cookie(visitor_token($config, $v));
+            return $json(200, ['ok' => true, 'me' => visitor_public($v)]);
+        }
+        $ip = get_client_ip();
+        $pin = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $why = change_json($dataDir . '/visitor-codes.json', function (array $all) use ($email, $ip, $pin, $who, $body) {
+            $now = time();
+            foreach ($all as $k => $c) if ($k !== '_ip' && (!is_array($c) || $now - (int)($c['at'] ?? 0) > 3600 * 2)) unset($all[$k]);
+            $ips = (array)($all['_ip'] ?? []);
+            foreach ($ips as $k => $list) { $ips[$k] = array_values(array_filter((array)$list, fn($t) => $now - (int)$t < 3600)); if (!$ips[$k]) unset($ips[$k]); }
+            $mine = array_values(array_filter((array)($all[$email]['sends'] ?? []), fn($t) => $now - (int)$t < 3600));
+            if (count($mine) >= 4) return [null, 'Too many codes for this email. Please try again in an hour, or continue with Google.'];
+            if ($mine && $now - max($mine) < 25) return [null, 'A code is already on its way. Please check your inbox (and the spam folder).'];
+            if (count($ips[$ip] ?? []) >= 15) return [null, 'Too many tries from here. Please try again later, or continue with Google.'];
+            $mine[] = $now;
+            $ips[$ip] = array_merge($ips[$ip] ?? [], [$now]);
+            $all['_ip'] = $ips;
+            $all[$email] = ['h' => password_hash($pin, PASSWORD_DEFAULT), 'exp' => $now + 60 * CODE_MINUTES, 'tries' => 0, 'at' => $now, 'sends' => $mine,
+                            'who' => $who, 'code' => substr((string)($body['code'] ?? ''), 0, 120)];
+            return [$all, ''];
+        });
+        if ($why !== '') return $json(429, ['ok' => false, 'error' => $why]);
+        [$ok, $raw] = send_code_mail($m, $email, $name, $pin);
+        if (!$ok) {
+            @file_put_contents($dataDir . '/mail-errors.log', date('Y-m-d H:i:s') . " code to {$email}: " . cut($raw, 0, 300) . "\n", FILE_APPEND | LOCK_EX);
+            // our email is not working right now: let them in rather than leave them stuck (email not checked)
+            $v = visitor_save($dataDir, $who + ['via' => 'email', 'signin' => true]);
+            visitor_cookie(visitor_token($config, $v));
+            return $json(200, ['ok' => true, 'me' => visitor_public($v)]);
+        }
+        return $json(200, ['ok' => true, 'sent' => true, 'email' => $email]);
+    }
+
+    case 'visitor_verify': {
+        // the 6-digit code from the email
+        $body  = read_json_body();
+        $email = strtolower(trim((string)($body['email'] ?? '')));
+        $pin   = preg_replace('/\D/', '', (string)($body['pin'] ?? ''));
+        $res = change_json($dataDir . '/visitor-codes.json', function (array $all) use ($email, $pin) {
+            $c = $all[$email] ?? null;
+            if (!is_array($c) || time() > (int)($c['exp'] ?? 0)) return [null, ['bad' => 'This code has run out. Please ask for a new one.']];
+            if ((int)($c['tries'] ?? 0) >= 6) return [null, ['bad' => 'Too many wrong codes. Please ask for a new one.']];
+            if (strlen($pin) !== 6 || !password_verify($pin, (string)$c['h'])) {
+                $c['tries'] = (int)($c['tries'] ?? 0) + 1;
+                $all[$email] = $c;
+                return [$all, ['bad' => 'That code is not right. Please check the email and try again.']];
+            }
+            $who = $c['who'] ?? ['email' => $email];
+            $cat = (string)($c['code'] ?? '');
+            unset($all[$email]);
+            return [$all, ['who' => $who, 'cat' => $cat]];
+        });
+        if (!empty($res['bad'])) return $json(400, ['ok' => false, 'error' => $res['bad']]);
+        $v = visitor_save($dataDir, (array)$res['who'] + ['email' => $email, 'via' => 'email', 'checked' => true, 'signin' => true]);
+        visitor_cookie(visitor_token($config, $v));
+        $json(200, ['ok' => true, 'me' => visitor_public($v)]);
+        $cat = find_catalog(substr((string)($body['code'] ?? '') ?: (string)$res['cat'], 0, 120), $customFile, $baseDir);
+        if ($cat) maybe_mail_catalog($config, $dataDir, $email, $cat);
+        return true;
+    }
+
+    case 'visitor_link': {
+        // "Open the catalogue" in one of our emails signs them in on whatever phone or computer opens it
+        $body = read_json_body();
+        $email = visitor_ticket_ok($config, (string)($body['ticket'] ?? ''), 'in');
+        $v = $email ? visitor_get($dataDir, $email) : null;
+        if (!$v) return $json(400, ['ok' => false, 'error' => 'This link has run out. Please sign in again.']);
+        $v = visitor_save($dataDir, ['email' => $email, 'checked' => true, 'signin' => true]);
+        visitor_cookie(visitor_token($config, $v));
+        return $json(200, ['ok' => true, 'me' => visitor_public($v)]);
+    }
+
+    case 'visitor_update': {
+        // "One last thing: your company?" after Google, or changes to their details
+        $s = visitor_from_request($config);
+        if (!$s) return $json(401, ['ok' => false, 'error' => 'Please sign in again.']);
+        $body = read_json_body();
+        $v = visitor_save($dataDir, ['email' => (string)$s['email'], 'company' => $body['company'] ?? '', 'phone' => $body['phone'] ?? '', 'name' => $body['name'] ?? '']);
+        return $json(200, ['ok' => true, 'me' => visitor_public($v)]);
+    }
+
+    case 'visitor_out': {
+        visitor_cookie(null);
+        return $json(200, ['ok' => true]);
+    }
+
+    case 'visitor_stop': {
+        // "Stop these emails" (the link at the bottom of our emails, and the mail apps' own unsubscribe button)
+        $email = visitor_ticket_ok($config, (string)($_GET['t'] ?? ''), 'stop');
+        if ($email) change_json($dataDir . '/visitors.json', function (array $all) use ($email) {
+            if (!isset($all[$email])) return [null, null];
+            $all[$email]['no_mail'] = true;
+            return [$all, null];
+        });
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jinharsh</title>'
+            . '<body style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f4f2;margin:0;display:grid;place-items:center;min-height:100vh">'
+            . '<div style="background:#fff;border-radius:16px;padding:28px;max-width:420px;margin:16px"><h1 style="font-size:20px;margin:0 0 10px">'
+            . ($email ? 'Done: no more catalogue emails' : 'This link has run out') . '</h1><p style="color:#6e6e73;line-height:1.5;margin:0 0 16px">'
+            . ($email ? 'We will not email you catalogues any more. You can still read every catalogue on our site.' : 'Reply to any of our emails and we will stop them for you.')
+            . '</p><a href="/" style="color:#e8590c;font-weight:600;text-decoration:none">See all catalogues</a></div></body>';
+        return true;
+    }
+
+    case 'pdf': {
+        // a team upload's PDF: everyone while sign-in is off; signed-in visitors (and the team) while it is on
+        $id = (string)($_GET['id'] ?? '');
+        $c = preg_match('/^[a-z0-9][a-z0-9-]{0,150}$/', $id) ? find_catalog($id, $customFile, $baseDir) : null;
+        $path = $c && !empty($c['is_custom']) ? upload_pdf_path($c, $baseDir, $pdfDir) : '';
+        if ($path === '') return $json(404, ['ok' => false, 'error' => 'No such catalogue']);
+        if (gate_on($config) && !visitor_from_request($config)) {
+            $team = (string)($_SERVER['HTTP_X_TEAM_TOKEN'] ?? '');
+            $s = $team !== '' ? verify_session($team, (string)$config['hmac_secret']) : null;
+            if (!$s || ($s['role'] ?? '') === 'visitor') {
+                header('Cache-Control: no-store');
+                return $json(401, ['ok' => false, 'error' => 'signin']);
+            }
+        }
+        send_pdf_file($path, $id . '.pdf', !empty($_GET['dl']));
+        return true;
+    }
+
+    case 'members': {
+        // the Team Portal: everyone who has signed in, newest first (&csv=1: as a spreadsheet)
+        require_auth($config, 'uploader');
+        $all = json_decode((string)@file_get_contents($dataDir . '/visitors.json'), true);
+        $list = [];
+        foreach ((is_array($all) ? $all : []) as $v) {
+            if (!is_array($v) || empty($v['email'])) continue;
+            $list[] = ['name' => $v['name'] ?? '', 'email' => $v['email'], 'company' => $v['company'] ?? '', 'phone' => $v['phone'] ?? '',
+                'via' => $v['via'] ?? '', 'checked' => !empty($v['checked']), 'first' => $v['first'] ?? '', 'last' => $v['last'] ?? '',
+                'signins' => (int)($v['signins'] ?? 0), 'opened' => (int)($v['opened'] ?? 0), 'downloads' => (int)($v['downloads'] ?? 0),
+                'lastCat' => $v['lastCat'] ?? '', 'no_mail' => !empty($v['no_mail'])];
+        }
+        usort($list, fn($a, $b) => strcmp($b['last'], $a['last']));
+        if (!empty($_GET['csv'])) {
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="jinharsh-signed-in-visitors-' . date('Ymd-His') . '.csv"');
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");   // (so Excel reads the names right)
+            fputcsv($out, ['Name', 'Email', 'Company', 'Phone', 'Signed in with', 'Email checked', 'First seen (IST)', 'Last seen (IST)', 'Sign-ins', 'Catalogues opened', 'Downloads', 'Last catalogue', 'Stopped emails']);
+            foreach ($list as $r) fputcsv($out, [$r['name'], $r['email'], $r['company'], $r['phone'], $r['via'] === 'google' ? 'Google' : 'Email',
+                $r['checked'] ? 'Yes' : 'No', $r['first'], $r['last'], $r['signins'], $r['opened'], $r['downloads'], $r['lastCat'], $r['no_mail'] ? 'Yes' : '']);
+            fclose($out);
+            return true;
+        }
+        return $json(200, ['ok' => true, 'members' => $list, 'gate' => gate_on($config), 'free' => free_pages($config), 'mail' => mail_settings($config) !== null]);
+    }
+
+    case 'mail_test': {
+        // Settings → Send a test email: to the admin who pressed it
+        $user = require_auth($config, 'admin');
+        $m = mail_settings($config);
+        if (!$m) return $json(400, ['ok' => false, 'error' => 'Add the mailbox and its app password first, then save.']);
+        $to = (string)($user['email'] ?? '');
+        $html = mail_page('Email from the catalogue site works',
+            '<p style="margin:0">This is a test from catalog.jinharsh.com. Visitors will get their codes and catalogues from <b>'
+            . htmlspecialchars($m['from'], ENT_QUOTES, 'UTF-8') . '</b>.</p>', 'Sent from the Team Portal, Settings.');
+        [$ok, $raw] = smtp_send($m, $to, 'Test email from the catalogue site', $html, "This is a test from catalog.jinharsh.com. Visitors will get their codes and catalogues from {$m['from']}.");
+        if (!$ok) return $json(502, ['ok' => false, 'error' => mail_problem($raw)]);
+        return $json(200, ['ok' => true, 'to' => $to]);
+    }
+    }
+    return false;
+}

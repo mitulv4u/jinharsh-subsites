@@ -7,7 +7,7 @@ import { esc, ui, contactHtml, shareSheet, qrSheet, blankCover, idle, warmModule
 import { bindImage, swallow, formPage, perf } from './particles.js';
 import { track, needsDetails, beforeDownload } from './visitor.js';
 import { mediaHtml as renderMedia, wireMedia } from './media.js';
-import { catPath } from './backend.js';
+import { catPath, gate } from './backend.js';
 import { watchLive } from './live.js';
 import { configure } from './lookup.js';
 import { startHelper } from './assistant.js';
@@ -30,6 +30,14 @@ const linkOf = (code) => `${PUBLIC}${catPath(code)}`;
 // product videos, installation videos, trials & recommendations (added by the team under Edit details)
 const mediaHtml = () => renderMedia(D && D.media, D && D.code);
 wireMedia();
+
+// The catalogue hub: the first pages are free to read, and one sign-in (free) opens every page and the download
+// (gate is null in this app; the team, signed in to their Team Portal in this tab, is never asked)
+const TEAM = (() => { try { return sessionStorage.getItem('jh_team_token') || ''; } catch { return ''; } })();
+const G = gate && !TEAM ? gate : null;
+let GI = G ? null : { gate: false, me: null };   // what the server said (null until it answers, in a moment)
+const gateReady = G ? G.info().then((i) => (GI = i), () => (GI = { gate: false, me: null })) : Promise.resolve(GI);
+const locked = () => !!(GI && GI.gate && !GI.me);
 
 ui(() => { $('#brand b').textContent = SITE.company?.short || 'Jinharsh'; $('#brand small').textContent = 'Catalogues'; });
 ui(() => wireNav(SITE, D ? { code: D.code, title: D.title } : {}));   // a site's extra top-bar buttons, if it has any
@@ -137,6 +145,7 @@ function showDoc() {
           <button class="ju-btn icon-only" type="button" id="qrBtn" aria-label="QR code" title="QR code">${icon('qr-code')}</button>
         </div>
         <button class="ask-link" type="button" data-ask data-code="${esc(D.code)}" data-title="${esc(D.title)}">${icon('message-square-text')}Ask about price, stock or delivery${icon('chevron-right')}</button>
+        <div class="member-line" id="memberLine" hidden></div>
       </div>
     </section>
     ${mediaHtml()}
@@ -162,6 +171,9 @@ function showDoc() {
   wireDownload($('#dlBtn'));
   // start fetching the reader in the background, so it opens fast
   wireCommon(D.title, linkOf(D.code));
+  if (G) ui(() => G.line($('#memberLine'), { pages: D.pages, code: D.code, title: D.title }));   // "Welcome back, Rakesh"
+  // "Ask for price or stock" in our catalogue email opens the query window
+  if (new URLSearchParams(location.search).has('ask')) setTimeout(() => querySheet({ code: D.code, title: D.title }), 900);
 
   countVisit();
   // the helper in the corner (it knows which catalogue this is), and a warm goodbye when someone is leaving
@@ -184,19 +196,37 @@ function countVisit() {
 }
 
 // A download link: the first download on this device may ask who is downloading (always skippable), then the file
-// comes; every download is counted.
+// comes; every download is counted. On the catalogue hub, a visitor who has not signed in yet signs in first (free,
+// once), and the download starts by itself.
 function wireDownload(a) {
   if (!a) return;
+  const fire = () => {
+    const t = document.createElement('a');
+    t.href = a.href; t.download = a.getAttribute('download') || ''; t.hidden = true;
+    document.body.appendChild(t); t.click(); t.remove();
+  };
   a.addEventListener('click', (e) => {
-    if (!needsDetails()) { track('download', D.code); return; }
+    if (G && (!GI || locked())) {
+      e.preventDefault();
+      gateReady.then(() => (locked() ? G.ask({ from: a, onTop: !!a.closest('.reader-ov'), code: D.code, title: D.title, why: 'download', pages: D.pages }) : true))
+        .then((ok) => { if (ok) { track('download', D.code); setTimeout(fire, 120); } });
+      return;
+    }
+    if ((GI && GI.me) || !needsDetails()) { track('download', D.code); return; }   // (signed in: we know who it is)
     e.preventDefault();
-    beforeDownload({ from: a, onTop: !!a.closest('.reader-ov') }, () => {
-      track('download', D.code);
-      const t = document.createElement('a');
-      t.href = a.href; t.download = a.getAttribute('download') || ''; t.hidden = true;
-      document.body.appendChild(t); t.click(); t.remove();
-    });
+    beforeDownload({ from: a, onTop: !!a.closest('.reader-ov') }, () => { track('download', D.code); fire(); });
   });
+}
+
+// the pages anyone may read before signing in: pictures of them (the cover, then pages 2-5 or the small page pictures)
+function freePics(n) {
+  const out = [];
+  for (let i = 1; i <= n && (!D.pages || i <= D.pages); i++) {
+    const u = i === 1 ? D.cover : (D.peek && D.peek[i - 2]) || (D.previews ? `${D.previews}${i}.webp` : '');
+    if (!u) break;
+    out.push(u);
+  }
+  return out;
 }
 
 // a small, light picture of a page (tools/php-hub/make-extras.mjs): shown at once, until the sharp page is drawn on top
@@ -209,14 +239,18 @@ let pdfDoc = null;            // the PDF stays loaded after the first open, so o
 let reader = null;
 function openReader(startAt = 1) {
   if (reader) return;
+  if (!GI) { gateReady.then(() => openReader(startAt)); return; }   // (the sign-in answer is a moment away)
+  // not signed in yet (catalogue hub): the free pages, then a friendly "sign in to read the rest" in the same window
+  const taste = locked();
+  const pics = taste ? freePics(GI.free || 3) : [];
   const ratio = D.coverW && D.coverH ? D.coverW / D.coverH : 210 / 297;
   const dl = D.download || D.file + '?dl=1';
   const ov = document.createElement('div');
-  ov.className = 'reader-ov';
+  ov.className = 'reader-ov' + (taste ? ' taste' : '');
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', D.title);
   ov.innerHTML = `
     <div class="rbar ju-glass">
-      <span class="pos" id="pos">${D.pages ? `Page <span class="rollbox"><span class="n" id="posN">1</span></span> of ${D.pages}` : 'Opening…'}</span>
+      <span class="pos" id="pos">${taste ? (pics.length ? `Free preview · ${pics.length === 1 ? 'page 1' : `pages 1–${pics.length}`}` : 'Free preview') : D.pages ? `Page <span class="rollbox"><span class="n" id="posN">1</span></span> of ${D.pages}` : 'Opening…'}</span>
       <span class="sep"></span>
       <button class="ju-icon" type="button" id="zOut" aria-label="Smaller">${icon('zoom-out')}</button>
       <span class="zoom-val rollbox"><span class="n" id="zVal">100%</span></span>
@@ -232,11 +266,24 @@ function openReader(startAt = 1) {
   // page placeholders straight away (page 1 shows the cover until it is drawn)
   const pagesEl = $('#pages', ov);
   const n0 = D.pages || 1;
-  let html = '';
-  for (let i = 1; i <= n0; i++) {
-    html += `<div class="page" data-n="${i}" style="aspect-ratio:${ratio}">${i === 1 && D.cover ? `<img class="ph" src="${esc(D.cover)}" alt="">` : previewImg(i)}<span class="pno">${i}</span></div>`;
-  }
-  pagesEl.innerHTML = html;
+  const fullHtml = () => {
+    let html = '';
+    for (let i = 1; i <= n0; i++) {
+      html += `<div class="page" data-n="${i}" style="aspect-ratio:${ratio}">${i === 1 && D.cover ? `<img class="ph" src="${esc(D.cover)}" alt="">` : pics[i - 1] ? `<img class="pv" src="${esc(pics[i - 1])}" alt="">` : previewImg(i)}<span class="pno">${i}</span></div>`;
+    }
+    return html;
+  };
+  // the free pages (pictures, so the PDF itself is never needed), then the card that opens the rest
+  const more = D.pages ? D.pages - pics.length : 0;
+  const tasteHtml = () => pics.map((u, i) => `<div class="page" data-n="${i + 1}" style="aspect-ratio:${ratio}"><img class="${i ? 'pv' : 'ph'}" src="${esc(u)}" alt="Page ${i + 1}"${i ? ' loading="lazy"' : ''} decoding="async"><span class="pno">${i + 1}</span></div>`).join('') + `
+    <div class="taste-card">
+      <div class="taste-art">${icon('book-open')}</div>
+      <h3>${startAt > 1 && startAt > pics.length ? `Page ${startAt} is one sign-in away` : more > 0 ? `${more} more ${more === 1 ? 'page' : 'pages'} inside` : 'There is more inside'}</h3>
+      <p>Sign in once (it is free) to read ${D.pages ? `all ${D.pages} pages` : 'the whole catalogue'}, download it, and get a copy in your email.</p>
+      <button class="ju-btn accent" type="button" data-unlock>${icon('book-open')}Read the rest</button>
+      <p class="ju-small ju-muted">One tap with Google, or your email. No password to remember.</p>
+    </div>`;
+  pagesEl.innerHTML = taste ? tasteHtml() : fullHtml();
 
   // the phone's Back button closes the reader instead of leaving the page
   try { history.pushState({ reader: 1 }, '', location.href); } catch {}
@@ -270,30 +317,53 @@ function openReader(startAt = 1) {
       document.body.style.overflow = '';
     });
   }
-  reader = { close };
+  const self = { close };
+  reader = self;
 
+  const zoomBits = (show) => ov.querySelectorAll('#zOut, #zIn, .zoom-val, .rbar .sep').forEach((el) => { el.hidden = !show; });
   // a PDF on another website (no permission to read it from here): the reader shows it in that viewer instead
-  if (D.frame) {
+  const showFrame = () => {
     $('#rScroll', ov).innerHTML = `<iframe class="reader-frame" src="${esc(D.frame)}" title="${esc(D.title)}"></iframe>`;
     $('#pos', ov).textContent = D.frameLabel || 'Viewer';
-    ov.querySelectorAll('#zOut, #zIn, .zoom-val, .rbar .sep').forEach((el) => { el.hidden = true; });
-    M.play($('.rbar', ov), [{ transform: 'translateY(-24px)' }, { transform: 'none' }], { duration: M.SPRING.gentle.duration, easing: M.SPRING.gentle.easing });
-    return;
-  }
+    zoomBits(false);
+  };
+  const run = () => startReader(pagesEl, $('#rScroll', ov), ov).then((stop) => { stopReader = stop || stopReader; }).catch((e) => {
+    console.error(e);
+    const pos = $('#pos', ov); if (pos) pos.textContent = 'Could not open the pages';
+    if (e && e.signin && GI) GI.me = null;   // (their sign-in has run out on this device: Read now asks again)
+    pagesEl.insertAdjacentHTML('beforebegin', `<p class="reader-note">${e && e.signin ? 'Please sign in again to read every page: close this and press <b>Read now</b>.' : 'The pages could not be shown here. Use <b>Download</b> to open the PDF.'}</p>`);
+  });
 
+  M.play($('.rbar', ov), [{ transform: 'translateY(-24px)' }, { transform: 'none' }], { duration: M.SPRING.gentle.duration, easing: M.SPRING.gentle.easing });
   // the cover dissolves into grains that bind together as page 1 (or, opened at another page, it goes straight there)
   const from = $('.v-cover img') || $('.v-cover .blank-cover');
   const first = pagesEl.firstElementChild;
-  M.play($('.rbar', ov), [{ transform: 'translateY(-24px)' }, { transform: 'none' }], { duration: M.SPRING.gentle.duration, easing: M.SPRING.gentle.easing });
+
+  if (taste) {
+    zoomBits(false);
+    const card = pagesEl.querySelector('.taste-card');
+    if (startAt > 1 && startAt > pics.length) requestAnimationFrame(() => card.scrollIntoView({ block: 'center' }));
+    else if (startAt > 1) requestAnimationFrame(() => pagesEl.children[startAt - 1].scrollIntoView({ block: 'start' }));
+    else if (first && first.classList.contains('page')) bindImage(from, first).then(() => M.bump(first, 1.015));
+    card.querySelector('[data-unlock]').addEventListener('click', async (e) => {
+      const ok = await G.ask({ from: e.currentTarget, onTop: true, code: D.code, title: D.title, why: 'read', pages: D.pages });
+      if (!ok || reader !== self) return;
+      // signed in: the rest of the pages arrive in this same window, carrying on after the free ones
+      ov.classList.remove('taste');
+      if (D.frame) { showFrame(); return; }
+      zoomBits(true);
+      pagesEl.innerHTML = fullHtml();
+      const next = pagesEl.children[Math.min(pagesEl.children.length, Math.max(startAt, pics.length + 1)) - 1];
+      if (next && next !== pagesEl.firstElementChild) requestAnimationFrame(() => next.scrollIntoView({ block: 'start' }));
+      run();
+    });
+    return;
+  }
+  if (D.frame) { showFrame(); return; }
   const target = startAt > 1 && pagesEl.children[startAt - 1];
   if (target) requestAnimationFrame(() => { target.scrollIntoView({ block: 'start' }); M.roll($('#posN', ov), startAt); });
   else bindImage(from, first).then(() => M.bump(first, 1.015));
-
-  startReader(pagesEl, $('#rScroll', ov), ov).then((stop) => { stopReader = stop || stopReader; }).catch((e) => {
-    console.error(e);
-    const pos = $('#pos', ov); if (pos) pos.textContent = 'Could not open the pages';
-    pagesEl.insertAdjacentHTML('beforebegin', `<p class="reader-note">The pages could not be shown here. Use <b>Download</b> to open the PDF.</p>`);
-  });
+  run();
 }
 
 // Opens the PDF reading only the pieces it needs. The first piece is fetched here, and its answer also tells the
@@ -302,16 +372,19 @@ function openReader(startAt = 1) {
 async function openPdf(L) {
   const CHUNK = 512 * 1024;
   const opts = { rangeChunkSize: CHUNK, disableAutoFetch: true, disableStream: true, ...PDF_OPTS };
+  // (the team, signed in to their Team Portal in this tab, can open a locked upload too)
+  const head = (range) => (TEAM ? { Range: range, 'X-Team-Token': TEAM } : { Range: range });
   const piece = async (a, b, tries = 3) => {
     for (let i = 0; i < tries; i++) {
-      try { const r = await fetch(D.file, { headers: { Range: `bytes=${a}-${b}` } }); if (r.status === 206) return new Uint8Array(await r.arrayBuffer()); } catch {}
+      try { const r = await fetch(D.file, { headers: head(`bytes=${a}-${b}`) }); if (r.status === 206) return new Uint8Array(await r.arrayBuffer()); } catch {}
       await new Promise((ok) => setTimeout(ok, 600 * (i + 1)));
     }
     throw new Error('piece');
   };
   try {
     if (!L.PDFDataRangeTransport) throw new Error('old');
-    const r = await fetch(D.file, { headers: { Range: `bytes=0-${CHUNK - 1}` } });
+    const r = await fetch(D.file, { headers: head(`bytes=0-${CHUNK - 1}`) });
+    if (r.status === 401) throw Object.assign(new Error('signin'), { signin: true });   // (locked: sign in first)
     const total = Number((/\/(\d+)\s*$/.exec(r.headers.get('content-range') || '') || [])[1]);
     if (r.status !== 206 || !total) {   // the server sent the whole file (it cannot send pieces): read it as it is
       if (r.status === 200) return await L.getDocument({ data: new Uint8Array(await r.arrayBuffer()), ...PDF_OPTS }).promise;
@@ -320,7 +393,8 @@ async function openPdf(L) {
     const t = new L.PDFDataRangeTransport(total, new Uint8Array(await r.arrayBuffer()));
     t.requestDataRange = (begin, end) => { piece(begin, end - 1).then((buf) => t.onDataRange(begin, buf)).catch(() => {}); };
     return await L.getDocument({ range: t, ...opts }).promise;
-  } catch {
+  } catch (e) {
+    if (e && e.signin) throw e;
     return L.getDocument({ url: D.file, ...opts }).promise;   // (the library's own way, as before)
   }
 }

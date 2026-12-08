@@ -46,3 +46,12 @@ export async function sendPing({ code = '', id = '', leave = false }) {
 
 // uploading happens on the hub's own Team Portal (Google sign-in there), not from the front page
 export const canUpload = () => Promise.resolve(false);
+
+// Visitors sign in once (free) to read whole catalogues and download them (member.js and the hub's visitors.inc.php).
+// The code is fetched only on a catalogue's page; if it cannot load, nobody is ever kept out because of it.
+const member = () => import('./member.js');
+export const gate = {
+  info: () => member().then((m) => m.info()).catch(() => ({ gate: false, me: null })),
+  ask: (o) => member().then((m) => m.ask(o)).catch(() => true),
+  line: (el, d) => { member().then((m) => m.line(el, d)).catch(() => {}); },
+};

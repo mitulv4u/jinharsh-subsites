@@ -1,0 +1,7 @@
+# Pages, their code and styles: the browser checks for a newer copy each time (a quick "not changed" answer when
+# nothing changed), so a fix reaches every visitor and the team at once, not whenever an old saved copy runs out.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

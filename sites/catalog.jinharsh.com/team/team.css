@@ -787,3 +787,51 @@ button.lk:hover, .status a.lk:hover { text-decoration: underline; }
   .bk-row { grid-template-columns: 26px minmax(0, 1fr); grid-template-areas: "on title" ". brand" ". cat" ". badge" ". st"; }
 }
 @media (prefers-reduced-motion: reduce) { .bk-chip.up::before { transition: none; } }
+
+/* ---------- visitors who signed in, and the sign-in settings (team/members.js) ---------- */
+.m-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; margin-left: 4px; border-radius: 999px; background: var(--hover);
+  font-size: 12.5px; font-weight: 700; vertical-align: 2px; letter-spacing: 0; }
+.m-count:empty { display: none; }
+.m-rows .row { grid-template-columns: 34px minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, .9fr); }
+.m-av { position: relative; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 750; font-size: 14px;
+  background: hsl(var(--h) 70% 93%); color: hsl(var(--h) 45% 32%); }
+.ju.dark .m-av, .dark .ju .m-av { background: hsl(var(--h) 35% 22%); color: hsl(var(--h) 70% 82%); }
+.m-tick { position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff;
+  box-shadow: 0 0 0 2px var(--card); }
+.m-tick .i { width: 10px; height: 10px; stroke-width: 3; }
+.m-none { color: var(--muted); font-weight: 500 !important; }
+.m-when .main { font-weight: 600; }
+.m-more { display: flex; margin: 10px auto 0; }
+.m-more[hidden] { display: none; }
+
+.set-form + .set-form { margin-top: 0; }
+.m-switch { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 14px; border-radius: 16px; background: var(--hover); cursor: pointer; }
+.m-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.m-track { position: relative; width: 46px; height: 28px; flex: none; border-radius: 999px; background: var(--line); transition: background-color .2s; }
+.m-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transition: transform .28s cubic-bezier(.3, .7, .3, 1); }
+.m-switch input:checked + .m-track { background: var(--ok); }
+.m-switch input:checked + .m-track .m-knob { transform: translateX(18px); }
+.m-switch input:focus-visible + .m-track { outline: 2px solid var(--blue); outline-offset: 2px; }
+.m-switch b { display: block; font-size: 14px; }
+.m-switch small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--muted); }
+.m-h3 { margin: 18px 0 4px; font-size: 15px; letter-spacing: -.01em; }
+.m-help { margin: 0 0 14px; line-height: 1.55; }
+.set-form .field small { font-weight: 500; color: var(--muted); }
+.set-form .lk { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.m-state { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; margin: 2px 0 14px; border-radius: 12px; background: var(--hover); font-size: 13px; line-height: 1.45; color: var(--muted); }
+.m-state.on { background: var(--ok-soft); color: var(--text); }
+.m-state .ti { flex: none; margin-top: 1px; }
+.m-state.on .ti { color: var(--ok); }
+.m-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .m-knob { transition: none; } }
+@media (max-width: 760px) {
+  .m-rows .row.hd { display: none; }
+  .m-rows .row { grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "av who when" "av co co" "av read read"; column-gap: 12px; row-gap: 4px; align-items: start; }
+  .m-rows .row > :nth-child(1) { grid-area: av; }
+  .m-rows .row > :nth-child(2) { grid-area: who; }
+  .m-rows .row > :nth-child(3) { grid-area: co; }
+  .m-rows .row > :nth-child(4) { grid-area: read; }
+  .m-rows .row > :nth-child(5) { grid-area: when; text-align: right; }
+  .m-rows .row > :nth-child(5) .sub { display: none; }
+}
