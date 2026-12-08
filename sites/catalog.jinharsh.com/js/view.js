@@ -244,6 +244,8 @@ function openReader(startAt = 1) {
   // not signed in yet (catalogue hub): the free pages, then a friendly "sign in to read the rest" in the same window
   const taste = locked();
   const pics = taste ? freePics(GI.free || 3) : [];
+  // a short catalogue (no longer than the free pages) is all free to read: signing in is only for the download
+  const whole = taste && D.pages > 0 && pics.length >= D.pages;
   const ratio = D.coverW && D.coverH ? D.coverW / D.coverH : 210 / 297;
   const dl = D.download || D.file + '?dl=1';
   const ov = document.createElement('div');
@@ -251,7 +253,7 @@ function openReader(startAt = 1) {
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', D.title);
   ov.innerHTML = `
     <div class="rbar ju-glass">
-      <span class="pos" id="pos">${taste ? (pics.length ? `Free preview · ${pics.length === 1 ? 'page 1' : `pages 1–${pics.length}`}` : 'Free preview') : D.pages ? `Page <span class="rollbox"><span class="n" id="posN">1</span></span> of ${D.pages}` : 'Opening…'}</span>
+      <span class="pos" id="pos">${taste ? (whole ? (pics.length === 1 ? 'Page 1 of 1' : `Pages 1–${pics.length} of ${pics.length}`) : pics.length ? `Free preview · ${pics.length === 1 ? 'page 1' : `pages 1–${pics.length}`}` : 'Free preview') : D.pages ? `Page <span class="rollbox"><span class="n" id="posN">1</span></span> of ${D.pages}` : 'Opening…'}</span>
       <span class="sep"></span>
       <button class="ju-icon" type="button" id="zOut" aria-label="Smaller">${icon('zoom-out')}</button>
       <span class="zoom-val rollbox"><span class="n" id="zVal">100%</span></span>
@@ -276,14 +278,21 @@ function openReader(startAt = 1) {
   };
   // the free pages (pictures, so the PDF itself is never needed), then the card that opens the rest
   const more = D.pages ? D.pages - pics.length : 0;
-  const tasteHtml = () => pics.map((u, i) => `<div class="page" data-n="${i + 1}" style="aspect-ratio:${ratio}"><img class="${i ? 'pv' : 'ph'}" src="${esc(u)}" alt="Page ${i + 1}"${i ? ' loading="lazy"' : ''} decoding="async"><span class="pno">${i + 1}</span></div>`).join('') + `
+  const tasteHtml = () => pics.map((u, i) => `<div class="page" data-n="${i + 1}" style="aspect-ratio:${ratio}"><img class="${i ? 'pv' : 'ph'}" src="${esc(u)}" alt="Page ${i + 1}"${i ? ' loading="lazy"' : ''} decoding="async"><span class="pno">${i + 1}</span></div>`).join('') + (whole ? `
+    <div class="taste-card">
+      <div class="taste-art">${icon('arrow-down-to-line')}</div>
+      <h3>That is all of it</h3>
+      <p>Sign in once (it is free) to download it and get a copy in your email.</p>
+      <button class="ju-btn accent" type="button" data-getdl>${icon('arrow-down-to-line')}Download</button>
+      <p class="ju-small ju-muted">One tap with Google, or your email. No password to remember.</p>
+    </div>` : `
     <div class="taste-card">
       <div class="taste-art">${icon('book-open')}</div>
       <h3>${startAt > 1 && startAt > pics.length ? `Page ${startAt} is one sign-in away` : more > 0 ? `${more} more ${more === 1 ? 'page' : 'pages'} inside` : 'There is more inside'}</h3>
       <p>Sign in once (it is free) to read ${D.pages ? `all ${D.pages} pages` : 'the whole catalogue'}, download it, and get a copy in your email.</p>
       <button class="ju-btn accent" type="button" data-unlock>${icon('book-open')}Read the rest</button>
       <p class="ju-small ju-muted">One tap with Google, or your email. No password to remember.</p>
-    </div>`;
+    </div>`);
   pagesEl.innerHTML = taste ? tasteHtml() : fullHtml();
 
   // the phone's Back button closes the reader instead of leaving the page
@@ -344,6 +353,8 @@ function openReader(startAt = 1) {
     const card = pagesEl.querySelector('.taste-card');
     if (startAt > 1 && startAt > pics.length) requestAnimationFrame(() => card.scrollIntoView({ block: 'center' }));
     else if (startAt > 1) requestAnimationFrame(() => pagesEl.children[startAt - 1].scrollIntoView({ block: 'start' }));
+    // (the whole catalogue is already here: the button is the download, which asks for the sign-in)
+    if (whole) { card.querySelector('[data-getdl]').addEventListener('click', () => ov.querySelector('a[download]').click()); return; }
     card.querySelector('[data-unlock]').addEventListener('click', async (e) => {
       const ok = await G.ask({ from: e.currentTarget, onTop: true, code: D.code, title: D.title, why: 'read', pages: D.pages });
       if (!ok || reader !== self) return;
