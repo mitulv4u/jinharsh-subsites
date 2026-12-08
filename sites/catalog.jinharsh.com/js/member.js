@@ -273,7 +273,10 @@ export function line(el, { pages = 0, code = '', title = '' } = {}) {
     if (S.me) {
       el.innerHTML = `${icon('circle-check')}<span>${fresh ? 'Welcome' : 'Welcome back'}, <b>${esc(first(S.me.name))}</b>. Every page is open to you.</span><button type="button" class="m-link" data-out>Not you?</button>`;
     } else if (S.gate) {
-      el.innerHTML = `${icon('book-open')}<span>The first ${S.free} ${S.free === 1 ? 'page is' : 'pages are'} free to read. <button type="button" class="m-link" data-in>Sign in once</button> to open ${pages ? `all ${pages}` : 'every page'} and download it.</span>`;
+      // (a catalogue no longer than the free pages is all free to read: signing in is only for the download)
+      el.innerHTML = pages > 0 && pages <= S.free
+        ? `${icon('book-open')}<span>Free to read. <button type="button" class="m-link" data-in>Sign in once</button> to download it.</span>`
+        : `${icon('book-open')}<span>The first ${S.free} ${S.free === 1 ? 'page is' : 'pages are'} free to read. <button type="button" class="m-link" data-in>Sign in once</button> to open ${pages ? `all ${pages}` : 'every page'} and download it.</span>`;
     } else el.innerHTML = '';
     el.hidden = !el.innerHTML;
   };
