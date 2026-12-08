@@ -1,7 +1,8 @@
 <?php
 // Visitors sign in once to read whole catalogues and to download them (included by api.php; opened on its own it is
-// a 404). The first pages stay open to everyone, as pictures. Then "Continue with Google", or their email and a 6-digit
-// code we email them. A visitor stays signed in on that phone or computer for a year (a cookie only the server reads).
+// a 404). The first pages stay open to everyone, as pictures. Then their name and mobile number (while the site has no
+// mailbox to send codes from), or their email and a 6-digit code we email them, or "Continue with Google" when that is
+// set. A visitor stays signed in on that phone or computer for a year (a cookie only the server reads).
 // They get the catalogue by email when they sign in, scan one or download one. The team sees who they are in the Team
 // Portal (action=members), and an admin can switch all of this off in Settings (visitor_gate).
 //
@@ -45,8 +46,9 @@ function mail_settings(array $config): ?array {
 // ---------- who is this visitor (their sign-in) ----------
 // Visitor sign-ins are signed with their own key (made from the hub's secret), so one can never pass as a team sign-in.
 function visitor_key(array $config): string { return hash_hmac('sha256', 'visitor-sign-in', (string)$config['hmac_secret']); }
+// (a sign-in's "email" is the name their record is filed under: their email, or mobile_key() for a mobile-only visitor)
 function visitor_token(array $config, array $v): string {
-    return sign_session(['vid' => $v['id'], 'email' => $v['email'], 'role' => 'visitor', 'exp' => time() + 86400 * VISITOR_DAYS], visitor_key($config));
+    return sign_session(['vid' => $v['id'], 'email' => visitor_key_of($v), 'role' => 'visitor', 'exp' => time() + 86400 * VISITOR_DAYS], visitor_key($config));
 }
 function visitor_from_request(array $config): ?array {
     $t = (string)($_COOKIE['jh_v'] ?? '');
@@ -75,7 +77,7 @@ function visitor_ticket_ok(array $config, string $ticket, string $kind): ?string
     return ($s && ($s['t'] ?? '') === $kind && filter_var($s['email'] ?? '', FILTER_VALIDATE_EMAIL)) ? strtolower((string)$s['email']) : null;
 }
 
-// ---------- the visitor records (visitors.json, keyed by email) ----------
+// ---------- the visitor records (visitors.json, keyed by email, or by mobile_key() for a mobile-only visitor) ----------
 // read, changed and written back one at a time (a lock file next to it); $change returns [new data or null, answer]
 function change_json(string $file, callable $change) {
     $lock = @fopen($file . '.lock', 'c');
@@ -100,17 +102,37 @@ function cut($s, int $start, int $max): string {
     return substr($s, 0, $max);
 }
 function clean_text($s, int $max): string { return cut(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$s) ?? ''), 0, $max); }
+// a mobile number as typed ("98765 43210", "098765-43210", "+91 98765 43210", "+44 7700 900123") in one standard form:
+// Indian mobiles as "+91 98765 43210" (with spaces, so Excel keeps it as text), others as "+<digits>"; '' if it is not one
+function clean_mobile($s): string {
+    $s = trim((string)$s);
+    $d = preg_replace('/\D/', '', $s);
+    if ($s !== '' && $s[0] !== '+') {
+        if (strlen($d) === 11 && $d[0] === '0') $d = substr($d, 1);
+        if (strlen($d) === 10) $d = '91' . $d;
+    }
+    if (strlen($d) === 12 && substr($d, 0, 2) === '91') {
+        return preg_match('/^91[6-9]\d{9}$/', $d) ? '+91 ' . substr($d, 2, 5) . ' ' . substr($d, 7) : '';
+    }
+    return ($s !== '' && $s[0] === '+' && strlen($d) >= 8 && strlen($d) <= 15) ? '+' . $d : '';
+}
+// how a visitor's record is filed: by their email, or "m:" and the digits of their mobile when they gave no email
+function mobile_key(string $mobile): string { return 'm:' . preg_replace('/\D/', '', $mobile); }
+function visitor_key_of(array $v): string { return ($v['email'] ?? '') !== '' ? strtolower((string)$v['email']) : mobile_key((string)($v['phone'] ?? '')); }
 function visitor_public(array $v): array {
     return ['name' => $v['name'] ?? '', 'email' => $v['email'] ?? '', 'company' => $v['company'] ?? '', 'phone' => $v['phone'] ?? '',
             'checked' => !empty($v['checked'])];
 }
-// adds or updates a visitor; $in: email (required), name, company, phone, via ('google'|'email'), checked, signin (count it)
+// adds or updates a visitor; $in: email, or key (the record's name: their email, or mobile_key() for a mobile-only
+// visitor), name, company, phone, via ('google'|'email'|'mobile'), checked, signin (count it)
 function visitor_save(string $dataDir, array $in): array {
     return change_json($dataDir . '/visitors.json', function (array $all) use ($in) {
-        $em  = strtolower(trim((string)$in['email']));
+        $em  = strtolower(trim((string)($in['key'] ?? $in['email'] ?? '')));
+        $byMobile = strncmp($em, 'm:', 2) === 0;
         $now = date('Y-m-d H:i:s');
-        $v   = $all[$em] ?? ['id' => bin2hex(random_bytes(6)), 'email' => $em, 'first' => $now, 'signins' => 0, 'opened' => 0, 'downloads' => 0];
+        $v   = $all[$em] ?? ['id' => bin2hex(random_bytes(6)), 'email' => $byMobile ? '' : $em, 'first' => $now, 'signins' => 0, 'opened' => 0, 'downloads' => 0];
         foreach (['name' => 80, 'company' => 120, 'phone' => 30] as $k => $max) {
+            if ($k === 'phone' && $byMobile && !empty($v['phone'])) continue;   // (their mobile is who they are: it stays)
             $val = clean_text($in[$k] ?? '', $max);
             if ($val !== '') $v[$k] = $val;
         }
@@ -401,16 +423,24 @@ function visitor_action(string $action, array $config, string $dataDir, string $
     }
 
     case 'visitor_start': {
-        // "Use my email": name, email, company, phone. We email a 6-digit code (or, when the website cannot send email
-        // yet, they are let straight in, marked "email not checked", so nobody is ever stuck because of us).
+        // While the site has no mailbox: their name and mobile number, and they are straight in (nothing is checked:
+        // quick, for a busy exhibition stand). With a mailbox: name, email, company, phone, and we email a 6-digit code
+        // (if our email fails, they are let in anyway, marked "email not checked", so nobody is ever stuck because of us).
         $body  = read_json_body();
         if (!empty($body['website'])) return $json(200, ['ok' => true, 'sent' => true]);   // (the hidden field only robots fill in)
         $email = strtolower(trim((string)($body['email'] ?? '')));
         $name  = clean_text($body['name'] ?? '', 80);
         if ($name === '') return $json(400, ['ok' => false, 'error' => 'Please add your name.', 'field' => 'name']);
+        $m = mail_settings($config);
+        if ($email === '' && !$m) {
+            $mobile = clean_mobile($body['phone'] ?? '');
+            if ($mobile === '') return $json(400, ['ok' => false, 'error' => 'Please check your mobile number.', 'field' => 'phone']);
+            $v = visitor_save($dataDir, ['key' => mobile_key($mobile), 'name' => $name, 'phone' => $mobile, 'via' => 'mobile', 'signin' => true]);
+            visitor_cookie(visitor_token($config, $v));
+            return $json(200, ['ok' => true, 'me' => visitor_public($v)]);
+        }
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) return $json(400, ['ok' => false, 'error' => 'Please check your email address.', 'field' => 'email']);
         $who = ['email' => $email, 'name' => $name, 'company' => clean_text($body['company'] ?? '', 120), 'phone' => clean_text($body['phone'] ?? '', 30)];
-        $m = mail_settings($config);
         if (!$m) {
             $v = visitor_save($dataDir, $who + ['via' => 'email', 'signin' => true]);
             visitor_cookie(visitor_token($config, $v));
@@ -542,7 +572,7 @@ function visitor_action(string $action, array $config, string $dataDir, string $
         $all = json_decode((string)@file_get_contents($dataDir . '/visitors.json'), true);
         $list = [];
         foreach ((is_array($all) ? $all : []) as $v) {
-            if (!is_array($v) || empty($v['email'])) continue;
+            if (!is_array($v) || (empty($v['email']) && empty($v['phone']))) continue;
             $list[] = ['name' => $v['name'] ?? '', 'email' => $v['email'], 'company' => $v['company'] ?? '', 'phone' => $v['phone'] ?? '',
                 'via' => $v['via'] ?? '', 'checked' => !empty($v['checked']), 'first' => $v['first'] ?? '', 'last' => $v['last'] ?? '',
                 'signins' => (int)($v['signins'] ?? 0), 'opened' => (int)($v['opened'] ?? 0), 'downloads' => (int)($v['downloads'] ?? 0),
@@ -555,8 +585,8 @@ function visitor_action(string $action, array $config, string $dataDir, string $
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");   // (so Excel reads the names right)
             fputcsv($out, ['Name', 'Email', 'Company', 'Phone', 'Signed in with', 'Email checked', 'First seen (IST)', 'Last seen (IST)', 'Sign-ins', 'Catalogues opened', 'Downloads', 'Last catalogue', 'Stopped emails']);
-            foreach ($list as $r) fputcsv($out, [$r['name'], $r['email'], $r['company'], $r['phone'], $r['via'] === 'google' ? 'Google' : 'Email',
-                $r['checked'] ? 'Yes' : 'No', $r['first'], $r['last'], $r['signins'], $r['opened'], $r['downloads'], $r['lastCat'], $r['no_mail'] ? 'Yes' : '']);
+            foreach ($list as $r) fputcsv($out, [$r['name'], $r['email'], $r['company'], $r['phone'], ['google' => 'Google', 'mobile' => 'Mobile number'][$r['via']] ?? 'Email',
+                $r['email'] === '' ? '' : ($r['checked'] ? 'Yes' : 'No'), $r['first'], $r['last'], $r['signins'], $r['opened'], $r['downloads'], $r['lastCat'], $r['no_mail'] ? 'Yes' : '']);
             fclose($out);
             return true;
         }

@@ -1,5 +1,5 @@
 // The Team Portal's side of visitor sign-in. The catalogue pages let anyone read the first pages; to read the rest or
-// download, visitors sign in once (their name and email, checked with a code once a mailbox is set): the hub's js/member.js and visitors.inc.php.
+// download, visitors sign in once (their name and mobile number; with their email and an emailed code once a mailbox is set): the hub's js/member.js and visitors.inc.php.
 // Here, loaded the first time it is needed:
 //   the "Signed-in visitors" list on the Visitors tab (who they are, how to reach them, what they opened; CSV too)
 //   the "Visitor sign-in" settings (admins): on or off, how many pages are free, and the mailbox the emails come from
@@ -42,7 +42,7 @@ function panel() {
       <div><h2>Signed-in visitors <span class="m-count" id="mCount"></span></h2><p class="ju-muted">Everyone who signed in to read the catalogues: who they are, how to reach them, and what they opened. Newest first.</p></div>
       <button class="ju-btn sm" type="button" id="mCsv"><span class="ti">${icon('file-down')}</span>Download CSV</button>
     </div>
-    <div class="filters"><label class="search"><span class="ti">${icon('search')}</span><input class="ju-inp" id="mFind" type="search" placeholder="Find a name, email, company, phone…" autocomplete="off"><span class="sr">Find a visitor</span></label></div>
+    <div class="filters"><label class="search"><span class="ti">${icon('search')}</span><input class="ju-inp" id="mFind" type="search" placeholder="Find a name, mobile, email, company…" autocomplete="off"><span class="sr">Find a visitor</span></label></div>
     <div class="rows m-rows" id="mRows"><div class="empty">Loading…</div></div>
     <button class="ju-btn sm ghost m-more" type="button" id="mMore" hidden>Show more</button>`;
   $('#mCsv').addEventListener('click', (e) => {
@@ -87,12 +87,14 @@ function paintList() {
     return;
   }
   rows.innerHTML = `<div class="row hd"><span></span><span>Visitor</span><span>Company</span><span>Read</span><span>Last seen</span></div>` + list.slice(0, SHOW).map((v) => {
-    const name = v.name || v.email.split('@')[0];
-    const how = v.via === 'google' ? 'Signed in with Google' : v.checked ? 'Email checked with a code' : 'Email not checked';
+    // (a visitor who signed in with their mobile number has no email: the mobile is how to reach them)
+    const tel = (p) => `<a class="lk" href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p)}</a>`;
+    const name = v.name || (v.email ? v.email.split('@')[0] : v.phone);
+    const how = v.via === 'google' ? 'Signed in with Google' : v.via === 'mobile' ? 'Signed in with their mobile number' : v.checked ? 'Email checked with a code' : 'Email not checked';
     return `<div class="row">
-      <span class="m-av" style="--h:${hue(v.email)}" title="${esc(how)}">${esc(name.trim().charAt(0).toUpperCase() || '?')}${v.checked ? `<i class="m-tick">${icon('check')}</i>` : ''}</span>
-      <div><span class="main">${esc(name)}</span><span class="sub"><a class="lk" href="mailto:${esc(v.email)}">${esc(v.email)}</a></span></div>
-      <div><span class="main${v.company ? '' : ' m-none'}">${esc(v.company || 'No company given')}</span><span class="sub">${v.phone ? `<a class="lk" href="tel:${esc(v.phone.replace(/[^\d+]/g, ''))}">${esc(v.phone)}</a>` : esc(how)}</span></div>
+      <span class="m-av" style="--h:${hue(v.email || v.phone)}" title="${esc(how)}">${esc(name.trim().charAt(0).toUpperCase() || '?')}${v.checked ? `<i class="m-tick">${icon('check')}</i>` : ''}</span>
+      <div><span class="main">${esc(name)}</span><span class="sub">${v.email ? `<a class="lk" href="mailto:${esc(v.email)}">${esc(v.email)}</a>` : tel(v.phone)}</span></div>
+      <div><span class="main${v.company ? '' : ' m-none'}">${esc(v.company || 'No company given')}</span><span class="sub">${v.phone && v.email ? tel(v.phone) : esc(how)}</span></div>
       <div><span class="main">${v.opened} opened${v.downloads ? ` · ${v.downloads} downloaded` : ''}</span><span class="sub" title="${esc(v.lastCat)}">${esc(v.lastCat || '')}</span></div>
       <div class="m-when"><span class="main">${X.ago(v.last)}</span><span class="sub">${v.signins > 1 ? `${v.signins} sign-ins · ` : ''}since ${esc(dayOf(v.first))}${v.no_mail ? ' · no emails' : ''}</span></div>
     </div>`;
@@ -109,7 +111,7 @@ function settings() {
   if (!X.isAdmin()) { host.hidden = true; return; }
   host.hidden = false;
   host.innerHTML = `
-    <div class="panel-head"><div><h2>Visitor sign-in</h2><p class="ju-muted">Anyone can read the first pages of a catalogue. To read the rest or download it, visitors sign in once with their name and email (checked with an emailed code once a mailbox is set below). You see who they are under Visitors.</p></div></div>
+    <div class="panel-head"><div><h2>Visitor sign-in</h2><p class="ju-muted">Anyone can read the first pages of a catalogue. To read the rest or download it, visitors sign in once with their name and mobile number (while no mailbox is set below; once one is set, with their email instead, checked with an emailed code). You see who they are under Visitors.</p></div></div>
     <label class="m-switch"><input type="checkbox" id="sgOn"><span class="m-track" aria-hidden="true"><span class="m-knob"></span></span>
       <span><b>Ask visitors to sign in</b><small id="sgOnNote"></small></span></label>
     <label class="field"><span>Free pages before signing in</span><select class="ju-inp" id="sgFree">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}">${n} ${n === 1 ? 'page' : 'pages'}</option>`).join('')}</select></label>
@@ -149,7 +151,7 @@ function paintSettings(first = false) {
   $('#sgState').className = 'm-state' + (c.mail_ready ? ' on' : '');
   $('#sgState').innerHTML = c.mail_ready
     ? `<span class="ti">${icon('circle-check')}</span><span>Emails are on: codes and catalogues go out from <b>${esc(c.mail_from)}</b>. Press "Send a test email" to make sure it works.</span>`
-    : `<span class="ti">${icon('mail')}</span><span>Emails are off until a mailbox and its app password are saved. Until then visitors still get in by typing their details (their email is just not checked), and no catalogue emails go out.</span>`;
+    : `<span class="ti">${icon('mail')}</span><span>Emails are off until a mailbox and its app password are saved. Until then visitors get in with just their name and mobile number (nothing is checked), and no catalogue emails go out.</span>`;
   $('#sgTest').disabled = !c.mail_ready;
 }
 

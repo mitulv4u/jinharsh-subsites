@@ -504,7 +504,7 @@ const KPIS = [
   ['post_exhibition_visits', 'After the exhibition', 'calendar-days', 'k-warn'],
   ['total_downloads', 'Downloads', 'arrow-down-to-line', 'k-ok'],
   ['total_inquiries', 'Queries', 'message-square-text', 'k-accent'],
-  ['known_email_visitors', 'Known emails', 'mail', ''],
+  ['known_email_visitors', 'Known visitors', 'users', ''],
 ];
 let CITY_N = {};
 function paintNumbers(live = false) {
@@ -568,7 +568,9 @@ function paintEvents(animate = false, fresh = new Set()) {
   box.innerHTML = `<div class="row hd"><span></span><span>Catalogue</span><span>Visitor</span><span>Where</span><span>When</span><span>From</span></div>`
     + list.map((ev, i) => {
       const a = ACTIONS[ev.type] || { ic: 'file-text', word: ev.type || 'Action' };
-      const who = ev.email ? `<a class="lk" href="mailto:${esc(ev.email)}">${esc(ev.email)}</a>` : ev.name ? esc(ev.name) : '<span class="ju-muted">Anonymous</span>';
+      const who = ev.email ? `<a class="lk" href="mailto:${esc(ev.email)}">${esc(ev.email)}</a>`
+        : ev.phone ? `<a class="lk" href="tel:${esc(digits(ev.phone) ? '+' + digits(ev.phone) : '')}">${esc(ev.name ? `${ev.name} · ${ev.phone}` : ev.phone)}</a>`
+        : ev.name ? esc(ev.name) : '<span class="ju-muted">Anonymous</span>';
       return `<div class="row tap${fresh.has(evKey(ev)) ? ' is-new' : ''}${secsAgo(ev.timestamp_ist) < 180 ? ' fresh' : ''}" data-ts="${esc(ev.timestamp_ist)}" data-i="${i}" role="button" tabindex="0" title="Open the details">
         <span class="a-ic ${esc(ev.type)}" title="${esc(a.word)}">${icon(a.ic)}</span>
         <span><span class="main">${esc(ev.catalog_title || 'Front page')}</span><span class="sub">${esc(a.word)}${ev.brand ? ' · ' + esc(ev.brand) : ''}</span></span>
@@ -972,8 +974,8 @@ function drill(kind, arg, from) {
     if (arg === 'total_inquiries') { showTab('queries', true); scrollTo({ top: 0, behavior: M.calm() ? 'auto' : 'smooth' }); return; }
     if (arg === 'known_email_visitors') {   // one line per person, their latest action, how many in all
       const seen = new Map();
-      for (const e of ev) { if (!e.email) continue; const p = seen.get(e.email); if (p) p._n++; else seen.set(e.email, { ...e, _n: 1 }); }
-      return drillSheet({ eyebrow: 'Known emails', title: 'People who gave their email', sub: 'Their latest action; open one to see it, or tap their email inside.', items: [...seen.values()], from });
+      for (const e of ev) { const k = e.email || e.phone; if (!k) continue; const p = seen.get(k); if (p) p._n++; else seen.set(k, { ...e, _n: 1 }); }
+      return drillSheet({ eyebrow: 'Known visitors', title: 'People who gave their details', sub: 'Their email or mobile number, with their latest action; open one to see it.', items: [...seen.values()], from });
     }
     const pick = { total_visits: ['Visits', 'Every visit', (e) => e.type === 'visit'], post_exhibition_visits: ['After the exhibition', 'Visits after it ended', (e) => e.type === 'visit' && e.phase === 'post_exhibition'],
       total_downloads: ['Downloads', 'Every download', (e) => e.type === 'download'] }[arg];
@@ -991,10 +993,11 @@ function drill(kind, arg, from) {
     const items = ev.filter((e) => personKey(e) === arg), p = items[0] || {};
     return drillSheet({ eyebrow: 'Visitor', title: p.name || p.email || place(p) || 'A visitor', sub: esc([place(p), p.device, p.source].filter(Boolean).join(' · ')), items, from });
   }
-  if (kind === 'email') {
-    const items = ev.filter((e) => e.email === arg), p = items[0] || {};
+  if (kind === 'email') {   // (arg: their email, or the mobile number they signed in with)
+    const mobile = !arg.includes('@'), wa = mobile ? waLink(arg) : '';
+    const items = ev.filter((e) => (mobile ? !e.email && e.phone : e.email) === arg), p = items[0] || {};
     return drillSheet({ eyebrow: 'Visitor', title: p.name || arg, sub: esc([arg, p.company].filter(Boolean).join(' · ')), items, from,
-      actions: `<a class="ju-btn" href="mailto:${esc(arg)}">${icon('mail')}${esc(arg)}</a>${q.some((x) => x.email === arg) ? `<button class="ju-btn" type="button" data-drill="qby" data-arg="${esc(arg)}">${icon('message-square-text')}Their queries</button>` : ''}` });
+      actions: `${mobile ? `<a class="ju-btn" href="tel:+${esc(digits(arg))}">${icon('phone')}Call ${esc(arg)}</a>${wa ? `<a class="ju-btn" href="${esc(wa)}" target="_blank" rel="noopener">${icon('message-circle')}WhatsApp</a>` : ''}` : `<a class="ju-btn" href="mailto:${esc(arg)}">${icon('mail')}${esc(arg)}</a>`}${q.some((x) => x.email === arg) ? `<button class="ju-btn" type="button" data-drill="qby" data-arg="${esc(arg)}">${icon('message-square-text')}Their queries</button>` : ''}` });
   }
   if (kind === 'qby') return drillSheet({ eyebrow: 'Queries', title: `From ${arg}`, items: q.filter((x) => x.email === arg || (x.phone && x.phone === arg)), kind: 'query', from });
   return null;
@@ -1060,8 +1063,9 @@ function renderEvent(ev) {
       <div><div class="ju-eyebrow">${esc(a.word)} · ${pill(ev.phase)}</div><h2>${esc(ev.catalog_title || 'Front page')}</h2>${ev.brand ? `<p class="ju-muted">${esc(ev.brand)}</p>` : ''}</div>
     </div>
     ${ev.email ? `<div class="reach"><a class="ju-btn" href="mailto:${esc(ev.email)}">${icon('mail')}${esc(ev.email)}</a></div>` : ''}
+    ${!ev.email && ev.phone ? `<div class="reach"><a class="ju-btn accent" href="tel:+${esc(digits(ev.phone))}">${icon('phone')}Call ${esc(ev.phone)}</a>${waLink(ev.phone) ? `<a class="ju-btn" href="${esc(waLink(ev.phone))}" target="_blank" rel="noopener">${icon('message-circle')}WhatsApp</a>` : ''}</div>` : ''}
     <div class="facts">
-      ${fact('Who', `${esc(ev.name || ev.email || 'Anonymous visitor')}${ev.company ? ` <span class="ju-muted">· ${esc(ev.company)}</span>` : ''}${ev.email ? `<button class="drill-link" type="button" data-drill="email" data-arg="${esc(ev.email)}">All they did ›</button>` : visits > 1 ? `<button class="drill-link" type="button" data-drill="who" data-arg="${esc(personKey(ev))}">${visits} actions from this visitor ›</button>` : ''}`)}
+      ${fact('Who', `${esc(ev.name || ev.email || ev.phone || 'Anonymous visitor')}${ev.company ? ` <span class="ju-muted">· ${esc(ev.company)}</span>` : ''}${ev.email || ev.phone ? `<button class="drill-link" type="button" data-drill="email" data-arg="${esc(ev.email || ev.phone)}">All they did ›</button>` : visits > 1 ? `<button class="drill-link" type="button" data-drill="who" data-arg="${esc(personKey(ev))}">${visits} actions from this visitor ›</button>` : ''}`)}
       ${fact('When', `${esc(when(ev.timestamp_ist))}${recent(ev.timestamp_ist)}`)}
       ${fact('Where', `${esc(placeOf(ev) || 'Unknown')}${ev.city && ev.city !== 'Unknown' ? `<button class="drill-link" type="button" data-drill="city" data-arg="${esc(ev.city)}">Everyone from ${esc(ev.city)} ›</button>` : ''}`)}
       ${fact('Came from', esc([ev.source || 'direct', ref && ref !== ev.source ? ref : ''].filter(Boolean).join(' · ')))}
