@@ -29,13 +29,21 @@ enableHoverScatter();    // big QR codes: the grains scatter away from the mouse
 // A site can ask for them in site.json: "nav": { "query": true, "studio": true, "links": [{ "label", "href", "external" }] }
 // (the PHP catalogue hub shows its Send Query, QR Studio, Team Portal, Technical Wiki and website buttons this way).
 // Wide screens show them all; on phones Send query stays and the rest sit behind one small menu button.
+// The way into the Team Portal is shown to the Jinharsh team only, never to customers: on a device where someone has
+// signed in to the Team Portal (it remembers that here; its Google sign-in lets in @jinharsh.com accounts only).
+// A team member on a new device opens the Team Portal's address once and signs in.
+export const isTeam = () => {
+  try { return !!(localStorage.getItem('jh_team') || localStorage.getItem('tp_q_seen') || localStorage.getItem('tp_db_range') || sessionStorage.getItem('jh_team_token')); }
+  catch { return false; }
+};
+
 export function wireNav(SITE, { code = '', title = '' } = {}) {
   const nav = SITE && SITE.nav;
   const bar = document.querySelector('.ju-top .top-in');
   if (!nav || !bar || bar.querySelector('.top-nav')) return;
   const items = [];
   if (nav.studio) items.push({ label: 'QR Studio', href: '/?qr=1', studio: true, ic: 'qr-code' });
-  for (const l of nav.links || []) items.push({ label: l.label, href: l.href, external: !!l.external, ic: l.external ? 'external-link' : 'users' });
+  for (const l of nav.links || []) if (!l.team || isTeam()) items.push({ label: l.label, href: l.href, external: !!l.external, ic: l.external ? 'external-link' : 'users' });
   const attrs = (it) => `href="${esc(it.href)}"${it.studio ? ' data-studio' : ''}${it.external ? ' target="_blank" rel="noopener"' : ''}`;
   const el = document.createElement('nav');
   el.className = 'top-nav';
@@ -141,7 +149,7 @@ export function contactHtml(SITE, title, code = '') {
     <div class="c-grid">${items.join('')}</div>
     <p class="addr">${C.address ? esc(C.address) + '<br>' : ''}${phones}</p>
   </section>
-  <footer class="v-foot">© ${new Date().getFullYear()} ${esc(SITE.company?.name || '')} · <a class="team-link" href="${esc(teamPath)}">${icon('upload')}Team: upload catalogues</a>${(SITE.links || []).map((l) => ` · <a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</footer>`;
+  <footer class="v-foot">© ${new Date().getFullYear()} ${esc(SITE.company?.name || '')}${isTeam() ? ` · <a class="team-link" href="${esc(teamPath)}">${icon('upload')}Team: upload catalogues</a>` : ''}${(SITE.links || []).map((l) => ` · <a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</footer>`;
 }
 
 export async function share(title, url) {

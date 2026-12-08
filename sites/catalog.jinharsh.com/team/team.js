@@ -288,6 +288,8 @@ async function onGoogle(response) {
     if (r.ok && j.ok) {
       TOKEN = j.token; USER = j.user;
       sessionStorage.setItem('jh_team_token', TOKEN);
+      // (this device now belongs to the team: the catalogue pages show it the Team Portal link, which customers never see)
+      try { localStorage.setItem('jh_team', '1'); } catch {}
       gateMsg('');
       openDash();
     } else gateMsg(j.error || 'Google sign-in did not work. Please try again.', true);
