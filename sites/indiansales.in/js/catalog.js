@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function loadFullCatalog() {
         if (fullDataPromise) return fullDataPromise;
-        fullDataPromise = fetch('./data/catalog_search.json')
+        fullDataPromise = fetch('./data/catalog_search.json?v=2.4')
             .then(res => res.json())
             .then(fullData => {
                 isFullDataLoaded = true;
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Tier 1: Instant load of top 100 pre-normalized items (21 KB raw, 1.4 KB gzipped)
-    fetch('./data/catalog_initial.json')
+    fetch('./data/catalog_initial.json?v=2.4')
         .then(response => response.ok ? response.json() : [])
         .then(initialData => {
             if (!isFullDataLoaded) {
@@ -831,7 +831,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!key) return null;
         const bucket = getRexnordSpecBucket(key);
         if (!rexnordSpecCache.has(bucket)) {
-            const p = fetch(getAssetUrl(`data/rexnord_specs/${bucket}.json`))
+            const p = fetch(getAssetUrl(`data/rexnord_specs/${bucket}.json?v=2.4`))
                 .then(res => (res.ok ? res.json() : {}))
                 .catch(() => ({}));
             rexnordSpecCache.set(bucket, p);
