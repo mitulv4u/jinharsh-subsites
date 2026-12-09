@@ -71,7 +71,11 @@ function useShell(kind) {
   document.body.insertBefore(document.getElementById('t-' + kind).content.cloneNode(true), document.body.querySelector('script'));
 }
 
-const want = new URLSearchParams(location.search).get('cat');
+// catalogues taken off because the same catalogue was uploaded again: an old link opens the one that stayed
+const MOVED = { 'groz-lighting': 'groz-led-worklights-catalogue-gl-10-s', 'rexnord-omega-viva': 'rexnord-omega-elastomeric-couplings-catalogue-metric' };
+const asked = new URLSearchParams(location.search).get('cat');
+const want = MOVED[asked] || asked;
+if (want !== asked) { const u = new URL(location.href); u.searchParams.set('cat', want); history.replaceState(history.state, '', u); }
 const [list, covers] = await Promise.all([getList(), getCovers()]);
 const docs = list.filter((c) => c && c.id && c.title).map((c) => toDoc(c, covers));
 window.__HUB_CATS = Object.fromEntries(docs.map((d) => [d.code, { title: d.title, brand: d.brand }]));

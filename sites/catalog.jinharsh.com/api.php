@@ -772,6 +772,46 @@ switch ($action) {
         break;
     }
 
+    case 'update_catalog': {
+        // a team upload's name, maker and label, put right from the Team Portal (a bulk upload names each catalogue after
+        // its file, and a file can be named wrongly). Its link, QR code, PDF and pictures stay the same.
+        $user = require_auth($config, 'uploader');
+        $body = read_json_body();
+        $id = (string)($body['id'] ?? '');
+        $text = function (string $k, int $max) use ($body): string {
+            $s = trim((string)preg_replace('/\s+/u', ' ', (string)($body[$k] ?? '')));
+            return (preg_match('//u', $s) && strlen($s) <= $max) ? $s : '';
+        };
+        $title = $text('title', 300);
+        $brand = $text('brand', 120);
+        $badge = $text('badge', 80);
+        if ($id === '' || $title === '') {
+            http_response_code(400);
+            echo json_encode(['ok' => false, 'error' => 'Please give it a name.']);
+            break;
+        }
+        [$code, $res] = change_custom_catalogs($CUSTOM_CATS, function (array $custom) use ($id, $title, $brand, $badge, $user) {
+            foreach ($custom as $k => $item) {
+                if (($item['id'] ?? '') !== $id) continue;
+                $old = (string)($item['title'] ?? '');
+                $desc = (string)($item['description'] ?? '');
+                // the description an upload gets on its own starts with its name: it follows the new name
+                if ($old !== '' && strpos($desc, $old . '. ') === 0) $desc = $title . substr($desc, strlen($old));
+                $custom[$k]['title'] = $title;
+                $custom[$k]['description'] = $desc;
+                if ($brand !== '') $custom[$k]['brand'] = $brand;
+                if ($badge !== '') $custom[$k]['badge'] = $badge;
+                $custom[$k]['edited_at'] = date('Y-m-d H:i:s');
+                $custom[$k]['edited_by'] = (string)($user['email'] ?? 'Team');
+                return [$custom, [200, ['ok' => true, 'catalog' => $custom[$k]]]];
+            }
+            return [null, [404, ['ok' => false, 'error' => 'That catalogue is not on the list any more.']]];
+        });
+        http_response_code($code);
+        echo json_encode($res, JSON_UNESCAPED_SLASHES);
+        break;
+    }
+
     case 'upload_cover': {
         // the cover picture of a team upload, made in the browser from its first page and sent right after the PDF
         // (or later, for an upload that has none yet): ?id=<catalogue>&kind=cover|thumb&w=&h=&pages=<page count>,

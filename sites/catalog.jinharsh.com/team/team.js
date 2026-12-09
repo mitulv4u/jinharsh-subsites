@@ -183,6 +183,39 @@ function confirmSheet({ title, text, yes }) {   // a small window: "Remove this?
   });
 }
 
+function editSheet(c) {   // a small window to put an upload's name, brand and label right: { title, brand, badge } or null
+  return new Promise((done) => {
+    const kinds = [...new Set(['Catalogue', 'Brochure', 'Flyer', ...KINDS.map(([, k]) => k)])];
+    const ov = document.createElement('div');
+    ov.className = 'ju-overlay';
+    ov.innerHTML = `<form class="ju-sheet" role="dialog" aria-modal="true" aria-labelledby="edT" style="max-width:480px;width:100%">
+      <h3 id="edT" style="margin:0 0 6px;font-size:19px">Change its name</h3>
+      <p class="ju-muted" style="margin:0 0 14px">Its link, QR code and PDF stay the same.</p>
+      <label class="field"><span>Name</span><input class="ju-inp" name="title" required maxlength="200" value="${esc(c.title || '')}"></label>
+      <div class="two" style="margin-top:10px">
+        <label class="field"><span>Brand</span><input class="ju-inp" name="brand" list="brands" maxlength="80" value="${esc(c.brand || '')}"></label>
+        <label class="field"><span>Label</span><input class="ju-inp" name="badge" list="edKinds" maxlength="60" value="${esc(c.badge || '')}"></label>
+      </div>
+      <datalist id="edKinds">${kinds.map((k) => `<option value="${esc(k)}"></option>`).join('')}</datalist>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px"><button class="ju-btn" type="button" data-no>Cancel</button>
+      <button class="ju-btn primary" type="submit">${icon('check')}Save</button></div></form>`;
+    const form = ov.querySelector('form');
+    const close = (v) => { ov.remove(); document.removeEventListener('keydown', key); done(v); };
+    const key = (e) => { if (e.key === 'Escape') close(null); };
+    ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-no]')) close(null); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (n) => form.elements[n].value.replace(/\s+/g, ' ').trim();
+      if (!v('title')) { form.elements.title.focus(); return; }
+      close({ title: v('title'), brand: v('brand'), badge: v('badge') });
+    });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(ov);
+    form.elements.title.focus();
+    form.elements.title.select();
+  });
+}
+
 // ---------- top bar ----------
 fillIcons();
 ui(() => {
@@ -1427,6 +1460,7 @@ function paintUploads() {
       <span style="min-width:0"><b>${esc(c.title)}</b><small>${esc([c.brand, c.category, c.pageCount ? `${c.pageCount} page${c.pageCount === 1 ? '' : 's'}` : '', c.pages].filter(Boolean).join(' · '))}</small></span>
       <span class="acts">
         <a class="ju-icon" href="/?cat=${encodeURIComponent(c.id)}" target="_blank" rel="noopener" title="Open its page" aria-label="Open its page">${icon('external-link')}</a>
+        <button class="ju-icon" type="button" data-edit="${esc(c.id)}" title="Change its name" aria-label="Change its name">${icon('pencil')}</button>
         ${isAdmin() ? `<button class="ju-icon del" type="button" data-del="${esc(c.id)}" data-title="${esc(c.title)}" title="Remove" aria-label="Remove">${icon('trash-2')}</button>` : ''}
       </span></div>`).join('')
     : q ? `<div class="empty">No upload matches “${esc(find.value.trim())}”.</div>`
@@ -1435,6 +1469,20 @@ function paintUploads() {
 }
 $('#upFind').addEventListener('input', () => { if (DATA) paintUploads(); });
 $('#uploads').addEventListener('click', async (e) => {
+  const ed = e.target.closest('[data-edit]');
+  if (ed) {   // Change its name (any team member: a bulk upload names each catalogue after its file)
+    const c = (DATA.custom_catalogs || []).find((x) => x.id === ed.dataset.edit); if (!c) return;
+    const v = await editSheet(c);
+    if (!v || (v.title === c.title && v.brand === (c.brand || '') && v.badge === (c.badge || ''))) return;
+    const r = await fetch(`${API}?action=update_catalog`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Team-Token': TOKEN }, body: JSON.stringify({ id: c.id, ...v }) }).catch(() => null);
+    if (r && r.ok) {
+      const fd = $('#upFind'); if (fd.value.trim()) fd.value = v.title;   // (a search for the old name would hide it now)
+      toast('Saved'); load(); return;
+    }
+    const j = r ? await r.json().catch(() => ({})) : {};
+    toast(j.error || 'Could not save it.');
+    return;
+  }
   const b = e.target.closest('[data-del]'); if (!b) return;
   const ok = await confirmSheet({ title: `Remove “${b.dataset.title}”?`, text: 'Its page, PDF and QR code stop working. This cannot be undone.', yes: 'Remove' });
   if (!ok) return;

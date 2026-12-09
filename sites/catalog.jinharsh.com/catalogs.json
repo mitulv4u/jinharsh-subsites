@@ -20,16 +20,6 @@
     "pages": "Full Brochure"
   },
   {
-    "id": "rexnord-omega-viva",
-    "brand": "Regal Rexnord",
-    "category": "Couplings",
-    "title": "Rexnord Omega Metric Elastomer Couplings Catalog",
-    "description": "Split-element elastomer couplings for pumps, compressors (Kaeser spares), and cooling towers.",
-    "pdfUrl": "https://omega.rexnord.co.in/docs/omega-metric-catalog.pdf",
-    "badge": "Top Seller",
-    "pages": "Metric Catalog PDF"
-  },
-  {
     "id": "rexnord-omega-imperial",
     "brand": "Regal Rexnord",
     "category": "Couplings",
@@ -58,16 +48,6 @@
     "pdfUrl": "https://groz.tools/Fluid_Handling_Catalogue_spread.pdf",
     "badge": "Fluid Handling",
     "pages": "Full Catalog PDF"
-  },
-  {
-    "id": "groz-lighting",
-    "brand": "Groz",
-    "category": "Lighting & Tools",
-    "title": "Groz Industrial LED Worklights & Floodlights",
-    "description": "Rechargeable LED inspection lights, headlamps, and heavy-duty industrial floodlights.",
-    "pdfUrl": "https://groz.tools/GROZ_LIGHTING_GL-10_1.pdf",
-    "badge": "Lighting",
-    "pages": "Lighting PDF"
   },
   {
     "id": "shell-lubricants",
