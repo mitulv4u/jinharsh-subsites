@@ -50,7 +50,9 @@ export async function inspectPdf(file, coverWidth = 720) {
   cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
   const g = cv.getContext('2d', { alpha: false });
   g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
-  await page.render({ canvasContext: g, canvas: cv, viewport: vp, background: '#ffffff' }).promise;
+  // intent 'print': PDF.js then draws without waiting for screen refreshes, which a browser stops for a tab in the
+  // background. (Drawn for the screen, a cover stood still while the uploader looked at another tab, and never arrived.)
+  await page.render({ canvasContext: g, canvas: cv, viewport: vp, background: '#ffffff', intent: 'print' }).promise;
   const webp = await new Promise((ok) => cv.toBlob(ok, 'image/webp', 0.84));
   const cover = webp && webp.type === 'image/webp' ? webp : await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.84));
   const out = { pages: doc.numPages, title: guessTitle(metaTitle, file.name), cover, coverW: cv.width, coverH: cv.height, canvas: cv };

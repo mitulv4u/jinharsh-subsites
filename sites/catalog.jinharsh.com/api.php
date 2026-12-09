@@ -269,8 +269,10 @@ function pdf_store(string $base, string $pdfDir): array {
 function publish_pdf(string $tmp, string $origName, int $size, array $fields, array $user, array $store, string $customFile, bool $wasUploaded): array {
     [$pdfDir, $urlBase] = $store;
     $ext  = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
-    $head = @file_get_contents($tmp, false, null, 0, 5);
-    if ($ext !== 'pdf' || $head !== '%PDF-') {
+    // "%PDF-" starts a PDF, but PDF readers (Acrobat, browsers, PDF.js) find it anywhere in the first 1 KB, and some
+    // files have a stray byte or two in front of it (a Timken catalogue had one empty line): those are fine too
+    $head = (string)@file_get_contents($tmp, false, null, 0, 1024);
+    if ($ext !== 'pdf' || strpos($head, '%PDF-') === false) {
         return [400, ['ok' => false, 'error' => 'Only valid PDF files are supported.']];
     }
 
