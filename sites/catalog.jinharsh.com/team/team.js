@@ -1216,10 +1216,12 @@ function openMany(list) {
 // ---------- the cover picture of an upload ----------
 // Page 1 is drawn here (the same PDF reader the site uses) and sent with its small copy for lists; the site shows it on
 // the catalogue's card and page. Best effort: an upload without a cover still works (it gets a plain coloured cover).
-async function coverFor(blob, id) {
+// early: page 1 already drawn while the PDF was uploading (lookAt), so the cover follows the upload at once.
+const lookAt = (blob) => { const p = (PDFKIT ? Promise.resolve(PDFKIT) : import('/hub/js/pdfkit.js').then((k) => (PDFKIT = k))).then((k) => k.inspectPdf(blob, 720)); p.catch(() => {}); return p; };
+async function coverFor(blob, id, early) {
   try {
     const kit = PDFKIT || (PDFKIT = await import('/hub/js/pdfkit.js'));
-    const look = await kit.inspectPdf(blob, 720);
+    const look = (early && await early.catch(() => null)) || await kit.inspectPdf(blob, 720);
     const send = async (kind, pic, w, h) => {
       const r = await fetch(`${API}?action=upload_cover&id=${encodeURIComponent(id)}&kind=${kind}&w=${w}&h=${h}&pages=${look.pages || 0}`,
         { method: 'POST', headers: { 'X-Team-Token': TOKEN, 'Content-Type': pic.type || 'image/webp' }, body: pic });
@@ -1249,7 +1251,7 @@ async function peekFor(blob, id) {
       cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
       const g = cv.getContext('2d', { alpha: false });
       g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
-      await page.render({ canvasContext: g, canvas: cv, viewport: vp, background: '#ffffff' }).promise;
+      await page.render({ canvasContext: g, canvas: cv, viewport: vp, background: '#ffffff', intent: 'print' }).promise;   // (goes on in a background tab: see pdfkit.js)
       let pic = await new Promise((ok) => cv.toBlob(ok, 'image/webp', 0.8));
       if (!pic || pic.type !== 'image/webp') pic = await new Promise((ok) => cv.toBlob(ok, 'image/jpeg', 0.82));
       const w = cv.width, h = cv.height;
@@ -1317,6 +1319,7 @@ $('#upForm').addEventListener('submit', (e) => {
   fd.append('uploaded_by', $('#upBy').value.trim());
   fd.append('description', $('#upDesc').value.trim());
   const btn = $('#upBtn'), bar = $('#bar'), sending = FILE;
+  const early = lookAt(sending);   // its cover picture is drawn while the PDF travels
   btn.disabled = true;
   $('#progress').hidden = false; bar.style.width = '0';
   setStatus(st, '', 'Uploading… 0%');
@@ -1329,8 +1332,14 @@ $('#upForm').addEventListener('submit', (e) => {
       setStatus(st, 'ok', 'Live now: anyone can open it, download it and scan its code.');
       resetForm();
       load();
-      COVER_TRIED.add(j.catalog.id);   // its cover picture follows (the list shows it once it is there)
-      coverFor(sending, j.catalog.id).then((ok) => { if (ok) load(); });
+      const id = j.catalog.id;
+      COVER_TRIED.add(id);   // its cover picture follows (the list shows it once it is there)
+      coverFor(sending, id, early).then((ok) => {
+        if (ok) { load(); return; }
+        // not made (a hiccup): the list tries again in a moment, and whenever the Upload tab is opened later
+        COVER_TRIED.delete(id);
+        setTimeout(fillCovers, 3000);
+      });
     } else setStatus(st, 'bad', j.error || 'The upload did not work. Please try again.');
   };
   // in pieces, several at once (fast over a long distance); if this server cannot take pieces, in one go as before
