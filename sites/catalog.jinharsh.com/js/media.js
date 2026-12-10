@@ -3,7 +3,7 @@
 // the page (YouTube without its tracking cookies); anything else opens in a new tab.
 import { icon } from '/hub/vendor/icons.js?v=3';
 import * as M from './motion.js';
-import { swallow, pourInto } from './particles.js';
+import { swallow, pourInto } from './fx.js';   // (the grain effects load after the page: fx.js)
 import { track } from './visitor.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

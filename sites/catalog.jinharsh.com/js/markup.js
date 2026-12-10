@@ -19,10 +19,11 @@ export function brandHue(name) {
 }
 // The picture on a catalogue card: the hub's own card picture when it has one (doc.card), else page 1. Ordinary
 // screens load the small picture and sharp screens (most phones and laptops) the big one, so covers stay crisp.
-export function coverImg(d, attrs = '') {
+// small = true: only the small picture (for little cards, such as "More catalogues" under a catalogue's page).
+export function coverImg(d, attrs = '', small = false) {
   const c = d.card, sm = c ? c.thumb : d.thumb || d.cover, big = c ? c.src : d.cover;
   const w = c ? c.w : d.coverW || 720, h = c ? c.h : d.coverH || 1018;
-  const set = sm && big && sm !== big ? ` srcset="${esc(sm)} ${Math.round(w / 2)}w, ${esc(big)} ${w}w" sizes="(max-width: 640px) 70vw, 360px"` : '';
+  const set = !small && sm && big && sm !== big ? ` srcset="${esc(sm)} ${Math.round(w / 2)}w, ${esc(big)} ${w}w" sizes="(max-width: 640px) 70vw, 360px"` : '';
   return `<img src="${esc(sm)}"${set} alt="" width="${w}" height="${h}"${attrs} style="view-transition-name:cover-${esc(d.code)}">`;
 }
 export function blankCover(doc, extraClass = '') {
