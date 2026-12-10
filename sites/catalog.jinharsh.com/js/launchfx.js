@@ -6,7 +6,7 @@
 // About two seconds on a see-through layer over the page: it can't be clicked, nothing waits for it, and it is taken
 // away afterwards. Slower phones get about half the dots. Each glowing dot is one ready-made little picture (its glow
 // and its square together, made once per colour and warmth), so a frame is one stamp per dot: smooth on cheap phones.
-import { perf } from './particles.js';
+import { perf } from './lite.js';
 import { makeQR } from './qr.js';
 
 // the glow colours: JIS orange, amber, gold and a few white-hot ones

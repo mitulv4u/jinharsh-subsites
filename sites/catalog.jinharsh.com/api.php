@@ -395,20 +395,27 @@ switch ($action) {
     // own cover (page 1, made when it was uploaded). Only pictures in those cover folders, never any other file.
     case 'cover': {
         $id = (string)($_GET['id'] ?? '');
+        // s=t: the small version (the card pictures' -t.webp, about a third of the bytes) when there is one; a scanned
+        // page shows it first, then swaps in the sharp one (js/view.js)
+        $small = ($_GET['s'] ?? '') === 't';
         $file = '';
+        $pick = function (string $big) use ($small): string {
+            if ($small) { $t = preg_replace('/\.webp$/', '-t.webp', $big); if (is_string($t) && is_file($t)) return $t; }
+            return $big;
+        };
         if (preg_match('/^[A-Za-z0-9-]{1,120}$/', $id)) {
             $made = json_decode((string)@file_get_contents($BASE_DIR . '/covers/covers.json'), true);
             $m = is_array($made) && is_array($made[$id] ?? null) ? $made[$id] : [];
             $card = $m['card'] ?? null;
-            if (is_array($card) && (float)($card[0] ?? 0) > 0 && (float)($card[1] ?? 0) > 0) $file = $BASE_DIR . '/covers/' . $id . '-card.webp';
-            elseif (!empty($m['w'])) $file = $BASE_DIR . '/covers/' . $id . '.webp';
+            if (is_array($card) && (float)($card[0] ?? 0) > 0 && (float)($card[1] ?? 0) > 0) $file = $pick($BASE_DIR . '/covers/' . $id . '-card.webp');
+            elseif (!empty($m['w'])) $file = $pick($BASE_DIR . '/covers/' . $id . '.webp');
             else {
                 foreach (load_custom_catalogs($CUSTOM_CATS) as $c) {
                     if ((string)($c['id'] ?? '') !== $id) continue;
                     $path = (string)parse_url((string)($c['cover'] ?? ''), PHP_URL_PATH);
                     if ((int)($c['coverW'] ?? 0) > 0 && (int)($c['coverH'] ?? 0) > 0
                         && preg_match('#^/(hub-pdfs|hub/pdfs)/covers/([A-Za-z0-9._-]+\.webp)$#', $path, $p)) {
-                        $file = ($p[1] === 'hub-pdfs' ? dirname($BASE_DIR) . '/hub-pdfs' : $PDF_DIR) . '/covers/' . $p[2];
+                        $file = $pick(($p[1] === 'hub-pdfs' ? dirname($BASE_DIR) . '/hub-pdfs' : $PDF_DIR) . '/covers/' . $p[2]);
                     }
                     break;
                 }

@@ -5,7 +5,7 @@
 // What a visitor types is remembered on this device, so they type it only once, and goes with their next visits.
 import { icon } from '/hub/vendor/icons.js?v=3';
 import * as M from './motion.js';
-import { swallow, pourInto, sparkle } from './particles.js';
+import { swallow, pourInto, sparkle } from './fx.js';   // (the grain effects load after the page: fx.js)
 import { sendTrack, sendInquiry } from './backend.js';
 import { loadPages, findPages, findCatalogs, findBrands, catalogOf } from './lookup.js';
 import { byeHtml } from './goodbye.js';

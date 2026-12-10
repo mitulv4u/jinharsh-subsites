@@ -27,6 +27,9 @@ const hubPaths = {
     b.onResolve({ filter: /^\/hub\// }, (a) => a.path.startsWith('/hub/vendor/pdfjs/')
       ? { path: a.path, external: true }
       : { path: path.join(SITE, a.path.slice('/hub/'.length).replace(/[?#].*$/, '')) });
+    // a relative address with ?v=N (markup.js: ../vendor/icons.js?v=3) is the same file as /hub/vendor/icons.js?v=3:
+    // without this the joined code held the icons twice
+    b.onResolve({ filter: /^\.\.?\/.*[?#]/ }, (a) => ({ path: path.join(a.resolveDir, a.path.replace(/[?#].*$/, '')) }));
   },
 };
 

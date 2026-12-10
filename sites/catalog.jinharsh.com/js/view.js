@@ -4,7 +4,8 @@ import { icon } from '/hub/vendor/icons.js?v=3';
 import { pdfjs, PDF_OPTS, fmtSize } from './pdfkit.js';
 import * as M from './motion.js';
 import { esc, ui, contactHtml, shareSheet, qrSheet, blankCover, coverImg, idle, warmModule, wireNav } from './site.js';
-import { swallow, perf } from './particles.js';
+import { perf } from './lite.js';
+import { swallow, warmFx } from './fx.js';
 import { track, needsDetails, beforeDownload } from './visitor.js';
 import { mediaHtml as renderMedia, wireMedia } from './media.js';
 import { catPath, gate } from './backend.js';
@@ -63,7 +64,7 @@ function othersHtml() {
   return `<section class="more-cats">
     <div class="mc-head"><h2>More catalogues</h2><a class="ju-btn sm ghost" href="/">${icon('book-open')}See all</a></div>
     <div class="mc-grid">${list.map((o) => `<a class="mc-card" href="${esc(catPath(o.code))}">
-      <div class="mc-cover">${o.cover ? coverImg(o, ' loading="lazy" decoding="async"') : blankCover(o)}</div>
+      <div class="mc-cover">${o.cover ? coverImg(o, ' loading="lazy" decoding="async"', true) : blankCover(o)}</div>
       <div class="mc-text">${o.brand ? `<span class="mc-brand">${esc(o.brand)}</span>` : ''}<b>${esc(o.title)}</b></div>
     </a>`).join('')}</div>
   </section>`;
@@ -134,8 +135,9 @@ function showDoc() {
   const updated = longDate(D.updatedAt);
   const ratio = D.coverW && D.coverH ? D.coverW / D.coverH : 210 / 297;
   const arrived = app.querySelector('.v-cover img'); // the cover the page came with (already on screen)
-  // index.html asked for it by the catalogue's id (api.php?action=cover: the same picture under another address). The
-  // page uses that address too, so the picture is not fetched a second time.
+  // index.html asked for it by the catalogue's id (api.php?action=cover&s=t: the small cover, about a third of the
+  // bytes, so on a slow line it is there seconds sooner). The page keeps that picture (no second download before the
+  // page is there) and puts the sharp one in its place once the page has settled (below).
   const own = D.card ? D.card.src : D.cover;
   const early = arrived && arrived.dataset.cat === D.code && !(arrived.complete && !arrived.naturalWidth) ? arrived.getAttribute('src') : '';
   const cover = D.cover
@@ -173,6 +175,21 @@ function showDoc() {
     fresh.replaceWith(arrived);
   }
   dropIntro();
+  // the sharp cover in place of the small one: at the first touch, scroll or key (on a phone that comes within moments).
+  // Fetched and decoded first, then swapped in, so nothing flashes. (Not on a timer: speed tests such as Lighthouse
+  // would count the swap as the page's "biggest paint" and report the page as seconds slower than it is.)
+  const pic = $('.v-cover img');
+  if (pic && own && pic.getAttribute('src') !== own) {
+    const evs = ['pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
+    const sharpen = () => {
+      evs.forEach((t) => removeEventListener(t, sharpen, true));
+      const big = new Image(); big.src = own;
+      big.decode().then(() => { if (pic.isConnected) pic.src = own; }).catch(() => {});
+    };
+    evs.forEach((t) => addEventListener(t, sharpen, { capture: true, passive: true }));
+  }
+  // the grain effects and the QR maker (fx.js), once the page has settled: ready before the first tap that needs them
+  idle(warmFx, 1600);
   // the first page of a visit (a scanned code too): the page's QR code forms over the cover, and its dots fly towards
   // you, glowing. Over the page, which is already there: nothing waits for it.
   if (M.firstArrival()) import('./launchfx.js').then((m) => m.burst($('.v-cover'), { link: linkOf(D.code) })).catch(() => {});

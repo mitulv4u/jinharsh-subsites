@@ -1,8 +1,8 @@
 // Pieces shared by the two public pages (the front page of all catalogues, and each catalogue's page).
 import { icon } from '/hub/vendor/icons.js?v=3';
-import { qrSvg, qrSvgFile, qrPng, saveBlob } from './qr.js';
 import * as M from './motion.js';
-import { assemble, enableHoverScatter, swallow, sparkle } from './particles.js';
+// (the QR maker and the grain effects load just after the page is drawn: fx.js)
+import { assemble, enableHoverScatter, swallow, sparkle, loadQr } from './fx.js';
 // the visiting card code is only needed when someone opens a card: fetched quietly once the page is idle
 const loadCard = () => import('./card.js');
 // (while the opening effect plays, launchfx.js / scanintro.js set window.__jhFx to when it ends: waiting work waits
@@ -27,7 +27,7 @@ import { esc, byName, brandHue, blankCover, coverImg } from './markup.js';
 import { teamPath } from './backend.js';
 export { esc, byName, brandHue, blankCover, coverImg };   // (made in markup.js, which the server uses too)
 
-enableHoverScatter();    // big QR codes: the grains scatter away from the mouse or finger
+idle(() => enableHoverScatter(), 1500);    // big QR codes: the grains scatter away from the mouse or finger (once the page has settled)
 
 // closing a window: it floats away as soft grains from where you pressed X, while the veil clears
 // light / dark: the sun or moon in the top bar; the new look spreads out in a circle from it.
@@ -180,7 +180,7 @@ export function shareSheet({ link, title, from = null, site = {}, printable = tr
     <button class="ju-icon close-x" type="button" data-x aria-label="Close">${icon('x')}</button>
     <div class="ju-eyebrow">Share</div>
     <h2>${esc(title)}</h2>
-    <div class="qr-tile qr-big" data-link="${esc(link)}">${qrSvg(link, { logo: true, title })}</div>
+    <div class="qr-tile qr-big" data-link="${esc(link)}"></div>
     <p class="qr-link mono">${esc(shortLink(link))}</p>
     <div class="share-grid">
       <a class="share-opt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><span class="so-ic wa">${icon('message-circle')}</span><span>WhatsApp</span></a>
@@ -214,15 +214,18 @@ export function shareSheet({ link, title, from = null, site = {}, printable = tr
     if (b.matches('[data-copy]')) {
       if (await copyText(link)) { toast('Link copied'); showCopied(b); flashLink(ov.querySelector('.qr-link')); } else window.prompt('Copy this link:', link);
     }
-    if (b.matches('[data-png]')) { saveBlob(await qrPng(link, true, 2000), `QR ${safe}.png`); toast('QR picture saved'); }
+    if (b.matches('[data-png]')) { const q = await loadQr(); q.saveBlob(await q.qrPng(link, true, 2000), `QR ${safe}.png`); toast('QR picture saved'); }
     if (b.matches('[data-more]')) { try { await navigator.share({ title, text: title, url: link }); } catch {} }
     if (b.matches('[data-card]')) {
       loadCard().then((m) => m.cardSheet({ link, title, site, printable, from: b })).catch(() => toast('Could not open the card. Please try again.'));
       close(centreOf(b));
     }
   });
-  // the grains come out of the button that was pressed (or from all around)
-  setTimeout(() => assemble(ov.querySelector('.qr-big'), link, { from }), 60);
+  // the QR code (as soon as the QR maker is there: normally it already is), then the grains come out of the button that
+  // was pressed (or from all around)
+  const tile = ov.querySelector('.qr-big');
+  loadQr().then((q) => { tile.innerHTML = q.qrSvg(link, { logo: true, title }); setTimeout(() => assemble(tile, link, { from }), 60); })
+    .catch(() => toast('Could not show the QR code. Please try again.'));
 }
 
 // The public "QR code" window: the catalogue's own QR (with the Jinharsh logo), ready for posters and stands.
@@ -232,7 +235,7 @@ export function qrSheet({ link, title }) {
   const safe = String(title || 'Jinharsh catalogues').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 90);
   ov.innerHTML = `<div class="ju-sheet qr-sheet" role="dialog" aria-modal="true" aria-label="QR code">
     <button class="ju-icon close-x" type="button" data-x aria-label="Close">${icon('x')}</button>
-    <div class="qr-tile qr-big" data-link="${esc(link)}">${qrSvg(link, { logo: true, title })}</div>
+    <div class="qr-tile qr-big" data-link="${esc(link)}"></div>
     <h2>${esc(title)}</h2>
     <p class="qr-link mono">${esc(shortLink(link))}</p>
     <div class="btns">
@@ -258,12 +261,14 @@ export function qrSheet({ link, title }) {
     if (e.target === ov) return close();
     if (e.target.closest('[data-x]')) return close(centreOf(e.target.closest('[data-x]')));
     const b = e.target.closest('button'); if (!b) return;
-    if (b.matches('[data-png]')) { M.nudgeDown(b.querySelector('.i')); saveBlob(await qrPng(link, true, 2000), `QR ${safe}.png`); toast('QR picture saved'); }
-    if (b.matches('[data-svg]')) { saveBlob(new Blob([await qrSvgFile(link, true)], { type: 'image/svg+xml' }), `QR ${safe}.svg`); toast('Saved: best for printing'); }
+    if (b.matches('[data-png]')) { M.nudgeDown(b.querySelector('.i')); const q = await loadQr(); q.saveBlob(await q.qrPng(link, true, 2000), `QR ${safe}.png`); toast('QR picture saved'); }
+    if (b.matches('[data-svg]')) { const q = await loadQr(); q.saveBlob(new Blob([await q.qrSvgFile(link, true)], { type: 'image/svg+xml' }), `QR ${safe}.svg`); toast('Saved: best for printing'); }
     if (b.matches('[data-copy]')) {
       if (await copyText(link)) { toast('Link copied'); showCopied(b); flashLink(ov.querySelector('.qr-link')); } else window.prompt('Copy this link:', link);
     }
   });
-  assemble(ov.querySelector('.qr-big'), link);
+  const tile = ov.querySelector('.qr-big');
+  loadQr().then((q) => { tile.innerHTML = q.qrSvg(link, { logo: true, title }); assemble(tile, link); })
+    .catch(() => toast('Could not show the QR code. Please try again.'));
   M.rise(sheet.querySelectorAll('h2, .qr-link, .btns > .ju-btn, .qr-hint'), { delay: 160, step: 55 });
 }

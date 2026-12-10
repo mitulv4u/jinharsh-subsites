@@ -25,9 +25,10 @@
     (function () {
       var m = /[?&]cat=([A-Za-z0-9-]{1,120})(&|$)/.exec(location.search), h = document.head;
       function add(rel, href, as) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) { l.as = as; l.setAttribute('fetchpriority', 'high'); } h.appendChild(l); }
-      // (action=cover: the very picture the page shows, the hub's own or a team upload's, found by the catalogue's id)
-      if (m) add('preload', '/hub/api.php?action=cover&id=' + m[1], 'image');
-      var PRE = /*bundle:pre*/{"view":["/hub/dist/boot.js","/hub/dist/view.js","/hub/dist/c-4TPN6RO4.js","/hub/dist/c-KKMBVR7R.js","/hub/dist/c-6WDO4NTJ.js","/hub/dist/c-WNMU65L5.js","/hub/dist/c-PBPOUMJS.js"],"hub":["/hub/dist/boot.js","/hub/dist/hub.js","/hub/dist/c-4TPN6RO4.js","/hub/dist/c-KKMBVR7R.js","/hub/dist/c-6WDO4NTJ.js","/hub/dist/c-WNMU65L5.js","/hub/dist/c-PBPOUMJS.js","/hub/dist/c-VH4FC3P5.js"]}/*/bundle:pre*/;
+      // (action=cover: the catalogue's cover, the hub's own or a team upload's, found by the catalogue's id; s=t = its small
+      // version, about a third of the bytes: on a slow line the page is there sooner. js/view.js swaps in the sharp one later)
+      if (m) add('preload', '/hub/api.php?action=cover&s=t&id=' + m[1], 'image');
+      var PRE = /*bundle:pre*/{"view":["/hub/dist/boot.js","/hub/dist/view.js","/hub/dist/c-X7Y5RU7R.js","/hub/dist/c-PSEAFZP3.js","/hub/dist/c-FIAT6PIP.js","/hub/dist/c-WNMU65L5.js","/hub/dist/c-VMVW6PVA.js","/hub/dist/c-3K7WIP3B.js"],"hub":["/hub/dist/boot.js","/hub/dist/hub.js","/hub/dist/c-QJ22M6S4.js","/hub/dist/c-PSEAFZP3.js","/hub/dist/c-FIAT6PIP.js","/hub/dist/c-WNMU65L5.js","/hub/dist/c-VMVW6PVA.js","/hub/dist/c-X7Y5RU7R.js"]}/*/bundle:pre*/;
       (m ? PRE.view : PRE.hub).forEach(function (p) { add('modulepreload', p); });
       // a scanned QR code (a phone or tablet that came with no referrer, the first time in this visit) is welcomed by
       // the Jinharsh mark (below). Not for speed tests or search engines, nor with "reduce motion"; ?intro=1 always.
@@ -102,7 +103,7 @@
     b.dataset.shell = kind;
     b.insertBefore(document.getElementById('t-' + kind).content.cloneNode(true), document.currentScript);
     // (a catalogue with no picture keeps a plain white page there until its own page arrives, never an empty screen)
-    if (m) document.getElementById('app').innerHTML = '<section class="v-hero"><div class="v-cover"><img src="/hub/api.php?action=cover&amp;id=' + m[1] +
+    if (m) document.getElementById('app').innerHTML = '<section class="v-hero"><div class="v-cover"><img src="/hub/api.php?action=cover&amp;s=t&amp;id=' + m[1] +
       '" data-cat="' + m[1] + '" alt="" width="720" height="1018" fetchpriority="high" onerror="this.outerHTML=\'<div class=blank></div>\'"></div></section>';
     // a scanned QR code's welcome: the Jinharsh mark, on screen before anything else, for half a second; then it fades
     // by itself (css/view.css .si): it never holds the page up. Once per visit.
