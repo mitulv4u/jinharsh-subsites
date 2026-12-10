@@ -290,11 +290,15 @@ html.lite .drawer-ov { background: rgba(12, 12, 14, .6); }
   .cd-thumb { width: 48px; height: 64px; }
 }
 
-/* ---------- a scanned QR code's welcome (js/scanintro.js; the page adds #scanIntro before its first paint) ---------- */
-.si { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; touch-action: none; -webkit-tap-highlight-color: transparent; }
+/* ---------- a scanned QR code's welcome (the page adds #scanIntro before its first paint) ---------- */
+/* the Jinharsh mark for a moment, then it fades by itself: a style animation, so a phone busy starting the page cannot
+   hold it on screen, and taps already reach the page underneath */
+.si { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; touch-action: none; -webkit-tap-highlight-color: transparent;
+  pointer-events: none; will-change: opacity; animation: si-out .3s ease-out .5s forwards; }
+@keyframes si-out { to { opacity: 0; visibility: hidden; } }
 .si-bg { position: absolute; inset: 0; background: var(--bg); }
 .si-mark { position: absolute; z-index: 2; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 16px;
-  animation: si-in .7s cubic-bezier(.2, .9, .25, 1.12) both; }
+  animation: si-in .4s cubic-bezier(.2, .9, .25, 1.12) both; }
 @keyframes si-in { from { opacity: 0; transform: scale(.6); } }
 .si-stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 24px; perspective: 1400px; }
 .si-card { position: relative; transform-style: preserve-3d; }

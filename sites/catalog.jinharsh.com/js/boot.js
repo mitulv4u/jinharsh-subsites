@@ -85,7 +85,7 @@ const docs = list.filter((c) => c && c.id && c.title).map((c) => toDoc(c, covers
 window.__HUB_CATS = Object.fromEntries(docs.map((d) => [d.code, { title: d.title, brand: d.brand }]));
 const doc = want ? docs.find((d) => d.code === want) : null;
 
-let boot, entry;
+let boot;
 if (doc) {
   useShell('view');
   const others = docs.filter((d) => !d.waiting && d.code !== doc.code && d.cover).slice(0, 24);
@@ -93,7 +93,6 @@ if (doc) {
   boot = { status: doc.waiting ? 'waiting' : 'live', doc, countsScans: false, others, menu, site: SITE, publicUrl: location.origin, printable: true,
     search: '/hub/search/index.json' };
   document.title = `${doc.title} · ${SITE.company?.short || 'Jinharsh'}`;
-  entry = '/hub/js/view.js';
 } else {
   // the front page (an unknown /?cat= link lands here too, as on the old hub)
   useShell('hub');
@@ -101,10 +100,10 @@ if (doc) {
   const t0 = Date.UTC(2020, 0, 1);
   boot = { catalogs: docs.map((d, i) => ({ ...d, updatedAt: new Date(t0 - i * 60000).toISOString() })), publicUrl: location.origin, site: SITE, printable: true,
     search: '/hub/search/index.json' };   // the text of every page (make-extras.mjs), for searching inside them
-  entry = '/hub/js/hub.js';
 }
 const s = document.createElement('script');
 s.type = 'application/json'; s.id = 'boot';
 s.textContent = JSON.stringify(boot).replace(/</g, '\\u003c');
 document.body.appendChild(s);
-await import(entry);
+// (written out in full, so build/bundle.mjs can follow it into the joined copy in dist/)
+await (doc ? import('./view.js') : import('./hub.js'));

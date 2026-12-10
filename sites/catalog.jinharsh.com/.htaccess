@@ -5,3 +5,12 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# The joined code's shared pieces (dist/c-<code>.js, made by build/bundle.mjs) are named after what is inside them:
+# a changed piece gets a new name. So a browser may keep them for a year without asking again, which saves a trip to
+# the server for each of them on every page after the first.
+<IfModule mod_headers.c>
+  <FilesMatch "^c-[A-Z0-9]{8}\.js$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

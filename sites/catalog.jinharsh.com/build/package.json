@@ -1,0 +1,8 @@
+{
+  "name": "catalog-hub-build",
+  "private": true,
+  "description": "Joins the catalogue hub's scripts and styles into dist/ (node bundle.mjs). Not part of the website.",
+  "type": "module",
+  "scripts": { "bundle": "node bundle.mjs", "check": "node bundle.mjs --check" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
