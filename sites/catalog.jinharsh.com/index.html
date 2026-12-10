@@ -12,15 +12,18 @@
   <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/hub/assets/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/hub/assets/apple-touch-icon.png">
-  <!-- asked for straight away, while the rest of the page is still arriving: the list of catalogues, a catalogue
-       page's cover picture, and only the scripts this page needs -->
+  <!-- asked for straight away, while the rest of the page is still arriving: the list of catalogues and the hub's
+       picture sizes (js/boot.js waits for both), a catalogue page's cover picture, and only the scripts this page needs -->
   <script>
     window.CATALOGS_REQ = fetch('/hub/api.php?action=catalogs').then(function (r) { if (!r.ok) throw r; return r.json(); });
     window.CATALOGS_REQ.catch(function () {});
+    window.COVERS_REQ = fetch('/hub/covers/covers.json').then(function (r) { if (!r.ok) throw r; return r.json(); });
+    window.COVERS_REQ.catch(function () {});
     (function () {
       var m = /[?&]cat=([A-Za-z0-9-]{1,120})(&|$)/.exec(location.search), h = document.head;
       function add(rel, href, as) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (as) { l.as = as; l.setAttribute('fetchpriority', 'high'); } h.appendChild(l); }
-      if (m) add('preload', '/hub/covers/' + m[1] + '.webp', 'image');
+      // (action=cover: the very picture the page shows, the hub's own or a team upload's, found by the catalogue's id)
+      if (m) add('preload', '/hub/api.php?action=cover&id=' + m[1], 'image');
       (m ? ["/hub/js/boot.js","/hub/js/view.js","/hub/js/site.js","/hub/js/version.js","/hub/js/markup.js","/hub/js/backend.js","/hub/js/motion.js","/hub/js/particles.js","/hub/js/qr.js","/hub/js/copy.js","/hub/js/pdfkit.js","/hub/vendor/qrcode.js","/hub/vendor/icons.js?v=3","/hub/js/visitor.js","/hub/js/media.js","/hub/js/live.js","/hub/js/lookup.js","/hub/js/goodbye.js","/hub/js/jini.js"] : ["/hub/js/boot.js","/hub/js/hub.js","/hub/js/site.js","/hub/js/version.js","/hub/js/markup.js","/hub/js/backend.js","/hub/js/motion.js","/hub/js/particles.js","/hub/js/qr.js","/hub/js/copy.js","/hub/js/pdfkit.js","/hub/vendor/qrcode.js","/hub/vendor/icons.js?v=3","/hub/js/visitor.js","/hub/js/handoff.js","/hub/js/cardfx.js","/hub/js/peek.js","/hub/js/live.js","/hub/js/finder.js","/hub/js/lookup.js","/hub/js/goodbye.js","/hub/js/jini.js"]).forEach(function (p) { add('modulepreload', p); });
       // a scanned QR code (a phone or tablet that came with no referrer, the first time in this visit) gets a short
       // welcome (js/scanintro.js). Not for speed tests or search engines, nor with "reduce motion"; ?intro=1 always.
@@ -98,8 +101,9 @@
     b.className = m ? 'viewer' : 'viewer hub';
     b.dataset.shell = kind;
     b.insertBefore(document.getElementById('t-' + kind).content.cloneNode(true), document.currentScript);
-    if (m) document.getElementById('app').innerHTML = '<section class="v-hero"><div class="v-cover"><img src="/hub/covers/' + m[1] +
-      '.webp" alt="" width="720" height="1018" fetchpriority="high" onerror="var s=this.closest(\'.v-hero\');if(s)s.remove()"></div></section>';
+    // (a catalogue with no picture keeps a plain white page there until its own page arrives, never an empty screen)
+    if (m) document.getElementById('app').innerHTML = '<section class="v-hero"><div class="v-cover"><img src="/hub/api.php?action=cover&amp;id=' + m[1] +
+      '" data-cat="' + m[1] + '" alt="" width="720" height="1018" fetchpriority="high" onerror="this.outerHTML=\'<div class=blank></div>\'"></div></section>';
     // a scanned QR code's welcome starts with the Jinharsh mark, on screen before anything else (js/scanintro.js
     // plays the rest; if the page never gets that far, it goes by itself)
     if (m && window.__SCAN) {
