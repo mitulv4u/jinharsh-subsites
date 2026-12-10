@@ -183,19 +183,23 @@ function confirmSheet({ title, text, yes }) {   // a small window: "Remove this?
   });
 }
 
-function editSheet(c) {   // a small window to put an upload's name, brand and label right: { title, brand, badge } or null
+function editSheet(c) {   // a small window to put an upload's name, brand, category and label right: { title, brand, category, badge } or null
   return new Promise((done) => {
     const kinds = [...new Set(['Catalogue', 'Brochure', 'Flyer', ...KINDS.map(([, k]) => k)])];
+    // the categories the front page sorts by (one not on the list, from an older upload, stays offered as it is)
+    const cats = CATEGORIES.some(([v]) => v === c.category) || !c.category ? CATEGORIES : [[c.category, c.category], ...CATEGORIES];
     const ov = document.createElement('div');
     ov.className = 'ju-overlay';
     ov.innerHTML = `<form class="ju-sheet" role="dialog" aria-modal="true" aria-labelledby="edT" style="max-width:480px;width:100%">
-      <h3 id="edT" style="margin:0 0 6px;font-size:19px">Change its name</h3>
+      <h3 id="edT" style="margin:0 0 6px;font-size:19px">Change its details</h3>
       <p class="ju-muted" style="margin:0 0 14px">Its link, QR code and PDF stay the same.</p>
       <label class="field"><span>Name</span><input class="ju-inp" name="title" required maxlength="200" value="${esc(c.title || '')}"></label>
       <div class="two" style="margin-top:10px">
         <label class="field"><span>Brand</span><input class="ju-inp" name="brand" list="brands" maxlength="80" value="${esc(c.brand || '')}"></label>
         <label class="field"><span>Label</span><input class="ju-inp" name="badge" list="edKinds" maxlength="60" value="${esc(c.badge || '')}"></label>
       </div>
+      <label class="field" style="margin-top:10px"><span>Category</span><select class="ju-inp" name="category">${cats.map(([v, label]) =>
+        `<option value="${esc(v)}"${v === c.category ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>
       <datalist id="edKinds">${kinds.map((k) => `<option value="${esc(k)}"></option>`).join('')}</datalist>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px"><button class="ju-btn" type="button" data-no>Cancel</button>
       <button class="ju-btn primary" type="submit">${icon('check')}Save</button></div></form>`;
@@ -207,7 +211,7 @@ function editSheet(c) {   // a small window to put an upload's name, brand and l
       e.preventDefault();
       const v = (n) => form.elements[n].value.replace(/\s+/g, ' ').trim();
       if (!v('title')) { form.elements.title.focus(); return; }
-      close({ title: v('title'), brand: v('brand'), badge: v('badge') });
+      close({ title: v('title'), brand: v('brand'), category: form.elements.category.value, badge: v('badge') });
     });
     document.addEventListener('keydown', key);
     document.body.appendChild(ov);
@@ -1298,11 +1302,11 @@ function takeFile(file) {
   $('#dropS').textContent = `${(file.size / 1048576).toFixed(1)} MB · ready to publish (click to choose another)`;
   $('.drop-ic', drop).innerHTML = icon('circle-check');
   M.bump($('.drop-ic', drop), 1.12);
-  // a title, brand and category from the file name (only where nothing is typed yet)
+  // a title, brand and category from the file name (only where nothing is typed yet). The description is left to
+  // the team: left empty, the server writes the usual line with the final name (not the file's name, as before 1.8)
   const g = guessMeta('', file.name), title = g.title;
   if (!$('#upTitle').value) $('#upTitle').value = title;
   if (g.brand) { $('#upBrand').value = g.brand; $('#upCat').value = g.category; }
-  if (!$('#upDesc').value) $('#upDesc').value = `Official ${$('#upBrand').value || 'Jinharsh'} catalog (${title}) with technical specifications, selection charts, and direct inquiry support from Jinharsh Industrial Solutions.`;
 }
 
 $('#upForm').addEventListener('submit', (e) => {
@@ -1469,7 +1473,7 @@ function paintUploads() {
       <span style="min-width:0"><b>${esc(c.title)}</b><small>${esc([c.brand, c.category, c.pageCount ? `${c.pageCount} page${c.pageCount === 1 ? '' : 's'}` : '', c.pages].filter(Boolean).join(' · '))}</small></span>
       <span class="acts">
         <a class="ju-icon" href="/?cat=${encodeURIComponent(c.id)}" target="_blank" rel="noopener" title="Open its page" aria-label="Open its page">${icon('external-link')}</a>
-        <button class="ju-icon" type="button" data-edit="${esc(c.id)}" title="Change its name" aria-label="Change its name">${icon('pencil')}</button>
+        <button class="ju-icon" type="button" data-edit="${esc(c.id)}" title="Change its name or category" aria-label="Change its name or category">${icon('pencil')}</button>
         ${isAdmin() ? `<button class="ju-icon del" type="button" data-del="${esc(c.id)}" data-title="${esc(c.title)}" title="Remove" aria-label="Remove">${icon('trash-2')}</button>` : ''}
       </span></div>`).join('')
     : q ? `<div class="empty">No upload matches “${esc(find.value.trim())}”.</div>`
@@ -1482,7 +1486,7 @@ $('#uploads').addEventListener('click', async (e) => {
   if (ed) {   // Change its name (any team member: a bulk upload names each catalogue after its file)
     const c = (DATA.custom_catalogs || []).find((x) => x.id === ed.dataset.edit); if (!c) return;
     const v = await editSheet(c);
-    if (!v || (v.title === c.title && v.brand === (c.brand || '') && v.badge === (c.badge || ''))) return;
+    if (!v || (v.title === c.title && v.brand === (c.brand || '') && v.category === (c.category || '') && v.badge === (c.badge || ''))) return;
     const r = await fetch(`${API}?action=update_catalog`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Team-Token': TOKEN }, body: JSON.stringify({ id: c.id, ...v }) }).catch(() => null);
     if (r && r.ok) {
       const fd = $('#upFind'); if (fd.value.trim()) fd.value = v.title;   // (a search for the old name would hide it now)
