@@ -309,7 +309,7 @@ function publish_pdf(string $tmp, string $origName, int $size, array $fields, ar
             'brand'       => $brand ?: 'Jinharsh',
             'category'    => $category ?: 'Industrial Catalog',
             'title'       => $title,
-            'description' => $description ?: "Official {$brand} technical catalog & product specifications supplied by Jinharsh Industrial Solutions.",
+            'description' => $description ?: usual_description($title),
             'pdfUrl'      => "{$urlBase}/{$slug}.pdf",
             'badge'       => $badge ?: 'New 2026',
             'pages'       => format_bytes($size),
@@ -332,6 +332,16 @@ function clean_old_uploads(string $root): void {
     foreach (glob($root . '/*', GLOB_ONLYDIR) ?: [] as $d) {
         if (@filemtime($d) < time() - 86400) remove_upload_dir($d);
     }
+}
+
+// the line an upload's page shows under its name when nobody wrote one (the same as team/bulk.js and team.js guessMeta)
+function usual_description(string $title): string {
+    return $title . '. Read it online or download it; for prices, stock and technical help, ask Jinharsh Industrial Solutions.';
+}
+// a description the portal wrote on its own before 1.8, with the file's name in it: "Official Groz catalog (QF
+// Couplings-full-catalog (1)) with technical specifications, …" or "Official Groz technical catalog & product …"
+function made_up_description(string $desc): bool {
+    return (bool)preg_match('/^Official .*(catalog \(.*\) with technical specifications, selection charts, and direct inquiry support from|technical catalog & product specifications supplied by) Jinharsh Industrial Solutions\.$/su', $desc);
 }
 
 function format_bytes(int $bytes): string {
@@ -825,8 +835,8 @@ switch ($action) {
     }
 
     case 'update_catalog': {
-        // a team upload's name, maker and label, put right from the Team Portal (a bulk upload names each catalogue after
-        // its file, and a file can be named wrongly). Its link, QR code, PDF and pictures stay the same.
+        // a team upload's name, maker, category and label, put right from the Team Portal (a bulk upload names each
+        // catalogue after its file, and a file can be named wrongly). Its link, QR code, PDF and pictures stay the same.
         $user = require_auth($config, 'uploader');
         $body = read_json_body();
         $id = (string)($body['id'] ?? '');
@@ -837,21 +847,25 @@ switch ($action) {
         $title = $text('title', 300);
         $brand = $text('brand', 120);
         $badge = $text('badge', 80);
+        $category = $text('category', 80);
         if ($id === '' || $title === '') {
             http_response_code(400);
             echo json_encode(['ok' => false, 'error' => 'Please give it a name.']);
             break;
         }
-        [$code, $res] = change_custom_catalogs($CUSTOM_CATS, function (array $custom) use ($id, $title, $brand, $badge, $user) {
+        [$code, $res] = change_custom_catalogs($CUSTOM_CATS, function (array $custom) use ($id, $title, $brand, $badge, $category, $user) {
             foreach ($custom as $k => $item) {
                 if (($item['id'] ?? '') !== $id) continue;
                 $old = (string)($item['title'] ?? '');
                 $desc = (string)($item['description'] ?? '');
-                // the description an upload gets on its own starts with its name: it follows the new name
+                // the description an upload gets on its own starts with its name: it follows the new name. One the portal
+                // made up before 1.8, with the file's name in it, becomes the usual line with the new name.
                 if ($old !== '' && strpos($desc, $old . '. ') === 0) $desc = $title . substr($desc, strlen($old));
+                elseif ($desc === '' || made_up_description($desc)) $desc = usual_description($title);
                 $custom[$k]['title'] = $title;
                 $custom[$k]['description'] = $desc;
                 if ($brand !== '') $custom[$k]['brand'] = $brand;
+                if ($category !== '') $custom[$k]['category'] = $category;
                 if ($badge !== '') $custom[$k]['badge'] = $badge;
                 $custom[$k]['edited_at'] = date('Y-m-d H:i:s');
                 $custom[$k]['edited_by'] = (string)($user['email'] ?? 'Team');
