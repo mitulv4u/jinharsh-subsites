@@ -19,7 +19,7 @@ export const idle = (fn, wait = 1500) => {
 };
 // fetch a script ahead of time without running it (it runs only when it is first used)
 export const warmModule = (href) => { try { if (document.querySelector(`link[rel="modulepreload"][href="${href}"]`)) return; const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = href; document.head.appendChild(l); } catch {} };
-idle(() => warmModule('/hub/js/card.js'), 2500);
+idle(() => import('./card.js').catch(() => {}), 2500);
 import { copyText, showCopied, flashLink } from './copy.js';
 import { VERSION } from './version.js';
 import { querySheet, setSite, track } from './visitor.js';

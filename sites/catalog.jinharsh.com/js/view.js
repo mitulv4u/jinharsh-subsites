@@ -38,9 +38,10 @@ let GI = G ? null : { gate: false, me: null };   // what the server said (null u
 const gateReady = G ? G.info().then((i) => (GI = i), () => (GI = { gate: false, me: null })) : Promise.resolve(GI);
 const locked = () => !!(GI && GI.gate && !GI.me);
 
-// A scanned QR code's welcome: the page put it on screen before anything else had loaded (only for a phone that
-// arrived from a scanned code, once per visit); js/scanintro.js plays it. Taken away at once if there is no cover.
-const INTRO = !!document.getElementById('scanIntro');
+// A scanned QR code's welcome: the Jinharsh mark, on screen before anything else had loaded (only for a phone that
+// arrived from a scanned code, once per visit), for half a second, then it fades by itself (css/view.css). Taken away
+// when the page is drawn. (Until 1.6 a 2.5-second card-turn, js/scanintro.js, played after the page was ready: on a
+// phone far from the server that made a scan take about ten seconds. It no longer holds anything up.)
 const dropIntro = () => { const o = document.getElementById('scanIntro'); if (o && !o.dataset.on) o.remove(); };
 
 ui(() => { $('#brand b').textContent = SITE.company?.short || 'Jinharsh'; $('#brand small').textContent = 'Catalogues'; });
@@ -52,7 +53,7 @@ ui(() => {
   b.innerHTML = icon('menu');
   // the menu's code is fetched only when it is first needed (or quietly once the page has settled)
   b.addEventListener('click', () => import('./catmenu.js').then((m) => m.openMenu({ list: BOOT.menu, current: D ? D.code : '', from: b })).catch(() => {}));
-  idle(() => warmModule('/hub/js/catmenu.js'), 2000);
+  idle(() => import('./catmenu.js').catch(() => {}), 2000);
 });
 
 // the other catalogues, under every page (like the menu of the old catalogue hub)
@@ -171,12 +172,10 @@ function showDoc() {
     if (early && own) arrived.addEventListener('error', () => { arrived.src = own; }, { once: true });
     fresh.replaceWith(arrived);
   }
-  if (INTRO && D.cover) import('./scanintro.js').then((m) => m.playIntro({ doc: D, link: linkOf(D.code), hero: $('.v-cover img') })).catch(dropIntro);
-  else {
-    dropIntro();
-    // the first page of a visit: the page's QR code forms over the cover, and its dots fly towards you, glowing (a scanned code: in its welcome)
-    if (M.firstArrival()) import('./launchfx.js').then((m) => m.burst($('.v-cover'), { link: linkOf(D.code) })).catch(() => {});
-  }
+  dropIntro();
+  // the first page of a visit (a scanned code too): the page's QR code forms over the cover, and its dots fly towards
+  // you, glowing. Over the page, which is already there: nothing waits for it.
+  if (M.firstArrival()) import('./launchfx.js').then((m) => m.burst($('.v-cover'), { link: linkOf(D.code) })).catch(() => {});
 
   // "Read now" (or the cover) opens the reader over the page
   const read = () => openReader();
@@ -201,7 +200,7 @@ function showDoc() {
   // the helper in the corner (it knows which catalogue this is), and a warm goodbye when someone is leaving
   configure({ catalogs: (BOOT.menu || []).map((m) => ({ ...m, thumb: m.thumb })), search: BOOT.search || '' });
   // (she walks in once the page has settled: her code is fetched then, so it never holds up the page appearing)
-  idle(() => import('./assistant.js').then((m) => m.startHelper({ site: SITE, current: { code: D.code, title: D.title } })).catch(() => {}), INTRO ? 5000 : 2500);
+  idle(() => import('./assistant.js').then((m) => m.startHelper({ site: SITE, current: { code: D.code, title: D.title } })).catch(() => {}), 2500);
   ui(() => watchGoodbye({ onQuery: () => querySheet({ code: D.code, title: D.title }) }));
   if (START > 1) setTimeout(() => openReader(START), 700);   // (after the page has finished arriving)
   ui(() => watchLive(D.code));   // (where this visitor is; only the team sees it, in the Team Portal)

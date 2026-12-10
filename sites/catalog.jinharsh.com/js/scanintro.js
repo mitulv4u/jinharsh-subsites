@@ -1,3 +1,4 @@
+// (Not used since Version 1.6: it played after the page was ready and held a scan up for about 2.5 seconds. Kept so it can come back.)
 // A scanned QR code's welcome. The Jinharsh mark is on screen from the very first moment (the page puts it there
 // itself, before anything else has loaded); then it shrinks into the middle of the very QR code that was scanned,
 // the code turns over like a card and is the catalogue's cover, the catalogue's name rises underneath, and the
