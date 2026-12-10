@@ -389,6 +389,49 @@ switch ($action) {
         break;
     }
 
+    // The picture a catalogue's own page shows first, by its id alone: index.html asks for it straight away, before
+    // the list of catalogues and the page's scripts have arrived, so the cover is on screen as soon as the styles are.
+    // The same choice the page makes (js/boot.js toDoc): the hub's card picture, else its cover, else a team upload's
+    // own cover (page 1, made when it was uploaded). Only pictures in those cover folders, never any other file.
+    case 'cover': {
+        $id = (string)($_GET['id'] ?? '');
+        $file = '';
+        if (preg_match('/^[A-Za-z0-9-]{1,120}$/', $id)) {
+            $made = json_decode((string)@file_get_contents($BASE_DIR . '/covers/covers.json'), true);
+            $m = is_array($made) && is_array($made[$id] ?? null) ? $made[$id] : [];
+            $card = $m['card'] ?? null;
+            if (is_array($card) && (float)($card[0] ?? 0) > 0 && (float)($card[1] ?? 0) > 0) $file = $BASE_DIR . '/covers/' . $id . '-card.webp';
+            elseif (!empty($m['w'])) $file = $BASE_DIR . '/covers/' . $id . '.webp';
+            else {
+                foreach (load_custom_catalogs($CUSTOM_CATS) as $c) {
+                    if ((string)($c['id'] ?? '') !== $id) continue;
+                    $path = (string)parse_url((string)($c['cover'] ?? ''), PHP_URL_PATH);
+                    if ((int)($c['coverW'] ?? 0) > 0 && (int)($c['coverH'] ?? 0) > 0
+                        && preg_match('#^/(hub-pdfs|hub/pdfs)/covers/([A-Za-z0-9._-]+\.webp)$#', $path, $p)) {
+                        $file = ($p[1] === 'hub-pdfs' ? dirname($BASE_DIR) . '/hub-pdfs' : $PDF_DIR) . '/covers/' . $p[2];
+                    }
+                    break;
+                }
+            }
+        }
+        if ($file === '' || !is_file($file)) {
+            http_response_code(404);
+            header('Content-Type: text/plain; charset=utf-8');
+            header('Cache-Control: no-store');
+            echo 'No picture';
+            break;
+        }
+        // (checked again on every visit, like the pages: a "not changed" answer is quick, and a new cover shows at once)
+        $tag = '"c' . dechex((int)@filemtime($file)) . '-' . dechex((int)@filesize($file)) . '"';
+        header('Content-Type: image/webp');
+        header('Cache-Control: no-cache');
+        header('ETag: ' . $tag);
+        if (trim((string)($_SERVER['HTTP_IF_NONE_MATCH'] ?? '')) === $tag) { http_response_code(304); break; }
+        header('Content-Length: ' . (string)filesize($file));
+        readfile($file);
+        break;
+    }
+
     case 'track': {
         $body  = read_json_body();
         $ip    = get_client_ip();

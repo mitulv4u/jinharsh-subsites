@@ -132,11 +132,15 @@ function longDate(iso) {
 function showDoc() {
   const updated = longDate(D.updatedAt);
   const ratio = D.coverW && D.coverH ? D.coverW / D.coverH : 210 / 297;
+  const arrived = app.querySelector('.v-cover img'); // the cover the page came with (already on screen)
+  // index.html asked for it by the catalogue's id (api.php?action=cover: the same picture under another address). The
+  // page uses that address too, so the picture is not fetched a second time.
+  const own = D.card ? D.card.src : D.cover;
+  const early = arrived && arrived.dataset.cat === D.code && !(arrived.complete && !arrived.naturalWidth) ? arrived.getAttribute('src') : '';
   const cover = D.cover
-    ? `<img src="${esc(D.card ? D.card.src : D.cover)}" alt="Cover of ${esc(D.title)}" width="${D.card ? D.card.w : D.coverW || 720}" height="${D.card ? D.card.h : D.coverH || 1018}" fetchpriority="high" style="view-transition-name:cover-${esc(D.code)}">`
+    ? `<img src="${esc(early || own)}" alt="Cover of ${esc(D.title)}" width="${D.card ? D.card.w : D.coverW || 720}" height="${D.card ? D.card.h : D.coverH || 1018}" fetchpriority="high" style="view-transition-name:cover-${esc(D.code)}">`
     : blankCover(D, 'big');
   const dl = D.download || D.file + '?dl=1';
-  const arrived = app.querySelector('.v-cover img'); // the cover the page came with (already on screen)
   app.innerHTML = `
     <section class="v-hero">
       <div class="v-cover"${D.previews && D.pages > 1 ? ` data-previews="${esc(D.previews)}" data-pages="${D.pages}"` : ''}>${cover}</div>
@@ -158,9 +162,15 @@ function showDoc() {
     ${othersHtml()}
     ${contactHtml(SITE, D.title, D.code)}`;
 
-  // keep that same picture rather than a new copy of it: no second decode, no flicker
+  // keep that same picture rather than a new copy of it: no second decode, no flicker. It takes on this page's details
+  // (if it ever fails, the page's own copy of the picture is asked for instead)
   const fresh = $('.v-cover img');
-  if (arrived && fresh && arrived.getAttribute('src') === fresh.getAttribute('src')) fresh.replaceWith(arrived);
+  if (arrived && fresh && arrived.getAttribute('src') === fresh.getAttribute('src')) {
+    for (const a of [...fresh.attributes]) arrived.setAttribute(a.name, a.value);
+    arrived.removeAttribute('onerror'); arrived.removeAttribute('data-cat');
+    if (early && own) arrived.addEventListener('error', () => { arrived.src = own; }, { once: true });
+    fresh.replaceWith(arrived);
+  }
   if (INTRO && D.cover) import('./scanintro.js').then((m) => m.playIntro({ doc: D, link: linkOf(D.code), hero: $('.v-cover img') })).catch(dropIntro);
   else {
     dropIntro();

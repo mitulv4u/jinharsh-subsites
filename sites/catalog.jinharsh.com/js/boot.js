@@ -18,7 +18,11 @@ async function getList() {
   try { const l = await (await fetch('/hub/catalogs.json')).json(); if (Array.isArray(l)) return l; } catch {}
   return [];
 }
-const getCovers = () => fetch('/hub/covers/covers.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+// (index.html asked for it with the list, before this script arrived: not one after the other)
+const getCovers = async () => {
+  try { const m = await window.COVERS_REQ; if (m && typeof m === 'object') return m; } catch {}
+  return fetch('/hub/covers/covers.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+};
 
 // "2.4 MB" (what the team upload stores) -> bytes
 const bytesOf = (s) => { const m = /([\d.]+)\s*(KB|MB|GB)/i.exec(String(s || '')); return m ? Math.round(+m[1] * { KB: 1024, MB: 1048576, GB: 1073741824 }[m[2].toUpperCase()]) : null; };
