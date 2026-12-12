@@ -1,0 +1,54 @@
+[
+  {
+    "partNo": "HCFS200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Flanged Block (PPU200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: F4BSXR, FY-WF, HCFS200, RCJ"
+  },
+  {
+    "partNo": "HCFTS200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Flanged Block (PPU200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: F2BSXR, FYT-WF, HCFTS200, RCJT"
+  },
+  {
+    "partNo": "HCLP200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Pillow Block",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BSXRB, SYH-WF, HCLP200, RAK"
+  },
+  {
+    "partNo": "HCP200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Pillow Block",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BSXR, SY-WF, HCP200, RAS"
+  }
+]

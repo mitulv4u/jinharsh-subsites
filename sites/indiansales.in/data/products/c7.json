@@ -1,0 +1,38 @@
+[
+  {
+    "partNo": "C-7862-C",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "5",
+    "od": "10.5",
+    "width": "2.812",
+    "cLoad": "91200",
+    "c0Load": "1110000",
+    "weight": "-",
+    "Sub-type": "TTHDFLSA",
+    "Bore (d)": "5",
+    "O.D. (D)": "10.5",
+    "Width (T)": "2.812",
+    "Static Axial Load Rating (Ca0)": "1110000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "91200"
+  },
+  {
+    "partNo": "C-7964-C",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "11",
+    "od": "23.75",
+    "width": "5.375",
+    "cLoad": "568000",
+    "c0Load": "8700000",
+    "weight": "-",
+    "Sub-type": "TTHDFL",
+    "Bore (d)": "11",
+    "O.D. (D)": "23.75",
+    "Width (T)": "5.375",
+    "Static Axial Load Rating (Ca0)": "8700000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "568000"
+  }
+]

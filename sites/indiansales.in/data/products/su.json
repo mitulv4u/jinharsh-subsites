@@ -1,0 +1,54 @@
+[
+  {
+    "partNo": "SUCF200-PBT",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Klean-Gard (KLFSS200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: F4BSCEZ, SUCF200-PBT, KCJ F - Bolts"
+  },
+  {
+    "partNo": "SUCFB200-PBT",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Klean-Gard (KLFBSS200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: FBSCEZ, SUCFB200-PBT B"
+  },
+  {
+    "partNo": "SUCFT200-PBT",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Klean-Gard (KLFXSS200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: F2BSCEZ, SUCFT200-PBT, KCJT H W"
+  },
+  {
+    "partNo": "SUCP200-PBT",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Klean-Gard (KLPSS200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BSCEZ, SUCP200-PBT, KAS"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "partNo": "M959442 / M959410 / M959410EB",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "304.8",
+    "od": "499.948",
+    "width": "203.2",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "1.17",
+    "Factor Y": "1.17"
+  },
+  {
+    "partNo": "M919048 / M919010D",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "3.54",
+    "od": "7.479",
+    "width": "3.38",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  },
+  {
+    "partNo": "M903345 M903310",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "41.275",
+    "od": "92.075",
+    "width": "26.195",
+    "cLoad": "101000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.83",
+    "Factor Y": "0.72"
+  },
+  {
+    "partNo": "M959442 M959410",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "304.8",
+    "od": "499.948",
+    "width": "101.6",
+    "cLoad": "1340000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "1.17",
+    "Factor Y": "0.51"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "partNo": "KS10",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (SC3307)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "10 ZS10 KS10 MS10 GS10 TC10 SC10 ML4* AK10215"
+  },
+  {
+    "partNo": "KS11",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (AK11303)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "11 ZS11 KS11 MS11 GS11 TC11 SC11 SC3315 ML4 AK11307"
+  }
+]

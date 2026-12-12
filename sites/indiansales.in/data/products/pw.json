@@ -1,0 +1,41 @@
+[
+  {
+    "partNo": "PWB-SCM-85M",
+    "brand": "Dodge",
+    "category": "Mounted ball bearing",
+    "type": "Pillow Block Wide (Set Screw)",
+    "bore": "85",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Stock Number": "125935",
+    "Series": "SCM",
+    "Series Description": "Set Screw, Medium Duty",
+    "Housing Code": "PWB",
+    "Shaft Size": "85 mm",
+    "Material": "Cast Iron",
+    "Lubrication": "No.2 Lithium Complex Grease",
+    "Sealed for Life (-NL)": "No"
+  },
+  {
+    "partNo": "PWB-SCM-85M-NL",
+    "brand": "Dodge",
+    "category": "Mounted ball bearing",
+    "type": "Pillow Block Wide (Set Screw)",
+    "bore": "85",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Series": "SCM",
+    "Series Description": "Set Screw, Medium Duty",
+    "Housing Code": "PWB",
+    "Shaft Size": "85 mm",
+    "Material": "Cast Iron",
+    "Lubrication": "No.2 Lithium Complex Grease",
+    "Sealed for Life (-NL)": "Yes"
+  }
+]

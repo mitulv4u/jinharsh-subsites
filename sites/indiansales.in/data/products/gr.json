@@ -1,0 +1,54 @@
+[
+  {
+    "partNo": "GRF200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Flanged Block (PPU200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: F4BDL, GRF200, SF-T"
+  },
+  {
+    "partNo": "GRFT200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Pillow Block (PPU200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: F2BDL, GRFT200, SFT-T"
+  },
+  {
+    "partNo": "GRP200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Ball Bearings Pillow Blocks",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BDL, GRP200, NP-T"
+  },
+  {
+    "partNo": "GRT200",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Take-up Block (FRW200, FRWG200)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: WSTUDL, GRT200, ST-T W"
+  }
+]

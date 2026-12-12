@@ -1,0 +1,25 @@
+[
+  {
+    "partNo": "S8K",
+    "brand": "Timken",
+    "category": "Ball Bearings",
+    "type": "Radial Extra Small",
+    "bore": "19.05",
+    "od": "41.275",
+    "width": "7.92",
+    "cLoad": "10.4",
+    "c0Load": "4.4",
+    "weight": "0.05",
+    "Part number": "S8K",
+    "product type": "Radial Extra Small",
+    "d (MM) - Bore": "19.05",
+    "D (MM) - Outer Diameter": "41.275",
+    "B (MM) - Width": "7.92",
+    "C0 (N) - Static Load": "4400",
+    "CE (N) - Extended Dynamic Load": "10400",
+    "Mass (KG)": "0.05",
+    "Dynamic Load Rating C (KN)": "10.4",
+    "Static Load Rating C0 (KN)": "4.4",
+    "Subcategory": "Radial Extra Small"
+  }
+]

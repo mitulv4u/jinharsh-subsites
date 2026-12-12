@@ -1,0 +1,82 @@
+[
+  {
+    "partNo": "08118 / 08231D",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "1.1811",
+    "od": "2.717",
+    "width": "1.8126",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  },
+  {
+    "partNo": "08125 / 08231D",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "1.1895",
+    "od": "2.5",
+    "width": "1.8125",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  },
+  {
+    "partNo": "08118 08231",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "30.162",
+    "od": "58.738",
+    "width": "14.684",
+    "cLoad": "31700.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.47",
+    "Factor Y": "1.27"
+  },
+  {
+    "partNo": "08118 08237",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "30.162",
+    "od": "58.788",
+    "width": "14.684",
+    "cLoad": "31700.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.47",
+    "Factor Y": "1.27"
+  },
+  {
+    "partNo": "08125 08231",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "31.75",
+    "od": "58.738",
+    "width": "14.684",
+    "cLoad": "31700.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.47",
+    "Factor Y": "1.27"
+  },
+  {
+    "partNo": "08125 08231-B",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "31.75",
+    "od": "58.738",
+    "width": "6.736",
+    "cLoad": "31700.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.47",
+    "Factor Y": "1.27"
+  }
+]

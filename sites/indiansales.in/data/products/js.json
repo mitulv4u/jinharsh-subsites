@@ -1,0 +1,16 @@
+[
+  {
+    "partNo": "JS-3549A JS-3510",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (J-Line)",
+    "bore": "35.0",
+    "od": "70.0",
+    "width": "24.0",
+    "cLoad": "66600.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.55",
+    "Factor Y": "1.1"
+  }
+]

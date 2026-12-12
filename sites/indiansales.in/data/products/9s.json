@@ -1,0 +1,31 @@
+[
+  {
+    "partNo": "9S",
+    "brand": "Dodge",
+    "category": "Dodge couplings",
+    "type": "Dodge Coupling",
+    "bore": "19",
+    "od": "65",
+    "width": "132",
+    "cLoad": "2.24",
+    "c0Load": "214",
+    "weight": "4.13",
+    "Coupling Size": "9S",
+    "Min. Bore (mm)": "19",
+    "Max. Bore (mm)": "65",
+    "EPDM/Neo kW/100": "2.24",
+    "EPDM/Neo Torque (N-m)": "214",
+    "Hytrel kW/100": "9",
+    "Hytrel Torque (N-m)": "859",
+    "Max RPM": "4000",
+    "A (mm)": "155",
+    "B (mm)": "132",
+    "C (mm)": "97",
+    "D (mm)": "62",
+    "E (mm)": "33",
+    "X (mm)": "46",
+    "Mass (kg)": "4.13",
+    "Inertia (kg-m\u00b2)": "0.027",
+    "source_sheet": "D-Flex Type S Ratings"
+  }
+]

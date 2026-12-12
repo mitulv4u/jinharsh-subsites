@@ -1,0 +1,20 @@
+[
+  {
+    "partNo": "V-463-A",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "9.25",
+    "od": "21.5",
+    "width": "6",
+    "cLoad": "519000",
+    "c0Load": "6950000",
+    "weight": "-",
+    "Sub-type": "TTHDFL",
+    "Bore (d)": "9.25",
+    "O.D. (D)": "21.5",
+    "Width (T)": "6",
+    "Static Axial Load Rating (Ca0)": "6950000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "519000"
+  }
+]

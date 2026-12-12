@@ -1,0 +1,30 @@
+[
+  {
+    "partNo": "XGA33210 YSA33210R",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "40.0",
+    "od": "95.0",
+    "width": "10.0",
+    "cLoad": "154000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.41",
+    "Factor Y": "1.45"
+  },
+  {
+    "partNo": "XGB-33212 Y33212R",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "55.0",
+    "od": "110.0",
+    "width": "16.0",
+    "cLoad": "234000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.4",
+    "Factor Y": "1.48"
+  }
+]

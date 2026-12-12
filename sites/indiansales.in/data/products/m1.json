@@ -1,0 +1,44 @@
+[
+  {
+    "partNo": "M12649 M12610",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "21.43",
+    "od": "50.005",
+    "width": "17.526",
+    "cLoad": "52200.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.28",
+    "Factor Y": "2.16"
+  },
+  {
+    "partNo": "M12648 M12610",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "22.225",
+    "od": "50.005",
+    "width": "17.526",
+    "cLoad": "52200.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.28",
+    "Factor Y": "2.16"
+  },
+  {
+    "partNo": "M12648A M12610",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "22.225",
+    "od": "50.005",
+    "width": "17.526",
+    "cLoad": "52200.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.28",
+    "Factor Y": "2.16"
+  }
+]

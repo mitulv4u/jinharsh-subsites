@@ -1,0 +1,31 @@
+[
+  {
+    "partNo": "8S",
+    "brand": "Dodge",
+    "category": "Dodge couplings",
+    "type": "Dodge Coupling",
+    "bore": "16",
+    "od": "55",
+    "width": "116",
+    "cLoad": "1.4",
+    "c0Load": "134",
+    "weight": "2.45",
+    "Coupling Size": "8S",
+    "Min. Bore (mm)": "16",
+    "Max. Bore (mm)": "55",
+    "EPDM/Neo kW/100": "1.4",
+    "EPDM/Neo Torque (N-m)": "134",
+    "Hytrel kW/100": "5.7",
+    "Hytrel Torque (N-m)": "543",
+    "Max RPM": "4750",
+    "A (mm)": "133",
+    "B (mm)": "116",
+    "C (mm)": "83",
+    "D (mm)": "52",
+    "E (mm)": "29",
+    "X (mm)": "38",
+    "Mass (kg)": "2.45",
+    "Inertia (kg-m\u00b2)": "0.012",
+    "source_sheet": "D-Flex Type S Ratings"
+  }
+]
