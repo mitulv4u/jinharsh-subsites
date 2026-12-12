@@ -23,7 +23,7 @@ $descriptions = [
 $title = $titles[$page] ?? 'Rolltech Inc.';
 $description = $descriptions[$page] ?? 'Rolltech Inc. — authorized Dodge distributor and Groz tools partner in Surat, Gujarat.';
 
-$RT_V = '20261207i1'; // bump when assets/rt.css or assets/rt.js change
+$RT_V = '20261208m2'; // bump when assets/rt.css or assets/rt.js change
 
 $nav = [
   'catalog' => 'Products',
