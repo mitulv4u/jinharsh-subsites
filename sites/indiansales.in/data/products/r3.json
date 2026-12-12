@@ -1,0 +1,27 @@
+[
+  {
+    "partNo": "R3209E3",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Replacement Insert (WG200, WBG200)",
+    "bore": "15.08",
+    "od": "30.162",
+    "width": "57.94",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "0.6",
+    "Specifications": "45.00 R3209E3 \u0394 W209PPB2 3 85.0000 30.1620 45.0000 15.080 30.1620 57.940 0.60"
+  },
+  {
+    "partNo": "R-3355-A",
+    "brand": "Timken",
+    "category": "Thrust bearing (Screwdown Bearings)",
+    "type": "Thrust bearing (Screwdown Bearings)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  }
+]

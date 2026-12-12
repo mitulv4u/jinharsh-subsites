@@ -1,0 +1,23 @@
+[
+  {
+    "partNo": "B-3653-B",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Cylindrical (TP))",
+    "type": "Thrust Bearings (Thrust Cylindrical (TP))",
+    "bore": "20.752",
+    "od": "25.005",
+    "width": "1.75",
+    "cLoad": "218120",
+    "c0Load": "2423100",
+    "weight": "-",
+    "Bore (d)": "20.752",
+    "O.D. (D)": "25.005",
+    "Width (T)": "1.75",
+    "Bearing Width (T1)": "0.438",
+    "Large Bore I.D. (d1)": "20.752",
+    "Small Diameter O.D. (E1)": "25.005",
+    "Static Axial Load Rating (Ca0)": "2423100",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "218120",
+    "Limiting Speed": "630"
+  }
+]

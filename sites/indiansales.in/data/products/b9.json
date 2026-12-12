@@ -1,0 +1,35 @@
+[
+  {
+    "partNo": "B-9054-C",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Cylindrical (TP))",
+    "type": "Thrust Bearings (Thrust Cylindrical (TP))",
+    "bore": "22.5197",
+    "od": "30.0394",
+    "width": "4.5276",
+    "cLoad": "809300",
+    "c0Load": "2888000",
+    "weight": "-",
+    "Bore (d)": "22.5197",
+    "O.D. (D)": "30.0394",
+    "Width (T)": "4.5276",
+    "Bearing Width (T1)": "1.24",
+    "Large Bore I.D. (d1)": "22.52",
+    "Small Diameter O.D. (E1)": "30.039",
+    "Static Axial Load Rating (Ca0)": "2888000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "809300",
+    "Limiting Speed": "570"
+  },
+  {
+    "partNo": "B-9122-A",
+    "brand": "Timken",
+    "category": "Thrust bearing (Screwdown Bearings)",
+    "type": "Thrust bearing (Screwdown Bearings)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  }
+]

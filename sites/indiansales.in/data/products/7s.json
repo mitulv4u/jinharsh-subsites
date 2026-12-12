@@ -1,0 +1,31 @@
+[
+  {
+    "partNo": "7S",
+    "brand": "Dodge",
+    "category": "Dodge couplings",
+    "type": "Dodge Coupling",
+    "bore": "13",
+    "od": "48",
+    "width": "100",
+    "cLoad": "0.9",
+    "c0Load": "82",
+    "weight": "1.49",
+    "Coupling Size": "7S",
+    "Min. Bore (mm)": "13",
+    "Max. Bore (mm)": "48",
+    "EPDM/Neo kW/100": "0.9",
+    "EPDM/Neo Torque (N-m)": "82",
+    "Hytrel kW/100": "3.43",
+    "Hytrel Torque (N-m)": "325",
+    "Max RPM": "5250",
+    "A (mm)": "118",
+    "B (mm)": "100",
+    "C (mm)": "71",
+    "D (mm)": "47",
+    "E (mm)": "25",
+    "X (mm)": "33",
+    "Mass (kg)": "1.49",
+    "Inertia (kg-m\u00b2)": "0.0055",
+    "source_sheet": "D-Flex Type S Ratings"
+  }
+]

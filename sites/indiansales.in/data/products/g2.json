@@ -1,0 +1,20 @@
+[
+  {
+    "partNo": "G-2308-B",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "14",
+    "od": "24.5",
+    "width": "4.5625",
+    "cLoad": "419000",
+    "c0Load": "5950000",
+    "weight": "-",
+    "Sub-type": "TTHD",
+    "Bore (d)": "14",
+    "O.D. (D)": "24.5",
+    "Width (T)": "4.5625",
+    "Static Axial Load Rating (Ca0)": "5950000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "419000"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "partNo": "G62MSA",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Mounting (FRW200, FRWG200)",
+    "bore": "0.104",
+    "od": "0.011",
+    "width": "0.104",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "1100.0",
+    "Specifications": "G62MSA 0.104 0.011 0.104 1,100"
+  },
+  {
+    "partNo": "G62MSA3",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Mounting (FRW200, FRWG200)",
+    "bore": "0.134",
+    "od": "0.0",
+    "width": "0.044",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "1400.0",
+    "Specifications": "G62MSA3 0.134 0 0.044 1,400"
+  },
+  {
+    "partNo": "G62MSB",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Mounting (FRW200, FRWG200)",
+    "bore": "0.104",
+    "od": "0.011",
+    "width": "0.104",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "1100.0",
+    "Specifications": "G62MSB 0.104 0.011 0.104 1,100"
+  },
+  {
+    "partNo": "G62MSB3",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Mounting (FRW200, FRWG200)",
+    "bore": "0.134",
+    "od": "0.0",
+    "width": "0.044",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "1400.0",
+    "Specifications": "G62MSB3 0.134 0 0.044 1,400"
+  }
+]

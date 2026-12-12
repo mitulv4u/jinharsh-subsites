@@ -1,0 +1,70 @@
+[
+  {
+    "partNo": "H852849 / H852810 / H852810EB",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "266.7",
+    "od": "444.5",
+    "width": "241.3",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.58",
+    "Factor Y": "1.17"
+  },
+  {
+    "partNo": "H852849 / H852810 / H852849XA / H852810EA",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  },
+  {
+    "partNo": "H816249 H816210",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "77.788",
+    "od": "164.975",
+    "width": "49.5",
+    "cLoad": "352000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.51",
+    "Factor Y": "1.17"
+  },
+  {
+    "partNo": "H852849 H852810",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "266.7",
+    "od": "444.5",
+    "width": "120.65",
+    "cLoad": "1820000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.58",
+    "Factor Y": "1.04"
+  },
+  {
+    "partNo": "H859049 H859010",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "314.325",
+    "od": "495.3",
+    "width": "120.65",
+    "cLoad": "1960000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.58",
+    "Factor Y": "1.04"
+  }
+]

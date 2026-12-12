@@ -1,96 +1,77 @@
-<!DOCTYPE html>
-<html lang="en-IN">
-
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Industries We Serve | Indian Sales</title>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/logo-48x48.png" sizes="48x48" type="image/png">
-    <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
-    <link rel="icon" href="/favicon-192x192.png" sizes="192x192" type="image/png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    </noscript>
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    </noscript>
-    <link rel="stylesheet" href="./css/variables.css?v=1.4">
-    <link rel="stylesheet" href="./css/styles.css?v=1.7">
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" href="./logo-48x48.png" sizes="48x48" type="image/png">
+    <link rel="icon" href="./logo-192x192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <meta property="og:image" content="https://www.indiansales.in/logo-512x512.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/variables.css?v=1.3">
+    <link rel="stylesheet" href="./css/styles.css?v=3.2">
+    <script src="./js/security.js"></script>
 </head>
-
 <body class="glass-mode">
     <!-- Honeypot link/trap -->
-    <a href="/admin/login" class="honey-link" style="display: none; position: absolute; left: -9999px;"
-        aria-hidden="true" tabindex="-1">Admin Login</a>
+    <a href="/admin/login" class="honey-link" style="display: none; position: absolute; left: -9999px;" aria-hidden="true">Admin Login</a>
 
     <!-- Header -->
     <header class="header">
         <div class="container nav-container">
-            <a href="index.html" class="logo" aria-label="Indian Sales Home">
+            <a href="index.html" class="logo">
                 <div class="logo-chip">
-                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img" fetchpriority="high" decoding="async">
+                    <img src="./logo.png" alt="Indian Sales" class="logo-img">
                 </div>
             </a>
-            <nav class="desktop-nav" aria-label="Main Navigation">
+            <nav class="desktop-nav">
                 <ul class="nav-links">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
                     <li><a href="products.html" class="nav-link">Products</a></li>
                     <li><a href="brands.html" class="nav-link">Brands</a></li>
-                    <li><a href="industries.html" class="nav-link active">Industries</a></li>
+                    <li><a href="industries.html" class="nav-link">Industries</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
             <div class="header-contact">
-                <a href="mailto:internationalteam@indiansales.in" class="header-contact-item">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>Email Us</span>
-                </a>
+                <a href="contact.html" class="header-contact-item header-contact-mobile-only"><i class="fa-solid fa-phone"></i><span>Contact</span></a>
             </div>
-            <button class="mobile-menu-btn" aria-label="Open Navigation Menu"><i class="fa-solid fa-bars" aria-hidden="true"></i> <span>MENU</span></button>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i> <span>MENU</span></button>
         </div>
     </header>
 
-    <!-- Mobile Nav Drawer -->
-    <div class="nav-drawer" aria-hidden="true">
-        <div class="drawer-header">
-            <div class="logo-chip">
-                <img src="./logo.webp" width="700" height="427" alt="Indian Sales" class="logo-img" loading="lazy" decoding="async">
-            </div>
-            <button class="close-menu-btn" aria-label="Close Navigation Menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span>CLOSE</span></button>
-        </div>
-        <ul class="drawer-links">
-            <li><a href="index.html" class="drawer-link">Home</a></li>
-            <li><a href="about.html" class="drawer-link">About</a></li>
-            <li><a href="products.html" class="drawer-link">Products</a></li>
-            <li><a href="brands.html" class="drawer-link">Brands</a></li>
-            <li><a href="industries.html" class="drawer-link active">Industries</a></li>
-            <li><a href="contact.html" class="drawer-link">Contact</a></li>
-        </ul>
-        <div class="drawer-contact">
-            <a href="mailto:internationalteam@indiansales.in" class="drawer-contact-item"><i
-                    class="fa-solid fa-envelope" aria-hidden="true"></i> internationalteam@indiansales.in</a>
-            <a href="https://www.linkedin.com/company/indian-sales/" class="drawer-contact-item" target="_blank" rel="noopener noreferrer"><i
-                    class="fa-brands fa-linkedin" aria-hidden="true"></i> Follow us on LinkedIn</a>
-        </div>
-    </div>
+    <!-- Apple iOS-Style Mobile Bottom Tab Bar -->
+    <nav class="ios-tab-bar" aria-label="Mobile Navigation">
+        <a href="index.html" class="ios-tab-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="about.html" class="ios-tab-item">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>About</span>
+        </a>
+        <a href="products.html" class="ios-tab-item">
+            <i class="fa-solid fa-gears"></i>
+            <span>Products</span>
+        </a>
+        <a href="brands.html" class="ios-tab-item">
+            <i class="fa-solid fa-award"></i>
+            <span>Brands</span>
+        </a>
+        <a href="industries.html" class="ios-tab-item active">
+            <i class="fa-solid fa-industry"></i>
+            <span>Industries</span>
+        </a>
+    </nav>
 
     <!-- Page Header -->
-    <section class="section page-header-banner"
-        style="background-color: var(--color-navy); color: var(--color-white); text-align: center;">
+    <section class="section page-header-banner" style="background-color: var(--color-navy); color: var(--color-white); text-align: center;">
         <div class="container">
             <h1 style="color: var(--color-white); margin-bottom: 0.5rem;">Industries We Serve</h1>
-            <p class="page-header-subtitle">Providing reliable mechanical components for the world's toughest
-                environments.</p>
+            <p style="font-size: 20px; opacity: 0.9;">Providing reliable mechanical components for the world's toughest environments.</p>
         </div>
     </section>
 
@@ -98,102 +79,84 @@
     <section class="section">
         <div class="container">
             <div class="industries-grid">
+                
+                 <!-- Cement -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_cement_1777100566227.png" alt="Cement Industry" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Cement</h3>
+                         <p style="margin: 0;">High-load bearings designed to withstand the abrasive conditions of cement production.</p>
+                     </div>
+                 </div>
+ 
+                 <!-- Steel -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_steel_1777100579915.png" alt="Steel Industry" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Steel</h3>
+                         <p style="margin: 0;">Reliable solutions for extreme heat and heavy continuous operations in steel mills.</p>
+                     </div>
+                 </div>
+ 
+                 <!-- Power Plant -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_power_1777100597790.png" alt="Power Plant" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Power Plant</h3>
+                         <p style="margin: 0;">Critical components for turbines, conveyors, and cooling systems in power generation.</p>
+                     </div>
+                 </div>
+ 
+                 <!-- Marine -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_marine_1777100618930.png" alt="Marine Industry" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Marine</h3>
+                         <p style="margin: 0;">Corrosion-resistant bearings and couplings for maritime and offshore applications.</p>
+                     </div>
+                 </div>
+ 
+                 <!-- Textile -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_textile_1777100647362.png" alt="Textile Industry" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Textile</h3>
+                         <p style="margin: 0;">High-speed precision bearings for weaving, spinning, and finishing machinery.</p>
+                     </div>
+                 </div>
+ 
+                 <!-- Mining -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_mining_1777100668687.png" alt="Mining Industry" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Mining</h3>
+                         <p style="margin: 0;">Heavy-duty mounted bearings for crushers, screens, and extraction equipment.</p>
+                     </div>
+                 </div>
+ 
+                 <!-- Pharma -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_pharma_1777100685715.png" alt="Pharma Industry" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Pharma</h3>
+                         <p style="margin: 0;">Clean, reliable components for sensitive pharmaceutical manufacturing processes.</p>
+                     </div>
+                 </div>
+ 
+                 <!-- Manufacturing -->
+                 <div class="card" style="padding: 0; overflow: hidden;">
+                     <img src="./assets/industry_manufacturing_1777100703902.png" alt="General Manufacturing" style="width: 100%; object-fit: cover;">
+                     <div style="padding: 16px;">
+                         <h3>Manufacturing</h3>
+                         <p style="margin: 0;">Standardized parts for a wide range of industrial automation and production lines.</p>
+                     </div>
+                 </div>
+ 
+             </div>
 
-                <!-- Cement -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_cement_1777100566227.webp" width="560" height="560" alt="Cement Industry"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Cement</h2>
-                        <p style="margin: 0;">High-load bearings designed to withstand the abrasive conditions of cement
-                            production.</p>
-                    </div>
-                </div>
-
-                <!-- Steel -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_steel_1777100579915.webp" width="560" height="560" alt="Steel Industry"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Steel</h2>
-                        <p style="margin: 0;">Reliable solutions for extreme heat and heavy continuous operations in
-                            steel mills.</p>
-                    </div>
-                </div>
-
-                <!-- Power Plant -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_power_1777100597790.webp" width="560" height="560" alt="Power Plant"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Power Plant</h2>
-                        <p style="margin: 0;">Critical components for turbines, conveyors, and cooling systems in power
-                            generation.</p>
-                    </div>
-                </div>
-
-                <!-- Marine -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_marine_1777100618930.webp" width="560" height="560" alt="Marine Industry"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Marine</h2>
-                        <p style="margin: 0;">Corrosion-resistant bearings and couplings for maritime and offshore
-                            applications.</p>
-                    </div>
-                </div>
-
-                <!-- Textile -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_textile_1777100647362.webp" width="560" height="560" alt="Textile Industry"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Textile</h2>
-                        <p style="margin: 0;">High-speed precision bearings for weaving, spinning, and finishing
-                            machinery.</p>
-                    </div>
-                </div>
-
-                <!-- Mining -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_mining_1777100668687.webp" width="560" height="560" alt="Mining Industry"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Mining</h2>
-                        <p style="margin: 0;">Heavy-duty mounted bearings for crushers, screens, and extraction
-                            equipment.</p>
-                    </div>
-                </div>
-
-                <!-- Pharma -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_pharma_1777100685715.webp" width="560" height="560" alt="Pharma Industry"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Pharma</h2>
-                        <p style="margin: 0;">Clean, reliable components for sensitive pharmaceutical manufacturing
-                            processes.</p>
-                    </div>
-                </div>
-
-                <!-- Manufacturing -->
-                <div class="card" style="padding: 0; overflow: hidden;">
-                    <img src="./assets/industry_manufacturing_1777100703902.webp" width="560" height="560" alt="General Manufacturing"
-                        loading="lazy" decoding="async" style="width: 100%; object-fit: cover;">
-                    <div style="padding: 16px;">
-                        <h2>Manufacturing</h2>
-                        <p style="margin: 0;">Standardized parts for a wide range of industrial automation and
-                            production lines.</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="industries-cta-banner"
-                style="margin-top: 3rem; background-color: var(--color-navy); padding: 32px; border-radius: 12px; text-align: center; color: var(--color-white);">
+            <div style="margin-top: 3rem; background-color: var(--color-navy); padding: 32px; border-radius: 8px; text-align: center; color: var(--color-white);">
                 <h2 style="color: var(--color-white);">Expert Solutions for Every Industry</h2>
-                <p style="margin-bottom: 1.5rem;">Contact our technical team for application-specific recommendations.
-                </p>
+                <p style="margin-bottom: 1.5rem;">Contact our technical team for application-specific recommendations.</p>
                 <a href="contact.html" class="btn btn-gold">Send Inquiry</a>
             </div>
         </div>
@@ -204,13 +167,11 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <img src="./logo.webp" width="700" height="427" alt="Indian Sales Logo" loading="lazy" decoding="async"
-                        style="max-width: 120px; height: auto; margin-bottom: 1rem; filter: brightness(0) invert(1);">
-                    <p style="font-size: 16px;">Your reliable partner for top-quality bearings and power transmission
-                        solutions. Empowering industries globally with 35+ years of excellence.</p>
+                    <img src="./logo.png" alt="Indian Sales Logo" style="max-width: 120px; margin-bottom: 1rem; filter: brightness(0) invert(1);">
+                    <p style="font-size: 16px;">Your reliable partner for top-quality bearings and power transmission solutions. Empowering industries globally with 35+ years of excellence.</p>
                 </div>
                 <div class="footer-col">
-                    <p class="footer-title">Quick Links</p>
+                    <h4>Quick Links</h4>
                     <ul class="footer-links">
                         <li><a href="about.html" class="footer-link">About Us</a></li>
                         <li><a href="products.html" class="footer-link">Products</a></li>
@@ -220,15 +181,14 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <p class="footer-title">Contact</p>
+                    <h4>Contact</h4>
                     <div class="footer-contact-item">34, Nagdevi Street, 2nd Floor, Mumbai 400003</div>
 
                     <div class="footer-contact-item">✉️ internationalteam@indiansales.in</div>
                 </div>
                 <div class="footer-col">
-                    <p class="footer-title">Connect</p>
-                    <a href="https://www.linkedin.com/company/indian-sales/" class="footer-link" target="_blank" rel="noopener noreferrer">Follow
-                        us on LinkedIn</a>
+                    <h4>Connect</h4>
+                    <a href="https://www.linkedin.com/company/indian-sales/" class="footer-link" target="_blank">Follow us on LinkedIn</a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -237,8 +197,7 @@
         </div>
     </footer>
 
-    <script src="./js/script.js?v=1.3" defer></script>
-    <script src="./js/animations.js?v=1.2" defer></script>
+    <script src="./js/script.js"></script>
 </body>
-
 </html>
+

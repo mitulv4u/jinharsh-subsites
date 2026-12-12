@@ -1,0 +1,93 @@
+[
+  {
+    "partNo": "TC10",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (SC3307)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "10 ZS10 KS10 MS10 GS10 TC10 SC10 ML4* AK10215"
+  },
+  {
+    "partNo": "TC11",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (AK11303)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "11 ZS11 KS11 MS11 GS11 TC11 SC11 SC3315 ML4 AK11307"
+  },
+  {
+    "partNo": "TC12Y",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (AK11308)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "12 ZS12Y - MS12Y GS12 TC12Y SC12Y - ML4 AK12315Y"
+  },
+  {
+    "partNo": "TC13",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (AK13403)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "13 ZS13 - MS13 GS13 TC13 SC13 - ML4"
+  },
+  {
+    "partNo": "TC14NEW",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (AK14415)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "14 ZS14NEW - MS14 - TC14NEW SC14 - ML4"
+  },
+  {
+    "partNo": "TC15NEW",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (AK15503)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "15 ZS15NEW - MS15 - TC15NEW SC15 - ML4"
+  },
+  {
+    "partNo": "TC16NEW",
+    "brand": "Rexnord",
+    "category": "Spherical Roller Bearings",
+    "type": "Sleeve (AK16515)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "16 ZS16NEW - MS16 - TC16NEW SC16 - ML4 AK16600"
+  }
+]

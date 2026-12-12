@@ -1,0 +1,44 @@
+[
+  {
+    "partNo": "B-7976-C",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "184.15",
+    "od": "406.4",
+    "width": "203.2",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "157.4"
+  },
+  {
+    "partNo": "B-7976-C",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "7.25",
+    "od": "16",
+    "width": "8",
+    "cLoad": "308000",
+    "c0Load": "3380000",
+    "weight": "-",
+    "Sub-type": "TTHDFLSA",
+    "Bore (d)": "7.25",
+    "O.D. (D)": "16",
+    "Width (T)": "8",
+    "Static Axial Load Rating (Ca0)": "3380000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "308000"
+  },
+  {
+    "partNo": "B-7461-B",
+    "brand": "Timken",
+    "category": "Thrust bearing (Screwdown Bearings)",
+    "type": "Thrust bearing (Screwdown Bearings)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "partNo": "S5K",
+    "brand": "Timken",
+    "category": "Ball Bearings",
+    "type": "Radial Ball Bearing - Open Type",
+    "bore": "12.7",
+    "od": "28.575",
+    "width": "6.35",
+    "cLoad": "5.6",
+    "c0Load": "2.24",
+    "weight": "0.018",
+    "Part number": "S5K",
+    "product type": "Radial Ball Bearing - Open Type",
+    "d (MM) - Bore": "12.7",
+    "D (MM) - Outer Diameter": "28.575",
+    "B (MM) - Width": "6.35",
+    "C0 (N) - Static Load": "2240",
+    "CE (N) - Extended Dynamic Load": "5600",
+    "Mass (KG)": "0.018",
+    "Dynamic Load Rating C (KN)": "5.6",
+    "Static Load Rating C0 (KN)": "2.24"
+  }
+]

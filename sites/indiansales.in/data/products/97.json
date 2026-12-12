@@ -1,0 +1,44 @@
+[
+  {
+    "partNo": "97500D / 97900",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "127.0",
+    "od": "228.6",
+    "width": "160.338",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.7",
+    "Factor Y": "1.4"
+  },
+  {
+    "partNo": "97472X 97905X",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "120.0",
+    "od": "230.0",
+    "width": "53.975",
+    "cLoad": "376000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.74",
+    "Factor Y": "0.81"
+  },
+  {
+    "partNo": "97500 97900",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "127.0",
+    "od": "228.6",
+    "width": "53.975",
+    "cLoad": "446000.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.74",
+    "Factor Y": "0.81"
+  }
+]

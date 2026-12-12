@@ -1,0 +1,54 @@
+[
+  {
+    "partNo": "VPE100",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Mounting",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BSXV, SY-FM, FHP200-G, VPE100, VAS"
+  },
+  {
+    "partNo": "VPL100",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Pillow Block",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BVSCB, SYH-RM, FHSLP200-G, VPL100, SAK"
+  },
+  {
+    "partNo": "VPLE100",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Pillow Block",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BSXVB, SYH-FM, FHLP200-G, VPLE100, VAK"
+  },
+  {
+    "partNo": "VPS100",
+    "brand": "Rexnord",
+    "category": "Ball Bearings",
+    "type": "Pillow Block",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-",
+    "Specifications": "Interchange: P2BVSC, SY-RM, FHSP200-G, VPS100, SAS"
+  }
+]

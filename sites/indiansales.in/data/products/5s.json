@@ -1,0 +1,43 @@
+[
+  {
+    "partNo": "5S",
+    "brand": "Dodge",
+    "category": "Dodge couplings",
+    "type": "Dodge Coupling",
+    "bore": "13",
+    "od": "32",
+    "width": "71",
+    "cLoad": "0.28",
+    "c0Load": "27",
+    "weight": "0.5",
+    "Coupling Size": "5S",
+    "Min. Bore (mm)": "13",
+    "Max. Bore (mm)": "32",
+    "EPDM/Neo kW/100": "0.28",
+    "EPDM/Neo Torque (N-m)": "27",
+    "Hytrel kW/100": "\u2014",
+    "Hytrel Torque (N-m)": "\u2014",
+    "Max RPM": "7600",
+    "A (mm)": "83",
+    "B (mm)": "71",
+    "C (mm)": "48",
+    "D (mm)": "34",
+    "E (mm)": "19",
+    "X (mm)": "25",
+    "Mass (kg)": "0.5",
+    "Inertia (kg-m\u00b2)": "0.0008",
+    "source_sheet": "D-Flex Type S Ratings"
+  },
+  {
+    "partNo": "(5) Some fields are blank when not applicable for that bearing type (e.g., thrust bearings have no e/Y/K factors).",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (30000 Series)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  }
+]

@@ -1,105 +1,54 @@
 :root {
-    /* --- Apple HIG Refined Color Palette & Industrial Grading --- */
-    --color-primary: #004b8d;
-    /* Signature Precision Navy */
-    --color-navy: #004b8d;
-    --color-navy-deep: #002e56;
-    --color-navy-gradient: linear-gradient(135deg, #004b8d 0%, #002d54 100%);
-
-    --color-secondary: #ea580c;
-    /* Apple-tuned warm precision orange */
-    --color-orange: #ea580c;
-    --color-orange-pill: #c2410c;
-    --color-orange-hover: #c2410c;
-    --color-orange-text: #c2410c;
-    --color-orange-glow: rgba(234, 88, 12, 0.16);
-    --color-gold: var(--color-orange);
-    --color-gold-light: rgba(234, 88, 12, 0.08);
-    --color-peach-light: #fff7ed;
-
-    /* Natural Canvas & Surface Hierarchy (Eye-soothing) */
+    /* Brand Colors - Redesigned to BearingNet Blue & Orange */
+    --color-primary: #004b8d; /* BearingNet Blue */
+    --color-secondary: #FF6B00; /* More vibrant orange */
+    
+    /* UI Design Tokens */
+    --color-header-bg: #abc9e2;
+    --color-orange-pill: #FF6B00;
+    --color-peach-light: #ffede3;
+    
+    /* Semantic Color Aliases */
+    --color-navy: var(--color-primary);
+    --color-gold: var(--color-secondary);
+    --color-gold-light: rgba(255, 107, 0, 0.08);
+    
+    /* Neutral Palette */
     --color-white: #ffffff;
-    --color-bg-canvas: #fbfbfd;
-    /* Apple standard canvas off-white */
     --color-bg-light: #f4f5f8;
-    /* Subtle neutral section contrast */
-    --color-surface-card: #ffffff;
-    --color-border: rgba(15, 23, 42, 0.08);
-    /* Hairline optical border */
-    --color-border-subtle: #e2e8f0;
-    --color-border-active: rgba(234, 88, 12, 0.55);
-    --border-orange-thin: rgba(234, 88, 12, 0.45);
-    --border-orange-hover: rgba(234, 88, 12, 0.78);
-
-    /* Text Hierarchy with WCAG AAA Contrast */
+    --color-canvas: #fbfbfd;
+    --color-border: rgba(0, 75, 141, 0.25);
+    --color-border-accent: rgba(0, 75, 141, 0.45);
+    --color-border-accent-hover: rgba(0, 75, 141, 0.78);
     --color-text-main: #0f172a;
-    /* Slate 900 - High legibility, no harsh pure black */
-    --color-text-body: #334155;
-    /* Slate 700 - Balanced, natural reading contrast */
-    --color-text-muted: #475569;
-    /* Slate 600 - Accessible contrast across white and neutral surfaces */
-    --color-error: #ef4444;
-    --color-success: #10b981;
+    --color-text-muted: #334155;
+    --color-error: #ff3b30;
 
-    /* --- Typography: Apple Human Interface Stack --- */
-    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", -system-ui, system-ui, sans-serif;
-    --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-
+    /* Typography - System-Native Human-Interface Stack */
+    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     --text-xs: 0.75rem;
-    /* 12px */
-    --text-sm: 0.875rem;
-    /* 14px */
-    --text-base: 1.0rem;
-    /* 16px */
-    --text-lg: 1.125rem;
-    /* 18px */
-    --text-xl: 1.25rem;
-    /* 20px */
-    --h1-size: clamp(2.2rem, 4vw, 3.25rem);
-    --h2-size: clamp(1.75rem, 3vw, 2.35rem);
-    --h3-size: 1.45rem;
+    --text-sm: 0.85rem;
+    --text-base: 16px; /* Slightly larger base font for better readability */
+    --h1-size: 2.5rem; /* Larger headings */
+    --h2-size: 2rem;
+    --h3-size: 1.5rem;
+    
+    /* Spacing */
+    --container-padding: 1cm;
+    --section-padding: 4rem;
+    --section-padding-mobile: 2.5rem;
+    --target-height: 48px; /* Slightly taller touch targets */
+    
+    /* Premium Soft Shadows */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
+    --transition-fast: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    --transition-normal: 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
 
-    /* Apple Letter-Spacing (Tracking) Rules */
-    --tracking-tighter: -0.035em;
-    --tracking-tight: -0.02em;
-    --tracking-normal: -0.005em;
-    --tracking-wide: 0.05em;
-    --tracking-widest: 0.1em;
-
-    /* --- Spacing & Touch Metrics --- */
-    --container-padding: 1.5rem;
-    --section-padding: 4.5rem;
-    --section-padding-mobile: 2.75rem;
-    --target-height: 48px;
-
-    /* --- Squircle Radii (Apple Fluid Geometry) --- */
-    --radius-xs: 6px;
-    --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 22px;
-    --radius-xl: 30px;
-    --radius-pill: 9999px;
-
-    /* --- Apple Ambient Diffusion Shadows --- */
-    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.04);
-    --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-    --shadow-hover: 0 14px 36px -4px rgba(0, 75, 141, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
-    --shadow-focus: 0 0 0 4px rgba(234, 88, 12, 0.18);
-
-    /* --- Glassmorphism Surfaces --- */
-    --glass-bg: rgba(255, 255, 255, 0.72);
-    --glass-border: rgba(255, 255, 255, 0.8);
-    --glass-blur: blur(20px) saturate(180%);
-    --glass-shadow: 0 10px 30px 0 rgba(15, 23, 42, 0.06);
-
-    /* --- Apple Motion Curves (GPU Hardware Accelerated) --- */
-    --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
-    /* Natural spring-back easing */
-    --ease-out: cubic-bezier(0, 0, 0.2, 1);
-    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-instant: 150ms var(--ease-apple);
-    --transition-fast: 250ms var(--ease-apple);
-    --transition-normal: 400ms var(--ease-apple);
-    --transition-smooth: 650ms var(--ease-apple);
+    /* Glassmorphism Variables (Globally defined on :root to guarantee resolution) */
+    --glass-bg: rgba(255, 255, 255, 0.85); /* Slightly higher opacity for text readability */
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --glass-blur: blur(20px);
+    --glass-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.08);
 }

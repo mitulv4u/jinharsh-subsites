@@ -1,0 +1,25 @@
+[
+  {
+    "partNo": "S9K",
+    "brand": "Timken",
+    "category": "Ball Bearings",
+    "type": "Radial Extra Small",
+    "bore": "22.225",
+    "od": "47.625",
+    "width": "9.52",
+    "cLoad": "11.0",
+    "c0Load": "4.9",
+    "weight": "0.064",
+    "Part number": "S9K",
+    "product type": "Radial Extra Small",
+    "d (MM) - Bore": "22.225",
+    "D (MM) - Outer Diameter": "47.625",
+    "B (MM) - Width": "9.52",
+    "C0 (N) - Static Load": "4900",
+    "CE (N) - Extended Dynamic Load": "11000",
+    "Mass (KG)": "0.064",
+    "Dynamic Load Rating C (KN)": "11.0",
+    "Static Load Rating C0 (KN)": "4.9",
+    "Subcategory": "Radial Extra Small"
+  }
+]

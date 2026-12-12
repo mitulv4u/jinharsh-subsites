@@ -1,0 +1,32 @@
+[
+  {
+    "partNo": "H-1685-C",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "241.3",
+    "od": "488.899",
+    "width": "152.4",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "162.8"
+  },
+  {
+    "partNo": "H-1685-C",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "9.5",
+    "od": "19.248",
+    "width": "6",
+    "cLoad": "329000",
+    "c0Load": "4240000",
+    "weight": "-",
+    "Sub-type": "TTHDFLSA",
+    "Bore (d)": "9.5",
+    "O.D. (D)": "19.248",
+    "Width (T)": "6",
+    "Static Axial Load Rating (Ca0)": "4240000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "329000"
+  }
+]

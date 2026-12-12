@@ -1,0 +1,25 @@
+[
+  {
+    "partNo": "GE20KRR",
+    "brand": "Timken",
+    "category": "Ball Bearings",
+    "type": "Wide Inner Ring KRR",
+    "bore": "34.13",
+    "od": "43",
+    "width": "32.0",
+    "cLoad": "3.2",
+    "c0Load": "1.4",
+    "weight": "1.8504",
+    "Part number": "GE20KRR",
+    "product type": "Wide Inner Ring KRR",
+    "d (MM) - Bore": "34.13",
+    "D (MM) - Outer Diameter": "43",
+    "B (MM) - Width": "32.0",
+    "C0 (N) - Static Load": "1400",
+    "CE (N) - Extended Dynamic Load": "3200",
+    "Mass (KG)": "1.8504",
+    "Dynamic Load Rating C (KN)": "3.2",
+    "Static Load Rating C0 (KN)": "1.4",
+    "Subcategory": "Wide Inner Ring KRR"
+  }
+]

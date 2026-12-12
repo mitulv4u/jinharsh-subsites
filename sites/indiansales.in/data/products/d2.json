@@ -1,0 +1,38 @@
+[
+  {
+    "partNo": "D-2864-C",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "825.424",
+    "od": "1168.4",
+    "width": "127.0",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "14.2"
+  },
+  {
+    "partNo": "D-2271-C",
+    "brand": "Timken",
+    "category": "Thrust bearing (Screwdown Bearings)",
+    "type": "Thrust bearing (Screwdown Bearings)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  },
+  {
+    "partNo": "D-2272-C",
+    "brand": "Timken",
+    "category": "Thrust bearing (Screwdown Bearings)",
+    "type": "Thrust bearing (Screwdown Bearings)",
+    "bore": "-",
+    "od": "-",
+    "width": "-",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "-"
+  }
+]

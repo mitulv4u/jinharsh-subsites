@@ -1,0 +1,32 @@
+[
+  {
+    "partNo": "P-1739-C",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "304.8",
+    "od": "609.6",
+    "width": "215.9",
+    "cLoad": "-",
+    "c0Load": "-",
+    "weight": "359.6"
+  },
+  {
+    "partNo": "P-1739-C",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "12",
+    "od": "24",
+    "width": "8.5",
+    "cLoad": "586000",
+    "c0Load": "6990000",
+    "weight": "-",
+    "Sub-type": "TTHDFLSA",
+    "Bore (d)": "12",
+    "O.D. (D)": "24",
+    "Width (T)": "8.5",
+    "Static Axial Load Rating (Ca0)": "6990000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "586000"
+  }
+]

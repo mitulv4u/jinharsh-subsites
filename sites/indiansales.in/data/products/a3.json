@@ -1,0 +1,42 @@
+[
+  {
+    "partNo": "A33K5",
+    "brand": "Timken",
+    "category": "Ball Bearings",
+    "type": "Radial Ball Bearing",
+    "bore": "4.762",
+    "od": "12.7",
+    "width": "3.96",
+    "cLoad": "1.43",
+    "c0Load": "0.49",
+    "weight": "0.005",
+    "Part number": "A33K5",
+    "product type": "Radial Ball Bearing",
+    "d (MM) - Bore": "4.762",
+    "D (MM) - Outer Diameter": "12.7",
+    "B (MM) - Width": "3.96",
+    "C0 (N) - Static Load": "490",
+    "CE (N) - Extended Dynamic Load": "1430",
+    "Mass (KG)": "0.005",
+    "Dynamic Load Rating C (KN)": "1.43",
+    "Static Load Rating C0 (KN)": "0.49"
+  },
+  {
+    "partNo": "A-3783-B",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "7.4803",
+    "od": "14",
+    "width": "3.615",
+    "cLoad": "139000",
+    "c0Load": "1960000",
+    "weight": "-",
+    "Sub-type": "TTHD",
+    "Bore (d)": "7.4803",
+    "O.D. (D)": "14",
+    "Width (T)": "3.615",
+    "Static Axial Load Rating (Ca0)": "1960000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "139000"
+  }
+]

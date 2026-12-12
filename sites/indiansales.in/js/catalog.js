@@ -57,101 +57,245 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial Skeleton Loader
     showSkeletons();
 
-    // 2-Tier High-Performance Loading Strategy
-    let isFullDataLoaded = false;
-    let fullDataPromise = null;
+    // Fetch Data
+    const brandsToLoad = [
+        { id: 'gamet', name: 'Gamet' },
+        { id: 'dodge', name: 'Dodge' },
+        { id: 'timken', name: 'Timken' },
+        { id: 'rexnord', name: 'Rexnord', file: 'rexnord_all_products.json' },
+        { id: 'timken_ball', name: 'Timken', file: 'timken_ball_bearings.json' },
+        { id: 'timken_adapt', name: 'Timken', file: 'timken_adapt_bearings.json' },
+        { id: 'timken_ap', name: 'Timken', file: 'timken_ap_bearings.json' },
+        { id: 'timken_cyl', name: 'Timken', file: 'timken_cylindrical_bearings.json' },
+        { id: 'timken_spherical', name: 'Timken', file: 'timken_spherical_bearings.json' },
+        { id: 'timken_thrust', name: 'Timken', file: 'timken_thrust_bearings.json' },
+        { id: 'timken_tapered', name: 'Timken', file: 'timken_tapered_bearings.json' },
+        { id: 'timken_oil', name: 'Timken', file: 'timken_oil_seals.json' },
+        { id: 'dodge_couplings', name: 'Dodge', file: 'dodge_couplings.json' },
+        { id: 'dodge_ip_s2000', name: 'Dodge', file: 'dodge_ip_s2000.json' }
+    ];
 
-    function checkSlugRoute() {
-        if (window.location.pathname.includes('/products/')) {
-            const pathParts = window.location.pathname.split('/products/');
-            if (pathParts.length > 1) {
-                const targetSlug = pathParts[1].replace(/\/+$/, '').toLowerCase();
-                if (targetSlug) {
-                    const matchedProd = allBearings.find(x => x.slug === targetSlug || x.oldSlug === targetSlug);
-                    if (matchedProd) {
-                        openModal(matchedProd);
-                        if (targetSlug !== matchedProd.slug && window.location.protocol !== 'file:') {
-                            try {
-                                history.replaceState(null, '', '/products/' + matchedProd.slug);
-                            } catch(e) {}
-                        }
-                    } else if (!isFullDataLoaded) {
-                        loadFullCatalog().then(() => {
-                            const found = allBearings.find(x => x.slug === targetSlug || x.oldSlug === targetSlug);
-                            if (found) {
-                                openModal(found);
-                            }
-                        });
-                    }
-                }
-            }
-        }
-    }
-
-    function loadFullCatalog() {
-        if (fullDataPromise) return fullDataPromise;
-        fullDataPromise = fetch('./data/catalog_search.json')
-            .then(res => res.json())
-            .then(fullData => {
-                isFullDataLoaded = true;
-                allBearings = fullData;
-                updateCategoryFilter();
-                applyFilters();
-                checkSlugRoute();
-                return fullData;
-            })
-            .catch(err => {
-                console.error('Full catalog load error:', err);
-            });
-        return fullDataPromise;
-    }
-
-    // Tier 1: Instant load of top 100 pre-normalized items (21 KB raw, 1.4 KB gzipped)
-    fetch('./data/catalog_initial.json')
-        .then(response => response.ok ? response.json() : [])
-        .then(initialData => {
-            if (!isFullDataLoaded) {
-                allBearings = initialData;
-
-                // Handle URL Param
-                const urlParams = new URLSearchParams(window.location.search);
-                const brandParam = urlParams.get('brand');
-                if (brandParam) {
-                    brandButtons.forEach(btn => {
-                        if (btn.getAttribute('data-brand').toLowerCase() === brandParam.toLowerCase()) {
-                            setActiveBrand(btn);
-                        }
-                    });
+    const loadPromises = brandsToLoad.map(brand => 
+        fetch(`./data/${brand.file || (brand.id + '_bearings.json')}`)
+            .then(response => response.ok ? response.json() : [])
+            .then(data => data.map(b => {
+                // Normalize keys for Timken Ball & Adapt Bearings
+                if (brand.id === 'timken_ball' || brand.id === 'timken_adapt') {
+                    return {
+                        partNo: b['Part number'] || '-',
+                        type: b['product type'] || (brand.id === 'timken_adapt' ? 'Adapt Bearing' : 'Ball Bearing'),
+                        bore: b['d (MM) - Bore'] || '-',
+                        od: b['D (MM) - Outer Diameter'] || '-',
+                        width: b['B (MM) - Width'] || '-',
+                        cLoad: b['Dynamic Load Rating C (KN)'] || '-',
+                        c0Load: b['Static Load Rating C0 (KN)'] || '-',
+                        weight: b['Mass (KG)'] || '-',
+                        brand: 'Timken',
+                        category: brand.id === 'timken_adapt' ? 'Adapt Bearings' : 'Ball Bearings'
+                    };
                 }
 
-                updateCategoryFilter();
-                applyFilters();
-                checkSlugRoute();
-            }
-        })
-        .catch(err => {
-            console.error('Initial data load error:', err);
+                // Normalize keys for Timken Oil Seals
+                if (brand.id === 'timken_oil') {
+                    return {
+                        partNo: b['Part Number'] || '-',
+                        type: b['Seal Type'] || 'Oil Seal',
+                        bore: b['Shaft Size (mm)'] || '-',
+                        od: b['Outer Diameter (mm)'] || '-',
+                        width: b['Overall Width (mm)'] || '-',
+                        cLoad: '-',
+                        c0Load: '-',
+                        weight: '-',
+                        brand: 'Timken',
+                        category: 'Oil seals',
+                        Material: b['Material'] || '-'
+                    };
+                }
+
+                // Normalize keys for Timken AP Bearings
+                if (brand.id === 'timken_ap') {
+                    return {
+                        partNo: b['Part number'] || '-',
+                        type: b['Class / Product type'] ? `AP Bearing - ${b['Class / Product type']}` : 'AP Bearing',
+                        bore: b['d (MM) - Bore'] || '-',
+                        od: b['D (MM) - Outer Diameter'] || '-',
+                        width: b['C (mm) - Cup Width'] || '-',
+                        cLoad: b['C90 (N) - Radial Dynamic Rating @ 500 RPM, 3000 hr L10'] ? (b['C90 (N) - Radial Dynamic Rating @ 500 RPM, 3000 hr L10'] / 1000).toFixed(1) : '-',
+                        c0Load: b['Static Load Rating C0 (KN)'] || b['C0 (N) - Static Load'] || '-',
+                        weight: b['Mass (kg)'] || '-',
+                        brand: 'Timken',
+                        category: 'AP Bearings'
+                    };
+                }
+
+                // Normalize keys for Timken Cylindrical Bearings
+                if (brand.id === 'timken_cyl') {
+                    return {
+                        partNo: b['Part Number'] || '-',
+                        type: b['Type'] || 'Cylindrical Roller Bearing',
+                        bore: b['Bore (d) mm'] || b['Shaft Dia (Fw) mm'] || b['DUR/DOR F/E mm'] || '-',
+                        od: b['O.D. (D) mm'] || b['O.D. (F) mm'] || '-',
+                        width: b['Width (B) mm'] || b['Width (C/B) mm'] || b['Width (C) mm'] || b['Width mm'] || '-',
+                        cLoad: b['Dynamic Radial Load Rating (C1) N'] ? (b['Dynamic Radial Load Rating (C1) N'] / 1000).toFixed(1) : '-',
+                        c0Load: b['Static Radial Load Rating (C0) N'] ? (b['Static Radial Load Rating (C0) N'] / 1000).toFixed(1) : '-',
+                        weight: '-',
+                        brand: 'Timken',
+                        category: 'Cylindrical Roller Bearings'
+                    };
+                }
+
+                // Normalize keys for Timken Spherical Bearings
+                if (brand.id === 'timken_spherical') {
+                    return {
+                        partNo: b['Part Number'] || '-',
+                        type: 'Spherical Roller Bearing',
+                        bore: b['Bore (d)'] || '-',
+                        od: b['O.D. (D)'] || '-',
+                        width: b['Width (B)'] || '-',
+                        cLoad: '-',
+                        c0Load: '-',
+                        weight: '-',
+                        brand: 'Timken',
+                        category: 'Spherical Bearing'
+                    };
+                }
+
+                // Normalize keys for Timken Thrust Bearings
+                if (brand.id === 'timken_thrust') {
+                    return {
+                        partNo: b['Part Number'] || '-',
+                        type: b['category'] || 'Thrust Bearing',
+                        bore: b['Bore (d)'] || '-',
+                        od: b['O.D. (D)'] || '-',
+                        width: b['Width (T)'] || b['Total Width (T)'] || '-',
+                        cLoad: b['Dynamic Axial Rating - 90M Revs (Ca90)'] || '-',
+                        c0Load: b['Static Axial Load Rating (Ca0)'] || '-',
+                        weight: '-',
+                        brand: 'Timken',
+                        category: 'Thrust bearing'
+                    };
+                }
+
+                // Normalize keys for Timken Tapered Roller Bearings
+                if (brand.id === 'timken_tapered') {
+                    return {
+                        ...b,
+                        partNo: b.partNo || '-',
+                        type: b.type || 'Tapered Roller Bearing',
+                        bore: b.bore || '-',
+                        od: b.od || '-',
+                        width: b.width || '-',
+                        cLoad: b.cLoad || '-',
+                        c0Load: '-',
+                        weight: b.weight || '-',
+                        brand: 'Timken',
+                        category: 'Tapered Roller Bearing'
+                    };
+                }
+                
+                // Normalize keys for Dodge Bearings
+                if (brand.id === 'dodge') {
+                    return {
+                        ...b,
+                        partNo: b['Part Number'] || b.partNo || '-',
+                        type: b['Housing Type'] ? `${b['Housing Type']} (${b['Product Family'] || ''})` : (b.type || 'Mounted Ball Bearing'),
+                        bore: b['Shaft Diameter (mm)'] || b.bore || '-',
+                        od: b.od || '-',
+                        width: b.width || '-',
+                        cLoad: b.cLoad || '-',
+                        c0Load: b.c0Load || '-',
+                        weight: b.weight || '-',
+                        brand: 'Dodge',
+                        category: b.category || 'Mounted ball bearing'
+                    };
+                }
+
+                // Normalize keys for Dodge Couplings
+                if (brand.id === 'dodge_couplings') {
+                    return {
+                        ...b,
+                        partNo: b['Part Number'] || b['Element Size'] || b['Coupling Size'] || '-',
+                        type: b['Type'] || b['Series'] || 'Dodge Coupling',
+                        bore: b['Bore (mm)'] || b['Min. Bore (mm)'] || '-',
+                        od: b['Max. Bore (mm)'] || b['A (mm)'] || '-',
+                        width: b['B (mm)'] || '-',
+                        cLoad: b['kW/100'] || b['EPDM/Neo kW/100'] || '-',
+                        c0Load: b['Torque (N-m)'] || b['EPDM/Neo Torque (N-m)'] || '-',
+                        weight: b['Mass (kg)'] || b['Weight (kg)'] || '-',
+                        brand: 'Dodge',
+                        category: 'Dodge couplings'
+                    };
+                }
+
+                // Normalize keys for Dodge IP & S2000 Bearings
+                if (brand.id === 'dodge_ip_s2000') {
+                    return {
+                        ...b,
+                        partNo: b['Part Number'] || b['Stock Number'] || '-',
+                        type: b['Housing Type'] || b['Description'] || (b.category === 'Dodge S-2000 Bearings' ? 'S-2000 Bearing' : 'IP Bearing'),
+                        bore: b['Shaft (mm)'] || b['Shaft Size (in.)'] || '-',
+                        od: b['B (mm)'] || '-',
+                        width: b['A (mm)'] || '-',
+                        cLoad: b['Dynamic Load Rating C (kN)'] || '-',
+                        c0Load: b['Static Load Rating C0 (kN)'] || '-',
+                        weight: '-',
+                        brand: 'Dodge',
+                        category: b.category || 'Mounted Bearings'
+                    };
+                }
+
+                // General Normalization
+                let normalized = { 
+                    ...b, 
+                    brand: b.Brand || brand.name,
+                    partNo: b.partNo || b['Part Number'] || b['Part number'] || '-',
+                    type: b.type || b['Product Type'] || b['product type'] || b['Category'] || '-',
+                    bore: b.bore || b['Bore'] || b['d (MM) - Bore'] || b['Bore (d)'] || '-',
+                    od: b.od || b['OD'] || b['D (MM) - Outer Diameter'] || b['O.D. (D)'] || '-',
+                    width: b.width || b['Width'] || b['B (MM) - Width'] || b['Width (B)'] || '-',
+                    cLoad: b.cLoad || b['Dynamic Load'] || b['Dynamic Load Rating C (KN)'] || '-',
+                    c0Load: b.c0Load || b['Static Load'] || b['Static Load Rating C0 (KN)'] || '-',
+                    weight: b.weight || b['Weight'] || b['Mass (KG)'] || b['Mass (kg)'] || '-'
+                };
+                
+                return normalized;
+            }))
+            .catch(() => [])
+    );
+
+    Promise.all(loadPromises).then(results => {
+        allBearings = results.flat();
+        
+        // Initial Sort: Timken first, then Dodge, then others
+        const brandOrder = ['Timken', 'Dodge'];
+        allBearings.sort((a, b) => {
+            const indexA = brandOrder.indexOf(a.brand);
+            const indexB = brandOrder.indexOf(b.brand);
+            
+            // If both brands are in our preferred list, sort by their position in brandOrder
+            if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+            // If only brand A is in our list, it comes first
+            if (indexA !== -1) return -1;
+            // If only brand B is in our list, it comes first
+            if (indexB !== -1) return 1;
+            // Otherwise, sort alphabetically by brand name
+            return a.brand.localeCompare(b.brand);
         });
+        
+        // Handle URL Param
+        const urlParams = new URLSearchParams(window.location.search);
+        const brandParam = urlParams.get('brand');
+        if (brandParam) {
+            brandButtons.forEach(btn => {
+                if (btn.getAttribute('data-brand').toLowerCase() === brandParam.toLowerCase()) {
+                    setActiveBrand(btn);
+                }
+            });
+        }
 
-    // Tier 2: Non-blocking background fetch of complete 69,769 products
-    if ('requestIdleCallback' in window) {
-        requestIdleCallback(() => { loadFullCatalog(); }, { timeout: 1500 });
-    } else {
-        setTimeout(loadFullCatalog, 300);
-    }
-
-    // Trigger full data load immediately on user interaction
-    if (searchInput) {
-        searchInput.addEventListener('focus', loadFullCatalog, { once: true });
-        searchInput.addEventListener('input', loadFullCatalog, { once: true });
-    }
-    brandButtons.forEach(btn => {
-        btn.addEventListener('mouseenter', loadFullCatalog, { once: true });
-        btn.addEventListener('click', loadFullCatalog, { once: true });
+        updateCategoryFilter();
+        applyFilters();
     });
-    if (categoryDropdownBtn) {
-        categoryDropdownBtn.addEventListener('click', loadFullCatalog, { once: true });
-    }
 
     // Event Listeners
     let searchTimeout;
@@ -248,28 +392,23 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.innerWidth < 768) {
                 const selectedBrand = btn.getAttribute('data-brand');
                 if (selectedBrand !== 'All') {
-                    // Open the category popover
+                    // Open the dropdown
                     if (categoryDropdown && !categoryDropdown.classList.contains('open')) {
                         categoryDropdown.classList.add('open');
-                        if (categoryDropdownBtn) categoryDropdownBtn.setAttribute('aria-expanded', 'true');
                         const icon = categoryDropdownBtn ? categoryDropdownBtn.querySelector('i') : null;
                         if (icon) icon.style.transform = 'rotate(180deg)';
                     }
                     
-                    // Gently ensure category popover is in view only if offscreen
+                    // Scroll to the category filter group
                     if (categoryFilterGroup) {
-                        const rect = categoryFilterGroup.getBoundingClientRect();
-                        if (rect.top < 68 || rect.bottom > window.innerHeight - 140) {
-                            setTimeout(() => {
-                                categoryFilterGroup.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                            }, 80);
-                        }
+                        setTimeout(() => {
+                            categoryFilterGroup.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 100); // Delay slightly to let DOM update
                     }
                 } else {
                     // Close if "All Brands" is selected
                      if (categoryDropdown && categoryDropdown.classList.contains('open')) {
                         categoryDropdown.classList.remove('open');
-                        if (categoryDropdownBtn) categoryDropdownBtn.setAttribute('aria-expanded', 'false');
                         const icon = categoryDropdownBtn ? categoryDropdownBtn.querySelector('i') : null;
                         if (icon) icon.style.transform = 'rotate(0deg)';
                     }
@@ -314,11 +453,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (categoryDropdownBtn) {
         categoryDropdownBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const isOpen = categoryDropdown.classList.toggle('open');
-            categoryDropdownBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            categoryDropdown.classList.toggle('open');
             const icon = categoryDropdownBtn.querySelector('i');
-            if (icon) {
-                icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (categoryDropdown.classList.contains('open')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
             }
         });
     }
@@ -327,8 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (e) => {
         if (categoryDropdown && categoryDropdown.classList.contains('open') && !categoryDropdown.contains(e.target)) {
             categoryDropdown.classList.remove('open');
-            if (categoryDropdownBtn) categoryDropdownBtn.setAttribute('aria-expanded', 'false');
-            const icon = categoryDropdownBtn ? categoryDropdownBtn.querySelector('i') : null;
+            const icon = categoryDropdownBtn.querySelector('i');
             if (icon) icon.style.transform = 'rotate(0deg)';
         }
     });
@@ -357,9 +496,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (mobileList) {
             mobileList.innerHTML = '';
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < 7; i++) {
                 const div = document.createElement('div');
-                div.className = 'skeleton-card skeleton-card-catalog';
+                div.className = 'skeleton-card';
+                div.style.height = '240px';
                 mobileList.appendChild(div);
             }
         }
@@ -414,18 +554,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // Sort categories alphabetically
             const sortedCategories = Object.keys(categoryCounts).sort();
             
-            sortedCategories.forEach((cat, idx) => {
+            sortedCategories.forEach(cat => {
                 const count = categoryCounts[cat];
-                const cbId = `cat-cb-${idx}-${cat.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`;
                 const label = document.createElement('label');
                 label.className = 'checkbox-item';
-                label.setAttribute('for', cbId);
                 
                 const checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
-                checkbox.id = cbId;
                 checkbox.value = cat;
-                checkbox.setAttribute('aria-label', `${cat} (${count} products)`);
                 checkbox.addEventListener('change', () => {
                     updateDropdownText();
                     currentPage = 1;
@@ -510,12 +646,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderResults() {
-        renderTable();
-        renderMobileCards();
+        if (window.innerWidth < 768) {
+            renderMobileCards();
+        } else {
+            renderTable();
+        }
     }
 
     function getExtraSpecs(b) {
-        const excluded = ['partNo', 'brand', 'subBrand', 'Brand Line', 'bore', 'od', 'width', 'cLoad', 'c0Load', 'weight', 'category', 'type', 'slug', 'oldSlug', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
+        const excluded = ['partNo', 'brand', 'subBrand', 'Brand Line', 'bore', 'od', 'width', 'cLoad', 'c0Load', 'weight', 'category', 'type', 'slug', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
         const specs = [];
         
         const priorityKeys = [
@@ -542,26 +681,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         return specs;
-    }
-
-    function buildProductDisplayInfo(b) {
-        const productName = (b.type && b.type !== '-')
-            ? b.type
-            : ((b.category && b.category !== '-') ? b.category : 'Industrial Bearing');
-        const brandName = (b.brand && b.brand !== '-') ? b.brand : 'Indian Sales';
-        const subBrandName = (b.subBrand && b.subBrand !== '-' && b.subBrand !== brandName) ? b.subBrand : '';
-        const categoryName = (b.category && b.category !== '-') ? b.category : '';
-
-        const metaParts = [brandName];
-        if (subBrandName) metaParts.push(subBrandName);
-        if (categoryName) metaParts.push(categoryName);
-
-        return {
-            productName,
-            brandName,
-            categoryName,
-            metaText: metaParts.join(' · ')
-        };
     }
 
     function renderTable() {
@@ -677,13 +796,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 weightCellHtml = `<span style="font-size: 13px; color: #64748b;">${b.subBrand || '-'}</span>`;
             }
 
-            const info = buildProductDisplayInfo(b);
-
             tr.innerHTML = `
                 <td class="col-part">
-                    <strong class="part-number">${b.partNo}</strong>
-                    <span class="cell-product-name">${info.productName}</span>
-                    <span class="cell-sub">${info.metaText}</span>
+                    <strong>${b.partNo}</strong>
+                    <span class="cell-sub">${b.brand}</span>
                 </td>
                 <td class="col-dim">
                     ${dimCellHtml}
@@ -717,7 +833,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (resultCount) resultCount.textContent = totalItems.toLocaleString();
 
         if (totalItems === 0) {
-            mobileList.innerHTML = `<div class="text-center" style="padding: 30px; color: var(--color-text-muted); font-size: 13px;">No products found.</div>`;
+            mobileList.innerHTML = `<div class="text-center" style="padding: 40px;">No products found.</div>`;
             renderPagination(0);
             return;
         }
@@ -730,19 +846,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
         pageData.forEach((b, i) => {
             const div = document.createElement('div');
-            div.className = 'product-card product-card-catalog';
+            div.className = 'product-card';
             
-            const info = buildProductDisplayInfo(b);
+            const hasDims = (b.bore && b.bore !== '-') || (b.od && b.od !== '-') || (b.width && b.width !== '-');
+            const displayCLoad = formatLoad(b.cLoad, b.brand);
+            const displayC0Load = formatLoad(b.c0Load, b.brand);
+            const hasLoad = (displayCLoad && displayCLoad !== '-') || (displayC0Load && displayC0Load !== '-');
+            const displayWeight = (b.weight && b.weight !== '-') ? `${b.weight} kg` : null;
+
+            const extraSpecs = getExtraSpecs(b);
+
+            let cardSpecsHtml = '';
+
+            if (hasDims) {
+                cardSpecsHtml += `
+                    <div class="card-spec-row">
+                        <span class="card-spec-label">Dimensions</span>
+                        <span class="card-spec-value">${b.bore} × ${b.od} × ${b.width} mm</span>
+                    </div>
+                `;
+            }
+
+            if (hasLoad) {
+                cardSpecsHtml += `
+                    <div class="card-spec-row">
+                        <span class="card-spec-label">Dynamic Load</span>
+                        <span class="card-spec-value">${displayCLoad !== '-' ? `${displayCLoad} kN` : '-'}</span>
+                    </div>
+                    <div class="card-spec-row">
+                        <span class="card-spec-label">Static Load</span>
+                        <span class="card-spec-value">${displayC0Load !== '-' ? `${displayC0Load} kN` : '-'}</span>
+                    </div>
+                `;
+            }
+
+            if (displayWeight) {
+                cardSpecsHtml += `
+                    <div class="card-spec-row">
+                        <span class="card-spec-label">Weight</span>
+                        <span class="card-spec-value">${displayWeight}</span>
+                    </div>
+                `;
+            }
+
+            // Fill card with available detail specs
+            let usedCount = 0;
+            extraSpecs.forEach(s => {
+                if (usedCount < 3) {
+                    cardSpecsHtml += `
+                        <div class="card-spec-row">
+                            <span class="card-spec-label">${s.key}</span>
+                            <span class="card-spec-value">${s.val}</span>
+                        </div>
+                    `;
+                    usedCount++;
+                }
+            });
 
             div.innerHTML = `
-                <div class="card-body">
-                    <div class="card-part-no">${b.partNo}</div>
-                    <div class="card-product-name">${info.productName}</div>
-                    <div class="card-meta">${info.metaText}</div>
-                </div>
-                <div class="card-actions">
-                    <a href="/products/${generateSlug(b)}" class="btn btn-secondary view-details" data-index="${start + i}">View Details</a>
-                </div>
+                <div class="card-title">${b.partNo}</div>
+                <div class="card-subtitle">${b.brand}<span class="card-cat"> · ${b.type}</span></div>
+                
+                ${cardSpecsHtml}
+                
+                <a href="/products/${generateSlug(b)}" class="btn btn-secondary btn-full view-details" data-index="${start + i}" style="margin-top: 16px;">View Details</a>
             `;
             mobileList.appendChild(div);
         });
@@ -754,19 +921,15 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        if (window.indianSalesMotion) {
-            window.indianSalesMotion.revealList(mobileList);
-        }
-
         renderPagination(totalPages);
     }
 
     function generateSlug(b) {
         if (!b) return '';
-        if (b.slug) return b.slug;
-        const partNo = String(b.partNo || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-        const brand = String(b.brand || 'premium').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-        return `${partNo}-${brand}`;
+        const partNo = String(b.partNo || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        const brand = String(b.brand || 'premium').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        const type = String(b.type || b.category || 'bearing').split(' ')[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        return `${partNo}-${brand}-${type}`;
     }
 
     function formatLoad(val, brand) {
@@ -792,8 +955,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const prev = document.createElement('button');
             prev.className = 'pagination-btn';
-            prev.setAttribute('aria-label', 'Previous Page');
-            prev.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
+            prev.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
             prev.disabled = currentPage === 1;
             prev.onclick = () => { currentPage--; applyFilters(); window.scrollTo({top: 0}); };
 
@@ -803,8 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const next = document.createElement('button');
             next.className = 'pagination-btn';
-            next.setAttribute('aria-label', 'Next Page');
-            next.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+            next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
             next.disabled = currentPage === totalPages;
             next.onclick = () => { currentPage++; applyFilters(); window.scrollTo({top: 0}); };
 
@@ -869,28 +1030,28 @@ document.addEventListener('DOMContentLoaded', () => {
             const isRexnordCoupling = b.brand === 'Rexnord' && (catLower.includes('coupling') || typeLower.includes('coupling'));
             
             if (isTimkenBall) {
-                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_ball_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenAP) {
-                productImg.src = getAssetUrl('assets/timken_ap_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_ap_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenAdapt) {
-                productImg.src = getAssetUrl('assets/timken_adapt_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_adapt_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenSpherical) {
-                productImg.src = getAssetUrl('assets/timken_spherical_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_spherical_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenCylindrical) {
-                productImg.src = getAssetUrl('assets/timken_cylindrical_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_cylindrical_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenThrust) {
-                productImg.src = getAssetUrl('assets/timken_thrust_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_thrust_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenTapered) {
-                productImg.src = getAssetUrl('assets/timken_tapered_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_tapered_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isTimkenOil) {
-                productImg.src = getAssetUrl('assets/timken_oil_seal.webp');
+                productImg.src = getAssetUrl('assets/timken_oil_seal.png');
                 imgContainer.style.display = 'flex';
             } else if (isDodgeS2000) {
                 productImg.src = getAssetUrl('assets/product img/Dodge_S2000_bering.png');
@@ -917,34 +1078,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 productImg.src = getAssetUrl('assets/product img/single_row_gamet.png');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordBall) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/ball bearing rexnord.webp');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/ball bearing rexnord.png');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordCylindrical) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Cylindrical roller bearing rexnord.webp');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Cylindrical roller bearing rexnord.png');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordSleeve) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Sleeve bearing.webp');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Sleeve bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordFilament) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Filament bearing.webp');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Filament bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordSpherical) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/spherical roller bearing.webp');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/spherical roller bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (isRexnordCoupling) {
-                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Couplings Rexnord.webp');
+                productImg.src = getAssetUrl('assets/product img/PRODUCT IMG/Couplings Rexnord.png');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Timken') {
-                productImg.src = getAssetUrl('assets/timken_ball_bearing.webp');
+                productImg.src = getAssetUrl('assets/timken_ball_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Dodge') {
-                productImg.src = getAssetUrl('assets/dodge_mounted_bearing.webp');
+                productImg.src = getAssetUrl('assets/dodge_mounted_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Gamet') {
-                productImg.src = getAssetUrl('assets/gamet_bearing.webp');
+                productImg.src = getAssetUrl('assets/gamet_bearing.png');
                 imgContainer.style.display = 'flex';
             } else if (b.brand === 'Rexnord') {
-                productImg.src = getAssetUrl('assets/regal_rexnord_logo.webp');
+                productImg.src = getAssetUrl('assets/regal_rexnord_logo.png');
                 imgContainer.style.display = 'flex';
             } else {
                 imgContainer.style.display = 'none';
@@ -996,7 +1157,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             
             // Add any other attributes dynamically
-            const excludedKeys = ['partNo', 'type', 'bore', 'od', 'width', 'weight', 'cLoad', 'c0Load', 'brand', 'subBrand', 'category', 'slug', 'oldSlug', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
+            const excludedKeys = ['partNo', 'type', 'bore', 'od', 'width', 'weight', 'cLoad', 'c0Load', 'brand', 'subBrand', 'category', 'Image URL', 'Part Number', 'Brand', 'Housing Type', 'Product Family', 'Shaft Diameter (mm)', 'Catalog Page', 'Catalog Page(s)', 'CATALOG PAGE', 'CATALOG PAGE(S)'];
             
             Object.keys(b).forEach(key => {
                 if (!excludedKeys.includes(key) && b[key] && b[key] !== '-' && b[key] !== 'None' && typeof b[key] !== 'object') {

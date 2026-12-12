@@ -1,0 +1,20 @@
+[
+  {
+    "partNo": "D-3461-C",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "5",
+    "od": "10.5",
+    "width": "2.3125",
+    "cLoad": "89000",
+    "c0Load": "1080000",
+    "weight": "-",
+    "Sub-type": "TTHDFL",
+    "Bore (d)": "5",
+    "O.D. (D)": "10.5",
+    "Width (T)": "2.3125",
+    "Static Axial Load Rating (Ca0)": "1080000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "89000"
+  }
+]

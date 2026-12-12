@@ -1,0 +1,23 @@
+[
+  {
+    "partNo": "TXT 305S",
+    "brand": "Dodge",
+    "category": "Mounted ball bearing",
+    "type": "Mounted Ball Bearing",
+    "bore": "31.75",
+    "od": "410",
+    "width": "200",
+    "cLoad": "11.2 (kW)",
+    "c0Load": "Not App",
+    "weight": "48",
+    "Sr No.": "149",
+    "Product Name": "Speed Reducer",
+    "Product Type": "Gearbox",
+    "Bore Diameter (mm)": "31.75",
+    "Outside Diameter (mm)": "410",
+    "Width (mm)": "200",
+    "Dynamic Load Rating (kN)": "11.2 (kW)",
+    "Static Load Rating (kN)": "Not App",
+    "Mass / Weight (kg)": "48"
+  }
+]

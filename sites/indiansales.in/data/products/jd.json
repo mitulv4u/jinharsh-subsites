@@ -1,0 +1,21 @@
+[
+  {
+    "partNo": "JD6549/JD6510",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (J-Line)",
+    "bore": "65.0",
+    "od": "110.0",
+    "width": "31.0",
+    "cLoad": "163000.0",
+    "c0Load": "-",
+    "weight": "1.18",
+    "ISO Dimension Series": "2DD",
+    "Width B (mm)": "31.0",
+    "Width C (mm)": "25.0",
+    "Max Shaft Fillet R (mm)": "2.0",
+    "Max Housing Fillet r (mm)": "2.0",
+    "Factor e": "0.33",
+    "Factor Y": "1.81"
+  }
+]

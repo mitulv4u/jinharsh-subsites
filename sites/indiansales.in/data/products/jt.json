@@ -1,0 +1,21 @@
+[
+  {
+    "partNo": "JT9049/JT9010",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (J-Line)",
+    "bore": "90.0",
+    "od": "150.0",
+    "width": "42.0",
+    "cLoad": "252000.0",
+    "c0Load": "-",
+    "weight": "2.9",
+    "ISO Dimension Series": "5ED",
+    "Width B (mm)": "40.0",
+    "Width C (mm)": "34.0",
+    "Max Shaft Fillet R (mm)": "5.1",
+    "Max Housing Fillet r (mm)": "3.0",
+    "Factor e": "0.55",
+    "Factor Y": "1.1"
+  }
+]

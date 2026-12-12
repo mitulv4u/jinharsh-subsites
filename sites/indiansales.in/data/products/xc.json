@@ -1,0 +1,38 @@
+[
+  {
+    "partNo": "XC2107-902A1",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "6.5",
+    "od": "12",
+    "width": "3",
+    "cLoad": "99300",
+    "c0Load": "1200000",
+    "weight": "-",
+    "Sub-type": "TTHD",
+    "Bore (d)": "6.5",
+    "O.D. (D)": "12",
+    "Width (T)": "3",
+    "Static Axial Load Rating (Ca0)": "1200000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "99300"
+  },
+  {
+    "partNo": "XC760-902A3",
+    "brand": "Timken",
+    "category": "Thrust Bearings (Thrust Tapered Roller)",
+    "type": "Thrust Bearings (Thrust Tapered Roller)",
+    "bore": "8.125",
+    "od": "16.5",
+    "width": "4.75",
+    "cLoad": "195000",
+    "c0Load": "2560000",
+    "weight": "-",
+    "Sub-type": "TTHD",
+    "Bore (d)": "8.125",
+    "O.D. (D)": "16.5",
+    "Width (T)": "4.75",
+    "Static Axial Load Rating (Ca0)": "2560000",
+    "Dynamic Axial Rating - 90M Revs (Ca90)": "195000"
+  }
+]

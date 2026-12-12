@@ -1,0 +1,30 @@
+[
+  {
+    "partNo": "J15585 15520",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "28.0",
+    "od": "57.15",
+    "width": "17.462",
+    "cLoad": "54500.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.35",
+    "Factor Y": "1.73"
+  },
+  {
+    "partNo": "J16154 J16285",
+    "brand": "Timken",
+    "category": "Tapered Roller Bearing",
+    "type": "Tapered Roller Bearing (Other Variants)",
+    "bore": "39.0",
+    "od": "72.014",
+    "width": "21.4",
+    "cLoad": "56600.0",
+    "c0Load": "-",
+    "weight": "-",
+    "Factor e": "0.4",
+    "Factor Y": "1.49"
+  }
+]
