@@ -4,13 +4,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Part No. Lookup | General Tools</title>
+  <title>Part Number Directory | General Tools Catalog</title>
+  <meta name="description" content="Search 13,499 manufacturer part numbers across Stanley, DeWalt, Miranda, and Groz for instant technical specifications and B2B quotes.">
+  <link rel="canonical" href="https://general.tools/parts">
+  <meta name="theme-color" content="#0B0F1A">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="General Tools">
+  <meta property="og:title" content="Part Number Directory | General Tools Catalog">
+  <meta property="og:description" content="Search 13,499 manufacturer part numbers across Stanley, DeWalt, Miranda, and Groz for instant technical specifications and B2B quotes.">
+  <meta property="og:url" content="https://general.tools/parts">
+  <meta property="og:image" content="https://general.tools/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Part Number Directory | General Tools Catalog">
+  <meta name="twitter:description" content="Search 13,499 manufacturer part numbers across Stanley, DeWalt, Miranda, and Groz for instant technical specifications and B2B quotes.">
+  <meta name="twitter:image" content="https://general.tools/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://general.tools/" },
+      { "@type": "ListItem", "position": 2, "name": "Part Lookup", "item": "https://general.tools/parts" }
+    ]
+  }
+  </script>
 
   <!-- Multi-Brand Product Catalogs & Cart Engine -->
   <script src="js/products-data.js" defer></script>
   <script src="js/stanley-data.js" defer></script>
   <script src="js/dewalt-data.js" defer></script>
   <script src="js/miranda-data.js" defer></script>
+  <script src="js/groz-data.js" defer></script>
   <script src="js/cart-modal.min.js?v=20261207a" defer></script>
 
   <link rel="stylesheet" href="style.min.css?v=20261207a">
@@ -151,7 +183,7 @@
         <div class="flex items-center justify-between gap-2 h-14">
 
           <!-- Official Logo -->
-          <a href="index.html"
+          <a href="/"
             class="flex items-center space-x-1.5 sm:space-x-2.5 min-w-0 shrink group active:scale-95 transition-transform duration-200">
             <img src="images/gt-logo.svg" alt="General" class="h-4 sm:h-6 w-auto">
             <span
@@ -168,16 +200,16 @@
           <!-- Desktop Navigation (iOS Segmented Glass Capsule) -->
           <nav
             class="hidden desktop-nav-tw items-center gap-1 glass-capsule p-1 rounded-full text-xs font-bold tracking-wider">
-            <a href="index.html"
+            <a href="/"
               class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Home</a>
-            <a href="products.html"
+            <a href="/products"
               class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Products</a>
-            <a href="brands.html"
+            <a href="/brands"
               class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Brands</a>
-            <a href="parts.html"
+            <a href="/parts"
               class="bg-brand-yellow text-black px-4 lg:px-5 py-2 rounded-full font-black shadow-[0_2px_12px_rgba(255,222,0,0.45)] transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Part
               Lookup</a>
-            <a href="contact.html"
+            <a href="/contact"
               class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Contact
               Us</a>
           </nav>
@@ -185,7 +217,7 @@
           <!-- Right Controls (iOS Glass Icon Buttons) -->
           <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <!-- Contact Sales CTA -->
-            <a href="contact.html"
+            <a href="/contact"
               class="hidden desktop-nav-tw items-center justify-center bg-brand-yellow hover:bg-brand-yellowHover text-black text-xs font-black uppercase tracking-wider px-4 py-2 rounded-full transition-all shadow-[0_2px_12px_rgba(255,222,0,0.4)] active:scale-95 leading-none">
               Contact Sales
             </a>
@@ -199,7 +231,7 @@
                 class="cart-count-badge hidden absolute -top-1 -right-1 bg-brand-yellow text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md">0</span>
             </button>
 
-            <a href="contact.html" class="header-contact-pill mobile-header-pill-only">Contact</a>
+            <a href="/contact" class="header-contact-pill mobile-header-pill-only">Contact</a>
           </div>
 
         </div>
@@ -468,11 +500,11 @@
           </div>
 
           <ul class="list-none p-0 m-0 grid grid-cols-2 md:flex md:flex-wrap gap-x-6 gap-y-2.5 w-full md:w-auto text-slate-800 font-bold uppercase tracking-wider text-xs">
-            <li><a href="index.html" class="hover:text-[#ea580c] transition-colors">Home</a></li>
-            <li><a href="products.html" class="hover:text-[#ea580c] transition-colors">Products</a></li>
-            <li><a href="brands.html" class="hover:text-[#ea580c] transition-colors">Brands</a></li>
-            <li><a href="parts.html" class="text-[#ea580c] font-black">Part Lookup</a></li>
-            <li><a href="contact.html" class="hover:text-[#ea580c] transition-colors">Contact Us</a></li>
+            <li><a href="/" class="hover:text-[#ea580c] transition-colors">Home</a></li>
+            <li><a href="/products" class="hover:text-[#ea580c] transition-colors">Products</a></li>
+            <li><a href="/brands" class="hover:text-[#ea580c] transition-colors">Brands</a></li>
+            <li><a href="/parts" class="text-[#ea580c] font-black">Part Lookup</a></li>
+            <li><a href="/contact" class="hover:text-[#ea580c] transition-colors">Contact Us</a></li>
           </ul>
         </div>
 
@@ -1027,7 +1059,7 @@
                 <i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>
                 <span>Official ${matchedProduct.brand}® Commercial Supply</span>
               </span>
-              <a href="contact.html?part=${encodeURIComponent(matchedProduct.model)}&name=${encodeURIComponent(matchedProduct.name)}&brand=${encodeURIComponent(matchedProduct.brand)}" class="text-slate-900 font-black uppercase tracking-wider hover:underline flex items-center gap-1">
+              <a href="/contact?part=${encodeURIComponent(matchedProduct.model)}&name=${encodeURIComponent(matchedProduct.name)}&brand=${encodeURIComponent(matchedProduct.brand)}" class="text-slate-900 font-black uppercase tracking-wider hover:underline flex items-center gap-1">
                 <span>Inquire With Commercial Desk &rarr;</span>
               </a>
             </div>
@@ -1057,7 +1089,7 @@
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-950 uppercase tracking-tight">${item.name}</h2>
                 <p class="text-xs text-slate-500 mt-1 uppercase tracking-wider font-bold">${item.division}</p>
               </div>
-              <a href="contact.html?part=${encodeURIComponent(foundKey)}" class="bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-5 py-3 rounded-full text-xs transition shadow-glow-yellow active:scale-95 flex items-center gap-1.5 whitespace-nowrap">
+              <a href="/contact?part=${encodeURIComponent(foundKey)}" class="bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-5 py-3 rounded-full text-xs transition shadow-glow-yellow active:scale-95 flex items-center gap-1.5 whitespace-nowrap">
                 <i data-lucide="mail" class="w-4 h-4"></i>
                 <span>Inquire About Part</span>
               </a>
@@ -1087,7 +1119,7 @@
                 <i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>
                 <span>NIST Traceable Certificate Available</span>
               </span>
-              <a href="contact.html?part=${encodeURIComponent(foundKey)}" class="text-slate-900 font-black uppercase tracking-wider hover:underline flex items-center gap-1">
+              <a href="/contact?part=${encodeURIComponent(foundKey)}" class="text-slate-900 font-black uppercase tracking-wider hover:underline flex items-center gap-1">
                 <span>Inquire With Engineering Desk &rarr;</span>
               </a>
             </div>
@@ -1118,7 +1150,7 @@
             Direct technical specifications and special procurement pricing for part <strong>"${val}"</strong> can be verified directly by our commercial desk. Click below to submit an inquiry.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="contact.html?part=${encodeURIComponent(val)}" class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-8 py-3.5 rounded-full text-xs transition shadow-glow-yellow active:scale-95">
+            <a href="/contact?part=${encodeURIComponent(val)}" class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-8 py-3.5 rounded-full text-xs transition shadow-glow-yellow active:scale-95">
               <i data-lucide="mail" class="w-4 h-4"></i>
               <span>Inquire About Part "${val}"</span>
             </a>

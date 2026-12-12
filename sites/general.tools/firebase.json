@@ -10,12 +10,13 @@
       "package-lock.json",
       "*.xlsx",
       "*.log",
-      "scratch/**"
+      "scratch/**",
+      "scripts/**"
     ],
     "cleanUrls": true,
     "headers": [
       {
-        "source": "**/*.@(jpg|jpeg|gif|png|webp|svg)",
+        "source": "**/*.@(jpg|jpeg|gif|png|webp|svg|ico|woff2)",
         "headers": [
           {
             "key": "Cache-Control",

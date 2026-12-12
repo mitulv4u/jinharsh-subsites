@@ -1,5 +1,5 @@
 /* General Tools Service Worker — Cache-first for static UI/images, Network-first for HTML */
-const CACHE_NAME = 'gt-static-v11';
+const CACHE_NAME = 'gt-static-v12';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,16 @@ const PRECACHE_ASSETS = [
   './js/catalog-loader.js',
   './images/gt-logo.svg',
   './images/irt215-3d-480.webp',
-  './images/irt215-3d-768.webp'
+  './images/irt215-3d-768.webp',
+  './favicon.ico',
+  './favicon.svg',
+  './favicon-32x32.png',
+  './favicon-16x16.png',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './site.webmanifest',
+  './og-image.png'
 ];
 
 self.addEventListener('install', (event) => {

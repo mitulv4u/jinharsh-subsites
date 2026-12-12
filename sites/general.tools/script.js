@@ -619,38 +619,38 @@
 
     const path = (window.location && window.location.pathname ? window.location.pathname : '').toLowerCase();
     const activePage = path.includes('products')
-      ? 'products.html'
+      ? '/products'
       : path.includes('brands')
-      ? 'brands.html'
+      ? '/brands'
       : path.includes('parts')
-      ? 'parts.html'
+      ? '/parts'
       : path.includes('contact')
-      ? 'contact.html'
-      : 'index.html';
+      ? '/contact'
+      : '/';
 
     const tabs = [
       {
-        href: 'index.html',
+        href: '/',
         label: 'Home',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
       },
       {
-        href: 'products.html',
+        href: '/products',
         label: 'Products',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'
       },
       {
-        href: 'brands.html',
+        href: '/brands',
         label: 'Brands',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
       },
       {
-        href: 'parts.html',
+        href: '/parts',
         label: 'Parts',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
       },
       {
-        href: 'contact.html',
+        href: '/contact',
         label: 'Contact',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'
       }
@@ -718,7 +718,7 @@
       headerSearchForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const q = headerSearchInput.value.trim();
-        window.location.href = q ? `products.html?q=${encodeURIComponent(q)}` : 'products.html';
+        window.location.href = q ? `/products?q=${encodeURIComponent(q)}` : '/products';
       });
     }
 
@@ -1511,7 +1511,7 @@
       const prodSlug = params.get('product');
       const sizeParam = params.get('size');
 
-      if (b === 'stanley' || b === 'dewalt' || b === 'miranda') state.brand = b;
+      if (b === 'stanley' || b === 'dewalt' || b === 'miranda' || b === 'groz') state.brand = b;
       if (c) state.category = c;
       if (q) {
         state.query = q;

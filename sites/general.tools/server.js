@@ -25,7 +25,14 @@ const server = http.createServer((req, res) => {
   const [rawPath, queryStr] = req.url.split('?');
   let reqPath = decodeURI(rawPath);
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
-  const filePath = path.join(__dirname, reqPath);
+  let filePath = path.join(__dirname, reqPath);
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    const idx = path.join(filePath, 'index.html');
+    if (fs.existsSync(idx)) filePath = idx;
+  } else if (!fs.existsSync(filePath) && !path.extname(filePath)) {
+    const htmlCandidate = filePath + '.html';
+    if (fs.existsSync(htmlCandidate)) filePath = htmlCandidate;
+  }
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain' });
