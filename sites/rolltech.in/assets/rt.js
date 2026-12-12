@@ -415,40 +415,91 @@
     zone.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
   }
 
-  /* ---------- "inside the bearing": the scroll takes it apart ---------- */
+  /* ---------- "what's inside": three parts to choose from (bearing, gearbox, coupling); the scroll takes the chosen one apart ---------- */
   var ins = d.querySelector('[data-inside]');
   if (ins) {
     var iStage = ins.querySelector('.rt-stage');
-    var parts = $$('[data-to]', ins).map(function (el) { var v = el.getAttribute('data-to').split(',').map(Number); return { el: el, tx: v[0], ty: v[1], s: v[2], a: v[3], b: v[4], last: -1 }; });
-    var tags = $$('[data-at]', ins).map(function (el) { return { el: el, at: +el.getAttribute('data-at'), on: false }; });
-    var steps = $$('[data-from]', ins).map(function (el) { return { el: el, from: +el.getAttribute('data-from') }; });
-    var fill = ins.querySelector('.rt-steps__fill');
-    var top = 0, span = 1, size = 600, lastStep = -1, lastP = -1;
+    var sets = {}, firstSet = null;
+    $$('.rt-inset', ins).forEach(function (el) {
+      var key = el.getAttribute('data-inset'), copy = ins.querySelector('.rt-incopy[data-inset="' + key + '"]');
+      sets[key] = {
+        el: el, copy: copy, h: copy && copy.querySelector('.rt-words'),
+        parts: $$('[data-to]', el).map(function (x) { var v = x.getAttribute('data-to').split(',').map(Number); return { el: x, tx: v[0], ty: v[1], s: v[2], a: v[3], b: v[4], last: -1 }; }),
+        tags: $$('[data-at]', el).map(function (x) { return { el: x, at: +x.getAttribute('data-at'), on: false }; }),
+        steps: copy ? $$('[data-from]', copy).map(function (x) { return { el: x, from: +x.getAttribute('data-from') }; }) : [],
+        fill: copy && copy.querySelector('.rt-steps__fill')
+      };
+      if (!firstSet || el.classList.contains('is-cur')) firstSet = sets[key];
+    });
+    var cur = firstSet;
+    var top = 0, span = 1, size = 600, lastStep = -1, lastP = -1, rawP = 0, grow = 1, growT = 0;
     var measureIns = function () {
       var r = ins.getBoundingClientRect();
       top = r.top + w.pageYOffset; span = Math.max(1, ins.offsetHeight - w.innerHeight); size = iStage.offsetWidth;
-      parts.forEach(function (p) { p.last = -1; }); lastP = -1;
+      Object.keys(sets).forEach(function (k) { sets[k].parts.forEach(function (p) { p.last = -1; }); }); lastP = -1;
     };
-    var updIns = function (y) {
-      var p = reduce ? 1 : clamp((y - top) / span, 0, 1);
-      if (p === lastP) return;
+    var paintIns = function (p) {
+      if (!cur || p === lastP) return;
       lastP = p;
-      for (var i = 0; i < parts.length; i++) {
-        var pt = parts[i], e = easeIO(clamp((p - pt.a) / (pt.b - pt.a), 0, 1));
+      for (var i = 0; i < cur.parts.length; i++) {
+        var pt = cur.parts[i], e = easeIO(clamp((p - pt.a) / (pt.b - pt.a), 0, 1));
         if (e === pt.last) continue;
         pt.last = e;
         pt.el.style.transform = 'translate3d(' + (pt.tx * e * size).toFixed(2) + 'px,' + (pt.ty * e * size).toFixed(2) + 'px,0) scale(' + (1 + (pt.s - 1) * e).toFixed(4) + ')';
       }
-      tags.forEach(function (t) { var on = p >= t.at - .01; if (on !== t.on) { t.on = on; t.el.classList.toggle('is-on', on); } });
+      cur.tags.forEach(function (t) { var on = p >= t.at - .01; if (on !== t.on) { t.on = on; t.el.classList.toggle('is-on', on); } });
       var st = 0;
-      steps.forEach(function (s, i) { if (p >= s.from) st = i; });
-      if (st !== lastStep) { lastStep = st; steps.forEach(function (s, i) { s.el.classList.toggle('is-on', i === st); }); }
-      if (fill) fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+      cur.steps.forEach(function (s, i) { if (p >= s.from) st = i; });
+      if (st !== lastStep) { lastStep = st; cur.steps.forEach(function (s, i) { s.el.classList.toggle('is-on', i === st); }); }
+      if (cur.fill) cur.fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
       ins.classList.toggle('is-apart', p > .06);
       ins.classList.toggle('is-done', p > .86);
     };
+    var updIns = function (y) {
+      rawP = reduce ? 1 : clamp((y - top) / span, 0, 1);
+      paintIns(rawP * grow);
+    };
+    // a newly chosen part appears whole, then comes apart to where the scroll is
+    var growIn = function () {
+      w.cancelAnimationFrame(growT);
+      if (reduce || rawP < .02) { grow = 1; paintIns(rawP); return; }
+      var t0 = 0;
+      grow = 0; paintIns(0);
+      var tick = function (now) {
+        if (!t0) t0 = now;
+        var k = clamp((now - t0) / 1200, 0, 1);
+        grow = easeIO(k); paintIns(rawP * grow);
+        if (k < 1) growT = raf(tick);
+      };
+      growT = raf(tick);
+    };
+    var inPill = ins.querySelector('.rt-inswitch__pill'), inBtns = $$('[data-inset-go]', ins);
+    var movePillIns = function () {
+      var on = ins.querySelector('[data-inset-go][aria-pressed="true"]');
+      if (!inPill || !on) return;
+      inPill.style.width = on.offsetWidth + 'px';
+      inPill.style.transform = 'translate3d(' + on.offsetLeft + 'px,0,0)';
+    };
+    var chooseSet = function (key) {
+      var next = sets[key];
+      if (!next || next === cur) return;
+      inBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-inset-go') === key ? 'true' : 'false'); });
+      movePillIns();
+      cur.el.classList.remove('is-cur');
+      if (cur.copy) cur.copy.hidden = true;
+      cur = next;
+      cur.parts.forEach(function (p) { p.last = -1; });
+      cur.tags.forEach(function (t) { t.on = false; t.el.classList.remove('is-on'); });
+      lastStep = -1; lastP = -1;
+      cur.el.classList.add('is-cur');
+      if (cur.copy) cur.copy.hidden = false;
+      if (cur.h) { cur.h.classList.remove('is-in'); void cur.h.offsetWidth; cur.h.classList.add('is-in'); } // its heading rises again
+      growIn();
+    };
+    inBtns.forEach(function (b) { b.addEventListener('click', function () { chooseSet(b.getAttribute('data-inset-go')); }); });
     measureIns();
-    resizeJobs.push(measureIns);
+    movePillIns();
+    resizeJobs.push(measureIns, movePillIns);
     scrollJobs.push(updIns);
     updIns(w.pageYOffset);
   }
@@ -712,15 +763,19 @@
     var T;
     try { T = JSON.parse(tData.textContent); } catch (e) { return; }
     var cats = T.c || {}, PER = T.per || 36;
+    var makes = T.m || { groz: 'Groz' }, catMake = T.cm || {};
     // ?tool=PART opens that tool's details (read now: the list below rewrites the address without it)
     var startTool = (/[?&]tool=([^&#]*)/.exec(w.location.search) || [])[1] || '';
     var openTool = null;
     var foldT = function (s) { return ' ' + String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' '; };
     var sqT = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); };
     var all = (T.t || []).map(function (r, i) {
-      var hay = r[0] + ' ' + r[1] + ' ' + r[3] + ' ' + (cats[r[2]] || '');
-      return { i: i, sku: r[0], name: r[1], cat: r[2], desc: r[3], mrp: r[4], img: r[5], big: r[6] || '', p: parseFloat(String(r[4]).replace(/,/g, '')) || 0, f: foldT(hay), s: sqT(hay), k: sqT(r[0]) };
+      var mk = r[7] || 'groz';
+      var hay = r[0] + ' ' + r[1] + ' ' + r[3] + ' ' + (cats[r[2]] || '') + ' ' + (makes[mk] || '');
+      return { i: i, sku: r[0], name: r[1], cat: r[2], desc: r[3], mrp: r[4], img: r[5], big: r[6] || '', make: mk, mkName: makes[mk] || 'Groz', qk: (mk === 'dodge' ? 'd:' : 't:') + r[0], p: parseFloat(String(r[4]).replace(/,/g, '')) || 0, f: foldT(hay), s: sqT(hay), k: sqT(r[0]) };
     });
+    var makeCount = {};
+    all.forEach(function (t) { makeCount[t.make] = (makeCount[t.make] || 0) + 1; });
     var form = d.querySelector('[data-tbar]');
     var qIn = form && form.querySelector('input[name="q"]');
     var catSel = form && form.querySelector('select[name="cat"]');
@@ -729,7 +784,9 @@
     var more = d.querySelector('[data-tmore]'), moreBtn = d.querySelector('[data-tmore-btn]'), moreN = d.querySelector('[data-tmore-n]');
     var empty = d.querySelector('[data-tempty]'), emptyQ = d.querySelector('[data-tempty-q]'), emptyAsk = d.querySelector('[data-tempty-ask]');
     var catLinks = $$('[data-tcat]');
-    var st = { q: qIn ? qIn.value : '', cat: catSel ? catSel.value : '', sort: sortSel ? sortSel.value : '' };
+    var makeLinks = $$('[data-tmake]'), makeIn = d.querySelector('[data-tmake-in]'), catAllN = d.querySelector('[data-tcat-all]');
+    var makeSeg = d.querySelector('.rt-makes__seg'), makePill = d.querySelector('.rt-makes__pill');
+    var st = { q: qIn ? qIn.value : '', cat: catSel ? catSel.value : '', sort: sortSel ? sortSel.value : '', make: makeIn ? makeIn.value : '' };
     var list = [], shown = 0;
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
     var svg = function (p, c) { return '<svg class="rt-i ' + c + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>'; };
@@ -740,19 +797,50 @@
     var fmt = function (n) { return nf ? nf.format(n) : String(n); };
 
     var cardHtml = function (t, k, anim) {
-      return '<article class="rt-tool' + (anim ? ' is-new' : '') + '" style="--i:' + (k % 12) + '">' +
-        '<div class="rt-tool__img">' + (t.img ? '<img src="' + esc(t.img) + '" alt="" loading="lazy" decoding="async" width="300" height="300">' : noPic) + '</div>' +
+      return '<article class="rt-tool rt-tool--' + t.make + (anim ? ' is-new' : '') + '" style="--i:' + (k % 12) + '">' +
+        '<div class="rt-tool__img"><span class="rt-tool__make">' + esc(t.mkName) + '</span>' + (t.img ? '<img src="' + esc(t.img) + '" alt="" loading="lazy" decoding="async" width="300" height="300">' : noPic) + '</div>' +
         '<div class="rt-tool__body"><p class="rt-tool__sku">' + esc(t.sku) + '</p><h3 class="rt-tool__name"><a class="rt-tool__open" href="tools.php?tool=' + encodeURIComponent(t.sku) + '#tools" data-tool="' + esc(t.sku) + '">' + esc(t.name) + '</a></h3>' +
         (t.desc ? '<p class="rt-tool__desc">' + esc(t.desc) + '</p>' : '') +
-        '<div class="rt-tool__foot"><span class="rt-tool__mrp"><small>MRP</small>₹' + esc(t.mrp) + '</span>' +
-        '<a class="rt-tool__add' + (qHas('t:' + t.sku) ? ' is-added' : '') + '" href="contact.php?part=' + encodeURIComponent('Groz ' + t.sku) + '#quote" data-quote-add data-k="t:' + esc(t.sku) +
-        '" data-n="' + esc(t.name) + '" data-m="Groz ' + esc(t.sku) + '" aria-label="Add ' + esc(t.sku) + ' to quote" title="Add to quote">' + plusSvg + okSvg + '</a></div></div></article>';
+        '<div class="rt-tool__foot">' + (t.mrp ? '<span class="rt-tool__mrp"><small>MRP</small>₹' + esc(t.mrp) + '</span>' : '<span class="rt-tool__mrp rt-tool__mrp--ask"><small>Price</small>On request</span>') +
+        '<a class="rt-tool__add' + (qHas(t.qk) ? ' is-added' : '') + '" href="contact.php?part=' + encodeURIComponent(t.mkName + ' ' + t.sku) + '#quote" data-quote-add data-k="' + esc(t.qk) +
+        '" data-n="' + esc(t.name) + '" data-m="' + esc(t.mkName + ' ' + t.sku) + '" aria-label="Add ' + esc(t.sku) + ' to quote" title="Add to quote">' + plusSvg + okSvg + '</a></div></div></article>';
     };
+
+    // the category list follows the make: only that make's categories, and a category of the other make is dropped
+    var paintMake = function () {
+      if (st.cat && st.make && catMake[st.cat] !== st.make) st.cat = '';
+      makeLinks.forEach(function (a) { if ((a.getAttribute('data-tmake') || '') === st.make) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      catLinks.forEach(function (a) { var m = a.getAttribute('data-tcat-make'); a.hidden = !!(m && st.make && m !== st.make); });
+      if (catAllN) catAllN.textContent = fmt(st.make ? makeCount[st.make] || 0 : all.length);
+      if (makeIn) makeIn.value = st.make;
+      if (catSel) {
+        var html = '<option value="">All categories</option>';
+        Object.keys(makes).forEach(function (m) {
+          if (st.make && st.make !== m) return;
+          html += '<optgroup label="' + esc(makes[m]) + '">';
+          Object.keys(cats).forEach(function (c) { if (catMake[c] === m) html += '<option value="' + esc(c) + '">' + esc(cats[c]) + '</option>'; });
+          html += '</optgroup>';
+        });
+        if (catSel.getAttribute('data-for') !== st.make) { catSel.innerHTML = html; catSel.setAttribute('data-for', st.make); }
+      }
+      movePill();
+    };
+    // the dark pill slides under the chosen make
+    var movePill = function () {
+      if (!makeSeg || !makePill) return;
+      var on = makeSeg.querySelector('[aria-current]');
+      if (!on) { makePill.style.opacity = '0'; return; }
+      makePill.style.opacity = '';
+      makePill.style.width = on.offsetWidth + 'px';
+      makePill.style.transform = 'translate3d(' + on.offsetLeft + 'px,0,0)';
+    };
+    resizeJobs.push(movePill);
 
     var compute = function () {
       var q = st.q.trim(), toks = foldT(q).trim().split(' ').filter(Boolean), sq = sqT(q);
       list = [];
       all.forEach(function (t) {
+        if (st.make && t.make !== st.make) return;
         if (st.cat && t.cat !== st.cat) return;
         var sc = 1;
         if (q) {
@@ -763,8 +851,9 @@
         }
         list.push({ t: t, sc: sc });
       });
-      var by = st.sort === 'low' ? function (a, b) { return a.t.p - b.t.p || a.t.i - b.t.i; }
-        : st.sort === 'high' ? function (a, b) { return b.t.p - a.t.p || a.t.i - b.t.i; }
+      // price orders: items without a price (Dodge, on request) come after the priced ones
+      var by = st.sort === 'low' ? function (a, b) { return (!a.t.p - !b.t.p) || a.t.p - b.t.p || a.t.i - b.t.i; }
+        : st.sort === 'high' ? function (a, b) { return (!a.t.p - !b.t.p) || b.t.p - a.t.p || a.t.i - b.t.i; }
         : st.sort === 'part' ? function (a, b) { return a.t.sku.localeCompare(b.t.sku, undefined, { numeric: true, sensitivity: 'base' }); }
         : q ? function (a, b) { return b.sc - a.sc || a.t.i - b.t.i; } : null;
       if (by) list.sort(by);
@@ -798,14 +887,15 @@
     };
     var apply = function (opt) {
       opt = opt || {};
+      paintMake();
       compute();
       if (!(opt.keep && keepServer())) {
         tGrid.textContent = '';
         shown = 0;
         renderNext(opt.anim !== false);
       }
-      var total = list.length, q = st.q.trim();
-      if (countEl) countEl.textContent = total === all.length ? 'All ' + fmt(total) + ' tools' : fmt(total) + ' of ' + fmt(all.length) + ' tools';
+      var total = list.length, q = st.q.trim(), inMake = st.make ? makeCount[st.make] || 0 : all.length;
+      if (countEl) countEl.textContent = total === inMake ? 'All ' + fmt(total) + (st.make ? ' ' + makes[st.make] : '') + ' products' : fmt(total) + ' of ' + fmt(inMake) + ' products';
       if (empty) {
         empty.hidden = total > 0;
         if (emptyQ) emptyQ.textContent = '“' + q + '”';
@@ -815,6 +905,7 @@
       if (catSel) catSel.value = st.cat;
       if (sortSel) sortSel.value = st.sort;
       var p = [];
+      if (st.make) p.push('make=' + encodeURIComponent(st.make));
       if (st.cat) p.push('cat=' + encodeURIComponent(st.cat));
       if (q) p.push('q=' + encodeURIComponent(q));
       if (st.sort) p.push('sort=' + st.sort);
@@ -824,7 +915,7 @@
         var top = countEl.getBoundingClientRect().top + w.pageYOffset - (w.innerWidth > 760 ? 170 : 150);
         if (w.pageYOffset > top) w.scrollTo(0, top);
       }
-      if (opt.say) announce(total ? fmt(total) + (total === 1 ? ' tool' : ' tools') + ' found.' : 'No tools found.');
+      if (opt.say) announce(total ? fmt(total) + (total === 1 ? ' product' : ' products') + ' found.' : 'Nothing found.');
       fill();
     };
 
@@ -845,6 +936,16 @@
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         st.cat = a.getAttribute('data-tcat') || '';
+        apply({ scroll: true, say: true });
+      });
+    });
+    makeLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var m = a.getAttribute('data-tmake') || '';
+        if (m === st.make) return;
+        st.make = m;
         apply({ scroll: true, say: true });
       });
     });
@@ -901,7 +1002,7 @@
       var panel = ts.querySelector('[data-ts-panel]'), art = ts.querySelector('[data-ts-art]'), img = ts.querySelector('[data-ts-img]');
       var info = ts.querySelector('[data-ts-info]');
       var el = function (n) { return ts.querySelector('[data-ts-' + n + ']'); };
-      var cEl = el('cat'), nEl = el('name'), sEl = el('sku'), dEl = el('desc'), mEl = el('mrp'), posEl = el('pos');
+      var cEl = el('cat'), nEl = el('name'), sEl = el('sku'), dEl = el('desc'), mEl = el('mrp'), mLab = el('mrplab'), posEl = el('pos');
       var fam = el('fam'), famLab = el('famlab'), sizes = el('sizes');
       var qtyIn = el('qty'), addB = el('add'), addL = el('addl'), copyB = el('copy'), shareB = el('share');
       var prevB = ts.querySelector('[data-ts-step="-1"]'), nextB = ts.querySelector('[data-ts-step="1"]');
@@ -913,7 +1014,7 @@
       var famOf = function (t) { var f = t.name.indexOf('Groz ') === 0 ? null : fams[t.name.toLowerCase()]; return f && f.length > 1 ? f : null; };
       var cur = null, seq = [], isOpen = false, pushed = false, swapTok = 0, phone = w.matchMedia ? w.matchMedia('(max-width: 760px)') : { matches: false };
 
-      var key = function (t) { return 't:' + t.sku; };
+      var key = function (t) { return t.qk; };
       var qItem = function (t) { var k = key(t); for (var i = 0; i < qList.length; i++) if (qList[i].k === k) return qList[i]; return null; };
       var getQ = function () { return clamp(parseInt(qtyIn.value, 10) || 1, 1, 9999); };
       var setQ = function (n, keepField) {
@@ -941,12 +1042,13 @@
 
       var fill = function (t) {
         cur = t;
-        cEl.textContent = cats[t.cat] || 'Groz tools';
+        cEl.textContent = t.mkName + ' · ' + (cats[t.cat] || 'Tools');
         nEl.textContent = t.name;
         sEl.textContent = t.sku;
         dEl.textContent = t.desc || '';
         dEl.hidden = !t.desc;
         mEl.textContent = t.mrp ? '₹' + t.mrp : 'On request';
+        if (mLab) mLab.textContent = t.mrp ? 'MRP' : 'Price';
         var pic = t.big || t.img; // the larger copy when there is one
         if (pic) { img.src = pic; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
         img.alt = t.name + ', ' + t.sku;
@@ -1110,13 +1212,13 @@
       addB.addEventListener('click', function (e) {
         if (!cur || e.metaKey || e.ctrlKey || e.shiftKey || qItem(cur)) return;
         e.preventDefault();
-        qAdd({ k: key(cur), n: cur.name, m: 'Groz ' + cur.sku, q: getQ() }, addB);
+        qAdd({ k: key(cur), n: cur.name, m: cur.mkName + ' ' + cur.sku, q: getQ() }, addB);
       });
       copyB.addEventListener('click', function () { if (cur) copyText(cur.sku).then(function (ok) { copyFeedback(copyB, ok); }); });
       shareB.addEventListener('click', function () {
         if (!cur) return;
         var u = w.location.origin + w.location.pathname + '?tool=' + encodeURIComponent(cur.sku);
-        var line = 'Groz ' + cur.sku + ' · ' + cur.name + (cur.mrp ? ' · MRP ₹' + cur.mrp : '');
+        var line = cur.mkName + ' ' + cur.sku + ' · ' + cur.name + (cur.mrp ? ' · MRP ₹' + cur.mrp : '');
         if (w.navigator.share) { w.navigator.share({ title: line, text: line, url: u }).catch(function () {}); return; }
         copyText(line + '\n' + u).then(function (ok) { var l = shareB.querySelector('span'); copyFeedback(shareB, ok); if (ok && l) l.textContent = 'Link copied'; });
       });

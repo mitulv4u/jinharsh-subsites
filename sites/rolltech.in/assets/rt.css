@@ -473,6 +473,21 @@ html[data-theme="dark"] .rt-nav__theme:hover .rt-nav__sun { transform: rotate(60
 .rt-tag.is-on { opacity: 1; transform: translate3d(-50%, 0, 0); }
 .rt-stage__cl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .5s; }
 .rt-inside.is-apart .rt-stage__cl { opacity: 0; }
+/* three parts to choose from: the chosen one fades in, the others wait out of sight */
+.rt-inset { position: absolute; inset: 0; transition: opacity .55s var(--ease), transform .8s var(--ease), visibility 0s; }
+.rt-inset:not(.is-cur) { opacity: 0; visibility: hidden; transform: scale(.92); transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s .4s; pointer-events: none; }
+.rt-inswitch { position: relative; display: inline-flex; padding: 5px; border-radius: 999px; background: rgba(var(--on-rgb), .06); border: 1px solid rgba(var(--on-rgb), .1); }
+html:not(.js) .rt-inswitch { display: none; }
+.rt-inswitch__pill { position: absolute; left: 0; top: 5px; bottom: 5px; width: 0; border-radius: 999px; background: var(--or); pointer-events: none; transition: transform .6s var(--ease), width .6s var(--ease); }
+.rt-inswitch__b { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border: 0; border-radius: 999px; background: none; color: inherit; font: 600 15px var(--font); cursor: pointer; transition: color .3s var(--ease); }
+.rt-inswitch__b .rt-i { width: 18px; height: 18px; color: var(--or-tx); transition: color .3s var(--ease), transform .5s var(--spring); }
+.rt-inswitch__b[aria-pressed="true"] { color: #111214; }
+.rt-inswitch__b[aria-pressed="true"] .rt-i { color: #111214; transform: rotate(-12deg); }
+.rt-inswitch__b:not([aria-pressed="true"]):hover { color: var(--or-tx); }
+.rt-inswitch__b:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+/* gearbox gears turn on their own centres; the pinion three times as fast the other way (40 and 16 teeth stay in mesh) */
+.rt-gspin { transform-box: fill-box; transform-origin: center; animation: rt-turn 16s linear infinite; }
+.rt-gspin--pin { animation-duration: 6.4s; animation-direction: reverse; }
 
 /* ---------- product tiles ---------- */
 .rt-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
@@ -1045,6 +1060,30 @@ body.rt [hidden] { display: none !important; }
 .rt-cat[aria-current] { background: #111214; border-color: #111214; color: var(--on); }
 .rt-cat[aria-current] .rt-i, .rt-cat[aria-current] .rt-cat__n { color: var(--or-tx); }
 .rt-tcount { margin: 0 0 14px; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+
+/* make switch (All makes / Groz / Dodge): a dark pill slides under the chosen make */
+.rt-makes { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.rt-makes__lab { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.rt-makes__seg { position: relative; display: inline-flex; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line-l); }
+.rt-makes__pill { position: absolute; left: 0; top: 5px; bottom: 5px; width: 0; border-radius: 999px; background: #111214; pointer-events: none; transition: transform .55s var(--ease), width .55s var(--ease), opacity .2s; }
+html:not(.js) .rt-makes__pill { display: none; }
+.rt-make { position: relative; display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; color: #121316; transition: color .3s var(--ease); }
+.rt-make__n { font: 500 12px var(--mono); color: var(--text-2); transition: color .3s var(--ease); }
+.rt-make[aria-current] { color: #fff; }
+.rt-make[aria-current] .rt-make__n { color: #ff8a3d; }
+html:not(.js) .rt-make[aria-current] { background: #111214; }
+.rt-make:not([aria-current]):hover { color: var(--or-ink); }
+/* which make a card is */
+.rt-tool__make { position: absolute; right: 10px; top: 10px; z-index: 1; padding: 4px 8px; border-radius: 999px; background: rgba(18, 19, 22, .06); color: var(--text-2); font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+.rt-tool--dodge .rt-tool__make { background: #111214; color: #fff; }
+.rt-tool__mrp--ask { font-size: 14px; }
+@media (max-width: 760px) {
+  .rt-makes { margin-bottom: 12px; }
+  .rt-makes__lab { display: none; }
+  .rt-makes__seg { display: flex; width: 100%; }
+  .rt-make { flex: 1; justify-content: center; padding: 9px 8px; font-size: 14px; gap: 6px; }
+  .rt-tool__mrp--ask { font-size: 12.5px; }
+}
 
 .rt-tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .rt-tool { display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fff; border: 1px solid var(--line-l); transition: transform .5s var(--ease), border-color .2s; }
@@ -1649,11 +1688,11 @@ html:not(.js) .rt-qgrid { grid-template-columns: minmax(0, 1fr); max-width: 720p
 
 /* ---------- pause looping motion off screen; respect "reduce motion" ---------- */
 .is-off .rt-spin, .is-off .rt-marquee__track, .is-off .rt-wave__track, .is-off .rt-dot::after, .is-off .rt-pin__ring,
-.is-off .rt-xpl, .is-off .rt-dr__rot, .is-off .rt-dr__slide, .is-off .rt-dr__pulse, .is-off .rt-stamp__turn, .is-off .rt-sheet,
+.is-off .rt-xpl, .is-off .rt-gspin, .is-off .rt-dr__rot, .is-off .rt-dr__slide, .is-off .rt-dr__pulse, .is-off .rt-stamp__turn, .is-off .rt-sheet,
 .is-off .rt-dial__ticks, .is-off .rt-person__ring, .is-off .rt-cway__ic .rt-i { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
-  .rt-spin, .rt-marquee__track, .rt-wave__track, .rt-xpl, .rt-dr__rot, .rt-dr__slide, .rt-dr__pulse, .rt-stamp__turn, .rt-sheet, .rt-dial__ticks, .rt-person__ring, .rt-cway__ic .rt-i, .rt-qempty__ic { animation: none !important; }
+  .rt-spin, .rt-gspin, .rt-marquee__track, .rt-wave__track, .rt-xpl, .rt-dr__rot, .rt-dr__slide, .rt-dr__pulse, .rt-stamp__turn, .rt-sheet, .rt-dial__ticks, .rt-person__ring, .rt-cway__ic .rt-i, .rt-qempty__ic { animation: none !important; }
   .rt-dr__pulse { opacity: .75; }
   .rt-inside { height: auto; }
   .rt-inside__stick { position: static; height: auto; padding: 120px 0 80px; }

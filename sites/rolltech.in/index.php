@@ -1,6 +1,7 @@
 <?php
 include 'header.php';
 require_once __DIR__ . '/inc/bearing.php';
+require_once __DIR__ . '/inc/parts.php';
 require_once __DIR__ . '/inc/india-map.php';
 require_once __DIR__ . '/inc/catalog.php';
 @include_once 'tools_data.php';
@@ -31,23 +32,82 @@ $libLinks = [
   ['shelf' => 'Industry',         'label' => 'Industry guides',  'icon' => 'file'],
 ];
 
-// "Inside the bearing": where each part ends up once the scroll has taken the bearing apart.
-// tx/ty = move as a share of the drawing size, s = final size, a→b = the part of the scroll during which it moves,
-// below = how far the part reaches below its centre (drawing units), for placing its name tag.
-$inParts = [
-  ['id' => 'housing', 'n' => '01', 'name' => 'Housing',      'tx' => -.215, 'ty' => -.14, 's' => .66, 'a' => .08, 'b' => .27, 'below' => 212, 'spin' => ''],
-  ['id' => 'outer',   'n' => '02', 'name' => 'Outer ring',   'tx' => .29,  'ty' => -.14, 's' => .66, 'a' => .25, 'b' => .42, 'below' => 118, 'spin' => ''],
-  ['id' => 'cage',    'n' => '03', 'name' => 'Balls & cage', 'tx' => -.30, 'ty' => .28,  's' => .66, 'a' => .40, 'b' => .57, 'below' => 96,  'spin' => 'rt-spin rt-spin--slow'],
-  ['id' => 'inner',   'n' => '04', 'name' => 'Inner ring',   'tx' => 0,    'ty' => .28,  's' => .66, 'a' => .55, 'b' => .71, 'below' => 72,  'spin' => 'rt-spin'],
-  ['id' => 'shaft',   'n' => '05', 'name' => 'Shaft',        'tx' => .29,  'ty' => .28,  's' => .66, 'a' => .69, 'b' => .84, 'below' => 52,  'spin' => 'rt-spin'],
+// "What's inside": the scroll takes a part apart. Three parts to choose from (8 Dec 2026: bearing, gearbox, coupling).
+// Each part sits in the same 600 drawing. cx/cy = its centre there (default 300, 280); either tx/ty = move as a share of
+// the drawing, or at = where its centre ends up; s = final size; a→b = the part of the scroll during which it moves;
+// below = how far it reaches below its centre (drawing units), for placing its name tag; z = stacking when it is not the list order.
+$inSets = [
+  'bearing' => [
+    'tab' => 'Bearing', 'icon' => 'bearing', 'h' => 'What’s inside a mounted bearing.', 'hl' => ['bearing.'],
+    'cta' => ['catalog.php?cat=mounted', 'Browse mounted bearings'], 'cl' => 'M14 280H586M300 60V520',
+    'parts' => [
+      ['id' => 'housing', 'name' => 'Housing',      'tx' => -.215, 'ty' => -.14, 's' => .66, 'a' => .08, 'b' => .27, 'below' => 212, 'spin' => ''],
+      ['id' => 'outer',   'name' => 'Outer ring',   'tx' => .29,  'ty' => -.14, 's' => .66, 'a' => .25, 'b' => .42, 'below' => 118, 'spin' => ''],
+      ['id' => 'cage',    'name' => 'Balls & cage', 'tx' => -.30, 'ty' => .28,  's' => .66, 'a' => .40, 'b' => .57, 'below' => 96,  'spin' => 'rt-spin rt-spin--slow'],
+      ['id' => 'inner',   'name' => 'Inner ring',   'tx' => 0,    'ty' => .28,  's' => .66, 'a' => .55, 'b' => .71, 'below' => 72,  'spin' => 'rt-spin'],
+      ['id' => 'shaft',   'name' => 'Shaft',        'tx' => .29,  'ty' => .28,  's' => .66, 'a' => .69, 'b' => .84, 'below' => 52,  'spin' => 'rt-spin'],
+    ],
+    'steps' => [
+      ['from' => 0,   't' => 'Housing',          'd' => 'Cast-iron pillow block bolted to your frame. It keeps the bearing square to the shaft.'],
+      ['from' => .25, 't' => 'Outer ring',       'd' => 'Hardened steel ring seated in the housing. It takes the load.'],
+      ['from' => .40, 't' => 'Rolling elements', 'd' => 'Balls or rollers held in a cage, so the shaft turns with very little friction.'],
+      ['from' => .55, 't' => 'Inner ring',       'd' => 'Locks onto the shaft and turns with it. Set screws or an adapter hold it tight.'],
+      ['from' => .69, 't' => 'Shaft',            'd' => 'Your machine’s shaft. Its diameter (the bore) is how you choose the bearing.'],
+    ],
+  ],
+  'gearbox' => [
+    'tab' => 'Gearbox', 'icon' => 'gear', 'h' => 'What’s inside a gearbox.', 'hl' => ['gearbox.'],
+    'cta' => ['catalog.php?cat=gear', 'Browse enclosed gearing'], 'cl' => 'M305 40V440M90 238H520M208.6 300V460M120 375.6H300',
+    'parts' => [
+      ['id' => 'housing',  'name' => 'Housing',       'cx' => 333, 'cy' => 264, 'at' => [168, 178], 's' => .5,  'a' => .08, 'b' => .27, 'below' => 202],
+      ['id' => 'gear',     'name' => 'Output gear',   'cx' => 305, 'cy' => 238, 'at' => [448, 168], 's' => .62, 'a' => .25, 'b' => .42, 'below' => 126],
+      ['id' => 'pinion',   'name' => 'Pinion',        'cx' => 208.6, 'cy' => 375.6, 'at' => [112, 452], 's' => .9, 'a' => .40, 'b' => .57, 'below' => 54],
+      ['id' => 'bearings', 'name' => 'Bearings',      'cx' => 257, 'cy' => 307, 'at' => [292, 446], 's' => .62, 'a' => .55, 'b' => .71, 'below' => 105],
+      ['id' => 'hub',      'name' => 'Taper bushing', 'cx' => 305, 'cy' => 238, 'at' => [478, 452], 's' => 1.1, 'a' => .69, 'b' => .84, 'below' => 44],
+    ],
+    'steps' => [
+      ['from' => 0,   't' => 'Housing',       'd' => 'Cast-iron case that holds the gears in line and keeps them running in oil.'],
+      ['from' => .25, 't' => 'Output gear',   'd' => 'The big gear. It turns slowly and carries the full torque to your machine.'],
+      ['from' => .40, 't' => 'Pinion',        'd' => 'The small gear on the input shaft. Several of its turns make one turn of the big gear: that is the reduction.'],
+      ['from' => .55, 't' => 'Bearings',      'd' => 'Carry each shaft, so the gears stay meshed under load.'],
+      ['from' => .69, 't' => 'Taper bushing', 'd' => 'Locks the reducer straight onto your driven shaft. Shaft mounted: no base plate, no coupling.'],
+    ],
+  ],
+  'coupling' => [
+    'tab' => 'Coupling', 'icon' => 'coupling', 'h' => 'What’s inside a coupling.', 'hl' => ['coupling.'],
+    'cta' => ['catalog.php?cat=coupling', 'Browse couplings'], 'cl' => 'M14 280H586M300 150V410',
+    'parts' => [
+      ['id' => 'element', 'name' => 'Flexible element', 'cx' => 300, 'cy' => 280, 'at' => [300, 150], 's' => .8,  'a' => .08, 'b' => .27, 'below' => 92, 'z' => 3],
+      ['id' => 'hub-a',   'name' => 'Motor hub',        'cx' => 201, 'cy' => 280, 'at' => [138, 322], 's' => .8,  'a' => .25, 'b' => .42, 'below' => 84, 'z' => 2],
+      ['id' => 'hub-b',   'name' => 'Machine hub',      'cx' => 399, 'cy' => 280, 'at' => [462, 322], 's' => .8,  'a' => .40, 'b' => .57, 'below' => 84, 'z' => 2],
+      ['id' => 'shaft-a', 'name' => 'Motor shaft',      'cx' => 135, 'cy' => 280, 'at' => [150, 478], 's' => .78, 'a' => .55, 'b' => .71, 'below' => 26],
+      ['id' => 'shaft-b', 'name' => 'Machine shaft',    'cx' => 465, 'cy' => 280, 'at' => [450, 478], 's' => .78, 'a' => .69, 'b' => .84, 'below' => 26],
+    ],
+    'steps' => [
+      ['from' => 0,   't' => 'Flexible element', 'd' => 'Rubber or urethane between the two hubs. It carries the torque and soaks up shock, vibration and misalignment.'],
+      ['from' => .25, 't' => 'Motor hub',        'd' => 'Bored and keyed to the motor shaft, then locked with a set screw.'],
+      ['from' => .40, 't' => 'Machine hub',      'd' => 'The same on the driven side. The two hubs never touch: only the element joins them.'],
+      ['from' => .55, 't' => 'Motor shaft',      'd' => 'The driving shaft. Its diameter sets the bore of the motor hub.'],
+      ['from' => .69, 't' => 'Machine shaft',    'd' => 'The driven shaft of your pump, fan, gearbox or conveyor.'],
+    ],
+  ],
 ];
-$inSteps = [
-  ['from' => 0,   't' => 'Housing',          'd' => 'Cast-iron pillow block bolted to your frame. It keeps the bearing square to the shaft.'],
-  ['from' => .25, 't' => 'Outer ring',       'd' => 'Hardened steel ring seated in the housing. It takes the load.'],
-  ['from' => .40, 't' => 'Rolling elements', 'd' => 'Balls or rollers held in a cage, so the shaft turns with very little friction.'],
-  ['from' => .55, 't' => 'Inner ring',       'd' => 'Locks onto the shaft and turns with it. Set screws or an adapter hold it tight.'],
-  ['from' => .69, 't' => 'Shaft',            'd' => 'Your machine’s shaft. Its diameter (the bore) is how you choose the bearing.'],
-];
+// where each part ends up (move, and its name tag), worked out once here
+foreach ($inSets as $k => $set) {
+  foreach ($set['parts'] as $i => $p) {
+    $cx = $p['cx'] ?? 300; $cy = $p['cy'] ?? 280; $s = $p['s'];
+    if (isset($p['at'])) { $p['tx'] = ($p['at'][0] - 300 - ($cx - 300) * $s) / 600; $p['ty'] = ($p['at'][1] - 280 - ($cy - 280) * $s) / 600; }
+    $fx = 300 + ($cx - 300) * $s + $p['tx'] * 600; $fy = 280 + ($cy - 280) * $s + $p['ty'] * 600;
+    $p['tagx'] = round($fx / 6, 2); $p['tagy'] = round(($fy + $p['below'] * $s) / 6 + 3, 2);
+    $p['n'] = sprintf('%02d', $i + 1);
+    $inSets[$k]['parts'][$i] = $p;
+  }
+}
+$inPart = function (string $set, array $p) {
+  if ($set === 'gearbox') return rt_gearbox_part($p['id']);
+  if ($set === 'coupling') return rt_coupling_part($p['id']);
+  return $p['spin'] ? '<div class="' . $p['spin'] . '">' . rt_part($p['id']) . '</div>' : rt_part($p['id']);
+};
 
 // Reach map: Surat head office plus the support hubs. Positions come from real longitude/latitude.
 $places = [
@@ -156,38 +216,48 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2
   </div>
 </div>
 
-<!-- 03 Inside the bearing (scroll takes it apart) -->
+<!-- 03 What's inside: the scroll takes the chosen part apart (bearing, gearbox or coupling) -->
+<?= rt_parts_defs() ?>
 <section class="rt-inside rt-dark" data-inside data-live>
   <div class="rt-inside__stick">
     <div class="rt-wrap rt-inside__grid">
       <div class="rt-inside__copy">
         <p class="rt-label">Inside the part</p>
-        <h2 class="rt-h2 rt-words"><?= rt_words('What’s inside a mounted bearing.', ['bearing.']) ?></h2>
-        <ol class="rt-steps">
-          <li class="rt-steps__rail" aria-hidden="true"><span class="rt-steps__fill"></span></li>
-          <?php foreach ($inSteps as $i => $s): ?>
-          <li class="rt-step<?= $i === 0 ? ' is-on' : '' ?>" data-from="<?= $s['from'] ?>">
-            <span class="rt-step__n"><?= sprintf('%02d', $i + 1) ?></span>
-            <span class="rt-step__t"><?= $s['t'] ?></span>
-            <span class="rt-step__d"><?= $s['d'] ?></span>
-          </li>
-          <?php endforeach; ?>
-        </ol>
-        <a class="rt-btn rt-btn--primary rt-inside__cta" href="catalog.php?cat=mounted">Browse mounted bearings <?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></a>
+        <div class="rt-inswitch" role="group" aria-label="Choose a part">
+          <span class="rt-inswitch__pill" aria-hidden="true"></span>
+          <?php $first = true; foreach ($inSets as $key => $set): ?>
+          <button class="rt-inswitch__b" type="button" data-inset-go="<?= $key ?>" aria-pressed="<?= $first ? 'true' : 'false' ?>"><?= rt_icon($set['icon']) ?><span><?= $set['tab'] ?></span></button>
+          <?php $first = false; endforeach; ?>
+        </div>
+        <?php $first = true; foreach ($inSets as $key => $set): ?>
+        <div class="rt-incopy" data-inset="<?= $key ?>"<?= $first ? '' : ' hidden' ?>>
+          <h2 class="rt-h2 rt-words"><?= rt_words($set['h'], $set['hl']) ?></h2>
+          <ol class="rt-steps">
+            <li class="rt-steps__rail" aria-hidden="true"><span class="rt-steps__fill"></span></li>
+            <?php foreach ($set['steps'] as $i => $s): ?>
+            <li class="rt-step<?= $i === 0 ? ' is-on' : '' ?>" data-from="<?= $s['from'] ?>">
+              <span class="rt-step__n"><?= sprintf('%02d', $i + 1) ?></span>
+              <span class="rt-step__t"><?= $s['t'] ?></span>
+              <span class="rt-step__d"><?= $s['d'] ?></span>
+            </li>
+            <?php endforeach; ?>
+          </ol>
+          <a class="rt-btn rt-btn--primary rt-inside__cta" href="<?= $set['cta'][0] ?>"><?= $set['cta'][1] ?> <?= rt_icon('arrow', 'rt-i rt-i--arrow') ?></a>
+        </div>
+        <?php $first = false; endforeach; ?>
       </div>
       <div class="rt-stage" aria-hidden="true">
-        <svg class="rt-stage__cl" viewBox="0 0 600 600"><path d="M14 280H586M300 60V520" stroke="rgba(255,255,255,.25)" stroke-dasharray="18 5 3 5" fill="none"/></svg>
-        <?php foreach ($inParts as $p): ?>
-        <div class="rt-part" data-to="<?= "{$p['tx']},{$p['ty']},{$p['s']},{$p['a']},{$p['b']}" ?>">
-          <?php if ($p['spin']): ?><div class="<?= $p['spin'] ?>"><?= rt_part($p['id']) ?></div><?php else: ?><?= rt_part($p['id']) ?><?php endif; ?>
+        <?php $first = true; foreach ($inSets as $key => $set): ?>
+        <div class="rt-inset<?= $first ? ' is-cur' : '' ?>" data-inset="<?= $key ?>">
+          <svg class="rt-stage__cl" viewBox="0 0 600 600"><path d="<?= $set['cl'] ?>" stroke="rgba(255,255,255,.25)" stroke-dasharray="18 5 3 5" fill="none"/></svg>
+          <?php foreach ($set['parts'] as $p): ?>
+          <div class="rt-part" data-to="<?= round($p['tx'], 4) . ',' . round($p['ty'], 4) . ",{$p['s']},{$p['a']},{$p['b']}" ?>"<?= isset($p['z']) ? ' style="z-index:' . $p['z'] . '"' : '' ?>><?= $inPart($key, $p) ?></div>
+          <?php endforeach; ?>
+          <?php foreach ($set['parts'] as $p): ?>
+          <span class="rt-tag" data-at="<?= $p['b'] ?>" style="--x:<?= $p['tagx'] ?>%;--y:<?= $p['tagy'] ?>%"><b><?= $p['n'] ?></b><?= $p['name'] ?></span>
+          <?php endforeach; ?>
         </div>
-        <?php endforeach; ?>
-        <?php foreach ($inParts as $p):
-          $x = 50 + $p['tx'] * 100;
-          $y = 46.667 + $p['ty'] * 100 + $p['below'] * $p['s'] / 6 + 3;
-        ?>
-        <span class="rt-tag" data-at="<?= $p['b'] ?>" style="--x:<?= round($x, 2) ?>%;--y:<?= round($y, 2) ?>%"><b><?= $p['n'] ?></b><?= $p['name'] ?></span>
-        <?php endforeach; ?>
+        <?php $first = false; endforeach; ?>
       </div>
     </div>
   </div>
