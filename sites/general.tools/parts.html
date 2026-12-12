@@ -1,38 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Part No. Lookup | General Tools</title>
 
-  <!-- Immediate theme check to prevent flickering -->
-  <script src="js/theme.js"></script>
   <!-- Multi-Brand Product Catalogs & Cart Engine -->
-  <script src="js/products-data.js"></script>
-  <script src="js/stanley-data.js"></script>
-  <script src="js/dewalt-data.js"></script>
-  <script src="js/cart-modal.js"></script>
+  <script src="js/products-data.js" defer></script>
+  <script src="js/stanley-data.js" defer></script>
+  <script src="js/dewalt-data.js" defer></script>
+  <script src="js/miranda-data.js" defer></script>
+  <script src="js/cart-modal.min.js?v=20261207a" defer></script>
 
-  <!-- Premium Modern Fonts: Plus Jakarta Sans & Space Grotesk -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- Tailwind CSS & Lucide Icons -->
+  <link rel="stylesheet" href="style.min.css?v=20261207a">
+  <!-- Tailwind CSS & Deferred Lucide Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="script.min.js?v=20261207a" defer></script>
 
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Inter"', 'system-ui', 'sans-serif'],
+            display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Inter"', 'system-ui', 'sans-serif'],
             tech: ['"Space Grotesk"', 'monospace'],
           },
           colors: {
@@ -61,17 +54,16 @@
   <style>
     /* Premium Modern Typography & Glassmorphism */
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      letter-spacing: -0.012em;
     }
 
     h1,
     h2,
     h3,
     h4 {
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
 
     .font-tech {
@@ -91,7 +83,7 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
       border-radius: 9999px;
-      pointer-events-none;
+      pointer-events: none;
     }
 
     /* Ultra-Modern Apple Glassmorphic Header & Navigation */
@@ -124,379 +116,877 @@
       border-color: #FFDE00;
       box-shadow: 0 0 25px rgba(255, 222, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
     }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
   </style>
+  <link rel="stylesheet" href="css/apple-motion.css">
 </head>
 
-<body
-  class="bg-slate-50 dark:bg-brand-darker text-slate-800 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-yellow selection:text-black transition-colors duration-300">
+<body class="bg-[#fbfbfd] text-slate-900 min-h-screen flex flex-col antialiased selection:bg-brand-yellow selection:text-black">
 
-  <!-- SIGNATURE YELLOW TOP BAR -->
-  <div
-    class="bg-brand-yellow text-black text-[11px] font-black py-1 sm:py-1.5 px-4 sm:px-6 lg:px-8 uppercase tracking-wider shadow-sm z-50">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-      <div class="flex items-center space-x-3">
-        <a href="mailto:enquiry@general.tools"
-          class="inline-flex items-center gap-1.5 hover:opacity-80 transition font-bold lowercase tracking-normal">
+  <!-- SIGNATURE BLACK TOP BAR -->
+  <div class="bg-black text-white border-b border-white/10 text-[11px] font-bold py-1.5 px-3 sm:px-6 lg:px-8 tracking-wide shadow-sm z-50">
+    <div class="max-w-7xl mx-auto relative flex flex-wrap justify-between sm:justify-center items-center gap-x-3 gap-y-1">
+      <div class="flex items-center space-x-2 shrink-0 sm:absolute sm:left-0">
+        <a href="mailto:crm@jinharsh.com"
+          class="inline-flex items-center gap-1.5 hover:opacity-80 transition font-bold lowercase">
           <i data-lucide="mail" class="w-3.5 h-3.5"></i>
           <span>enquiry@general.tools</span>
         </a>
       </div>
-      <div>
-        <a href="contact.html"
-          class="hover:opacity-80 transition font-black tracking-widest text-[11px] bg-black/10 hover:bg-black/15 px-3 py-0.5 sm:py-1 rounded-full">
-          CONTACT US &rarr;
-        </a>
+      <div class="text-center font-bold text-[10px] sm:text-[11px]">
+        This is not an official website
       </div>
     </div>
   </div>
 
-  <!-- MODERN FROSTED GLASS HEADER (Apple Glassmorphic Style) -->
-  <header class="sticky top-0 z-40 glass-header transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-14">
+    <!-- MODERN FROSTED GLASS HEADER -->
+    <header class="sticky top-0 z-40 glass-header transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between gap-2 h-14">
 
-        <!-- Official Logo -->
-        <a href="index.html"
-          class="flex items-center space-x-2.5 group active:scale-95 transition-transform duration-200">
-          <img src="images/gt-logo.svg" alt="General" class="h-6 sm:h-7 w-auto">
-          <span
-            class="text-brand-yellow font-black text-xl sm:text-2xl uppercase tracking-tighter font-display flex items-baseline">
-            TOOLS<span class="text-[10px] sm:text-xs align-super ml-0.5 font-bold">&reg;</span>
-          </span>
-        </a>
-
-        <!-- Desktop Navigation (iOS Segmented Glass Capsule) -->
-        <nav class="hidden lg:flex items-center gap-1 glass-capsule p-1 rounded-full text-xs font-bold tracking-wider">
+          <!-- Official Logo -->
           <a href="index.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Home</a>
-          <a href="products.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Products</a>
-          <a href="brands.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Brands</a>
-          <a href="parts.html"
-            class="bg-brand-yellow text-black px-5 py-2 rounded-full font-black shadow-[0_2px_12px_rgba(255,222,0,0.45)] transition-all inline-flex items-center justify-center leading-none">Part
-            No. Lookup</a>
-          <a href="contact.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Contact
-            Us</a>
-        </nav>
-
-        <!-- Right Controls (iOS Glass Icon Buttons) -->
-        <div class="flex items-center space-x-3">
-          <!-- Contact Sales CTA -->
-          <a href="contact.html"
-            class="hidden sm:inline-flex items-center justify-center bg-brand-yellow hover:bg-brand-yellowHover text-black text-xs font-black uppercase tracking-wider px-4 py-2 rounded-full transition-all shadow-[0_2px_12px_rgba(255,222,0,0.4)] active:scale-95 leading-none">
-            Contact Sales
-          </a>
-
-          <!-- Quote Request Drawer Button with Live Counter Badge -->
-          <button onclick="window.openCartDrawer()"
-            class="relative p-2.5 rounded-full glass-capsule text-brand-yellow hover:bg-brand-yellow/15 transition-all duration-300 active:scale-90 flex items-center justify-center"
-            aria-label="Quote Request">
-            <i data-lucide="file-text" class="w-4 h-4"></i>
+            class="flex items-center space-x-1.5 sm:space-x-2.5 min-w-0 shrink group active:scale-95 transition-transform duration-200">
+            <img src="images/gt-logo.svg" alt="General" class="h-4 sm:h-6 w-auto">
             <span
-              class="cart-count-badge hidden absolute -top-1 -right-1 bg-brand-yellow text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md">0</span>
-          </button>
+              class="text-brand-yellow font-black text-base sm:text-2xl uppercase tracking-tighter font-display flex items-baseline whitespace-nowrap">
+              TOOLS<span class="text-[9px] sm:text-xs align-super ml-0.5 font-bold">&reg;</span>
+            </span>
+          </a>
 
-          <!-- Mobile Hamburger Toggle -->
-          <button id="mobile-menu-btn"
-            class="lg:hidden p-2 rounded-full glass-capsule text-slate-200 hover:text-white focus:outline-none active:scale-90 transition-transform"
-            aria-label="Toggle menu">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
-        </div>
+          <a href="mailto:crm@jinharsh.com" class="header-center-pill mobile-header-pill-only" aria-label="Email enquiry@general.tools">
+            <span class="header-center-pill-short">Email</span>
+            <span class="header-center-pill-full">enquiry@general.tools</span>
+          </a>
 
-      </div>
-    </div>
+          <!-- Desktop Navigation (iOS Segmented Glass Capsule) -->
+          <nav
+            class="hidden desktop-nav-tw items-center gap-1 glass-capsule p-1 rounded-full text-xs font-bold tracking-wider">
+            <a href="index.html"
+              class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Home</a>
+            <a href="products.html"
+              class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Products</a>
+            <a href="brands.html"
+              class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Brands</a>
+            <a href="parts.html"
+              class="bg-brand-yellow text-black px-4 lg:px-5 py-2 rounded-full font-black shadow-[0_2px_12px_rgba(255,222,0,0.45)] transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Part
+              Lookup</a>
+            <a href="contact.html"
+              class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-3 lg:px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none whitespace-nowrap">Contact
+              Us</a>
+          </nav>
 
-    <!-- Mobile Dropdown Navigation (Frosted Glass Sheet) -->
-    <div id="mobile-menu"
-      class="hidden lg:hidden glass-header border-b border-white/[0.12] px-4 pt-3 pb-6 space-y-2 shadow-2xl transition-all">
-      <a href="index.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Home</a>
-      <a href="products.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Products</a>
-      <a href="brands.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Brands</a>
-      <a href="parts.html"
-        class="block px-4 py-3 text-xs font-black text-black bg-brand-yellow rounded-2xl shadow-sm uppercase tracking-wider">Part
-        No. Lookup</a>
-      <a href="contact.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Contact
-        Us</a>
-    </div>
-  </header>
+          <!-- Right Controls (iOS Glass Icon Buttons) -->
+          <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <!-- Contact Sales CTA -->
+            <a href="contact.html"
+              class="hidden desktop-nav-tw items-center justify-center bg-brand-yellow hover:bg-brand-yellowHover text-black text-xs font-black uppercase tracking-wider px-4 py-2 rounded-full transition-all shadow-[0_2px_12px_rgba(255,222,0,0.4)] active:scale-95 leading-none">
+              Contact Sales
+            </a>
 
-  <!-- SEARCH HERO STAGE (Apple-Style Frosted Glass Search) -->
-  <div
-    class="relative overflow-hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-black/[0.06] dark:border-white/[0.08] bg-slate-100/60 dark:bg-brand-dark/70 backdrop-blur-xl">
-    <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Quote Request Drawer Button with Live Counter Badge -->
+            <button onclick="window.openCartDrawer()"
+              class="relative p-2 sm:p-2.5 rounded-full glass-capsule text-brand-yellow hover:bg-brand-yellow/15 transition-all duration-300 active:scale-90 flex items-center justify-center"
+              aria-label="Quote Request">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span
+                class="cart-count-badge hidden absolute -top-1 -right-1 bg-brand-yellow text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md">0</span>
+            </button>
 
-      <div
-        class="inline-flex items-center gap-2 backdrop-blur-md bg-brand-yellow/15 border border-brand-yellow/30 text-black dark:text-brand-yellow text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 shadow-sm">
-        <i data-lucide="file-search" class="w-3.5 h-3.5"></i>
-        <span>Direct Technical Specifications</span>
-      </div>
+            <a href="contact.html" class="header-contact-pill mobile-header-pill-only">Contact</a>
+          </div>
 
-      <h1 class="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white uppercase tracking-tight mb-4">
-        Part Number Directory
-      </h1>
-
-      <p
-        class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl mx-auto font-normal">
-        Search or browse 1,925 verified manufacturer part numbers across Stanley&reg; and DeWalt&reg; with instant technical specifications and quote requests.
-      </p>
-
-      <!-- iOS Frosted Glass Search Bar -->
-      <div class="max-w-xl mx-auto">
-        <div class="relative flex items-center">
-          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none"></i>
-          <input type="text" id="part-input" placeholder="Search by Part No. (e.g. MMD4E, STMT98109-1, DWMT81534-1, 822)..."
-            oninput="handleLiveSearch(this.value)"
-            class="w-full backdrop-blur-2xl bg-white/80 dark:bg-white/[0.06] border border-black/[0.1] dark:border-white/10 rounded-full pl-12 pr-32 py-4 text-sm text-slate-950 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-yellow shadow-glass transition-all">
-          <button onclick="handlePartLookup()"
-            class="absolute right-1.5 bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-6 py-2.5 rounded-full text-xs transition shadow-sm active:scale-95">
-            Lookup
-          </button>
-        </div>
-
-        <!-- Quick suggestion chips -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
-          <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px]">Popular Part Numbers:</span>
-          <button onclick="quickSearch('STMT98109-1')"
-            class="backdrop-blur-md bg-white/60 dark:bg-white/[0.04] hover:bg-brand-yellow hover:text-black dark:hover:bg-brand-yellow dark:hover:text-black border border-black/[0.06] dark:border-white/10 px-3 py-1 rounded-full font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">STMT98109-1</button>
-          <button onclick="quickSearch('94-181')"
-            class="backdrop-blur-md bg-white/60 dark:bg-white/[0.04] hover:bg-brand-yellow hover:text-black dark:hover:bg-brand-yellow dark:hover:text-black border border-black/[0.06] dark:border-white/10 px-3 py-1 rounded-full font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">94-181</button>
-          <button onclick="quickSearch('DWMT81534-1')"
-            class="backdrop-blur-md bg-white/60 dark:bg-white/[0.04] hover:bg-brand-yellow hover:text-black dark:hover:bg-brand-yellow dark:hover:text-black border border-black/[0.06] dark:border-white/10 px-3 py-1 rounded-full font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">DWMT81534-1</button>
-          <button onclick="quickSearch('DWHT0-70263')"
-            class="backdrop-blur-md bg-white/60 dark:bg-white/[0.04] hover:bg-brand-yellow hover:text-black dark:hover:bg-brand-yellow dark:hover:text-black border border-black/[0.06] dark:border-white/10 px-3 py-1 rounded-full font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300 transition active:scale-95">DWHT0-70263</button>
         </div>
       </div>
+    </header>
 
-    </div>
-  </div>
+    <!-- SEARCH HERO STAGE (Apple-Style Frosted Glass Search) -->
+    <div class="relative overflow-hidden py-6 sm:py-10 px-3 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#f4f5f8]">
+      <div class="max-w-4xl mx-auto text-center relative z-10">
 
-  <!-- ============================================== -->
-  <!-- SIGNATURE WHITE SECTION: Main Parts Content     -->
-  <!-- ============================================== -->
-  <div class="bg-white text-slate-900 flex-1 flex flex-col justify-center border-b border-slate-200/80">
-    <!-- MAIN PART CONTENT -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex-1 w-full bg-white">
-
-      <!-- Part Response / Dynamic Sheet -->
-      <div id="part-display"
-        class="glass-specular backdrop-blur-xl bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-14 text-center max-w-3xl mx-auto shadow-xl shadow-slate-200/60 mb-12 transition-colors">
-        <div
-          class="w-16 h-16 sm:w-20 sm:h-20 bg-amber-50 border border-brand-yellow/40 text-black rounded-2xl flex items-center justify-center mx-auto mb-5 sm:mb-6 shadow-sm">
-          <i data-lucide="package-search" class="w-8 h-8 sm:w-10 sm:h-10 text-amber-500"></i>
+        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-900 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3 shadow-xs">
+          <i data-lucide="file-search" class="w-3.5 h-3.5 text-[#ea580c]"></i>
+          <span>Direct Technical Specifications</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-950 uppercase tracking-tight mb-3" id="display-title">
-          Part Directory In Preparation
-        </h2>
-        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-auto font-normal"
-          id="display-desc">
-          We are currently updating our master part inventory. If you need immediate technical specifications,
-          replacement
-          parts, or calibration certificates, enter a part number above or contact our team directly.
+
+        <h1 class="text-2xl sm:text-5xl font-black text-slate-950 uppercase tracking-tight mb-3">
+          Part Number Directory
+        </h1>
+
+        <p class="text-slate-600 text-sm sm:text-base leading-snug sm:leading-relaxed mb-6 max-w-2xl mx-auto font-normal">
+          Search or browse 13,499 verified manufacturer part numbers across Stanley&reg;, DeWalt&reg;, and Miranda&reg;
+          with instant technical specifications and quote requests.
         </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-          <a href="contact.html" id="inquire-btn"
-            class="w-full sm:w-auto bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm transition-all duration-300 shadow-glow-yellow flex items-center justify-center gap-2 active:scale-95 leading-none">
-            <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
-            <span>Inquire About a Part Number</span>
-          </a>
-          <a href="products.html"
-            class="w-full sm:w-auto bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-200/90 font-bold uppercase tracking-wider px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 active:scale-95 leading-none">
-            <i data-lucide="arrow-left" class="w-4 h-4 shrink-0"></i>
-            <span>Back to Catalog</span>
-          </a>
-        </div>
-      </div>
 
-      <!-- Master Part Directory Specifications Notice -->
-      <div class="max-w-4xl mx-auto">
-        <div class="flex items-center justify-between mb-6">
-          <div>
-            <h2 class="text-xl font-black text-slate-950 uppercase tracking-tight">Master Parts Standards
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Metrology specifications and certified
-              traceability information.</p>
+        <!-- iOS Frosted Glass Search Bar -->
+        <div class="max-w-xl mx-auto">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3.5 sm:left-4 pointer-events-none"></i>
+            <input type="text" id="part-input" list="part-suggestions"
+              placeholder="Search Part No. (e.g. STMT98109-1, MRD-0001)..."
+              oninput="handleLiveSearch(this.value)"
+              class="w-full min-w-0 bg-white border border-slate-200 focus:border-slate-400 rounded-full pl-10 pr-24 sm:pl-12 sm:pr-32 py-3 sm:py-3.5 text-sm text-slate-950 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-yellow shadow-xs transition-all">
+            <datalist id="part-suggestions"></datalist>
+            <button onclick="handlePartLookup()"
+              class="absolute right-1.5 bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-4 sm:px-6 py-2 rounded-full text-xs transition active:scale-95">
+              Lookup
+            </button>
           </div>
+
+          <!-- Quick suggestion chips removed -->
         </div>
-
-        <div
-          class="glass-specular backdrop-blur-xl bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="flex items-start gap-4">
-              <div
-                class="w-12 h-12 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center shrink-0">
-                <i data-lucide="award" class="w-6 h-6 text-amber-500"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-black text-slate-950 uppercase tracking-wide">NIST Traceable</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Calibration certificates available upon order for precision aerospace and commercial applications.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div
-                class="w-12 h-12 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center shrink-0">
-                <i data-lucide="sliders" class="w-6 h-6 text-amber-500"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-black text-slate-950 uppercase tracking-wide">ASME Compliant</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Machined to rigorous dimensional standards and micro-inch mechanical tolerances.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div
-                class="w-12 h-12 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-6 h-6 text-amber-500"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-black text-slate-950 uppercase tracking-wide">Direct Support Desk
-                </h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Email directly with an application engineer: <a href="mailto:enquiry@general.tools"
-                    class="text-amber-600 font-bold hover:underline lowercase">enquiry@general.tools</a> (Mon–Fri 8:30
-                  AM–5:00 PM EST).
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </main>
-  </div>
-
-  <!-- FOOTER (Apple-Style Minimalist Frosted Glass Footer) -->
-  <footer
-    class="backdrop-blur-xl bg-white/50 dark:bg-brand-dark/90 border-t border-black/[0.06] dark:border-white/[0.08] py-12 text-slate-600 dark:text-slate-400 text-xs mt-auto transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
-
-        <div class="flex items-center space-x-2.5">
-          <img src="images/gt-logo.svg" alt="General" class="h-5 sm:h-6 w-auto opacity-95">
-          <span
-            class="text-brand-yellow font-black text-lg sm:text-xl uppercase tracking-tighter font-display flex items-baseline">
-            TOOLS<span class="text-[9px] align-super ml-0.5 font-bold">&reg;</span>
-          </span>
-          <span class="text-slate-400 opacity-40 ml-1">|</span>
-          <span class="text-slate-500 dark:text-slate-400 font-medium tracking-wide">Precision Instruments</span>
-        </div>
-
-        <div
-          class="flex flex-wrap justify-center gap-6 text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider text-xs">
-          <a href="index.html" class="hover:text-brand-yellow transition-colors">Home</a>
-          <a href="products.html" class="hover:text-brand-yellow transition-colors">Products</a>
-          <a href="brands.html" class="hover:text-brand-yellow transition-colors">Brands</a>
-          <a href="parts.html" class="hover:text-brand-yellow transition-colors">Part No. Lookup</a>
-          <a href="contact.html" class="hover:text-brand-yellow transition-colors">Contact Us</a>
-        </div>
-
-        <p class="text-slate-400 dark:text-slate-500 font-medium">&copy; 2026 General Tools & Instruments. All rights
-          reserved.</p>
 
       </div>
     </div>
-  </footer>
 
-  <script>
-    // Known tool technical directory for instant live lookup
-    const PART_DATABASE = {
-      'MMD4E': {
-        name: 'Digital Pin-Type Moisture Meter',
-        division: 'Detection & Inspection',
-        range: '5% to 50% (wood), 1.5% to 33% (building materials)',
-        accuracy: '±3%',
-        resolution: '0.1%',
-        power: '9V Alkaline Battery (included)',
-        warranty: '1-Year Limited Warranty'
-      },
-      'DCS660': {
-        name: 'HD Video Borescope Inspection Camera',
-        division: 'Detection & Inspection',
-        range: '1m flexible probe with 6 adjustable LEDs',
-        accuracy: '1080p full HD resolution',
-        resolution: '3.5" high-contrast color LCD',
-        power: 'Rechargeable Li-Ion battery',
-        warranty: '1-Year Limited Warranty'
-      },
-      'GT-147': {
-        name: '6" Digital Stainless Steel Caliper',
-        division: 'Precision Measuring & Layout',
-        range: '0 - 6 in (0 - 150 mm)',
-        accuracy: '±0.001 in (±0.02 mm)',
-        resolution: '0.0005 in (0.01 mm)',
-        power: 'LR44 1.5V button cell',
-        warranty: '1-Year Limited Warranty'
-      },
-      '822': {
-        name: 'Digital Angle Finder Ruler (10-inch)',
-        division: 'Precision Measuring & Layout',
-        range: '0 to 360 degrees',
-        accuracy: '±0.3 degrees',
-        resolution: '0.1 degree',
-        power: 'CR2032 3V lithium battery',
-        warranty: '1-Year Limited Warranty'
-      },
-      '837': {
-        name: 'Contour Gauge Profile Tool (10-inch)',
-        division: 'Precision Measuring & Layout',
-        range: '10-inch extra wide profile tracing',
-        accuracy: 'Tight-tolerance brass pins with lock',
-        resolution: 'Fine contour tracing',
-        power: 'Mechanical / No battery required',
-        warranty: 'Lifetime Warranty on pins'
-      }
-    };
+    <!-- ============================================== -->
+    <!-- SIGNATURE WHITE SECTION: Main Parts Content     -->
+    <!-- ============================================== -->
+    <div class="bg-white text-slate-900 flex-1 flex flex-col justify-center border-b border-slate-200/80">
+      <!-- MAIN PART CONTENT -->
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-1 w-full bg-white">
 
-    function quickSearch(part) {
-      document.getElementById('part-input').value = part;
-      handlePartLookup();
-    }
+        <!-- Part Response / Dynamic Sheet (Hidden by default, reveals only when a part is looked up) -->
+        <div id="part-display"
+          class="hidden glass-specular backdrop-blur-xl bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto shadow-xl shadow-slate-200/60 mb-6 transition-all relative">
+        </div>
 
-    function handlePartLookup() {
-      const input = document.getElementById('part-input');
-      const val = input.value.trim().toUpperCase();
-      const display = document.getElementById('part-display');
 
-      if (!val) {
-        alert('Please enter a part number to search.');
-        return;
-      }
+        <!-- ============================================== -->
+        <!-- MASTER PART NUMBER DIRECTORY (1,925 Products)  -->
+        <!-- ============================================== -->
+        <section id="master-parts-directory" class="mb-10">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-950 uppercase tracking-tight">
+                Master Part Number Directory
+              </h2>
+            </div>
 
-      // Check multi-brand catalog (General Tools, Stanley, DeWalt)
-      const allProducts = window.getAllProducts ? window.getAllProducts() : [
-        ...(window.GENERAL_TOOLS_PRODUCTS || []),
-        ...(window.STANLEY_PRODUCTS || []),
-        ...(window.DEWALT_PRODUCTS || [])
-      ];
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-500">Per Page:</span>
+              <select id="page-size-select" onchange="setPageSize(this.value)"
+                class="text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-yellow cursor-pointer">
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="all">All (13,499)</option>
+              </select>
+            </div>
+          </div>
 
-      const matchedProduct = allProducts.find(p =>
-        (p.model && p.model.toUpperCase() === val) ||
-        (p.model && val.includes(p.model.toUpperCase())) ||
-        (p.model && p.model.toUpperCase().includes(val)) ||
-        (p.name && p.name.toUpperCase().includes(val))
-      );
+          <!-- Filter and Search Toolbar -->
+          <div
+            class="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 sm:p-5 mb-6 shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+            <!-- Brand Pills -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 text-[11px]">Brand:</span>
+              <button id="brand-pill-all" onclick="setBrandFilter('all')"
+                class="cat-pill active text-xs font-bold px-3.5 py-1.5 rounded-full border transition active:scale-95 shadow-xs">
+                All Brands (<span id="count-brand-all">13,499</span>)
+              </button>
+              <button id="brand-pill-stanley" onclick="setBrandFilter('Stanley')"
+                class="cat-pill text-xs font-bold px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition active:scale-95">
+                Stanley® (<span id="count-brand-stanley">1,639</span>)
+              </button>
+              <button id="brand-pill-dewalt" onclick="setBrandFilter('DeWalt')"
+                class="cat-pill text-xs font-bold px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition active:scale-95">
+                DeWalt® (<span id="count-brand-dewalt">286</span>)
+              </button>
+              <button id="brand-pill-miranda" onclick="setBrandFilter('Miranda')"
+                class="cat-pill text-xs font-bold px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition active:scale-95">
+                Miranda® (<span id="count-brand-miranda">7,016</span>)
+              </button>
+            </div>
 
-      if (matchedProduct) {
-        display.innerHTML = `
-          <div class="text-left bg-white">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
-              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-gradient-to-b from-slate-50/80 via-white to-slate-50/40 border border-slate-200/90 p-3 shrink-0 flex items-center justify-center shadow-sm">
-                  <img src="${matchedProduct.image}" alt="${matchedProduct.name}" class="w-full h-full object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.1)] filter contrast-[1.04]">
+            <!-- Controls: Category Dropdown, Live Filter, Sort -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 min-w-0">
+              <!-- Category Dropdown -->
+              <div class="w-full sm:w-auto min-w-0">
+                <select id="category-filter-select" onchange="setCategoryFilter(this.value)"
+                  class="w-full max-w-full min-w-0 text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-full px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-yellow shadow-xs cursor-pointer">
+                  <option value="all">All Categories (24)</option>
+                </select>
+              </div>
+
+              <!-- Inline Search Filter -->
+              <div class="relative w-full sm:w-60">
+                <i data-lucide="filter"
+                  class="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input type="text" id="directory-filter-input" placeholder="Filter part no..."
+                  oninput="handleDirectoryFilter(this.value)"
+                  class="w-full pl-9 pr-8 py-2.5 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-yellow shadow-xs">
+                <button id="clear-filter-btn" onclick="clearDirectoryFilter()"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Directory Table (Desktop) -->
+          <div class="hidden lg:block overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm mb-6">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-500">
+                    <th class="py-3.5 px-4 w-44">Part Number</th>
+                    <th class="py-3.5 px-4">Product Name & Commercial Supply</th>
+                    <th class="py-3.5 px-4 w-28">Brand</th>
+                    <th class="py-3.5 px-4 w-40">Category</th>
+                    <th class="py-3.5 px-4 w-44">Key Specs / Variant</th>
+                    <th class="py-3.5 px-4 w-32 text-center">Availability</th>
+                    <th class="py-3.5 px-4 w-44 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="parts-table-body" class="divide-y divide-slate-100 text-xs">
+                  <!-- Dynamically populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Directory Cards (Mobile & Tablet) -->
+          <div id="parts-mobile-list" class="lg:hidden space-y-3 mb-6">
+                <!-- Dynamically populated mobile cards -->
+              </div>
+
+              <!-- Empty State (if no search results) -->
+              <div id="parts-empty-state"
+                class="hidden text-center py-10 px-4 bg-slate-50 border border-slate-200/80 rounded-2xl mb-6">
+                <div
+                  class="w-12 h-12 bg-amber-50 border border-brand-yellow/40 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                  <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-black text-slate-900 uppercase tracking-tight">No Matching Part Numbers Found
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                  Try adjusting your search query, clearing filters, or contacting our engineering sales desk for custom
+                  or
+                  discontinued parts.
+                </p>
+                <button onclick="clearAllFilters()"
+                  class="mt-4 px-4 py-2 bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase text-xs rounded-full transition shadow-xs">
+                  Clear Filters
+                </button>
+              </div>
+
+              <!-- Pagination Bar -->
+              <div id="parts-pagination-bar"
+                class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-2">
+                <div class="text-xs text-slate-500 font-medium">
+                  Showing <span id="pagination-start" class="font-bold text-slate-900">1</span> to <span
+                    id="pagination-end" class="font-bold text-slate-900">50</span> of <span id="pagination-total"
+                    class="font-bold text-slate-900">13,499</span> verified part numbers
+                </div>
+                <div id="pagination-buttons" class="flex items-center gap-1.5 flex-wrap justify-center">
+                  <!-- Dynamically generated pagination buttons -->
+                </div>
+              </div>
+        </section>
+
+        <!-- Master Part Directory Specifications Notice -->
+        <div class="max-w-4xl mx-auto">
+          <div class="flex items-center justify-between mb-4 sm:mb-6">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-950 uppercase tracking-tight">Master Parts Standards
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Metrology specifications and certified
+                traceability information.</p>
+            </div>
+          </div>
+
+          <div
+            class="glass-specular backdrop-blur-xl bg-white border border-slate-200 hover:border-slate-300 transition-colors rounded-3xl p-4 sm:p-6 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center shrink-0">
+                  <i data-lucide="award" class="w-6 h-6 text-amber-500"></i>
                 </div>
                 <div>
-                  <div class="flex items-center gap-2 mb-1.5">
+                  <h3 class="text-sm font-black text-slate-950 uppercase tracking-wide">NIST Traceable</h3>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Calibration certificates available upon order for precision aerospace and commercial applications.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center shrink-0">
+                  <i data-lucide="sliders" class="w-6 h-6 text-amber-500"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-black text-slate-950 uppercase tracking-wide">ASME Compliant</h3>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Machined to rigorous dimensional standards and micro-inch mechanical tolerances.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-6 h-6 text-amber-500"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-black text-slate-950 uppercase tracking-wide">Direct Support Desk
+                  </h3>
+                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Email directly with an application engineer: <a href="mailto:crm@jinharsh.com"
+                      class="text-amber-600 font-bold hover:underline lowercase">enquiry@general.tools</a> (Mon–Fri 8:30
+                    AM–5:00 PM EST).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- CLEAN SYMMETRICAL FOOTER -->
+    <footer class="backdrop-blur-xl bg-white/80 border-t border-slate-200 py-6 sm:py-8 text-slate-600 text-xs mt-auto">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+          <div>
+            <div class="flex items-center space-x-2">
+              <img src="images/gt-logo.svg" alt="General" class="h-5 w-auto">
+              <span class="text-slate-950 font-black text-base uppercase tracking-tighter font-display">TOOLS<span class="text-[9px] align-super ml-0.5">&reg;</span></span>
+            </div>
+            <p class="text-slate-500 mt-1.5 max-w-xs">Precision instruments &amp; commercial tooling across Stanley&reg;, DeWalt&reg;, and Miranda&reg;.</p>
+          </div>
+
+          <ul class="list-none p-0 m-0 grid grid-cols-2 md:flex md:flex-wrap gap-x-6 gap-y-2.5 w-full md:w-auto text-slate-800 font-bold uppercase tracking-wider text-xs">
+            <li><a href="index.html" class="hover:text-[#ea580c] transition-colors">Home</a></li>
+            <li><a href="products.html" class="hover:text-[#ea580c] transition-colors">Products</a></li>
+            <li><a href="brands.html" class="hover:text-[#ea580c] transition-colors">Brands</a></li>
+            <li><a href="parts.html" class="text-[#ea580c] font-black">Part Lookup</a></li>
+            <li><a href="contact.html" class="hover:text-[#ea580c] transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between gap-2 text-slate-500 break-words">
+          <span>Commercial Desk: <a href="mailto:crm@jinharsh.com" class="font-bold text-slate-900 hover:underline">enquiry@general.tools</a> &bull; Mon&ndash;Fri 8:30 AM&ndash;5:00 PM EST</span>
+          <span>&copy; 2026 General Tools &amp; Instruments. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Known tool technical directory for instant live lookup (legacy support)
+      const PART_DATABASE = {
+        'MMD4E': {
+          name: 'Digital Pin-Type Moisture Meter',
+          division: 'Detection & Inspection',
+          range: '5% to 50% (wood), 1.5% to 33% (building materials)',
+          accuracy: '±3%',
+          resolution: '0.1%',
+          power: '9V Alkaline Battery (included)',
+          warranty: '1-Year Limited Warranty'
+        },
+        'DCS660': {
+          name: 'HD Video Borescope Inspection Camera',
+          division: 'Detection & Inspection',
+          range: '1m flexible probe with 6 adjustable LEDs',
+          accuracy: '1080p full HD resolution',
+          resolution: '3.5" high-contrast color LCD',
+          power: 'Rechargeable Li-Ion battery',
+          warranty: '1-Year Limited Warranty'
+        },
+        'GT-147': {
+          name: '6" Digital Stainless Steel Caliper',
+          division: 'Precision Measuring & Layout',
+          range: '0 - 6 in (0 - 150 mm)',
+          accuracy: '±0.001 in (±0.02 mm)',
+          resolution: '0.0005 in (0.01 mm)',
+          power: 'LR44 1.5V button cell',
+          warranty: '1-Year Limited Warranty'
+        },
+        '822': {
+          name: 'Digital Angle Finder Ruler (10-inch)',
+          division: 'Precision Measuring & Layout',
+          range: '0 to 360 degrees',
+          accuracy: '±0.3 degrees',
+          resolution: '0.1 degree',
+          power: 'CR2032 3V lithium battery',
+          warranty: '1-Year Limited Warranty'
+        },
+        '837': {
+          name: 'Contour Gauge Profile Tool (10-inch)',
+          division: 'Precision Measuring & Layout',
+          range: '10-inch extra wide profile tracing',
+          accuracy: 'Tight-tolerance brass pins with lock',
+          resolution: 'Fine contour tracing',
+          power: 'Mechanical / No battery required',
+          warranty: 'Lifetime Warranty on pins'
+        }
+      };
+
+      // =========================================================================
+      // MASTER PARTS DIRECTORY STATE & ENGINE
+      // =========================================================================
+      let allParts = [];
+      let filteredParts = [];
+      let currentBrandFilter = 'all';
+      let currentCategoryFilter = 'all';
+      let currentSearchQuery = '';
+      let currentSortOrder = 'model-asc';
+      let currentPage = 1;
+      let pageSize = 50;
+
+      function getAllCatalogProducts() {
+        if (window.getAllProducts) return window.getAllProducts();
+        return [
+          ...(window.STANLEY_PRODUCTS || []),
+          ...(window.DEWALT_PRODUCTS || []),
+          ...(window.MIRANDA_PRODUCTS || [])
+        ];
+      }
+
+      function initMasterPartsDirectory() {
+        allParts = getAllCatalogProducts();
+
+        // Populate Datalist Autocomplete
+        const datalist = document.getElementById('part-suggestions');
+        if (datalist) {
+          const uniqueModels = [...new Set(allParts.map(p => p.model).filter(Boolean))].sort();
+          datalist.innerHTML = uniqueModels.slice(0, 300).map(m => '<option value="' + m + '">').join('');
+        }
+
+        // Populate Brand Counts
+        const stanleyCount = allParts.filter(p => p.brand === 'Stanley').length;
+        const dewaltCount = allParts.filter(p => p.brand === 'DeWalt').length;
+        const mirandaCount = allParts.filter(p => p.brand === 'Miranda').length;
+        const elAll = document.getElementById('count-brand-all');
+        const elStanley = document.getElementById('count-brand-stanley');
+        const elDewalt = document.getElementById('count-brand-dewalt');
+        const elMiranda = document.getElementById('count-brand-miranda');
+        const elBadge = document.getElementById('directory-count-badge');
+        if (elAll) elAll.textContent = allParts.length.toLocaleString('en-IN');
+        if (elStanley) elStanley.textContent = stanleyCount.toLocaleString('en-IN');
+        if (elDewalt) elDewalt.textContent = dewaltCount.toLocaleString('en-IN');
+        if (elMiranda) elMiranda.textContent = mirandaCount.toLocaleString('en-IN');
+        if (elBadge) elBadge.textContent = allParts.length.toLocaleString('en-IN') + ' Verified Parts';
+
+        // Populate Categories Dropdown
+        const catSelect = document.getElementById('category-filter-select');
+        if (catSelect) {
+          const catMap = {};
+          allParts.forEach(p => {
+            if (p.category) catMap[p.category] = (catMap[p.category] || 0) + 1;
+          });
+          const catKeys = Object.keys(catMap).sort();
+          let catOptions = '<option value="all">All Categories (' + catKeys.length + ')</option>';
+          catKeys.forEach(cat => {
+            catOptions += '<option value="' + cat + '">' + cat + ' (' + catMap[cat] + ')</option>';
+          });
+          catSelect.innerHTML = catOptions;
+        }
+
+        // Check URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const partParam = urlParams.get('part');
+        const brandParam = urlParams.get('brand');
+        const catParam = urlParams.get('category');
+
+        if (brandParam) currentBrandFilter = brandParam;
+        if (catParam) currentCategoryFilter = catParam;
+
+        applyFilterAndRender();
+
+        if (partParam) {
+          document.getElementById('part-input').value = partParam;
+          handlePartLookup();
+        } else {
+          closePartDisplay();
+        }
+      }
+
+      function closePartDisplay() {
+        const display = document.getElementById('part-display');
+        if (display) {
+          display.classList.add('hidden');
+          display.innerHTML = '';
+        }
+      }
+
+      function applyFilterAndRender() {
+        const q = currentSearchQuery.trim().toUpperCase();
+
+        filteredParts = allParts.filter(p => {
+          // Brand filter
+          if (currentBrandFilter !== 'all' && p.brand !== currentBrandFilter) return false;
+
+          // Category filter
+          if (currentCategoryFilter !== 'all' && p.category !== currentCategoryFilter) return false;
+
+          // Search query
+          if (q) {
+            const mMatch = p.model && p.model.toUpperCase().includes(q);
+            const nMatch = p.name && p.name.toUpperCase().includes(q);
+            const cMatch = p.category && p.category.toUpperCase().includes(q);
+            const sMatch = p.specifications && p.specifications.some(s => s.value && s.value.toUpperCase().includes(q));
+            if (!mMatch && !nMatch && !cMatch && !sMatch) return false;
+          }
+
+          return true;
+        });
+
+        // Sort
+        filteredParts.sort((a, b) => {
+          if (currentSortOrder === 'model-asc') return (a.model || '').localeCompare(b.model || '');
+          if (currentSortOrder === 'model-desc') return (b.model || '').localeCompare(a.model || '');
+          if (currentSortOrder === 'name-asc') return (a.name || '').localeCompare(b.name || '');
+
+          if (currentSortOrder === 'category') return (a.category || '').localeCompare(b.category || '');
+          return 0;
+        });
+
+        currentPage = 1;
+        renderPartsTable();
+        renderPagination();
+        updateBrandPillStyles();
+      }
+
+      function renderPartsTable() {
+        const tbody = document.getElementById('parts-table-body');
+        const mobileList = document.getElementById('parts-mobile-list');
+        const emptyState = document.getElementById('parts-empty-state');
+        const paginationBar = document.getElementById('parts-pagination-bar');
+
+        if (!tbody || !mobileList) return;
+
+        if (filteredParts.length === 0) {
+          tbody.innerHTML = '';
+          mobileList.innerHTML = '';
+          if (emptyState) emptyState.classList.remove('hidden');
+          if (paginationBar) paginationBar.classList.add('hidden');
+          return;
+        }
+
+        if (emptyState) emptyState.classList.add('hidden');
+        if (paginationBar) paginationBar.classList.remove('hidden');
+
+        const total = filteredParts.length;
+        const effectiveSize = pageSize === 'all' ? total : Number(pageSize);
+        const totalPages = Math.ceil(total / effectiveSize) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * effectiveSize;
+        const endIdx = Math.min(startIdx + effectiveSize, total);
+        const pageItems = filteredParts.slice(startIdx, endIdx);
+
+        // Desktop / Tablet Table Rows
+        let rowsHtml = '';
+        pageItems.forEach(p => {
+          const specSummary = (p.specifications && p.specifications.length > 0)
+            ? p.specifications.slice(0, 2).map(s => s.label + ': ' + s.value).join(' • ')
+            : (p.category || 'Standard');
+
+          const brandTag = p.brand === 'DeWalt'
+            ? '<span class="inline-flex items-center gap-1 bg-slate-900 text-brand-yellow font-black text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-slate-700">DeWalt®</span>'
+            : p.brand === 'Miranda'
+              ? '<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-900 font-black text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-slate-300">Miranda®</span>'
+              : '<span class="inline-flex items-center gap-1 bg-brand-yellow text-black font-black text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-2xs">Stanley®</span>';
+
+          rowsHtml += `
+          <tr class="hover:bg-amber-50/40 transition-colors group">
+            <td class="py-3 px-4 font-mono font-black text-xs text-slate-900">
+              <button onclick="window.openProductModal('${p.model}')" class="inline-block text-left hover:underline font-bold text-slate-900 bg-slate-100 group-hover:bg-brand-yellow group-hover:text-black px-2.5 py-1 rounded-lg transition-colors border border-slate-200/80">
+                ${p.model}
+              </button>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 p-1 shrink-0 flex items-center justify-center">
+                  <img src="${p.image}" alt="${p.name}" width="32" height="32" class="max-h-8 max-w-8 w-auto h-auto object-contain" loading="lazy" decoding="async">
+                </div>
+                <div>
+                  <button onclick="window.openProductModal('${p.model}')" class="text-left font-bold text-slate-900 hover:text-amber-600 transition text-xs line-clamp-1">
+                    ${p.name}
+                  </button>
+                  <span class="text-[10px] text-emerald-600 font-semibold block flex items-center gap-1 mt-0.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Commercial Supply
+                  </span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">${brandTag}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">${p.category}</span>
+            </td>
+            <td class="py-3 px-4 text-slate-500 text-[11px] max-w-xs truncate">${specSummary}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>In Stock
+              </span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-1.5">
+                <button onclick="window.openProductModal(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold uppercase tracking-wider transition active:scale-95" title="Full Product Specs Modal">
+                  Specs
+                </button>
+                <button onclick="window.addToCart(${p.id}, 1)" class="px-3 py-1.5 rounded-lg bg-brand-yellow hover:bg-brand-yellowHover text-black text-[11px] font-black uppercase tracking-wider transition shadow-2xs active:scale-95 flex items-center gap-1" title="Add to Quote Request">
+                  <i data-lucide="file-text" class="w-3 h-3"></i>
+                  <span>Quote</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        });
+        tbody.innerHTML = rowsHtml;
+
+        // Mobile Cards
+        let mobileHtml = '';
+        pageItems.forEach(p => {
+          const brandTag = p.brand === 'DeWalt'
+            ? '<span class="bg-slate-900 text-brand-yellow font-bold text-[10px] uppercase px-2 py-0.5 rounded-full">DeWalt®</span>'
+            : p.brand === 'Miranda'
+              ? '<span class="bg-slate-100 text-slate-800 border border-slate-200 font-bold text-[10px] uppercase px-2 py-0.5 rounded-full">Miranda®</span>'
+              : '<span class="bg-brand-yellow text-black font-bold text-[10px] uppercase px-2 py-0.5 rounded-full">Stanley®</span>';
+
+          mobileHtml += `
+          <div class="bg-white border border-slate-200 hover:border-slate-300 transition-colors rounded-2xl p-3.5 shadow-xs">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="min-w-0 flex-1">
+                <button onclick="window.openProductModal('${p.model}')" class="text-left font-bold text-[13px] leading-snug text-slate-950 hover:text-[#ea580c] transition line-clamp-2">
+                  ${p.name}
+                </button>
+                <div class="text-[11px] font-medium text-slate-500 mt-0.5 truncate">${p.category || 'Precision Tool'} &bull; #${p.model}</div>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#f4f5f8] border border-slate-200 p-1 shrink-0 flex items-center justify-center">
+                <img src="${p.image}" alt="${p.name}" width="36" height="36" class="max-h-9 max-w-9 w-auto h-auto object-contain" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-1.5 min-w-0">
+                ${brandTag}
+              </div>
+              <button onclick="window.openProductModal(${p.id})" class="px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-[#ea580c] text-white text-[11px] font-bold tracking-wide transition active:scale-95 shrink-0">
+                View Details
+              </button>
+            </div>
+          </div>
+        `;
+        });
+        mobileList.innerHTML = mobileHtml;
+
+        // Update Pagination Indicators
+        const startEl = document.getElementById('pagination-start');
+        const endEl = document.getElementById('pagination-end');
+        const totalEl = document.getElementById('pagination-total');
+        if (startEl) startEl.textContent = (startIdx + 1).toLocaleString('en-IN');
+        if (endEl) endEl.textContent = endIdx.toLocaleString('en-IN');
+        if (totalEl) totalEl.textContent = total.toLocaleString('en-IN');
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderPagination() {
+        const container = document.getElementById('pagination-buttons');
+        if (!container) return;
+
+        const total = filteredParts.length;
+        const effectiveSize = pageSize === 'all' ? total : Number(pageSize);
+        const totalPages = Math.ceil(total / effectiveSize) || 1;
+
+        if (totalPages <= 1) {
+          container.innerHTML = '';
+          return;
+        }
+
+        let btnHtml = '';
+
+        // First & Previous
+        btnHtml += '<button onclick="goToPage(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition disabled:opacity-30 disabled:pointer-events-none" ' + (currentPage === 1 ? 'disabled' : '') + '><i data-lucide="chevrons-left" class="w-3.5 h-3.5"></i></button>';
+        btnHtml += '<button onclick="goToPage(' + (currentPage - 1) + ')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition disabled:opacity-30 disabled:pointer-events-none" ' + (currentPage === 1 ? 'disabled' : '') + '><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>';
+
+        // Page numbers (smart window)
+        let startP = Math.max(1, currentPage - 2);
+        let endP = Math.min(totalPages, currentPage + 2);
+
+        if (startP > 1) {
+          btnHtml += '<button onclick="goToPage(1)" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition">1</button>';
+          if (startP > 2) btnHtml += '<span class="px-1 text-slate-400 text-xs">...</span>';
+        }
+
+        for (let p = startP; p <= endP; p++) {
+          if (p === currentPage) {
+            btnHtml += '<button class="px-3 py-1.5 rounded-lg bg-slate-950 text-white font-black text-xs shadow-xs">' + p + '</button>';
+          } else {
+            btnHtml += '<button onclick="goToPage(' + p + ')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition">' + p + '</button>';
+          }
+        }
+
+        if (endP < totalPages) {
+          if (endP < totalPages - 1) btnHtml += '<span class="px-1 text-slate-400 text-xs">...</span>';
+          btnHtml += '<button onclick="goToPage(' + totalPages + ')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition">' + totalPages + '</button>';
+        }
+
+        // Next & Last
+        btnHtml += '<button onclick="goToPage(' + (currentPage + 1) + ')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition disabled:opacity-30 disabled:pointer-events-none" ' + (currentPage === totalPages ? 'disabled' : '') + '><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>';
+        btnHtml += '<button onclick="goToPage(' + totalPages + ')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-xs font-bold transition disabled:opacity-30 disabled:pointer-events-none" ' + (currentPage === totalPages ? 'disabled' : '') + '><i data-lucide="chevrons-right" class="w-3.5 h-3.5"></i></button>';
+
+        container.innerHTML = btnHtml;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function goToPage(p) {
+        const total = filteredParts.length;
+        const effectiveSize = pageSize === 'all' ? total : Number(pageSize);
+        const totalPages = Math.ceil(total / effectiveSize) || 1;
+        if (p < 1) p = 1;
+        if (p > totalPages) p = totalPages;
+        currentPage = p;
+        renderPartsTable();
+        renderPagination();
+        const sec = document.getElementById('master-parts-directory');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function setBrandFilter(b) {
+        currentBrandFilter = b;
+        applyFilterAndRender();
+      }
+
+      function updateBrandPillStyles() {
+        const pills = {
+          all: document.getElementById('brand-pill-all'),
+          Stanley: document.getElementById('brand-pill-stanley'),
+          DeWalt: document.getElementById('brand-pill-dewalt'),
+          Miranda: document.getElementById('brand-pill-miranda')
+        };
+        Object.keys(pills).forEach(k => {
+          const btn = pills[k];
+          if (!btn) return;
+          if (k === currentBrandFilter) {
+            btn.className = 'cat-pill active text-xs font-black px-3.5 py-1.5 rounded-full border border-slate-950 bg-slate-950 text-white transition active:scale-95 shadow-xs';
+          } else {
+            btn.className = 'cat-pill text-xs font-bold px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition active:scale-95';
+          }
+        });
+      }
+
+      function setCategoryFilter(c) {
+        currentCategoryFilter = c;
+        applyFilterAndRender();
+      }
+
+      function setSortOrder(s) {
+        currentSortOrder = s;
+        applyFilterAndRender();
+      }
+
+      function setPageSize(s) {
+        pageSize = s;
+        applyFilterAndRender();
+      }
+
+      let searchTimer = null;
+      function handleLiveSearch(val) {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          currentSearchQuery = val || '';
+          const dirInput = document.getElementById('directory-filter-input');
+          if (dirInput) {
+            dirInput.value = val || '';
+            const clearBtn = document.getElementById('clear-filter-btn');
+            if (clearBtn) {
+              if (val) clearBtn.classList.remove('hidden');
+              else clearBtn.classList.add('hidden');
+            }
+          }
+          applyFilterAndRender();
+        }, 120);
+      }
+
+      function handleDirectoryFilter(val) {
+        const heroInput = document.getElementById('part-input');
+        if (heroInput) heroInput.value = val || '';
+        const clearBtn = document.getElementById('clear-filter-btn');
+        if (clearBtn) {
+          if (val) clearBtn.classList.remove('hidden');
+          else clearBtn.classList.add('hidden');
+        }
+        currentSearchQuery = val || '';
+        applyFilterAndRender();
+      }
+
+      function clearDirectoryFilter() {
+        const dirInput = document.getElementById('directory-filter-input');
+        const heroInput = document.getElementById('part-input');
+        if (dirInput) dirInput.value = '';
+        if (heroInput) heroInput.value = '';
+        const clearBtn = document.getElementById('clear-filter-btn');
+        if (clearBtn) clearBtn.classList.add('hidden');
+        currentSearchQuery = '';
+        closePartDisplay();
+        applyFilterAndRender();
+      }
+
+      function clearAllFilters() {
+        currentBrandFilter = 'all';
+        currentCategoryFilter = 'all';
+        currentSearchQuery = '';
+        const catSelect = document.getElementById('category-filter-select');
+        if (catSelect) catSelect.value = 'all';
+        clearDirectoryFilter();
+      }
+
+      function quickSearch(part) {
+        const input = document.getElementById('part-input');
+        if (input) input.value = part;
+        handlePartLookup();
+        const display = document.getElementById('part-display');
+        if (display) display.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function handlePartLookup() {
+        const input = document.getElementById('part-input');
+        const val = input.value.trim().toUpperCase();
+        const display = document.getElementById('part-display');
+
+        if (!val) {
+          closePartDisplay();
+          return;
+        }
+
+        // Check multi-brand catalog (General Tools, Stanley, DeWalt)
+        const allProducts = getAllCatalogProducts();
+
+        const matchedProduct = allProducts.find(p =>
+          (p.model && p.model.toUpperCase() === val) ||
+          (p.model && val.includes(p.model.toUpperCase())) ||
+          (p.model && p.model.toUpperCase().includes(val)) ||
+          (p.name && p.name.toUpperCase().includes(val))
+        );
+
+        if (matchedProduct) {
+          display.classList.remove('hidden');
+          display.innerHTML = `
+          <div class="text-left bg-white relative">
+            <button onclick="closePartDisplay()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition active:scale-95 shadow-xs" title="Close Specification Sheet">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 pr-8">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-b from-slate-50/80 via-white to-slate-50/40 border border-slate-200/90 p-3 shrink-0 flex items-center justify-center shadow-xs">
+                  <img src="${matchedProduct.image}" alt="${matchedProduct.name}" class="max-h-28 max-w-28 sm:max-h-32 sm:max-w-32 w-auto h-auto object-contain drop-shadow-sm">
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
                     <span class="inline-block bg-brand-yellow text-black text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
                       Part No: ${matchedProduct.model}
                     </span>
@@ -504,15 +994,15 @@
                       ${matchedProduct.brand}® &bull; ${matchedProduct.category}
                     </span>
                   </div>
-                  <h2 class="text-xl sm:text-2xl font-black text-slate-950 uppercase tracking-tight">${matchedProduct.name}</h2>
+                  <h2 class="text-xl sm:text-2xl font-black text-slate-950 uppercase tracking-tight break-words">${matchedProduct.name}</h2>
                   <p class="text-xs text-emerald-600 font-bold mt-1 flex items-center gap-1">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Verified Product &bull; Authorized Commercial Supply
+                    Verified Product &bull; Commercial Supply
                   </p>
                 </div>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <button onclick="window.openProductModal(${matchedProduct.id})" class="bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-full transition active:scale-95">
                   Full Specs
                 </button>
@@ -535,7 +1025,7 @@
             <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
               <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-slate-700">
                 <i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>
-                <span>Official ${matchedProduct.brand}® Authorized Supply</span>
+                <span>Official ${matchedProduct.brand}® Commercial Supply</span>
               </span>
               <a href="contact.html?part=${encodeURIComponent(matchedProduct.model)}&name=${encodeURIComponent(matchedProduct.name)}&brand=${encodeURIComponent(matchedProduct.brand)}" class="text-slate-900 font-black uppercase tracking-wider hover:underline flex items-center gap-1">
                 <span>Inquire With Commercial Desk &rarr;</span>
@@ -543,111 +1033,124 @@
             </div>
           </div>
         `;
-        if (window.lucide) lucide.createIcons();
-        return;
-      }
+          if (window.lucide) lucide.createIcons();
+          display.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
 
-      // Check legacy part database
-      const foundKey = Object.keys(PART_DATABASE).find(k => k.toUpperCase() === val || val.includes(k.toUpperCase()));
+        // Check legacy part database
+        const foundKey = Object.keys(PART_DATABASE).find(k => k.toUpperCase() === val || val.includes(k.toUpperCase()));
 
-      if (foundKey) {
-        const item = PART_DATABASE[foundKey];
-        display.innerHTML = `
-          <div class="text-left">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06] dark:border-white/[0.08]">
+        if (foundKey) {
+          const item = PART_DATABASE[foundKey];
+          display.classList.remove('hidden');
+          display.innerHTML = `
+          <div class="text-left bg-white relative">
+            <button onclick="closePartDisplay()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition active:scale-95 shadow-xs" title="Close Specification Sheet">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200 pr-8">
               <div>
-                <span class="inline-block bg-brand-yellow text-black text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                <span class="inline-block bg-brand-yellow text-black text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full mb-2 shadow-xs">
                   Part No: ${foundKey}
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white uppercase tracking-tight">${item.name}</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider font-bold">${item.division}</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-950 uppercase tracking-tight">${item.name}</h2>
+                <p class="text-xs text-slate-500 mt-1 uppercase tracking-wider font-bold">${item.division}</p>
               </div>
-              <a href="contact.html?part=${encodeURIComponent(foundKey)}" class="bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-6 py-3 rounded-full text-xs transition shadow-glow-yellow active:scale-95 whitespace-nowrap text-center">
-                Request Commercial Quote
+              <a href="contact.html?part=${encodeURIComponent(foundKey)}" class="bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-5 py-3 rounded-full text-xs transition shadow-glow-yellow active:scale-95 flex items-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span>Inquire About Part</span>
               </a>
             </div>
 
-            <div class="py-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div class="backdrop-blur-xl bg-black/[0.02] dark:bg-white/[0.03] p-4 rounded-2xl border border-black/[0.04] dark:border-white/[0.06]">
-                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-1">Measurement Range</span>
-                <span class="text-slate-900 dark:text-slate-100 font-semibold text-sm">${item.range}</span>
+            <div class="py-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-0.5">Measurement Range</span>
+                <span class="text-slate-900 font-semibold text-xs">${item.range}</span>
               </div>
-              <div class="backdrop-blur-xl bg-black/[0.02] dark:bg-white/[0.03] p-4 rounded-2xl border border-black/[0.04] dark:border-white/[0.06]">
-                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-1">Accuracy Tolerance</span>
-                <span class="text-slate-900 dark:text-slate-100 font-semibold text-sm">${item.accuracy}</span>
+              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-0.5">Accuracy Tolerance</span>
+                <span class="text-slate-900 font-semibold text-xs">${item.accuracy}</span>
               </div>
-              <div class="backdrop-blur-xl bg-black/[0.02] dark:bg-white/[0.03] p-4 rounded-2xl border border-black/[0.04] dark:border-white/[0.06]">
-                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-1">Resolution</span>
-                <span class="text-slate-900 dark:text-slate-100 font-semibold text-sm">${item.resolution}</span>
+              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-0.5">Resolution</span>
+                <span class="text-slate-900 font-semibold text-xs">${item.resolution}</span>
               </div>
-              <div class="backdrop-blur-xl bg-black/[0.02] dark:bg-white/[0.03] p-4 rounded-2xl border border-black/[0.04] dark:border-white/[0.06]">
-                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-1">Power Source / Warranty</span>
-                <span class="text-slate-900 dark:text-slate-100 font-semibold text-sm">${item.power} • ${item.warranty}</span>
+              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] block mb-0.5">Power Source / Warranty</span>
+                <span class="text-slate-900 font-semibold text-xs">${item.power} • ${item.warranty}</span>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-              <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                <i data-lucide="check-circle" class="w-4 h-4 text-brand-yellow"></i>
+            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+              <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-slate-700">
+                <i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>
                 <span>NIST Traceable Certificate Available</span>
               </span>
-              <a href="contact.html?part=${encodeURIComponent(foundKey)}" class="text-brand-yellow font-black uppercase tracking-wider hover:underline flex items-center gap-1">
+              <a href="contact.html?part=${encodeURIComponent(foundKey)}" class="text-slate-900 font-black uppercase tracking-wider hover:underline flex items-center gap-1">
                 <span>Inquire With Engineering Desk &rarr;</span>
               </a>
             </div>
           </div>
         `;
-      } else {
-        // Generic Part Inquiry Card
+          if (window.lucide) lucide.createIcons();
+          display.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        // If no exact match found in catalog:
+        display.classList.remove('hidden');
         display.innerHTML = `
-          <div class="text-center">
-            <div class="w-16 h-16 bg-brand-yellow/15 border border-brand-yellow/30 text-black dark:text-brand-yellow rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <i data-lucide="file-check" class="w-8 h-8"></i>
-            </div>
-            <span class="inline-block bg-brand-yellow text-black text-xs font-mono font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3">
-              Part No: ${val}
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white uppercase tracking-tight mb-3">
-              Inquire About Part "${val}"
-            </h2>
-            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-lg mx-auto font-normal">
-              Direct technical specifications and pricing for part <strong>"${val}"</strong> can be retrieved directly by our application engineering team. Click below to submit an inquiry.
-            </p>
-            <a href="contact.html?part=${encodeURIComponent(val)}" class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-8 py-4 rounded-full text-sm transition-all duration-300 shadow-glow-yellow active:scale-95">
+        <div class="text-center py-4 bg-white relative">
+          <button onclick="closePartDisplay()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition active:scale-95 shadow-xs" title="Close">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+          <div class="w-16 h-16 bg-amber-50 border border-brand-yellow/40 text-black rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <i data-lucide="file-question" class="w-8 h-8 text-amber-500"></i>
+          </div>
+          <span class="inline-block bg-brand-yellow text-black text-xs font-mono font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3 shadow-xs">
+            Part No: ${val}
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-950 uppercase tracking-tight mb-3">
+            Inquire About Part "${val}"
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 max-w-lg mx-auto font-normal">
+            Direct technical specifications and special procurement pricing for part <strong>"${val}"</strong> can be verified directly by our commercial desk. Click below to submit an inquiry.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="contact.html?part=${encodeURIComponent(val)}" class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-8 py-3.5 rounded-full text-xs transition shadow-glow-yellow active:scale-95">
               <i data-lucide="mail" class="w-4 h-4"></i>
               <span>Inquire About Part "${val}"</span>
             </a>
+            <a href="#master-parts-directory" class="inline-flex items-center justify-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-200/90 font-bold uppercase tracking-wider px-6 py-3.5 rounded-full text-xs transition active:scale-95">
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              <span>Browse All Parts Below</span>
+            </a>
           </div>
-        `;
+        </div>
+      `;
+        if (window.lucide) lucide.createIcons();
+        display.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
-      if (window.lucide) lucide.createIcons();
-    }
-
-    // Auto-lookup if ?part= is in URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const partParam = urlParams.get('part');
-    if (partParam) {
-      document.getElementById('part-input').value = partParam;
-      handlePartLookup();
-    }
-
-    // Enter key handler
-    document.getElementById('part-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        handlePartLookup();
+      // Initialize Directory safely regardless of DOMContentLoaded timing
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', () => {
+          initMasterPartsDirectory();
+          if (window.lucide) lucide.createIcons();
+        });
+      } else {
+        initMasterPartsDirectory();
+        if (window.lucide) lucide.createIcons();
       }
-    });
 
-    // Mobile menu toggle
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+      // Enter key handler
+      document.getElementById('part-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          handlePartLookup();
+        }
       });
-    }
-  </script>
+    </script>
 </body>
 
 </html>

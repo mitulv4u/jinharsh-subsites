@@ -1,0 +1,83 @@
+/* ==========================================================================
+   IRT215 3D Hero Stage Overlay, Glow, Canvas Containment & Responsive Polish
+   ========================================================================== */
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.hero-stage-media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  touch-action: pan-y;
+}
+
+.hero-stage-media picture,
+.hero-stage-media img {
+  position: relative;
+  z-index: 1;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stage-media.is-3d-ready picture {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-3d-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(46% 48% at 50% 48%, rgba(255, 224, 0, 0.11) 0%, rgba(255, 224, 0, 0.03) 42%, rgba(9, 13, 20, 0) 70%);
+}
+
+.hero-3d-mount {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: grab;
+  touch-action: none;
+}
+
+.hero-3d-mount.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-3d-mount.is-dragging {
+  cursor: grabbing;
+}
+
+.hero-3d-mount canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-mount {
+    transition: opacity 200ms ease;
+    transform: none;
+  }
+}

@@ -164,7 +164,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Tool Sets",
     "price": 18633,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p006_g02.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6580,7 +6580,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Spanners & Sets",
     "price": 1182,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p010_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -14484,7 +14484,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 456,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -14525,7 +14525,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 445,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -14566,7 +14566,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 469,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -14607,7 +14607,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 501,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -14648,7 +14648,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 566,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -17678,7 +17678,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 157,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -17724,7 +17724,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 161,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -18549,7 +18549,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 65,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -18594,7 +18594,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 91,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19130,7 +19130,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 1706,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19511,7 +19511,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 1677,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19597,7 +19597,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 372,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19643,7 +19643,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 549,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19689,7 +19689,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 731,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19821,7 +19821,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 409,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19867,7 +19867,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 450,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19913,7 +19913,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 607,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -19959,7 +19959,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 647,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -20005,7 +20005,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Screwdrivers & Keys",
     "price": 2002,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p014_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -20349,7 +20349,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 704,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -20394,7 +20394,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 820,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -20439,7 +20439,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 906,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -20897,7 +20897,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 622,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -20942,7 +20942,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 730,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -22100,7 +22100,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 1828,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23139,7 +23139,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 331,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23180,7 +23180,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 366,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23221,7 +23221,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 331,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23262,7 +23262,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 366,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23303,7 +23303,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 722,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23659,7 +23659,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 331,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23700,7 +23700,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 366,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23741,7 +23741,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 331,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -23782,7 +23782,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Pliers",
     "price": 366,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p020_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27498,7 +27498,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 15512,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27543,7 +27543,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 62,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27585,7 +27585,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 62,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27627,7 +27627,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 62,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27669,7 +27669,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 62,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27711,7 +27711,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 62,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27753,7 +27753,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 62,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27795,7 +27795,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 68,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27837,7 +27837,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 68,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27879,7 +27879,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 68,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27921,7 +27921,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 79,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -27963,7 +27963,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 80,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -28005,7 +28005,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 98,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -28047,7 +28047,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 103,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31238,7 +31238,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 76,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31280,7 +31280,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 76,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31322,7 +31322,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 76,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31364,7 +31364,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 76,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31406,7 +31406,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 78,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31448,7 +31448,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 78,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31490,7 +31490,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 78,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31532,7 +31532,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 78,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31574,7 +31574,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 78,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31616,7 +31616,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 86,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31658,7 +31658,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 86,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31700,7 +31700,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 86,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31742,7 +31742,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 98,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31784,7 +31784,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 98,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31826,7 +31826,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 111,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31868,7 +31868,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 111,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31910,7 +31910,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 125,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31952,7 +31952,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 159,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -31994,7 +31994,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 164,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -32036,7 +32036,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 173,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -32078,7 +32078,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 201,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -32120,7 +32120,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 206,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -32162,7 +32162,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 213,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -32204,7 +32204,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Sockets & Ratchets",
     "price": 225,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p026_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -42464,7 +42464,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Insulated Tools",
     "price": 1976,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p038_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -42505,7 +42505,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Insulated Tools",
     "price": 2593,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p038_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -43273,7 +43273,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Measuring & Layout Tools",
     "price": 4362,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p041_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -43319,7 +43319,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Measuring & Layout Tools",
     "price": 3271,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p041_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -43365,7 +43365,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Measuring & Layout Tools",
     "price": 2726,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p041_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -44982,7 +44982,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Measuring & Layout Tools",
     "price": 789,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p041_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -45027,7 +45027,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Measuring & Layout Tools",
     "price": 2106,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p041_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -53255,7 +53255,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Striking Tools",
     "price": 395,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p057_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -53300,7 +53300,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Striking Tools",
     "price": 458,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p057_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -56763,7 +56763,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Storage",
     "price": 28001,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p064_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -56808,7 +56808,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Storage",
     "price": 28001,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p064_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -56853,7 +56853,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Storage",
     "price": 28001,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p064_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63211,7 +63211,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 48,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63251,7 +63251,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 48,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63291,7 +63291,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 55,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63331,7 +63331,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 60,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63371,7 +63371,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 55,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63411,7 +63411,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 66,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63451,7 +63451,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 66,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63491,7 +63491,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 66,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63531,7 +63531,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 110,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63571,7 +63571,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 110,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63611,7 +63611,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 105,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63651,7 +63651,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 105,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63691,7 +63691,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 72,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63731,7 +63731,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 77,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63771,7 +63771,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 99,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63811,7 +63811,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 108,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63851,7 +63851,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 154,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63891,7 +63891,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 165,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63931,7 +63931,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 171,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -63971,7 +63971,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 160,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64011,7 +64011,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 14729,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64051,7 +64051,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 4719,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64091,7 +64091,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 5819,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64131,7 +64131,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 6479,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64171,7 +64171,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 8430,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64211,7 +64211,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 6490,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64251,7 +64251,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 7230,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64291,7 +64291,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 6479,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64331,7 +64331,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 6809,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64371,7 +64371,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 6369,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64411,7 +64411,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 6589,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64451,7 +64451,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1199,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64491,7 +64491,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 2079,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64531,7 +64531,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 820,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64571,7 +64571,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 594,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64611,7 +64611,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 550,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64651,7 +64651,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 572,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64691,7 +64691,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 572,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64731,7 +64731,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 594,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64771,7 +64771,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 547,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64811,7 +64811,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 547,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64851,7 +64851,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1034,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64891,7 +64891,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1309,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64931,7 +64931,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1749,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -64971,7 +64971,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 627,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65011,7 +65011,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1628,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65051,7 +65051,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1199,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65091,7 +65091,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1749,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65131,7 +65131,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1639,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65171,7 +65171,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1969,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65211,7 +65211,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 2299,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65251,7 +65251,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 3289,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -65291,7 +65291,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1639,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67371,7 +67371,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 359,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67411,7 +67411,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 359,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67451,7 +67451,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 528,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67491,7 +67491,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 561,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67531,7 +67531,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 836,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67571,7 +67571,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 836,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67611,7 +67611,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 649,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67651,7 +67651,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 649,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67691,7 +67691,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 759,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67731,7 +67731,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 759,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67771,7 +67771,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 891,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67811,7 +67811,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 891,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67851,7 +67851,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1012,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67891,7 +67891,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 2400,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67931,7 +67931,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 75,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -67971,7 +67971,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 83,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68011,7 +68011,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 121,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68051,7 +68051,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 60,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68091,7 +68091,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 55,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68131,7 +68131,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 34,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68171,7 +68171,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 94,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68211,7 +68211,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 200,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68251,7 +68251,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 319,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68291,7 +68291,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 286,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68331,7 +68331,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 825,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -68371,7 +68371,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Accessories",
     "price": 1650,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/p110_g01.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -69506,7 +69506,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69535,7 +69535,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69704,7 +69704,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69733,7 +69733,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69762,7 +69762,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69791,7 +69791,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69820,7 +69820,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69849,7 +69849,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69878,7 +69878,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69907,7 +69907,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69936,7 +69936,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69965,7 +69965,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -69994,7 +69994,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -70084,7 +70084,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -72078,7 +72078,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -72311,7 +72311,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -72340,7 +72340,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",
@@ -72369,7 +72369,7 @@ window.STANLEY_PRODUCTS = [
     "category": "Power Tools",
     "price": 0,
     "currency": "INR",
-    "image": "images/precision-measuring-feature.webp",
+    "image": "catalog_images/pt080_01.png",
     "specifications": [
       {
         "label": "Model Number",

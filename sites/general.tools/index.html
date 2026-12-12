@@ -1,675 +1,455 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>General Tools | Precision Tools Trusted For Over 100 Years</title>
+  <title>General Tools | B2B Industrial Tools &amp; Precision Instruments</title>
+  <meta name="description" content="Explore 8,941+ verified commercial tools across Stanley, DeWalt, and Miranda with instant technical specifications and direct B2B quotation.">
 
-  <!-- Immediate theme check to prevent flickering -->
-  <script src="js/theme.js"></script>
-  <!-- Multi-Brand Product Catalogs & Cart Engine -->
-  <script src="js/products-data.js"></script>
-  <script src="js/stanley-data.js"></script>
-  <script src="js/dewalt-data.js"></script>
-  <script src="js/cart-modal.js"></script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" as="image" type="image/webp" imagesrcset="images/irt215-3d-480.webp 480w, images/irt215-3d-768.webp 768w" imagesizes="(max-width: 768px) 94vw, 44vw" fetchpriority="high">
 
-  <!-- Premium Modern Fonts: Plus Jakarta Sans & Space Grotesk -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- Tailwind CSS & Lucide Icons -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            tech: ['"Space Grotesk"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              yellow: '#FFDE00',
-              yellowHover: '#E6C800',
-              dark: '#11161E',
-              darker: '#090D14',
-              surface: '#161E29',
-              glassLight: 'rgba(255, 255, 255, 0.70)',
-              glassDark: 'rgba(22, 30, 41, 0.72)',
-              borderLight: 'rgba(255, 255, 255, 0.60)',
-              borderDark: 'rgba(255, 255, 255, 0.08)'
-            }
-          },
-          boxShadow: {
-            'glass': '0 20px 40px -15px rgba(0, 0, 0, 0.05)',
-            'glass-dark': '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-            'glow-yellow': '0 0 25px -5px rgba(255, 222, 0, 0.35)',
-          }
-        }
-      }
-    }
-  </script>
-
+  <!-- Inline Critical Above-the-Fold CSS for Instant FCP/LCP Paint -->
   <style>
-    /* Premium Modern Typography & Glassmorphism */
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      letter-spacing: -0.012em;
-
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-
-      letter-spacing: -0.03em;
-    }
-
-    .font-tech {
-      font-family: 'Space Grotesk', monospace;
-    }
-
-    /* Authentic General Tools Hero Banner */
-    .hero-real-bg {
-      background-color: #090d14;
-    }
-
-    .glass-specular {
-      position: relative;
-    }
-
-    .glass-specular::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      border-radius: 9999px;
-      pointer-events-none;
-    }
-
-    /* Ultra-Modern Apple Glassmorphic Header & Navigation */
-    .glass-header {
-      background: rgba(12, 17, 26, 0.60) !important;
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
-    }
-
-    .glass-capsule {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
-    }
-
-    .glass-cta-btn {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 222, 0, 0.45);
-      box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
-    }
-
-    .glass-cta-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: #FFDE00;
-      box-shadow: 0 0 25px rgba(255, 222, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
-    }
+    :root{color-scheme:light;--bg-dark:#0B0F1A;--bg-light:#FFFFFF;--accent:#FFE000;--text-on-dark:#FFFFFF;--text-on-dark-muted:#CBD5E1;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;max-width:100%;overflow-x:clip}
+    body{font-family:var(--font-sans);font-size:1rem;line-height:1.6;background:var(--bg-dark);color:#0F172A;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    .container{width:100%;max-width:1360px;margin-inline:auto;padding-inline:12px}
+    .top-notice-bar{background:#000;color:#fff;font-size:10.5px;font-weight:700;padding:5px 0}
+    .top-notice-inner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .site-header{position:sticky;top:0;z-index:900;background:var(--bg-dark);border-bottom:1px solid rgba(255,255,255,.12);color:var(--text-on-dark)}
+    .header-inner{height:56px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .brand-logo{display:inline-flex;align-items:center;gap:6px;min-width:0;flex-shrink:1}
+    .brand-logo img{height:16px;width:auto;max-width:100%}
+    .brand-logo-text{font-weight:800;font-size:.9375rem;letter-spacing:-.02em;color:var(--text-on-dark);white-space:nowrap}
+    .header-center-pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:9999px;font-size:.72rem;white-space:nowrap}
+    .header-center-pill-full{display:none}
+    .desktop-nav,.header-quote-cta{display:none}
+    .header-actions{display:flex;align-items:center;gap:6px}
+    .hero-section{background:radial-gradient(50% 65% at 75% 45%,rgba(255,224,0,.09) 0%,rgba(9,13,20,0) 70%),linear-gradient(180deg,#090d14 0%,#0d121d 100%);color:var(--text-on-dark);padding-block:16px 20px}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+    .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:9999px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .eyebrow-pill-dark{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--accent)}
+    .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+    h1{margin:0;font-size:clamp(2rem,7.8vw,2.65rem);line-height:1.08;font-weight:900;letter-spacing:-.025em}
+    .hero-title-accent{color:var(--accent)}
+    .hero-sub{margin:0;color:var(--text-on-dark-muted);font-size:.95rem;line-height:1.55;max-width:50ch}
+    .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:12px;font-size:.875rem;font-weight:700;line-height:1.2;border:1px solid transparent;white-space:nowrap}
+    .btn-lg{min-height:48px;padding:12px 24px;font-size:.9375rem}
+    .hero-pill-btn{border-radius:9999px;padding:14px 26px;font-size:.8125rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+    .btn-primary{background:var(--accent);color:var(--bg-dark)}
+    .btn-secondary-dark{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:var(--text-on-dark)}
+    .hero-trust-row{width:100%;display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:14px;margin-top:4px;border-top:1px solid rgba(255,255,255,.08)}
+    .trust-item{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94A3B8}
+    .trust-item svg{color:var(--accent);flex-shrink:0}
+    .hero-stage{position:relative;padding:0;background:transparent;border:none;box-shadow:none}
+    .hero-stage-media{position:relative;border-radius:0;overflow:hidden;aspect-ratio:16/10;background:transparent}
+    .hero-stage-media img{width:100%;height:100%;object-fit:contain}
+    @media(max-width:768px){.hero-sub{display:none}.hero-copy{display:contents}.hero-copy h1{order:1}.hero-stage{order:2}.hero-ctas{order:3;width:100%;justify-content:center}}
+    @media(min-width:769px){.container{padding-inline:24px}.desktop-nav{display:flex;gap:8px}.header-quote-cta{display:inline-flex}.header-center-pill,.header-contact-pill{display:none}h1{font-size:clamp(2.5rem,4.3vw,3.75rem);line-height:1.06}.hero-sub{font-size:1.0625rem}.hero-section{padding-block:24px 28px}}
+    @media(min-width:960px){.hero-grid{grid-template-columns:1.04fr .96fr;gap:40px}}
   </style>
+  <link rel="preload" href="style.min.css?v=20261208a" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="style.min.css?v=20261208a"></noscript>
+  <link rel="stylesheet" href="css/irt215-3d.css?v=20261207f">
+
+  <script src="js/home-featured-data.js" defer></script>
+  <script src="js/catalog-loader.js" defer></script>
+  <script src="js/cart-modal.min.js?v=20261208a" defer></script>
+  <script src="script.min.js?v=20261208a" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="js/irt215-3d.js?v=20261207f" defer></script>
 </head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<body
-  class="bg-slate-50 dark:bg-brand-darker text-slate-800 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-yellow selection:text-black transition-colors duration-300">
-
-  <!-- SIGNATURE YELLOW TOP BAR (Official General Tools Style) -->
-  <div
-    class="bg-brand-yellow text-black text-[11px] font-black py-1 sm:py-1.5 px-4 sm:px-6 lg:px-8 uppercase tracking-wider shadow-sm z-50">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-      <div class="flex items-center space-x-3">
-        <a href="mailto:enquiry@general.tools"
-          class="inline-flex items-center gap-1.5 hover:opacity-80 transition font-bold lowercase tracking-normal">
-          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-          <span>enquiry@general.tools</span>
-        </a>
-      </div>
-      <div>
-        <a href="contact.html"
-          class="hover:opacity-80 transition font-black tracking-widest text-[11px] bg-black/10 hover:bg-black/15 px-3 py-0.5 sm:py-1 rounded-full">
-          CONTACT US &rarr;
-        </a>
-      </div>
+  <!-- SLIM TOP NOTICE BAR ("This is not an official website" shown ONCE here) -->
+  <div class="top-notice-bar" role="region" aria-label="Site notice">
+    <div class="container top-notice-inner">
+      <a href="mailto:crm@jinharsh.com" class="top-notice-email">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>enquiry@general.tools</span>
+      </a>
+      <span class="top-notice-disclaimer">This is not an official website</span>
     </div>
   </div>
 
-  <!-- MODERN FROSTED GLASS HEADER (Apple Glassmorphic Style with Official General Tools Branding) -->
-  <header class="sticky top-0 z-40 glass-header transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-14">
+  <!-- CONSISTENT STICKY HEADER -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="General Tools Home">
+        <img src="images/gt-logo.svg" alt="General Tools mark" width="32" height="26">
+        <span class="brand-logo-text">TOOLS<span class="brand-logo-reg">&reg;</span></span>
+      </a>
 
-        <!-- Official Logo -->
-        <a href="index.html"
-          class="flex items-center space-x-2.5 group active:scale-95 transition-transform duration-200">
-          <img src="images/gt-logo.svg" alt="General" class="h-6 sm:h-7 w-auto">
-          <span
-            class="text-brand-yellow font-black text-xl sm:text-2xl uppercase tracking-tighter font-display flex items-baseline">
-            TOOLS<span class="text-[10px] sm:text-xs align-super ml-0.5 font-bold">&reg;</span>
-          </span>
-        </a>
+      <a href="mailto:crm@jinharsh.com" class="header-center-pill" aria-label="Email enquiry@general.tools">
+        <span class="header-center-pill-short">Email</span>
+        <span class="header-center-pill-full">enquiry@general.tools</span>
+      </a>
 
-        <!-- Desktop Navigation (iOS Segmented Glass Capsule) -->
-        <nav class="hidden lg:flex items-center gap-1 glass-capsule p-1 rounded-full text-xs font-bold tracking-wider">
-          <a href="index.html"
-            class="bg-brand-yellow text-black px-5 py-2 rounded-full font-black shadow-[0_2px_12px_rgba(255,222,0,0.45)] transition-all inline-flex items-center justify-center leading-none">Home</a>
-          <a href="products.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Products</a>
-          <a href="brands.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Brands</a>
-          <a href="parts.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Part
-            No. Lookup</a>
-          <a href="contact.html"
-            class="text-slate-300 hover:text-white hover:bg-white/[0.12] px-4 py-2 rounded-full transition-all inline-flex items-center justify-center leading-none">Contact
-            Us</a>
-        </nav>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="brands.html" class="nav-link">Brands</a>
+        <a href="parts.html" class="nav-link">Part Lookup</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
 
-        <!-- Right Controls (iOS Glass Icon Buttons) -->
-        <div class="flex items-center space-x-3">
-          <!-- Part Lookup CTA -->
-          <a href="parts.html"
-            class="hidden sm:inline-flex items-center justify-center gap-2 glass-cta-btn text-brand-yellow text-xs font-black px-4 py-2 rounded-full transition-all duration-300 active:scale-95 uppercase tracking-wider leading-none">
-            <i data-lucide="search" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>Part Lookup</span>
-          </a>
+      <div class="header-actions">
+        <button type="button" id="header-search-btn" class="icon-btn" aria-label="Search catalog" aria-expanded="false" aria-controls="header-search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
 
-          <!-- Quote Request Drawer Button with Live Counter Badge -->
-          <button onclick="window.openCartDrawer()"
-            class="relative p-2.5 rounded-full glass-capsule text-brand-yellow hover:bg-brand-yellow/15 transition-all duration-300 active:scale-90 flex items-center justify-center"
-            aria-label="Quote Request">
-            <i data-lucide="file-text" class="w-4 h-4"></i>
-            <span
-              class="cart-count-badge hidden absolute -top-1 -right-1 bg-brand-yellow text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md">0</span>
-          </button>
+        <a href="contact.html" class="btn btn-primary header-quote-cta">Request Quote</a>
 
-          <!-- Mobile Hamburger Toggle -->
-          <button id="mobile-menu-btn"
-            class="lg:hidden p-2 rounded-full glass-capsule text-slate-200 hover:text-white focus:outline-none active:scale-90 transition-transform"
-            aria-label="Toggle menu">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
-        </div>
+        <button type="button" onclick="window.openCartDrawer()" class="icon-btn" aria-label="Open quote list">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="cart-count-badge hidden" aria-live="polite">0</span>
+        </button>
 
+        <a href="contact.html" class="header-contact-pill">Contact</a>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation (Frosted Glass Sheet) -->
-    <div id="mobile-menu"
-      class="hidden lg:hidden glass-header border-b border-white/[0.12] px-4 pt-3 pb-6 space-y-2 shadow-2xl transition-all">
-      <a href="index.html"
-        class="block px-4 py-3 text-xs font-black text-black bg-brand-yellow rounded-2xl shadow-sm uppercase tracking-wider">Home</a>
-      <a href="products.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Products</a>
-      <a href="brands.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Brands</a>
-      <a href="parts.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Part
-        No. Lookup</a>
-      <a href="contact.html"
-        class="block px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.08] rounded-2xl uppercase tracking-wider transition">Contact
-        Us</a>
+    <div id="header-search-bar" class="header-search-bar">
+      <div class="container">
+        <form id="header-search-form" class="header-search-form" role="search">
+          <label for="header-search-input" class="sr-only">Search tools by name or part number</label>
+          <input id="header-search-input" type="search" class="header-search-input" placeholder="Search 8,941+ tools by name, part no., or category...">
+          <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+      </div>
     </div>
   </header>
 
-  <!-- HERO SECTION (Two-Column Flagship Stage) -->
-  <section
-    class="border-b border-black/[0.06] dark:border-white/[0.08] pt-4 sm:pt-6 lg:pt-8 pb-4 sm:pb-6 lg:pb-6 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#090d14]">
-
-    <!-- Ambient Depth Background Glows -->
-    <div class="absolute top-1/4 -left-20 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div
-      class="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-brand-yellow/5 rounded-full blur-3xl pointer-events-none">
-    </div>
-    <div
-      class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(255,222,0,0.08),rgba(255,255,255,0))] pointer-events-none">
-    </div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-        <!-- Left Column: Copy & Actions (6 cols) -->
-        <div class="lg:col-span-6 space-y-4 sm:space-y-5">
-
-          <!-- Badge -->
-          <div
-            class="inline-flex items-center gap-2.5 backdrop-blur-md bg-white/[0.06] border border-white/[0.12] text-brand-yellow text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
-            <span>Flagship Precision Instruments</span>
-          </div>
-
-          <!-- Headline -->
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.06]">
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>
             Precision Tools<br>
             Trusted For Over<br>
-            <span class="text-brand-yellow drop-shadow-glow-yellow">100 Years</span>
+            <span class="hero-title-accent">100 Years</span>
           </h1>
 
-          <!-- Subheading -->
-          <p class="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-xl font-normal">
-            Trusted craftsmanship. Modern precision. Explore the newest infrared thermometers, digital inspection tools,
-            and mechanical standards built on 100 years of quality.
+          <p class="hero-sub">
+            Trusted craftsmanship. Modern precision. Explore the newest infrared thermometers, digital inspection tools, and mechanical standards built on 100 years of quality.
           </p>
 
-          <!-- CTAs -->
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="products.html"
-              class="bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-8 py-4 rounded-full text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-glow-yellow flex items-center gap-2.5">
+          <div class="hero-ctas">
+            <a href="products.html" class="btn btn-primary hero-pill-btn">
               <span>Shop All Products</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-            <a href="parts.html"
-              class="backdrop-blur-xl bg-white/[0.08] hover:bg-white/[0.15] text-white border border-white/[0.18] font-bold uppercase tracking-wider px-7 py-4 rounded-full text-sm transition-all duration-300 hover:scale-105 active:scale-95 shadow-glass-dark flex items-center gap-2">
-              <i data-lucide="file-search" class="w-4 h-4 text-brand-yellow"></i>
-              <span>Part No. Directory</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
-
-          <!-- Quick Trust Badges -->
-          <div
-            class="pt-3 flex flex-wrap items-center gap-6 text-xs text-slate-400 font-bold uppercase tracking-wider border-t border-white/[0.08]">
-            <div class="flex items-center gap-2">
-              <i data-lucide="check-circle" class="w-4 h-4 text-brand-yellow"></i>
-              <span>General Tools® IRT215</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-4 h-4 text-brand-yellow"></i>
-              <span>NIST Traceable</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <i data-lucide="award" class="w-4 h-4 text-brand-yellow"></i>
-              <span>Since 1922</span>
-            </div>
-          </div>
-
         </div>
 
-        <!-- Right Column: Hero Machine Showcase (6 cols) -->
-        <div class="lg:col-span-6 relative">
-          <!-- Glass Stage Container -->
-          <div
-            class="relative rounded-3xl overflow-hidden border border-white/[0.16] shadow-2xl bg-gradient-to-b from-white/[0.08] to-black/40 backdrop-blur-2xl p-2 sm:p-3 group">
+        <div class="hero-stage">
+          <div class="hero-stage-media" role="region" tabindex="0" onclick="if(!this.classList.contains('is-3d-ready'))window.openProductModal(14)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openProductModal(14)}" aria-label="Interactive 3D General Tools IRT215 Infrared Thermometer — drag to rotate or press Enter for specifications">
+            <div class="hero-3d-glow" aria-hidden="true"></div>
+            <picture>
+              <source type="image/webp" srcset="images/irt215-3d-480.webp 480w, images/irt215-3d-768.webp 768w" sizes="(max-width: 768px) 94vw, 44vw">
+              <img src="images/irt215-3d-768.webp" alt="General Tools IRT215 Infrared Thermometer" width="768" height="480" loading="eager" fetchpriority="high" decoding="sync">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] cursor-pointer"
-              onclick="window.openProductModal(14)">
-              <img src="images/homepage-banner-hd.jpg" alt="General Tools IRT215 Infrared Thermometer"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                style="image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges;">
+    <!-- STATS STRIP -->
+    <section class="stats-strip" aria-label="Featured brands">
+      <div class="container stats-grid stats-brands-only">
+        <a href="products.html?brand=stanley" class="stat-card">
+          <span class="stat-value">Stanley&reg;</span>
+        </a>
+        <a href="products.html?brand=dewalt" class="stat-card">
+          <span class="stat-value">DeWalt&reg;</span>
+        </a>
+        <a href="products.html?brand=miranda" class="stat-card">
+          <span class="stat-value">Miranda&reg;</span>
+        </a>
+        <a href="products.html?brand=groz" class="stat-card">
+          <span class="stat-value">Groz&reg;</span>
+        </a>
+      </div>
+    </section>
 
-              <!-- Subtle Inner Vignette -->
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none">
+    <div class="light-canvas">
+      <!-- BRAND CARDS WITH HOVER LIFT -->
+      <section class="section container reveal-up">
+        <div class="section-header section-header-split">
+          <div>
+            <div class="eyebrow-pill eyebrow-pill-light">Our Brands</div>
+            <h2 style="margin-top:12px;">Brands Built for the Jobsite</h2>
+            <p class="section-lead">Industry-standard precision tools, storage cabinets, and mechanics sets from world-renowned manufacturers.</p>
+          </div>
+          <a href="brands.html" class="btn btn-primary">Explore All Brands</a>
+        </div>
+
+        <div class="brands-grid">
+          <a href="products.html?brand=stanley" class="brand-card">
+            <div>
+              <div class="brand-card-media">
+                <img src="images/precision-measuring-feature.webp" alt="Stanley measuring tapes and contractor hand tools" loading="lazy" decoding="async" width="640" height="360">
+                <div class="brand-card-overlay">
+                  <div>
+                    <div class="brand-card-sub">Contractor Heritage</div>
+                    <div class="brand-card-title">STANLEY&reg;</div>
+                  </div>
+                </div>
+              </div>
+              <div class="brand-card-body">
+                <p class="brand-card-desc">Legendary tape measures, layout rules, spanners, utility knives, and durable hand tools engineered for tradesmen and high-volume workshops.</p>
               </div>
             </div>
+            <div class="brand-card-footer">
+              <div class="brand-card-cta">
+                <span>Browse Stanley&reg; Catalog</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </div>
+          </a>
 
-          </div>
+          <a href="products.html?brand=dewalt" class="brand-card">
+            <div>
+              <div class="brand-card-media">
+                <img src="images/hobby-woodwork-feature.webp" alt="DeWalt heavy-duty industrial equipment and socket sets" loading="lazy" decoding="async" width="640" height="360">
+                <div class="brand-card-overlay">
+                  <div>
+                    <div class="brand-card-sub">Industrial Equipment</div>
+                    <div class="brand-card-title">DEWALT&reg;</div>
+                  </div>
+                </div>
+              </div>
+              <div class="brand-card-body">
+                <p class="brand-card-desc">Heavy-duty mechanics tool sets, impact drive accessories, rotary lasers, and jobsite gear designed for continuous commercial demands.</p>
+              </div>
+            </div>
+            <div class="brand-card-footer">
+              <div class="brand-card-cta">
+                <span>Browse DeWalt&reg; Catalog</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </div>
+          </a>
 
-          <!-- Decorative Ambient Shadow behind card -->
-          <div class="absolute -inset-4 bg-brand-yellow/10 rounded-3xl blur-2xl -z-10 pointer-events-none"></div>
-        </div>
+          <a href="products.html?brand=miranda" class="brand-card">
+            <div>
+              <div class="brand-card-media">
+                <img src="images/miranda-feature.webp" alt="Miranda Dormer Pramet precision cutting tools, drills, taps, and endmills" loading="lazy" decoding="async" width="640" height="547">
+                <div class="brand-card-overlay">
+                  <div>
+                    <div class="brand-card-sub">Precision Cutting Tools</div>
+                    <div class="brand-card-title">MIRANDA&reg;</div>
+                  </div>
+                </div>
+              </div>
+              <div class="brand-card-body">
+                <p class="brand-card-desc">Industrial HSS toolbits, parallel and taper shank drills, taps, endmills, reamers, rotary burrs, TCT tools, and solid carbide tooling.</p>
+              </div>
+            </div>
+            <div class="brand-card-footer">
+              <div class="brand-card-cta">
+                <span>Browse Miranda&reg; Catalog</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </div>
+          </a>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================== -->
-  <!-- SIGNATURE WHITE SECTION: Category Showcase & Pillars      -->
-  <!-- ======================================================== -->
-  <div class="bg-white text-slate-900 border-y border-slate-200/80">
-
-    <!-- "OUR BRANDS / BRANDS YOU LIKE" SECTION -->
-    <section class="pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-
-      <!-- Section Header with Modern Apple-Style Split Layout -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
-        <div class="max-w-2xl">
-          <div
-            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/5 border border-slate-900/10 text-slate-900 text-xs font-black uppercase tracking-widest mb-4 backdrop-blur-md">
-            <span class="w-2 h-2 rounded-full bg-brand-yellow ring-4 ring-brand-yellow/30 animate-pulse"></span>
-            <span>Our Brands</span>
-          </div>
-          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tighter leading-[1.05]">
-            Brands You Like
-          </h2>
-          <p class="text-slate-600 text-base sm:text-lg mt-3 font-normal max-w-xl leading-relaxed">
-            Industry-standard precision tools and equipment from the world's most trusted manufacturers.
-          </p>
-        </div>
-
-        <!-- Quick Info / Status Pill & View All Link -->
-        <div class="flex items-center gap-3">
-          <div
-            class="hidden sm:flex items-center gap-2.5 text-xs font-bold text-slate-600 bg-slate-50 border border-slate-200/90 rounded-2xl px-4 py-3 shadow-xs">
-            <i data-lucide="shield-check" class="w-4 h-4 text-brand-yellow"></i>
-            <span>Commercial Supply</span>
-          </div>
-          <a href="brands.html"
-            class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-black bg-brand-yellow hover:bg-brand-yellowHover rounded-2xl px-5 py-3 transition shadow-xs active:scale-95 leading-none">
-            <span>Explore All Brands &rarr;</span>
+          <a href="products.html?brand=groz" class="brand-card">
+            <div>
+              <div class="brand-card-media brand-card-media-light">
+                <img src="catalog_images/groz/tools_storage_p4_xref63_628_175.webp" alt="Groz industrial tools, lubrication equipment, tool storage, and workshop hardware" loading="lazy" decoding="async" width="628" height="175">
+                <div class="brand-card-overlay">
+                  <div>
+                    <div class="brand-card-sub">Industrial Equipment</div>
+                    <div class="brand-card-title">GROZ&reg;</div>
+                  </div>
+                </div>
+              </div>
+              <div class="brand-card-body">
+                <p class="brand-card-desc">Lubrication equipment, rolling tool cabinets, workholding vices, LED work lights, and heavy-duty workshop hardware.</p>
+              </div>
+            </div>
+            <div class="brand-card-footer">
+              <div class="brand-card-cta">
+                <span>Browse Groz&reg; Catalog</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+            </div>
           </a>
         </div>
-      </div>
+      </section>
 
-      <!-- 2 Ultra-Modern Brand Cards (Stanley & DeWalt) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 max-w-4xl mx-auto">
-
-        <!-- Card 1: Stanley -->
-        <a href="brands.html"
-          class="group relative bg-white border border-slate-200/90 hover:border-slate-900/80 rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.14)] flex flex-col justify-between">
-          <div>
-            <!-- Image Hero Stage -->
-            <div class="h-64 sm:h-72 w-full overflow-hidden bg-slate-950 relative">
-              <img src="images/precision-measuring-feature.webp" alt="Stanley"
-                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-              <!-- Top Header Bar inside Image -->
-              <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span
-                  class="backdrop-blur-xl bg-black/60 border border-white/20 text-[#FFE000] text-[11px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#FFE000]"></span>
-                  <span>Est. 1843</span>
-                </span>
-                <span
-                  class="w-9 h-9 rounded-full backdrop-blur-xl bg-white/20 border border-white/30 text-white flex items-center justify-center group-hover:bg-[#FFE000] group-hover:text-black group-hover:border-[#FFE000] transition-all duration-300">
-                  <i data-lucide="arrow-up-right"
-                    class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                </span>
-              </div>
-
-              <!-- Brand Name Overlay -->
-              <div class="absolute bottom-5 left-5 right-5">
-                <span class="text-[#FFE000] text-[11px] font-black uppercase tracking-widest block mb-1">Contractor
-                  Heritage</span>
-                <h3
-                  class="text-white font-black text-2xl sm:text-3xl tracking-tight uppercase font-display flex items-baseline">
-                  STANLEY<span class="text-xs align-super ml-1 font-bold text-[#FFE000]">&reg;</span>
-                </h3>
-              </div>
+      <!-- FEATURED PRODUCTS CAROUSEL -->
+      <section class="section section-muted reveal-up">
+        <div class="container">
+          <div class="section-header section-header-split">
+            <div>
+              <div class="eyebrow-pill eyebrow-pill-light">Featured Inventory</div>
+              <h2 style="margin-top:12px;">Popular Commercial Tools</h2>
+              <p class="section-lead">Inspect high-demand sets and metrology gear or add items straight to your quote list.</p>
             </div>
-
-            <!-- Card Body -->
-            <div class="p-7">
-              <!-- Feature Badges -->
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span
-                  class="bg-slate-100 text-slate-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Hand
-                  Tools</span>
-                <span
-                  class="bg-slate-100 text-slate-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Measuring
-                  Tapes</span>
-              </div>
-              <p class="text-slate-600 text-sm leading-relaxed">
-                Legendary tape measures, layout rules, utility knives, and durable hand tools built for tradesmen and
-                demanding jobsites.
-              </p>
+            <div class="carousel-header-controls">
+              <button type="button" id="carousel-prev-btn" class="icon-btn icon-btn-light" aria-label="Scroll featured products left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" id="carousel-next-btn" class="icon-btn icon-btn-light" aria-label="Scroll featured products right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <a href="products.html" class="btn btn-dark btn-sm">View All 13,499</a>
             </div>
           </div>
 
-          <!-- Bottom Action -->
-          <div class="px-7 pb-7 pt-2">
-            <div
-              class="w-full py-3.5 px-5 rounded-2xl bg-slate-50 group-hover:bg-slate-950 border border-slate-200/90 group-hover:border-slate-950 flex items-center justify-between transition-all duration-300">
-              <span
-                class="text-xs font-black uppercase tracking-wider text-slate-900 group-hover:text-white transition-colors">Explore
-                Stanley</span>
-              <i data-lucide="arrow-right"
-                class="w-4 h-4 text-brand-yellow group-hover:translate-x-1.5 transition-transform"></i>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 3: DeWalt -->
-        <a href="brands.html"
-          class="group relative bg-white border border-slate-200/90 hover:border-slate-900/80 rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.14)] flex flex-col justify-between">
-          <div>
-            <!-- Image Hero Stage -->
-            <div class="h-64 sm:h-72 w-full overflow-hidden bg-slate-950 relative">
-              <img src="images/hobby-woodwork-feature.webp" alt="DeWalt"
-                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-
-              <!-- Top Header Bar inside Image -->
-              <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span
-                  class="backdrop-blur-xl bg-black/60 border border-white/20 text-[#FEB81C] text-[11px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#FEB81C]"></span>
-                  <span>Guaranteed Tough</span>
-                </span>
-                <span
-                  class="w-9 h-9 rounded-full backdrop-blur-xl bg-white/20 border border-white/30 text-white flex items-center justify-center group-hover:bg-[#FEB81C] group-hover:text-black group-hover:border-[#FEB81C] transition-all duration-300">
-                  <i data-lucide="arrow-up-right"
-                    class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                </span>
-              </div>
-
-              <!-- Brand Name Overlay -->
-              <div class="absolute bottom-5 left-5 right-5">
-                <span class="text-[#FEB81C] text-[11px] font-black uppercase tracking-widest block mb-1">Industrial
-                  Equipment</span>
-                <h3
-                  class="text-white font-black text-2xl sm:text-3xl tracking-tight uppercase font-display flex items-baseline">
-                  DEWALT<span class="text-xs align-super ml-1 font-bold text-[#FEB81C]">&reg;</span>
-                </h3>
-              </div>
-            </div>
-
-            <!-- Card Body -->
-            <div class="p-7">
-              <!-- Feature Badges -->
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span
-                  class="bg-slate-100 text-slate-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Industrial
-                  Power</span>
-                <span
-                  class="bg-slate-100 text-slate-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Heavy
-                  Duty</span>
-              </div>
-              <p class="text-slate-600 text-sm leading-relaxed">
-                Guaranteed tough industrial equipment, heavy-duty mechanics tool sets, impact drive accessories, and
-                rugged workshop gear.
-              </p>
-            </div>
-          </div>
-
-          <!-- Bottom Action -->
-          <div class="px-7 pb-7 pt-2">
-            <div
-              class="w-full py-3.5 px-5 rounded-2xl bg-slate-50 group-hover:bg-slate-950 border border-slate-200/90 group-hover:border-slate-950 flex items-center justify-between transition-all duration-300">
-              <span
-                class="text-xs font-black uppercase tracking-wider text-slate-900 group-hover:text-white transition-colors">Explore
-                DeWalt</span>
-              <i data-lucide="arrow-right"
-                class="w-4 h-4 text-brand-yellow group-hover:translate-x-1.5 transition-transform"></i>
-            </div>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- 3 FEATURE PILLARS -->
-    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-100">
-
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <div
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/5 border border-slate-900/10 text-slate-900 text-xs font-black uppercase tracking-widest mb-3 backdrop-blur-md">
-          <span class="w-2 h-2 rounded-full bg-brand-yellow"></span>
-          <span>The Standard of Excellence</span>
+          <div id="featured-carousel-track" class="carousel-track" role="region" aria-label="Featured products carousel"></div>
         </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight mt-1">
-          Engineered for Perfection
-        </h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-2 font-normal max-w-lg mx-auto leading-relaxed">
-          Uncompromising tolerances, verified calibration, and immediate technical documentation.
-        </p>
-      </div>
+      </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
-
-        <!-- Pillar 1 -->
-        <div
-          class="group bg-white border border-slate-200/90 hover:border-slate-900/80 rounded-[2rem] p-8 sm:p-9 transition-all duration-500 hover:-translate-y-2 shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.14)] flex flex-col justify-between">
+      <!-- CATEGORY GRID WITH ICONS -->
+      <section class="section container reveal-up">
+        <div class="section-header section-header-split">
           <div>
-            <div
-              class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:scale-105 transition-all duration-300 shadow-sm">
-              <i data-lucide="target" class="w-7 h-7"></i>
-            </div>
-            <h3 class="text-slate-950 font-black text-xl tracking-tight mb-3">Uncompromising Precision</h3>
-            <p class="text-slate-600 text-sm leading-relaxed font-normal">
-              Every measuring instrument is engineered to tight ASME tolerances and multi-point NIST traceable standards
-              for trade professionals.
-            </p>
+            <div class="eyebrow-pill eyebrow-pill-light">Browse By Division</div>
+            <h2 style="margin-top:12px;">Industrial Tool Categories</h2>
+            <p class="section-lead">Jump straight into filtered tool categories across mechanical, electrical, layout, and workshop storage lines.</p>
           </div>
-          <div
-            class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-black uppercase tracking-wider text-slate-900">
-            <span>0.0005" Micro-Tolerances</span>
-            <i data-lucide="chevron-right"
-              class="w-4 h-4 text-brand-yellow group-hover:translate-x-1.5 transition-transform"></i>
-          </div>
+          <a href="parts.html" class="btn btn-secondary-light">Part No. Lookup</a>
         </div>
 
-        <!-- Pillar 2 -->
-        <div
-          class="group bg-white border border-slate-200/90 hover:border-slate-900/80 rounded-[2rem] p-8 sm:p-9 transition-all duration-500 hover:-translate-y-2 shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.14)] flex flex-col justify-between">
-          <div>
-            <div
-              class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:scale-105 transition-all duration-300 shadow-sm">
-              <i data-lucide="shield-check" class="w-7 h-7"></i>
-            </div>
-            <h3 class="text-slate-950 font-black text-xl tracking-tight mb-3">American Quality Legacy</h3>
-            <p class="text-slate-600 text-sm leading-relaxed font-normal">
-              Founded in Manhattan, NYC, General Tools has stood beside generations of aerospace mechanics, fabricators,
-              and craftsmen.
-            </p>
+        <div id="home-category-grid" class="category-grid"></div>
+      </section>
+
+      <!-- SIMPLE 3-STEP "HOW QUOTING WORKS" -->
+      <section class="section section-muted reveal-up">
+        <div class="container">
+          <div class="section-header" style="text-align:center;align-items:center;">
+            <div class="eyebrow-pill eyebrow-pill-light">Effortless Procurement</div>
+            <h2 style="margin-top:8px;">How Quoting Works in 3 Steps</h2>
+            <p class="section-lead" style="margin-inline:auto;">Zero mandatory checkout hurdles or hidden fees. Built for purchasing managers and technical buyers.</p>
           </div>
-          <div
-            class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-black uppercase tracking-wider text-slate-900">
-            <span>Heritage Craftsmanship</span>
-            <i data-lucide="chevron-right"
-              class="w-4 h-4 text-brand-yellow group-hover:translate-x-1.5 transition-transform"></i>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <h3>Explore 1,925+ Tools</h3>
+              <p class="step-desc">Filter by brand, category, part type, or manufacturer part number with instant specification previews.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <h3>Build Your Quote List</h3>
+              <p class="step-desc">Add required tools and adjust unit quantities in the slide-over quote basket with zero pricing guesswork.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <h3>Direct B2B Dispatch</h3>
+              <p class="step-desc">Submit once to receive wholesale volume pricing, GST invoice estimates, and confirmed delivery timelines.</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Pillar 3 -->
-        <div
-          class="group bg-white border border-slate-200/90 hover:border-slate-900/80 rounded-[2rem] p-8 sm:p-9 transition-all duration-500 hover:-translate-y-2 shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.14)] flex flex-col justify-between">
-          <div>
-            <div
-              class="w-14 h-14 rounded-2xl bg-amber-50 border border-brand-yellow/40 text-black flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:scale-105 transition-all duration-300 shadow-sm">
-              <i data-lucide="file-search" class="w-7 h-7"></i>
-            </div>
-            <h3 class="text-slate-950 font-black text-xl tracking-tight mb-3">Dedicated Part Lookup</h3>
-            <p class="text-slate-600 text-sm leading-relaxed font-normal">
-              Quickly check exact tool part numbers, calibration documentation, and submit quote requests anytime.
-            </p>
-          </div>
-          <div
-            class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-black uppercase tracking-wider text-slate-900">
-            <a href="parts.html" class="hover:underline flex items-center gap-1">
-              <span>Lookup Part Specifications</span>
-            </a>
-            <i data-lucide="chevron-right"
-              class="w-4 h-4 text-brand-yellow group-hover:translate-x-1.5 transition-transform"></i>
-          </div>
+      <!-- FAQ ACCORDION -->
+      <section class="section container reveal-up">
+        <div class="section-header" style="text-align:center;align-items:center;">
+          <div class="eyebrow-pill eyebrow-pill-light">Procurement FAQ</div>
+          <h2 style="margin-top:8px;">Common Commercial Questions</h2>
         </div>
 
-      </div>
-    </section>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1">
+              <span>How fast will our team receive a formal B2B quote?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="faq-panel-1" class="faq-panel">
+              Our application engineering desk typically responds within 4 business hours (Monday–Friday, 8:30 AM – 5:00 PM EST) with volume tier pricing, HSN codes, and dispatch schedules.
+            </div>
+          </div>
 
-  </div>
-  <!-- END WHITE CONTENT SECTION -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>Why are prices hidden on product cards?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="faq-panel-2" class="faq-panel">
+              Commercial and distributor pricing scales by order volume, contract tier, and tax jurisdiction. Adding tools to your Quote Request List lets us quote accurate institutional rates right away.
+            </div>
+          </div>
 
-  <!-- COMMERCIAL & B2B CALLOUT (iOS Glass Banner Card) -->
-  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-    <div
-      class="glass-specular backdrop-blur-2xl bg-gradient-to-r from-brand-surface/90 to-brand-dark/95 border border-white/10 rounded-3xl p-8 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-8 shadow-glass-dark">
-      <div class="max-w-xl text-center md:text-left">
-        <span
-          class="text-brand-yellow text-xs font-black uppercase tracking-widest inline-block bg-white/10 px-3 py-1 rounded-full">Commercial
-          & Wholesale</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-white mt-3 tracking-tight">Need Commercial Quotes or
-          Calibration?</h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-2.5 font-normal leading-relaxed">
-          Contact our specialized US application desk for volume discounts, distributor accounts, and calibration
-          paperwork.
-        </p>
-      </div>
-      <a href="contact.html"
-        class="bg-brand-yellow hover:bg-brand-yellowHover text-black font-black uppercase tracking-wider px-9 py-4 rounded-full text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-glow-yellow whitespace-nowrap">
-        Contact Our Specialists
-      </a>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>Can I look up tools directly by manufacturer part number?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="faq-panel-3" class="faq-panel">
+              Yes. Use the instant search bar on the Products page or visit the <a href="parts.html" style="text-decoration:underline;font-weight:700;">Part Lookup</a> directory to search across all 8,941 Stanley&reg;, DeWalt&reg;, and Miranda&reg; part numbers.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>Is this an official Stanley&reg;, DeWalt&reg;, Miranda&reg;, Groz&reg;, or General Tools&reg; manufacturer portal?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="faq-panel-4" class="faq-panel">
+              No. This is not an official website. It is an independent commercial B2B tool catalog and quotation showcase portal.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA BANNER -->
+      <section class="cta-banner-wrap container reveal-up">
+        <div class="cta-banner">
+          <div class="cta-banner-copy">
+            <span class="eyebrow-pill eyebrow-pill-dark" style="justify-self:start;">Commercial &amp; Wholesale</span>
+            <h2>Need Commercial Quotes or Calibration?</h2>
+            <p class="cta-banner-sub">Connect with our specialized application desk for volume discounts, distributor accounts, and technical documentation.</p>
+          </div>
+          <a href="contact.html" class="btn btn-primary btn-lg">Contact Our Specialists</a>
+        </div>
+      </section>
     </div>
-  </section>
+  </main>
 
-  <!-- FOOTER (Apple-Style Minimalist Frosted Glass Footer) -->
-  <footer
-    class="backdrop-blur-xl bg-white/50 dark:bg-brand-dark/90 border-t border-black/[0.06] dark:border-white/[0.08] py-12 text-slate-600 dark:text-slate-400 text-xs mt-auto transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
-
-        <div class="flex items-center space-x-2.5">
-          <img src="images/gt-logo.svg" alt="General" class="h-5 sm:h-6 w-auto opacity-95">
-          <span
-            class="text-brand-yellow font-black text-lg sm:text-xl uppercase tracking-tighter font-display flex items-baseline">
-            TOOLS<span class="text-[9px] align-super ml-0.5 font-bold">&reg;</span>
-          </span>
-          <span class="text-slate-400 opacity-40 ml-1">|</span>
-          <span class="text-slate-500 dark:text-slate-400 font-medium tracking-wide">Precision Instruments</span>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <div class="brand-logo">
+            <img src="images/gt-logo.svg" alt="General Tools mark" width="28" height="22">
+            <span class="brand-logo-text" style="font-size:1.125rem;">TOOLS<span class="brand-logo-reg">&reg;</span></span>
+          </div>
+          <p style="margin-top:8px;max-width:34ch;">Independent B2B catalog &amp; quote desk for Stanley&reg;, DeWalt&reg;, and Miranda&reg; industrial tools.</p>
         </div>
 
-        <div
-          class="flex flex-wrap justify-center gap-6 text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider text-xs">
-          <a href="index.html" class="hover:text-brand-yellow transition-colors">Home</a>
-          <a href="products.html" class="hover:text-brand-yellow transition-colors">Products</a>
-          <a href="brands.html" class="hover:text-brand-yellow transition-colors">Brands</a>
-          <a href="parts.html" class="hover:text-brand-yellow transition-colors">Part No. Lookup</a>
-          <a href="contact.html" class="hover:text-brand-yellow transition-colors">Contact Us</a>
-        </div>
+        <nav aria-label="Footer navigation" style="width:100%;max-width:520px;">
+          <ul class="footer-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="brands.html">Brands</a></li>
+            <li><a href="parts.html">Part Lookup</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
 
-        <p class="text-slate-400 dark:text-slate-500 font-medium">&copy; 2026 General Tools & Instruments. All rights
-          reserved.</p>
+      <div class="footer-contact-row">
+        <span>Commercial Desk: <a href="mailto:crm@jinharsh.com">enquiry@general.tools</a> &bull; Mon&ndash;Fri 8:30 AM&ndash;5:00 PM EST</span>
+      </div>
 
+      <div class="footer-meta">
+        <span>This is not an official website &bull; Independent B2B Tool Catalog Portal</span>
+        <span>&copy; 2026 General Tools &amp; Instruments. All rights reserved.</span>
       </div>
     </div>
   </footer>
-
-  <script>
-    lucide.createIcons();
-
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-  </script>
 </body>
-
 </html>

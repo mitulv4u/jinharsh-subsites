@@ -11,7 +11,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Tool Sets",
     "price": 21864,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_socket_set.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -338,7 +338,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Measuring & Layout Tools",
     "price": 3547,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_laser.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3102,7 +3102,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 74,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_grinding_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3142,7 +3142,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 88,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_grinding_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3182,7 +3182,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 84,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_grinding_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3222,7 +3222,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 149,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_grinding_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3262,7 +3262,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 231,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_grinding_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3302,7 +3302,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 242,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_grinding_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3342,7 +3342,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 40,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3382,7 +3382,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 55,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3422,7 +3422,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 99,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3462,7 +3462,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 99,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3502,7 +3502,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 140,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3542,7 +3542,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 121,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3582,7 +3582,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 149,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3622,7 +3622,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 158,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3662,7 +3662,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 187,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3702,7 +3702,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 319,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_cutoff_wheel.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3862,7 +3862,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 49,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3902,7 +3902,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 49,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3942,7 +3942,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 74,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -3982,7 +3982,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 49,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4022,7 +4022,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 74,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4062,7 +4062,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 49,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4102,7 +4102,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 87,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4142,7 +4142,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 87,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4182,7 +4182,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 99,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4222,7 +4222,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 87,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4262,7 +4262,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 99,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4302,7 +4302,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 87,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4342,7 +4342,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 187,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4382,7 +4382,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 187,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4422,7 +4422,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 187,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4462,7 +4462,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 187,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4502,7 +4502,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 473,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4542,7 +4542,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 539,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4582,7 +4582,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 561,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4622,7 +4622,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1249,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4662,7 +4662,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1590,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -4702,7 +4702,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2215,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5022,7 +5022,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 902,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5062,7 +5062,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1155,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5102,7 +5102,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1309,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5142,7 +5142,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 4090,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5184,7 +5184,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 4990,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5226,7 +5226,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 5990,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5268,7 +5268,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 7290,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5310,7 +5310,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 135,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5350,7 +5350,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 121,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5390,7 +5390,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 130,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5430,7 +5430,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 125,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5470,7 +5470,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 138,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5510,7 +5510,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 220,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5550,7 +5550,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 135,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5590,7 +5590,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 145,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5630,7 +5630,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 235,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5670,7 +5670,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 180,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5710,7 +5710,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 285,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5750,7 +5750,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 285,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5790,7 +5790,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 475,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5830,7 +5830,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 345,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5870,7 +5870,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 320,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5910,7 +5910,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 465,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5950,7 +5950,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 605,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -5990,7 +5990,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 780,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6030,7 +6030,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 575,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6070,7 +6070,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 770,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6110,7 +6110,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 795,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6150,7 +6150,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 330,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6190,7 +6190,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 420,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6230,7 +6230,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 345,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6270,7 +6270,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 385,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6310,7 +6310,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 430,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6350,7 +6350,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 425,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6390,7 +6390,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 465,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6430,7 +6430,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 385,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6470,7 +6470,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 430,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6510,7 +6510,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 475,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6550,7 +6550,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 485,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6590,7 +6590,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 575,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6630,7 +6630,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 630,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6670,7 +6670,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 925,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6710,7 +6710,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 660,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6750,7 +6750,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 670,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6790,7 +6790,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 850,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6830,7 +6830,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 800,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6870,7 +6870,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 780,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6910,7 +6910,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 740,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6950,7 +6950,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1050,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -6990,7 +6990,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1310,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -7030,7 +7030,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1640,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -7070,7 +7070,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1490,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -7110,7 +7110,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2270,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -7150,7 +7150,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 3500,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -7190,7 +7190,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2290,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -7230,7 +7230,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 3253,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8630,7 +8630,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 979,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8670,7 +8670,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 869,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8710,7 +8710,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 737,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8750,7 +8750,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 869,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8790,7 +8790,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 737,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8830,7 +8830,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1969,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8870,7 +8870,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1969,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8910,7 +8910,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1859,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8950,7 +8950,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1859,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -8990,7 +8990,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1419,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9030,7 +9030,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2750,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9070,7 +9070,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2079,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9110,7 +9110,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1859,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9150,7 +9150,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1309,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9190,7 +9190,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2849,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9230,7 +9230,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2849,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9270,7 +9270,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2090,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9310,7 +9310,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2090,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9350,7 +9350,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1525,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9390,7 +9390,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 3350,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9430,7 +9430,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 19019,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9470,7 +9470,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1199,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9510,7 +9510,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 759,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9550,7 +9550,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 765,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9590,7 +9590,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1199,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9630,7 +9630,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 649,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9670,7 +9670,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2189,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9710,7 +9710,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2409,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9750,7 +9750,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 759,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9790,7 +9790,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1749,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9830,7 +9830,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 7904,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9870,7 +9870,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 715,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9910,7 +9910,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 594,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9950,7 +9950,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 638,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -9990,7 +9990,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 539,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10030,7 +10030,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 869,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10070,7 +10070,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 869,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10110,7 +10110,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 778,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10150,7 +10150,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 759,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10190,7 +10190,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 759,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10230,7 +10230,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 778,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10310,7 +10310,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 539,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10350,7 +10350,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 649,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10390,7 +10390,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 539,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10430,7 +10430,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 605,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10470,7 +10470,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 429,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10510,7 +10510,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 429,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10550,7 +10550,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 429,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10590,7 +10590,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 429,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10630,7 +10630,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 6369,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10671,7 +10671,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 429,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10712,7 +10712,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 5709,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10753,7 +10753,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2090,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10793,7 +10793,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 5236,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10833,7 +10833,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 3751,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10873,7 +10873,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 5379,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10913,7 +10913,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 8569,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10953,7 +10953,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 770,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -10993,7 +10993,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 979,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11033,7 +11033,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1639,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11073,7 +11073,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 3179,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11113,7 +11113,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2780,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11153,7 +11153,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 4499,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11193,7 +11193,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 803,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11233,7 +11233,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 1309,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11273,7 +11273,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2519,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11313,7 +11313,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 2409,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
@@ -11353,7 +11353,7 @@ window.DEWALT_PRODUCTS = [
     "category": "Accessories",
     "price": 4169,
     "currency": "INR",
-    "image": "images/hobby-woodwork-feature.webp",
+    "image": "catalog_images/dewalt_flap_disc.png",
     "specifications": [
       {
         "label": "Part Number",
